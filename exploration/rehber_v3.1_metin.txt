@@ -1,0 +1,1489 @@
+             Siber Saldırı Altında SSE Tabanlı
+                      Pre-disturbance DSA
+
+                Saldırı Sınıflandırması, Veri Onarımı ve Tscore İçin
+                  Proje Ekibi İçin Açıklamalı Uygulama Rehberi
+
+             TÜBİTAK 1001 2026 projesi için çalışma taslağı
+                           29 Ekim 2026 – Sürüm 3.1
+
+                                                                  Özet
+
+            Bu rapor, statik durum kestirimi (SSE) ile elde edilen işletme noktasını kullanan öğrenilmiş
+        dinamik güvenlik değerlendirmesinin (DSA), siber saldırılar altında güvenilirliğini korumaya
+        yönelik ilk uygulama planını tanımlar. Çekirdek; ikili saldırı sınıflandırıcısı, şüpheli kanal
+        belirleme, ölçüm onarımı, yeniden SSE, DSA model uygunluk kontrolü ve Tscore bileşenlerinden
+        oluşur. Sistem sürekli hâlde veya sürekli hâle yeterince yakın kabul edilir; DSE bu sürümün
+        kapsamında değildir. Fiziksel değişimler ayrı bir classifier sınıfı yapılmaz, veri üretimi ve
+        model uygunluğunun sınanmasında kullanılır. Veri üretimi her yükte farklı generatör üretim
+        dağılımlarını kapsar; referans sonuçlar CCT ve kararlılık marjlarına dayanır. Rapor açıklamalı
+        örnekler, teslimler, kontroller ve deney planı içerir.
+
+Örneklerin statüsü. Bu rapordaki sayısal değerler öğretici hesaplar ve önerilen deney tasarımıdır.
+Benchmark üzerinde çalıştırılmış benzetim sonuçları veya doğrulanmış performans iddiaları değildir.
+Tscore tanımı bir geliştirme önerisidir; proje için önceden kesinleştirilmiş bir formül olduğu iddia
+edilmez.
+
+İçindekiler
+
+Okuyucuya: Bu raporu nasıl kullanacağız?                              4
+
+1 Çalışmanın sade anlatımı                                            4
+
+1.1 Bir ölçüm hatası nasıl güvenlik kararını etkiler? . . . . . . . . . . . . . . . . . . . . 4
+
+1.2 Üç soru ve üç farklı çıktı . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+
+1.3 Sürekli hâl ve pre-disturbance ne anlama geliyor? . . . . . . . . . . . . . . . . . . . 5
+
+1.4 Seçilen yaklaşım ve açık kararlar . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+2 Uçtan uca açıklamalı senaryo                                        5
+
+2.1 Başlangıç: sistem ve referans sonuç . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+2.2 Saldırı: fiziksel güç ile bildirilen güç ayrılır . . . . . . . . . . . . . . . . . . . . . . . 6
+
+2.3 Tespit, kanal belirleme ve onarım . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+
+2.4 Sonucun kabulü . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+
+2.5 Gerçek fiziksel değişimde ne yapacağız? . . . . . . . . . . . . . . . . . . . . . . . . 6
+
+                                1
+SSE tabanlı güvenilir DSA                                Ekip çalışma rehberi v3.1
+
+3 Eğitim, kullanım ve değerlendirmeyi ayırma                         7
+
+3.1 Çevrimdışı hazırlıkta ne biliyoruz? . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+
+3.2 Çevrimiçi kullanımda ne biliyoruz? . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+
+3.3 Dört veri grubunu neden ayırıyoruz? . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+
+4 Amaç, motivasyon ve kapsam                                         8
+
+4.1 Çözülecek problem . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+
+4.2 İlk sürümün varsayımları . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+
+5 Mimari ve bilgi akışı                                              9
+
+5.1 Temel değişkenler . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+
+6 Adım 1: Deney planını ve saldırgan varsayımlarını kesinleştirme    10
+
+7 Adım 2: Simülasyon öncesi kontroller ve CCT hesabı                 10
+
+7.1 Test sistemi modelinin kontrolü . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+
+7.2 Simülasyon öncesi kontroller . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+
+7.3 Olay senaryosunun tanımı . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+
+7.4 CCT’nin bulunması . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+
+7.5 Her benzetimde kararlılık nasıl belirlenecek? . . . . . . . . . . . . . . . . . . . . . . 12
+
+7.6 CCT’den etiket ve marj üretme . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+
+8 Adım 3: Rescheduling’e uygun işletme noktaları ve ölçümler üretme  12
+
+8.1 Yük koşullarını seçme . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+
+8.2 Her yük için farklı üretim dağılımları oluşturma . . . . . . . . . . . . . . . . . . . . 13
+
+8.3 Ölçüm listesi ve özellikleri . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+
+8.4 Her kaydın hangi koşuldan üretildiğini saklama . . . . . . . . . . . . . . . . . . . . 13
+
+9 Adım 4: WLS-SSE’yi bağımsız doğrulama                              14
+
+9.1 Hazır SSE yazılımında incelenecek bilgiler . . . . . . . . . . . . . . . . . . . . . . . 15
+
+10 Adım 5: Temiz öğrenilmiş DSA modelini kurma                       15
+
+10.1 Alternatif not: CCT regresyonu . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+
+11 Adım 6: Saldırılı eşlenik veri oluşturma                          16
+
+12 Adım 7: İkili classifier’ı eğitme ve kanal belirleme              17
+
+12.1 Tespit ve yer belirleme ayrı çıktılardır . . . . . . . . . . . . . . . . . . . . . . . . . 17
+
+13 Adım 8: Şüpheli ölçümleri onarma                                  17
+
+13.1 Onarımın temel fikri . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+
+                                     2
+SSE tabanlı güvenilir DSA                                  Ekip çalışma rehberi v3.1
+
+13.2 Şebeke modeliyle onarım: ilk karşılaştırma yöntemi . . . . . . . . . . . . . . . . . . 18
+13.3 GAN ile onarım: eğitim ve kullanım . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+13.4 Fizik kısıtı eğitime nasıl katılır? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+13.5 Onarım hedefi: gürültülü mü, gürültüsüz mü? . . . . . . . . . . . . . . . . . . . . . 19
+13.6 İlk geliştirme kararı . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+
+14 Adım 9: Yeniden SSE ve belirsizlik aktarımı             19
+
+15 Adım 10: DSA model uygunluğunu kontrol etme             20
+
+16 Adım 11: Tscore ve sonuç kabul politikasını geliştirme  21
+
+16.1 Önce geçerlilik, sonra derece . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+
+16.2 Skoru neye göre kalibre edeceğiz? . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+
+16.3 CCT, kararlılık marjı ve Tscore ayrımı . . . . . . . . . . . . . . . . . . . . . . . . . 21
+
+16.4 Kabul kuralı . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+
+17 Adım 12: Uçtan uca karşılaştırmalı deney                22
+
+17.1 Ölçütler . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+
+18 Uygulama sırası ve yazılım arayüzleri                   23
+
+18.1 Ekip içinde işlerin birbirine bağlanması . . . . . . . . . . . . . . . . . . . . . . . . . 24
+
+18.2 Veri setinde iki bağımsız etiketi koruma . . . . . . . . . . . . . . . . . . . . . . . . 24
+
+19 Başlıca hatalar ve önleyici kontroller                  24
+
+20 Tamamlanma ölçütleri ve ilk somut görev                 25
+
+A Doldurulabilir deney kartı                               26
+
+B Kısaltmalar ve ekip için terim sözlüğü                   26
+
+                                           3
+SSE tabanlı güvenilir DSA                                    Ekip çalışma rehberi v3.1
+
+Okuyucuya: Bu raporu nasıl kullanacağız?
+
+Bu belge, proje ekibinin aynı problemi ve aynı veri akışını esas almasını sağlamak için hazırlanmıştır.
+İlk bölüm çalışmanın neden yapıldığını, ikinci bölüm bir ölçüm kaydının mimari içinde nasıl
+ilerlediğini açıklar. Uygulama adımlarındaki denklemler, bu anlatımdan sonra okunabilir. Yazılım
+arayüzleri ve ayrıntılı kontrol listeleri geliştirme sırasında başvurulacak bölümlerdir.
+
+Bu belgedeki durum ayrımı: “Seçilen yaklaşım” üzerinde uzlaşılan ilk kapsamı; “önerilen
+başlangıç” uygulanabilir bir ilk yöntemi; “karar verilecek” ise henüz kesinleşmemiş seçimi belirtir.
+Sayısal örnekler, mekanizmayı anlatmak içindir. Henüz bu mimarinin başarımı gösterilmiş değildir.
+
+Ekip toplantısında önce cevaplayacağımız üç soru:
+
+1. Hangi ölçümleri alıyoruz ve saldırgan hangilerini değiştirebiliyor?
+2. DSA hangi olası olay senaryosu için, hangi güvenlik ölçütünü tahmin ediyor?
+3. Bir modülün çıktısını sonraki modüle hangi veri ve kalite bilgileriyle aktarıyoruz?
+
+1 Çalışmanın sade anlatımı
+
+1.1 Bir ölçüm hatası nasıl güvenlik kararını etkiler?
+
+Bir güç sisteminin o andaki durumunu bütün ayrıntılarıyla doğrudan ölçemeyiz. Bara gerilimleri,
+hat güç akışları ve bazı güç enjeksiyonları gibi ölçümleri toplarız. SSE bu bilgileri şebeke mode-
+liyle birleştirerek bara gerilimlerini ve açılarını kestirir. Bu sonuç, mevcut işletme noktasının bir
+temsilidir.
+
+Sonraki soru farklıdır: “Bu işletme noktasında belirli bir arıza gerçekleşirse sistem kararlı kalır
+mı?” Öğrenilmiş DSA modeli bu soruyu yanıtlamak üzere, önceden yapılmış dinamik benzetim
+örnekleriyle eğitilir. Kullanım sırasında mevcut işletme noktasından hızlı bir güvenlik tahmini
+üretmesi hedeflenir.
+
+Saldırı, SSE’den önce ölçümleri değiştirirse sistem farklı bir noktada çalışıyormuş gibi görüne-
+bilir. SSE algoritmasının çalışıp sonuç üretmesi, saldırının giderildiği anlamına gelmez. Yanlış
+işletme noktası DSA’ya taşınabilir. Bu nedenle saldırıyı belirleme, ölçümleri onarma ve sonucun
+güvenilirliğini değerlendirme bileşenleri eklenir.
+
+1.2 Üç soru ve üç farklı çıktı
+
+Bileşen                    Sorduğu soru                      Çıktının anlamı
+
+Saldırı sınıflandırıcısı   Veride saldırı belirtisi var mı?  Saldırı var/yok kararı ve skor
+DSA modeli                                                   Güvenli/güvensiz sınıf tahmini
+                           Seçilen olası olay senaryosunda
+Tscore                     sistem güvenli mi?                Kabul veya ek doğrulamayı
+                                                             destekleyen güven skoru
+                           Bu DSA tahminine ne ölçüde
+                           güvenebiliriz?
+
+Güvenli ve güvenilir aynı şey değildir. Bir sistemin güvensiz olduğu yüksek güvenle tahmin
+edilebilir. Tersine “güvenli” tahmininin güvenilirliği düşük olabilir. Saldırı bulunmaması da fiziksel
+güvenlik anlamına gelmez.
+
+                                         4
+SSE tabanlı güvenilir DSA                 Ekip çalışma rehberi v3.1
+
+1.3 Sürekli hâl ve pre-disturbance ne anlama geliyor?
+
+Bu ilk çalışmada giriş ölçümleri, sistemin bir sürekli hâlini temsil eder. Daha önce fiziksel bir arıza
+gerçekleşmişse, temizlendiği ve sistemin yeni sürekli hâle yerleştiği kabul edilir. Şebeke modeli de
+yeni topolojiyi kullanır.
+
+“Pre-disturbance” değerlendirme, incelenecek olası olay senaryosu henüz gerçekleşmeden yapılır.
+Geçmişte bir arıza yaşanmış olması bunu değiştirmez: yeni işletme noktasından bir sonraki olası olay
+senaryosunu değerlendiririz. Eğitim sırasında bu olası olay senaryosunu benzetimde uygulamamız
+gerekir; çevrimiçi girişler ise olay öncesi bilgilerdir.
+
+1.4 Seçilen yaklaşım ve açık kararlar
+
+Durum                      Açıklama
+
+Seçilen yaklaşım           İlk durum kestiricisi SSE; saldırı sınıflandırması ikili; onarım ölçüm
+                           uzayında; onarım sonrası SSE; öğrenilmiş DSA için sınıflandırma ve
+Seçilen veri üretimi       Tscore.
+Seçilen sadeleştirme
+İlk çalışma varsayımı      Her yük koşulunda farklı uygulanabilir generatör üretim dağılımları;
+Önerilen başlangıç         CCT, kararlılık marjı ve sınıf etiketlerinin birlikte saklanması.
+Karar verilecek
+                           Fiziksel olay için ayrı classifier sınıfı yok. Gerçek fiziksel değişimler
+                           temiz veri ve model kapsamı deneylerine dahil.
+
+                           Sistem sürekli hâlde; güncel topoloji güvenilir; ilk güvenlik konusu
+                           geçici rotor açısı kararlılığı.
+
+                           Tek benchmark, sınırlı senaryolar, basit onarım karşılaştırması ve açık
+                           model kapsamı kontrolü.
+
+                           Benchmark, ölçüm yerleşimi, saldırı erişimi, DSA sınıflandırma
+                           algoritması, onarımın fizik kısıtlı GAN uygulaması, Tscore formülü ve
+                           kabul eşikleri.
+
+Bu rapor, projenin bütün iş paketlerini yeniden tanımlamaz; ilk uygulanabilir çalışmanın sınırlarını
+belirler. Fizik kısıtlı GAN gibi daha gelişmiş onarım yöntemlerinin katkısı, basit bir karşılaştırma
+yöntemi kurulduktan sonra sınanabilir.
+
+2 Uçtan uca açıklamalı senaryo
+
+Aşağıdaki değerler tamamen öğreticidir. Gerçek bir benchmark benzetiminden alınmamıştır. Tek
+bir güç kanalını izleyerek akışı görünür kılıyoruz; gerçek SSE ve DSA çok sayıda kanalı birlikte
+kullanır.
+
+2.1 Başlangıç: sistem ve referans sonuç
+
+Baz güç 100 MVA olsun. Seçilen hattın aktif güç akışı 80 MW, yani 0.80 p.u. olsun. Diğer ölçümler
+ve mevcut topoloji de bilinsin. Seçilen olası arıza için gerçek fiziksel işletme noktasından yapılan
+dinamik benzetimin güvenli sonucu verdiğini varsayalım. Örneğin referans CCT 160 ms ve esas
+alınan temizleme süresi 100 ms ise marj +60 ms’dir. Böylece referans DSA etiketi y∗ = 1 olur.
+Bu etiketi ekip veri üretimi sırasında bilir. Çevrimiçi classifier ve onarım modülü bu etiketi veya
+gerçek güç değerini doğrudan kullanmaz.
+
+                                       5
+SSE tabanlı güvenilir DSA                          Ekip çalışma rehberi v3.1
+
+2.2 Saldırı: fiziksel güç ile bildirilen güç ayrılır
+
+Saldırgan ilgili ölçümü 95 MW olarak bildirsin. Saldırı bileşeni 15 MW’dır. Bu senaryoda fiziksel
+güç akışı 80 MW olarak kalır; yalnız telemetri değişir. İlk SSE, 95 MW bilgisini diğer ölçümlerle
+birlikte kullanır. Kestirim sonucunun ne kadar kayacağı ölçüm ağırlıkları, yerleşim ve saldırılan
+diğer kanallara bağlıdır.
+
+Öğrenilmiş DSA’nın bu bozulmuş kestirimde “güvensiz” tahmini verdiğini varsayalım. Bu durumda
+yanlış güvensiz karar oluşur. Tam tersi yön de mümkündür: gerçek güvensiz koşul saldırıyla güvenli
+gösterilebilir. Hangi yönün oluştuğu benzetim ve modelle ölçülecek, yalnız güç değerine bakarak
+varsayılmayacaktır.
+
+2.3 Tespit, kanal belirleme ve onarım
+
+Saldırı sınıflandırıcısı şüphe üretsin. Kanal belirleme modülü ilgili güç kanalını onarım maskesine
+alsın. Onarım, diğer erişilebilir bilgilerden 83 MW değeri oluştursun. Bu kanal için hata 15 MW’dan
+3 MW’a düşmüştür. Gerçek değer bilinmeseydi çevrimiçi olarak bu hata hesabını yapamazdık; bu
+nedenle onarım belirsizliği ayrıca kestirilir.
+
+Yeniden SSE, onarılmış ölçümleri uygun ağırlıklarla kullanır. DSA’nın bu yeni kestirimle “güvenli”
+sonucuna döndüğünü varsayalım. Bu örnekte sınıf sonucu düzelmiş olur. Bu örnekte sınıflandırıcı
+sayısal CCT üretmez. Referans CCT ve marj, doğru sınıfı ve örneğin kararlılık sınırına uzaklığını
+değerlendirmek için saklanır. Ancak aynı yöntem başka bir örnekte başarısız olabileceğinden, tek
+örnek yöntem başarımını kanıtlamaz.
+
+2.4 Sonucun kabulü
+
+Mevcut topoloji DSA modelince destekleniyorsa ve gerekli kalite kontrolleri geçilmişse Tscore
+değerlendirilir. Onarım belirsizliği fazla veya sonucun güvenilirliği düşük bulunursa “güvenli”
+tahmini otomatik kabul edilmez. Çıktıda ek doğrulama gereksinimi belirtilir. Sistem sırf sonuç
+kabul edilmediği için güvensiz olarak etiketlenmez.
+
+Aşama            İzlenen kanal    Örnekteki yorum
+
+Gerçek durum     80 MW            Referans benzetim etiketi güvenli
+Saldırılı ölçüm  95 MW            Fiziksel güç değişmedi; bildirilen değer bozuldu
+İlk SSE ve DSA   Çok kanallı he-  Varsayımsal yanlış güvensiz tahmin
+                 sap
+Onarım           83 MW            Kanal hatası azaldı; sıfırlanmadı
+Yeniden SSE ve   Çok kanallı he-  Varsayımsal olarak doğru tahmine dönüş
+DSA              sap
+Tscore ve kabul  Skor henüz he-   Sonucun güvenilirliği ayrı kanıtlarla değerlendirilir
+                 saplanmadı
+
+2.5 Gerçek fiziksel değişimde ne yapacağız?
+
+Hat akışı fiziksel bir yük değişimi nedeniyle gerçekten 95 MW olmuş ve ölçümler bunu doğru
+bildiriyorsa, 95 MW değerini 80 MW’a döndürmeye çalışmayız. Saldırı etiketi 0’dır. Yeni nokta
+modelin doğrulanmış kapsamındaysa DSA uygulanır. Değilse uygun model veya ek benzetim
+gerekir. Bu ayrım, fiziksel değişimi ayrı bir classifier sınıfı yapmadan korunabilir.
+
+                                  6
+SSE tabanlı güvenilir DSA                                     Ekip çalışma rehberi v3.1
+
+3 Eğitim, kullanım ve değerlendirmeyi ayırma
+
+3.1 Çevrimdışı hazırlıkta ne biliyoruz?
+
+Benzetimde gerçek işletme noktası, temiz ölçümler, eklenen saldırı ve saldırılan kanallar bilinir.
+Dinamik benzetimle DSA referans etiketi üretilir. Bu bilgiler eğitim hedeflerini sağlar; değerlendirme
+sırasında gerçek hatayı hesaplamamıza izin verir.
+
+3.2 Çevrimiçi kullanımda ne biliyoruz?
+
+Erişilebilir ölçümler, güncel şebeke modeli, model parametreleri ve önceden eğitilmiş algoritmalar
+vardır. Gerçek saldırı maskesi, temiz karşılık ve DSA’nın referans etiketi hazır değildir. Onarım
+bunları tahmin etmek zorundadır. Testte algoritmaya bu gizli bilgileri verirsek gerçek uygulamadan
+daha kolay bir problem çözmüş oluruz.
+
+Modül                      Eğitim girdisi                     Öğrenilecek hedef
+
+Saldırı classifier’ı       Ölçümler, SSE özellikleri, izin    Saldırı etiketi: 0 yok, 1 var
+Kanal belirleme            verilen yan bilgiler
+Öğrenilmiş onarım          Aynı erişilebilir bilgiler         Kanal bazında gerçek saldırı
+Öğrenilmiş DSA                                                maskesi
+Tscore modeli (öneri)      Saldırılı ölçümler ve uygun maske  Seçilen temiz ölçüm hedefi
+                           bilgisi
+                           Olay öncesi işletme bilgileri ve   CCT’den türetilen
+                           gerekirse olay senaryosu kimliği   güvenli/güvensiz etiketi
+                           Parametreleri sabit tutulan işlem  Nihai DSA kararının doğru olup
+                           zincirinin kalite göstergeleri     olmadığı
+
+Onarım eğitimi gerçek maskeyle başlasa bile uçtan uca test kestirilen maskeyle yapılır. Maske
+hatalarına dayanıklılık için eğitimde de gerçekçi maskeler denenebilir. Classifier ile DSA ikisi de
+sınıflandırıcı olabilir; rapordaki “classifier” sözcüğü aksi belirtilmedikçe saldırı sınıflandırıcısını
+anlatır.
+
+3.3 Dört veri grubunu neden ayırıyoruz?
+
+1. Eğitim: Model parametrelerini öğrenmek için kullanılır.
+2. Doğrulama: Yöntem ve ayar seçimi için kullanılır.
+3. Kalibrasyon: Parametreleri sabit tutulan işlem zincirinin güven skorunu geliştirmek için ayrılır.
+
+   Tscore modeli eğitilirse onun eşik seçimi de ayrı bir doğrulama bölümünde veya grup koruyan
+   çapraz doğrulamada yapılır.
+4. Test: Bütün seçimlerden sonra bir kez nihai başarımı ölçmek için kullanılır.
+
+Aynı işletme noktasının temiz, saldırılı ve farklı gürültülü türevleri aynı ana grupta tutulur. Grup
+ayrımı örnek üretiminin sonunda rastgele satır bölmekle yapılmaz.
+
+                                           7
+SSE tabanlı güvenilir DSA     Ekip çalışma rehberi v3.1
+
+4 Amaç, motivasyon ve kapsam
+
+4.1 Çözülecek problem
+
+SSE, ölçümlerden işletme noktasını kestirir. Öğrenilmiş DSA modeli, bu noktayı ve olası olay
+senaryosu tanımını kullanarak güvenlik tahmini üretir. Ölçümler saldırıyla değiştirildiğinde SSE
+yakınsasa bile gerçek durumu temsil etmeyen bir sonuç elde edilebilir. DSA modeli bu girdiden
+yanlış güvenlik kararı üretebilir. İki hata yönü birlikte incelenir: gerçek güvenli koşulun güvensiz
+gösterilmesi gereksiz müdahale veya işletme kısıtına; gerçek güvensiz koşulun güvenli gösterilmesi
+gerekli müdahalenin atlanmasına yol açabilir. Bu rapor her iki yönü kapsar. Saldırı hedefinin hangi
+yöne odaklanacağı deney planında ayrıca belirlenir.
+
+Onarım, saldırının etkisini azaltmayı hedefler; fakat onarılmış ölçümler için doğruluk garantisi
+yoktur. Araştırma sorumuz şudur:
+
+       Siber saldırıların SSE üzerinden öğrenilmiş DSA kararlarına taşıdığı hatalar ne ölçüde
+       giderilebilir ve giderilemeyen güvenilmez kararlar Tscore ile ne ölçüde ayrılabilir?
+
+Veri güvenilirliği ile model uygunluğu ayrı değerlendirilir. Doğru bir ölçüm, eğitim kapsamı dışındaki
+bir DSA modelini geçerli kılmaz. Benzer biçimde eğitim kapsamındaki bir işletme noktasında
+bozuk ölçümler bulunabilir. Topoloji değişimlerinin öğrenilmiş DSA başarımına etkisi ve güven
+değerlendirmesi literatürde de ele alınmaktadır [1, 2].
+
+4.2 İlk sürümün varsayımları
+
+1. Tek benchmark kullanılır; ağ, dinamik modeller ve birim dönüşümleri tutarlıdır.
+2. Her çevrimiçi örnek sürekli hâli temsil eder. Arıza sırasında veya salınımlar sürerken standart
+
+   denge başlatmasına dayalı akış çalıştırılmaz.
+3. Güncel topoloji ilk sürümde doğru ve güvenilir kabul edilir. Topoloji telemetrisine saldırı sonraki
+
+   genişletmedir.
+4. İlk saldırılar ölçüm bütünlüğünü hedefler. Saldırganın değiştirebildiği kanallar ve bilgi düzeyi
+
+   kaydedilir.
+5. DSA kapsamı başlangıçta geçici rotor açısı kararlılığı ve sınırlı bir olası olay senaryosu kümesidir.
+
+   Bu karar tüm güvenlik türlerini temsil etmez.
+6. DSA çevrimiçi bir öğrenilmiş modeldir. Zaman alanı benzetimi çevrimdışı etiket üretimi, doğru-
+
+   lama ve gerektiğinde ek değerlendirme için kullanılır.
+7. Fiziksel değişim sonrası sistem yeni sürekli hâle ulaşmışsa yeni işletme noktası değerlendirilir.
+
+   Böyle bir noktaya ulaşamayan senaryolar bu akışın kapsamına alınmaz.
+
+İlk deneylerde tek topoloji ve tek olası olay senaryosu kullanılabilir. Topolojiye uyum sağlayan
+yeni bir öğrenilmiş modül geliştirmek başlangıç koşulu değildir: doğrulanmamış topolojide sonuç
+kabulünü durduran açık bir kontrol yeterlidir.
+
+                           8
+SSE tabanlı güvenilir DSA                                                        Ekip çalışma rehberi v3.1
+
+5 Mimari ve bilgi akışı
+
+                                                Ölçümler z ve güncel topoloji τ
+
+              İlk SSE: xˆs, artıklar (residuals) ve yakınsama bilgisi
+
+              İkili saldırı classifier’ı: saldırı skoru ve yönlendirme
+
+              Şüpheli ise kanal belirleme → ölçüm onarımı → yeniden SSE
+                 Şüpheli değilse mevcut SSE sonucunu aday olarak koru
+
+                  Aday işletme noktası ve kalite kayıtları
+              DSA kapsamı / topoloji / geçerlilik kontrolleri
+
+              Öğrenilmiş DSA: güvenli/güvensiz sınıflandırması
+                           Tscore: tahminin güvenilirliği
+
+           Güvenlik sonucu + kabul / ek doğrulama / geçersiz durum bilgisi
+
+Şekildeki akış yalnız geçerli ve yakınsamış SSE sonuçlarıyla ilerler. Yakınsamama durumunda
+sonraki adımlara geçilmez, neden kaydedilir. Şekilde doğrusal gösterilen kalite akışı gerçekte
+yan bilgiler taşır: classifier skoru, onarım maskesi, onarım belirsizliği ve SSE geçerliliği Tscore’a
+aktarılır. Classifier saldırı bulmadığında da uygunluk kontrolü ve Tscore uygulanır. Böylece kaçırılan
+saldırıların etkisini değerlendirmek için ikinci bir kanıt katmanı bulunur; bunun bağımsız veya
+garantili bir savunma olduğu varsayılmaz.
+
+5.1 Temel değişkenler
+
+Sembol Anlam
+
+τ, κ       Mevcut topoloji ve gelecekte uygulanması varsayılan olay senaryosu tanımı
+xs         Referans açı çıkarılmış bara açıları ve gerilim genlikleri
+z, R       Ölçüm vektörü ve ölçüm hata kovaryansı
+a, zatk    Saldırı vektörü ve saldırılı ölçümler
+m, z˜      Onarılacak kanal maskesi ve onarılmış ölçümler
+pA         Classifier’ın saldırı skoru; kalibre edilmedikçe olasılık garantisi yoktur
+y∗, yˆ     Referans DSA etiketi ve öğrenilmiş DSA tahmini; 1: güvenli, 0: güvensiz
+tCCT , Mt  Kritik arıza temizleme süresi ve zaman cinsinden kararlılık marjı
+G, T       Katı geçerlilik göstergesi ve önerilen Tscore
+
+                       9
+SSE tabanlı güvenilir DSA      Ekip çalışma rehberi v3.1
+
+6 Adım 1: Deney planını ve saldırgan varsayımlarını kesinleştirme
+
+Amaç. Ekibin aynı problemi çözmesini sağlamak.
+
+Girdi. Proje hedefi, erişilebilir model/veri ve bu raporda seçilen kapsam.
+
+Yapılacak iş. Benchmark ve kanal listesini seçin; saldırganın erişimini, olası olay senaryosunu ve
+veri gruplarını tek konfigürasyona yazın.
+
+Nasıl yorumlayacağız? Ortak tanımlar ve uygulama esasları, bütün ekip üyelerinin aynı veri
+biçimlerini ve çalışma varsayımlarını kullanmasını sağlar.
+
+Önce hangi fiziksel soruyu cevaplayacağımız yazılır. Önerilen ilk deney kapsamı: tek benchmark,
+tek sürekli hâl üretim yöntemi, tek arıza yeri, belirli temizleme/açma düzeni ve geçici rotor açısı
+kararlılığı. İşletme noktaları çeşitlendirilerek DSA öğrenmesi için yeterli örnek elde edilir. Hem
+güvenli hem güvensiz örnek bulunmalıdır.
+
+Saldırgan modeli en az şunları içerir: erişilebilir kanallar, değiştirilemeyen güvenilir kanallar, ağ
+modelini bilip bilmediği, saldırının süresi, genlik sınırları ve topoloji bilgisine erişimi. Saldırganın
+tüm ölçüm ve yan bilgileri değiştirebildiği kurgu ile güvenilir kanalları bulunan kurgu aynı deney
+değildir.
+
+Açıklamalı örnek: İlk deney için ortak tanımlar
+
+Bir generatör çevresindeki aktif/reaktif güç ölçümleri saldırılabilir; kesici durumları ve seçilmiş
+gerilim kanalları güvenilir kabul edilsin. İlk deneylerde seçilen ölçümlere sabit bir sapma eklenir.
+Sonraki deneylerde saldırganın erişebildiği ölçüm kümesi değiştirilmeden, şebeke denklemlerini
+dikkate alan sinsi FDIA saldırıları denenir. Bu kanallarla saldırının uygulanabilirliği ve seçilen artık
+(residual) testinden kaçıp kaçamadığı ayrıca sınanır. Bu seçimler gerçek saha erişimini kanıtlamaz;
+deneyin açık varsayımlarıdır.
+
+Teslim ve geçiş koşulu. Bir sayfalık kapsam, kanal erişim maskesi, güvenilir veri kaynakları ve
+sürümlü konfigürasyon. Senaryo üretiminden önce varsayımlar sabitlenmiş olmalı.
+
+7 Adım 2: Simülasyon öncesi kontroller ve CCT hesabı
+
+Amaç. Her işletme noktası ve olay senaryosu için referans CCT, kararlılık marjı ve sınıf etiketi
+üretmek.
+Girdi. Test sisteminin şebeke ve dinamik model verileri, üretim dağılımı, yükler ve olay senaryosu.
+
+7.1 Test sistemi modelinin kontrolü
+
+Bara, hat, transformatör, generatör ve yük verileri; bağlantılar, baz değerler ve birimler bakımından
+incelenir. Generatör, uyartım ve hız regülatörü modellerinin test sistemi verileriyle uyumu kontrol
+edilir. Varsa yayımlanmış referans senaryolarla sonuçlar karşılaştırılır. “Doğrulanmış model” ifadesi
+yerine hangi kontrollerin yapıldığı açıkça kaydedilir; saha ölçümleriyle doğrulama yapılmış olduğu
+varsayılmaz.
+
+7.2 Simülasyon öncesi kontroller
+
+Her aday işletme noktasında aşağıdaki sıra uygulanır:
+1. Simülasyon programında güç akışı çözülür; yakınsama bilgisi ve işletme sınırları incelenir.
+
+                           10
+SSE tabanlı güvenilir DSA      Ekip çalışma rehberi v3.1
+
+2. Programın dinamik başlangıç hesabı çalıştırılır; hata ve uyumsuzluk mesajları kaydedilir.
+3. Arıza uygulanmadan kısa bir benzetim yapılır. Generatör hızları, güçleri ve gerilimlerin belirlenen
+
+    toleranslar içinde dengede kaldığı kontrol edilir.
+4. Kontrolleri geçen noktalar CCT hesabına alınır.
+
+Güç akışının yakınsaması, dinamik modellerin dengeli başladığını tek başına göstermez. Örneğin
+elektriksel güç ile mekanik güç uyumsuz başlatılırsa arıza yokken rotor hızlanabilir. Güç akışı
+algoritmasının yakınsamaması da matematiksel olarak çözüm bulunmadığını tek başına kanıtlamaz.
+
+Yeni bir başlangıç çözücüsü geliştirmek zorunlu değildir. Otomasyon, kullanılan simülasyon progra-
+mının sonuçlarını okuyacak ve gerekli denge kontrollerini yapacaktır. Sonuç alınamayan kayıtlar
+nedenleriyle ayrılır; “kararsız” etiketi verilmez.
+
+7.3 Olay senaryosunun tanımı
+
+Olası olay senaryosu (contingency), κ ile gösterilir. Kısa devre örneğinde konum, arıza türü, benze-
+timde uygulanma zamanı tf , temizleme düzeni ve temizleme sonrası topoloji birlikte tanımlanır. tc
+temizlenme anı ise arıza süresi tcl = tc − tf olur. Örneğin tf = 1.00 s ve tc = 1.10 s için tcl = 100
+ms’dir. CCT ile karşılaştırılan büyüklük bu süredir; benzetim saatindeki 1.10 s değeri değildir.
+
+CCT, temizleme süresinin değiştirilebildiği arıza senaryolarında kullanılır. Yalnız bir ekipmanın
+doğrudan devreden çıkması gibi süre parametresi bulunmayan senaryolara aynı CCT tanımı
+otomatik uygulanmaz. İlk CCT veri seti bu nedenle temizleme düzeni açık kısa devre senaryolarıyla
+sınırlandırılır.
+
+7.4 CCT’nin bulunması
+
+CCT (Critical Clearing Time – Kritik Arıza Temizleme Süresi), seçilen işletme noktası ve sabit
+temizleme düzeninde kararlılığın korunabildiği temizleme süresi sınırını ifade eder.
+
+Öncelikli uygulama: simülasyon programının hazır CCT işlevi. Kullanılan programda
+uygun bir CCT hesaplama işlevi varsa bu işlevden yararlanılır. Kararlılık ölçütü, gözlem süresi,
+arama aralığı, zaman hassasiyeti, temizleme düzeni ve sonuç/hata bildirimleri belgelerinden incelenir.
+Ayarlanabilen ve kullanıcıya kapalı ayrıntılar kaydedilir. Ekibin görevi hesapları farklı işletme
+noktaları için otomatik yürütmek ve sonuçları kaydetmektir; hazır arama algoritmasını yeniden
+yazmak gerekmez.
+
+Seçilmiş örneklerde bulunan sınırın altındaki ve üstündeki temizleme süreleriyle bağımsız benze-
+timler yapılarak sonuçlar kontrol edilir. Program yalnız tek CCT değeri döndürüyorsa bu değer ve
+belgelenmiş hassasiyet saklanır; programın vermediği bir aralık uydurulmaz.
+
+Alternatif uygulama: ayrı arama yordamı. Hazır işlev bulunmuyorsa veya çalışma gereksi-
+nimlerini karşılamıyorsa aşağıdaki örnek arama kullanılabilir. İlk kararlılık kaybı sınırı araştırılır:
+
+1. Farklı arıza sürelerinde ön tarama yapılır. Kararlı bir alt süre tL ve kararsız bir üst süre tU
+    bulunur.
+
+2. Aradaki tM = (tL + tU )/2 süresi denenir. Aynı fiziksel başlangıçtan yeni benzetim başlatılır.
+3. Sonuç kararlıysa alt, kararsızsa üst sınır güncellenir.
+4. tU − tL ≤ εt olduğunda arama durur. Sonuç aralığı, tolerans ve kullanılan CCT temsil değeri
+
+    saklanır.
+
+Bu ikili arama, incelenen aralıkta kararlıdan kararsıza tek geçiş bulunduğu kontrol edilerek uygulanır.
+Farklı kararlılık pencereleri veya süreye bağlı değişen koruma işlemleri varsa basit ikili arama yeterli
+olmayabilir. Arama aralığında sınır bulunamazsa CCT keyfî olarak sınır değere eşitlenmez; yalnız
+alt/üst sınır bilgisi kaydedilir. Sayısal çözücü başarısızlığı da kararsız üst sınır olarak kullanılmaz.
+
+                           11
+SSE tabanlı güvenilir DSA                                               Ekip çalışma rehberi v3.1
+
+7.5 Her benzetimde kararlılık nasıl belirlenecek?
+
+CCT hesabı, her denenen süre için bir kararlılık kararı gerektirir. Rotor açı farkları, hız farkları,
+senkronizm kaybı ve gözlem süresi için ortak yöntem ve ölçütler belirlenir. Açıların 360◦ sarıl-
+masından kaynaklanan yapay sıçramalar giderilir. COI referansı kullanılırsa ortak bazdaki atalet
+ağırlıkları ve açı tanımı kaydedilir.
+180◦ gibi bir eşik kullanılacaksa hangi rotor açı farkına uygulandığı belirtilir ve test sisteminin
+yörüngeleriyle kontrol edilir. Bütün sistemler için tek başına genel bir kararlılık sınırı olduğu
+varsayılmaz. Ekibin önceki CCT hesaplama yordamı bu kontrollerle birlikte kullanılabilir. Böylece
+yörünge kontrolü CCT hesabının içinde, CCT ve marj ise DSA veri setinde yer alır.
+
+7.6 CCT’den etiket ve marj üretme
+
+Değerlendirmede esas alınan temizleme süresi trclef için
+
+                                                    Mt = tCCT − trclef
+
+tanımlanır. Pozitif marj kararlı, negatif marj kararsız taraftadır. Sınıra çok yakın örnekler hesap
+hassasiyetine göre ayrıca işaretlenir. Kullanılan yöntem son CCT aralığını [tL, tU ] olarak veriyorsa
+tcrlef < tL kararlı, tcrlef > tU kararsız tarafı gösterir; aralık içindeki karşılaştırma daha hassas hesap
+gerektirir.
+
+Açıklamalı örnek: Kararlılık marjı
+tcrlef = 100 ms için CCT değerleri 160, 105 ve 80 ms olduğunda marjlar sırasıyla +60, +5 ve −20
+ms olur. CCT hassasiyeti ve zaman adımı, 5 ms’lik marjı anlamlı biçimde ayırt etmeye yeterli
+olmalıdır. Bunlar açıklayıcı değerlerdir.
+
+Teslim ve geçiş koşulu. Güç akışı ve arızasız denge kontrolleri; olay tanımları; CCT aralıkları,
+toleransları, marjları ve sınıf etiketleri. Sayısal sorunlar ayrı kaydedilmiş olmalı.
+
+8 Adım 3: Rescheduling’e uygun işletme noktaları ve ölçümler
+     üretme
+
+Amaç. Aynı yükte farklı generatör üretim dağılımlarının güvenliğe etkisini temsil eden veri seti
+oluşturmak. Bu veri, mevcut siber dayanıklılık çalışmasına ve sonraki üretimi yeniden dağıtma
+(rescheduling) çalışmalarına temel olacaktır.
+
+8.1 Yük koşullarını seçme
+
+İlk aşamada yüklerin aktif ve reaktif güçleri birlikte ölçeklenebilir:
+
+                           PL,i = αiPL0,i,      QL,i = αiQ0L,i.
+
+Aynı katsayının iki büyüklüğe uygulanması yükün güç faktörünü korur. Başlangıçta bütün yükler
+için ortak katsayı, daha sonra bölgesel katsayılar kullanılabilir. Katsayı aralıkları test sistemine
+göre seçilir; gerçekçi olmayan her rastgele kombinasyon kabul edilmez.
+
+                                            12
+SSE tabanlı güvenilir DSA                                   Ekip çalışma rehberi v3.1
+
+8.2 Her yük için farklı üretim dağılımları oluşturma
+
+Her yük koşulunda, devredeki generatörlerin aktif güçleri belirlenen sınırlar içinde değiştirilir:
+
+PGm,gin ≤ PG,g ≤ PGm,gax,         ∑︂        =  ∑︂        +  Pkayıp.
+                                      PG,g         PL,i
+
+                                  g            i
+
+Dengeleme generatörü dışındaki üretimler seçilir; güç akışı kayıpları ve dengeleme generatörünün
+çıkışını belirler. Dengeleme generatörünün sınırı da ayrıca kontrol edilir. Alternatif olarak dağıtılmış
+dengeleme kullanılabilir; kullanılan yöntem kaydedilir. Reaktif güçler, gerilim ayarları ve generatör
+limitleriyle birlikte çözülür. Generatör reaktif güçleri ve PV bara gerilimleri birbirinden bağımsız
+rastgele atanmaz.
+
+1. Yük koşulunu ve topolojiyi seçin.
+2. Generatör aktif güç dağılımını belirlenen sınırlar içinde üretin.
+3. Güç akışını çözün; denge, generatör sınırları, gerilim ve hat yüklenmesini kontrol edin.
+4. Dinamik başlangıç ve arızasız denge kontrollerini yapın.
+5. Uygun her nokta için seçilen olay senaryolarının CCT ve marjlarını hesaplayın.
+
+İlk doğrulamada az sayıda düzenli örnek; daha geniş eğitim setinde kontrollü rastgele veya uzayı
+daha düzenli örnekleyen bir yöntem kullanılabilir. Aynı yük için farklı dağılımların ve kararlılık
+sınırına yakın örneklerin temsil edilmesi amaçlanır. Örnek sayısı başarım ve kapsama incelemeleriyle
+belirlenir.
+
+Açıklamalı örnek: Aynı yükte farklı üretim dağılımları
+
+Bir adayda G1 üretimi 20 MW artırılıp G2 üretimi 20 MW azaltılsın. Toplam planlı değişim
+sıfır olsa da hat akışları ve kayıplar değişebilir; dengeleme çıkışı yeniden hesaplanır. Aynı yük ve
+olay senaryosunda farklı dağılımlar için CCT’nin 80, 115 ve 150 ms olduğunu varsayalım. 100 ms
+temizleme süresine göre marjlar −20, +15 ve +50 ms olur. Bu açıklayıcı örnek, yükü değiştirmeden
+üretim dağılımıyla güvenli bölgeye geçiş fikrini gösterir.
+
+Her yük için yalnız tek ekonomik OPF (Optimal Power Flow – Optimal Güç Akışı) çözümünü almak
+bu çeşitliliği sağlamaz. OPF başlangıç veya karşılaştırma noktası olarak kullanılabilir; veri seti
+bu noktalara sınırlandırılmaz. Kontrol aşamasında mevcut noktadan aday dağılıma ulaşılabilirlik;
+rampa, değişim sınırı ve müdahale süresiyle ayrıca incelenir. Bu ilk aşamada kontrol algoritmasının
+tamamlanması zorunlu değildir.
+
+8.3 Ölçüm listesi ve özellikleri
+
+Her ölçümün konumu, yönü, birimi, veri sütunu, gürültüsü ve saldırgan tarafından değiştirilebilirliği
+yazılır. Kanal, belirli konumdaki belirli bir büyüklüğün ölçümüdür; aynı hattaki aktif ve reaktif
+güçler iki ayrı kanaldır.
+
+zclean = hτ (xs∗) + v,            E[v] = 0, Cov(v) = R.
+
+“Temiz” saldırı uygulanmamış demektir; normal ölçüm gürültüsü bulunabilir. Gerçek fiziksel yük
+değişimi doğru ölçülüyorsa saldırı etiketi sıfırdır. Türetilmiş ölçümler bağımsız yeni sensörler gibi
+değerlendirilmez.
+
+8.4 Her kaydın hangi koşuldan üretildiğini saklama
+
+Her kayıtta yük koşulu, generatör üretim dağılımı, topoloji, olay senaryosu, gürültü örneği ve saldırı
+senaryosunun numara/kodları bulunur. Örneğin Yük-03 / Dağılım-017 / Topoloji-01 / Arıza-04
+
+                                  13
+SSE tabanlı güvenilir DSA                                                        Ekip çalışma rehberi v3.1
+
+/ Saldırı-012. Temiz ve saldırılı karşılıklar bu kodlarla ilişkilendirilir; gerçek CCT ve marj doğru
+kayda bağlanır.
+
+Aynı işletme noktasının gürültü ve saldırı türevleri eğitim ve test arasında bölünmez. Yakın üretim
+dağılımları veya aynı yük grubunda genelleme iddiası varsa grup ayrımı buna göre genişletilir.
+Gerçek değerler çevrimiçi yöntemlere gizlice verilmez.
+
+Teslim ve geçiş koşulu. Her yükte birden fazla uygulanabilir üretim dağılımı; CCT/marj kayıtları;
+ölçüm listesi ve özellikleri; temiz ve saldırılı kayıtların ilişkileri.
+
+9 Adım 4: WLS-SSE’yi bağımsız doğrulama
+
+Amaç. Ölçümlerden gerilim ve açıların doğru kestirildiğini göstermek.
+
+Girdi. Temiz ölçüm vektörü, güncel topoloji ve ölçüm belirsizliği.
+
+Yapılacak iş. Önce gürültüsüz, sonra gürültülü testleri yapın. Artıkları (residuals), SSE yakınsama
+durumunu ve sonuç elde edilemeyen durumlarda programın bildirdiği hata nedenini kaydedin.
+
+Nasıl yorumlayacağız? Artık, ölçülen değer ile kestirilen durumdan hesaplanan karşılık arasındaki
+farktır. Büyük artık tek başına siber saldırının nedeni olduğunu göstermez.
+
+                           xˆs  =  arg  min[z  −  hτ (xs)]T R−1[z  −  hτ (xs)].
+
+                                         xs
+
+xs = [θ\Tref , VT ]T seçilir. Jacobian sayısal türevle kontrol edilir; gözlenebilirlik ve referans açı
+tanımı doğrulanır. Her WLS iterasyonunda ortaya çıkan doğrusal denklem sistemi çözülür:
+
+HT R−1H ∆x = HT R−1[z − h(x)], xyeni = x + ∆x.
+
+⏞ ⏟⏟ ⏞                                  ⏞         ⏟⏟  ⏞
+
+                           A                      b
+
+AC ölçüm modeli doğrusal değildir; burada doğrusal olan, o iterasyondaki düzeltme denklemidir. A
+simetrik pozitif tanımlıysa Cholesky ile A = LLT yazılıp önce Lu = b, sonra LT ∆x = u çözülür.
+Ağırlıklandırılmış en küçük kareler problemi QR ile de doğrudan çözülebilir. Matrisin tersi açıkça
+hesaplanmaz; yöntem seçimi matris özelliklerine bağlıdır.
+
+1. Gürültüsüz ölçümlerle referans durum geri elde edilir.
+2. Gürültülü ölçümlerle durum hataları ve yakınsama değerlendirilir.
+3. Farklı ilk tahminler denenir.
+4. Yakınsamama, kötü koşullanma ve gözlenebilirlik kaybı ayrı kaydedilir.
+
+Ölçüm artığı (measurement residual) r = z − h(xˆs) ve J = rT R−1r saklanır. Burada H, ölçüm
+fonksiyonunun kestirilen durumdaki Jacobian’ıdır; küçük durum değişiminin ölçümlere etkisini
+gösterir. R sensör hatalarının, Ω ise SSE sonrasında kalan artıkların kovaryansıdır. Lineerleştirilmiş
+model altında artık kovaryansı yaklaşık
+
+                                             Ω ≃ R − H(HT R−1H)−1HT
+
+                                                                                                            √
+olduğundan normalize edilmiş artıklar (normalized residuals) uygun kanallarda ri/ Ωii ile oluştu-
+rulabilir. Küçük veya sıfıra yakın diyagonal değerlerde koruma gerekir. ri/σi ile bu normalizasyon
+aynı değildir.
+
+Açıklamalı örnek: WLS ağırlıklandırması
+
+Bir gerilim kanalında rV = 0.01 p.u. ve σV = 0.005 p.u.; güç kanalında rP = 0.02 p.u. ve σP = 0.02
+p.u. olsun. Diyagonal R altında bu iki kanalın J’ye katkısı
+
+                                     (0.01/0.005)2 + (0.02/0.02)2 = 4 + 1 = 5
+
+                                                  14
+SSE tabanlı güvenilir DSA  Ekip çalışma rehberi v3.1
+
+olur. Bu değer tek başına saldırı kararı vermez; diğer kanallar, model ve dağılım varsayımları da
+önemlidir.
+
+Teslim ve geçiş koşulu. Temiz SSE test raporu, artıklar, kalite bayrakları ve durum hata ölçütleri.
+Saldırı eklenmeden temiz akış doğrulanmış olmalı.
+
+9.1 Hazır SSE yazılımında incelenecek bilgiler
+
+Kestirim yöntemi, ölçüm ağırlıkları/kovaryans kullanımı, yakınsama toleransı, iterasyon sınırı ve
+belgelenmiş sayısal çözüm yöntemi kaydedilir. Yazılımın ürettiği artıklar (residuals), J ve kalite
+göstergelerinin tanımları incelenir. Kullanıcıya kapalı veya belgelenmemiş ayrıntılar belirtilir.
+Otomatik hatalı veri tespiti ve ölçüm eleme ayarları özellikle kaydedilir. Program saldırılı öl-
+çümleri kendisi çıkarıyorsa iyileşme yalnız geliştirilen classifier/onarım yöntemine atfedilemez.
+Karşılaştırmalarda bu ayarlar aynı tutulur veya etkileri ayrı deneyle gösterilir.
+
+10 Adım 5: Temiz öğrenilmiş DSA modelini kurma
+
+Amaç. Saldırı yokken güvenlik tahmini yapan bir referans model elde etmek.
+
+Girdi. SSE tabanlı işletme özellikleri ve gerçek noktadan üretilen DSA etiketleri.
+
+Yapılacak iş. Girdi listesini sabitleyin, modeli eğitin, bağımsız temiz veride iki hata yönünü ölçün
+ve sonraki karşılaştırmalarda model parametrelerini sabit tutun.
+
+Nasıl yorumlayacağız? Karşılaştırmalar boyunca model parametrelerinin aynı tutulması, gözlenen
+farkların incelenen saldırı ve onarım koşullarıyla ilişkilendirilmesini sağlar.
+
+Veri setinde referans CCT, kararlılık marjı ve güvenlik etiketi birlikte saklanır. Bu çalışmada
+öncelikli yaklaşım sınıflandırmadır: öğrenilmiş DSA, CCT ile esas alınan temizleme süresinin
+karşılaştırılmasından elde edilen güvenli/güvensiz etiketleriyle eğitilir. CCT ve marj, sınıra yakın
+örneklerde başarımı incelemek ve sonraki rescheduling çalışmalarını desteklemek için korunur.
+Çevrimiçi sınıflandırıcıya gerçek CCT veya bundan türetilen marj girdi olarak verilmez.
+
+Öğrenilmiş sınıflandırma modeli
+
+                          yˆ = Fψ(q, τ, κ), q = Φ(xˆs, erişilebilir işletme bilgileri)
+
+olarak tanımlanır. Tek topoloji ve tek olay senaryosunda τ, κ sabit konfigürasyon olabilir; bu
+sabitlik model kartında yazılır. Rescheduling çeşitliliğini temsil etmek için generatör bazındaki
+üretim bilgisi girdi listesinde özellikle değerlendirilir. Bara gerilim/açıları tek başına aynı baradaki
+generatörlerin güç paylaşımını belirlemeyebilir. DSA hedefi için gerekli generatör dispatch, devrede
+olma ve kontrol bilgileri erişilebilir girdiler arasında açıkça belirtilir.
+
+İlk temiz DSA eğitimi, çevrimiçi dağılıma benzemesi için temiz gürültülü ölçümlerden elde edilmiş
+SSE özellikleriyle yapılabilir. Etiketler aynı örneğin gerçek fiziksel noktasından yapılan dinamik
+benzetimden gelir. Ground truth ile eğitim ve SSE ile kullanım seçilirse aradaki dağılım farkı ayrıca
+ölçülür.
+
+Model ailesi başlangıçta basit bir ağaç topluluğu veya küçük sinir ağı olabilir. Model karmaşıklığını
+artırmadan temiz veri başarımı, güvenli/güvensiz sınıf dengesi ve yanlış güvenli kararlar incelenir.
+Olasılık çıktısı varsa bağımsız kalibrasyon verisiyle değerlendirilir; yüksek softmax değeri güven
+garantisi değildir.
+
+Teslim ve geçiş koşulu. Parametreleri sabit tutulacak DSA modeli, girdi verilerinin tanımı,
+eğitim kapsamı ve bağımsız temiz test sonuçları.
+
+                                                              15
+SSE tabanlı güvenilir DSA                                                     Ekip çalışma rehberi v3.1
+
+10.1 Alternatif not: CCT regresyonu
+
+İleride CCT’nin doğrudan tahmin edilmesi de değerlendirilebilir:
+
+                           tˆCCT = Fψ(q, τ, κ),      Mˆ t = tˆCCT − trclef .
+
+Bu seçenek mevcut uygulamanın ana yöntemi değildir. Sınıflandırma çıktısı sayısal CCT veya marj
+tahmini olarak sunulmaz. Saklanan referans CCT ve marjlar, bu alternatifin daha sonra aynı veri
+üzerinde incelenmesini sağlar.
+
+11 Adım 6: Saldırılı eşlenik veri oluşturma
+
+Amaç. Aynı fiziksel durumun saldırı öncesi ve sonrası etkisini karşılaştırmak.
+
+Girdi. Temiz ölçümler ve saldırgan erişim tanımı.
+
+Yapılacak iş. İzin verilen kanalları değiştirin; orijinal ölçümleri, saldırı vektörünü ve gerçek
+maskeyi ayrı saklayın.
+
+Nasıl yorumlayacağız? Eşlenik örnekler aynı gerçek işletme noktasına aittir; yalnız ölçüm
+bozulması farklıdır.
+
+Temiz kayıtların eşlenikleri oluşturulur:
+
+                           zatk = zclean + a,        ai = 0 (i ∈/ A).
+
+A erişilebilir kanal kümesidir. Başlangıçta seçilen ölçümlere sabit sapma ekleme ve ölçekleme
+denenebilir. Sabit sapmada aynı kanala saldırı süresince aynı miktar eklenir; ölçümün kendisi sabit
+tutulmaz. Örneğin 80, 83, 78 MW ölçümlerine +15 MW eklendiğinde 95, 98, 93 MW elde edilir.
+Bu basit saldırıların sinsi kalacağı varsayılmaz. Sonraki aşamada aynı erişim koşullarında sinsi
+FDIA denenir. Nonlineer modelde
+
+                                               a = hτ (xs∗ + c) − hτ (xs∗)
+
+ifadesinde xs∗ gerçek, xs∗ + c saldırganın göstermek istediği durumdur. Ölçümlere iki durumun
+ölçüm karşılıkları arasındaki fark eklenir. Gürültüsüz durumda h(xs∗) + a = h(xs∗ + c) olur. Böylece
+ölçümler farklı bir duruma aitmiş gibi gösterilir.
+
+Değiştirilemeyen kanallarda ai = 0 şartı sağlanmalıdır; aksi hâlde seçilen saldırı erişim koşullarına
+uygun değildir. Gerçek durum ve modelin saldırganca bilindiği varsayımı açık yazılır. Modelle
+uyumlu tasarım tek başına sinsilik kanıtı değildir; saldırı sonrası SSE’nin seçilen artık (residual)
+testini geçmesi kontrol edilir. SSE artık testini aşan saldırının öğrenilmiş classifier’dan da kaçacağı
+varsayılmaz.
+
+Açıklamalı örnek: Etiketlerin korunması
+
+Gerçek işletme noktası için belirli κ senaryosunun referans etiketi y∗ = 0 olsun. Saldırı, ölçümleri
+daha düşük yük varmış gibi gösterse de gerçek fiziksel nokta değişmediğinden hedef DSA etiketi
+yine 0’dır. Saldırılı kestirimden yeniden benzetim yapıp onu doğru hedef kabul etmek, saldırının
+etkisini ölçmeyi bozar.
+
+Önce temel işletme noktaları eğitim/doğrulama/test gruplarına ayrılır. Ardından her grupta temiz
+ve saldırılı türevler üretilir. Aynı temel noktanın farklı gürültü veya saldırı türevleri farklı gruplara
+taşınmaz.
+
+Teslim ve geçiş koşulu. Eşlenik temiz/saldırılı veri, saldırı maskeleri ve sızıntısız veri bölme
+kaydı.
+
+                                                 16
+SSE tabanlı güvenilir DSA  Ekip çalışma rehberi v3.1
+
+12 Adım 7: İkili classifier’ı eğitme ve kanal belirleme
+
+Amaç. Onarıma hangi kayıtların ve hangi kanalların gönderileceğini belirlemek.
+
+Girdi. Temiz/saldırılı kayıtların özellikleri, saldırı etiketleri ve eğitim için gerçek maskeler.
+
+Yapılacak iş. Tespit modelini eğitin, şüpheli kanalları belirleyen yöntemi kurun, iki çıktıyı ayrı
+ölçün.
+
+Nasıl yorumlayacağız? Güvenli/güvensiz etiketi bu classifier’ın hedefi değildir; onun hedefi
+saldırı var/yok ayrımıdır.
+
+Classifier hedefi cA ∈ {0, 1} olur. Fiziksel değişimler doğru ölçülmüşse cA = 0 olarak yer alır. Örnek
+özellik vektörü:
+
+                        ϕC = [xˆsT , rNT , J, kalite bayrakları, seçilmiş ölçüm ilişkileri]T .
+
+Gerekirse önceki güvenilir kayda göre farklar eklenebilir; geçmişin gerçekten mevcut ve güvenilir
+olduğu belirtilmelidir. İlk snapshot sürümünde geçmiş kullanmak zorunlu değildir.
+
+Eğitimde farklı yük seviyeleri ve gerçek fiziksel değişimler temiz sınıfta bulunmalı; saldırı büyüklük-
+leri olağan değişimlerle örtüşmelidir. Aksi hâlde model yalnız değişimin büyüklüğünü öğrenebilir.
+Yalnız kolay saldırılarla yüksek doğruluk elde etmek yeterli değildir.
+
+12.1 Tespit ve yer belirleme ayrı çıktılardır
+
+İkili classifier saldırı bulunduğunu söyler; hangi kanalların bozulduğunu söylemez. Onarım için
+kanal başına şüphe skoru, ayrı bir maske kestiricisi veya önceden tanımlı sınırlı onarım bölgesi
+gerekir. Gerçek saldırı bilgisi eğitim hedefi ve başarım ölçümünde kullanılır. Uçtan uca testte
+onarıma gerçek maske verilmez; kanal belirleme yönteminin kestirimi kullanılır. Ayrıca kanal
+belirleme hatasının etkisini ayırmak için gerçek maskeyle tanısal bir karşılaştırma yapılır. Gerçek
+maskeyi bilmek, doğru ölçüm değerlerini bilmek anlamına gelmez.
+
+Üç maske ayrımı. Erişim maskesi saldırganın değiştirebileceği kanalları; gerçek saldırı maskesi o
+örnekte gerçekten değiştirdiği kanalları; onarım maskesi savunmanın değiştirmeyi seçtiği kanalları
+gösterir. Örneğin [0, 0, 1, 0, 1]T onarım maskesinde 3. ve 5. ölçümler onarılır, diğerleri korunur.
+Maske değer üretmez, değiştirilecek konumu seçer.
+
+Açıklamalı örnek: Maske hatasının etkisi
+
+20 kanalın 3’ü saldırılmış olsun. Kestirilen maske bu 3 kanalın 2’sini bulup 1 temiz kanalı da seçsin.
+Kanal kesinliği ve duyarlılığı ikisi de 2/3 olur. Onarım bir saldırılı kanalı atlayacak, bir temiz
+kanalı gereksiz değiştirebilecektir. Yalnız “saldırı bulundu” sonucu bu riski göstermez.
+
+SSE yakınsamadığında son iterasyondaki değerler geçerli durum kestirimi olarak kullanılmaz. İlk
+uygulamada SSE çıktısına ihtiyaç duyan classifier–DSA akışına devam edilmez; yakınsamama ve
+programın bildirdiği neden kaydedilir. Bu durum doğrudan saldırı veya fiziksel kararsızlık etiketi
+değildir. Bu örneklerin oranı toplam deney sonuçlarında ayrıca raporlanır.
+
+Teslim ve geçiş koşulu. Tespit ve kanal belirleme sonuçları, karar eşikleri ve eşik duyarlılığı.
+Eşikler test kümesinde ayarlanmamalı.
+
+13 Adım 8: Şüpheli ölçümleri onarma
+
+Amaç. Şüpheli ölçümlerin yerine, erişilebilir bilgilerden gerçeğe daha yakın değerler kestirmek.
+                                                              17
+SSE tabanlı güvenilir DSA  Ekip çalışma rehberi v3.1
+
+Girdi. Ölçümler, kestirilen onarım maskesi, şebeke modeli ve yönteme göre öğrenilmiş model.
+Gerçek temiz değerler kullanım sırasında bilinmez.
+
+13.1 Onarımın temel fikri
+
+Onarım, saldırganın eklediği miktarı bildiğimiz için geri çıkarmak değildir. Diğer ölçümler ve fiziksel
+ilişkiler veya öğrenilmiş ilişkiler kullanılarak şüpheli ölçüm yeniden kestirilir. Gerçek fiziksel yük
+değişimi geri alınmaz.
+
+Açıklamalı örnek: Yeni değer nasıl hesaplanır?
+Bir baraya giren güç 100 MW, çıkan güç 60 MW ve bildirilen yük 55 MW olsun. Başka enjeksiyon
+bulunmadığını ve kayıpların ihmal edildiğini varsayalım. Kanal belirleme yük ölçümünü şüpheli,
+diğer iki ölçümü kullanılabilir kabul etmiş olsun. Güç dengesiyle
+
+                                   P˜yük = Pgiren − Pçıkan = 100 − 60 = 40 MW
+
+hesaplanır. Onarım maskesi yük ölçümünü seçer; 55 MW yerine 40 MW yazılır. Bu hesap hangi
+ölçümün yanlış olduğunu tek başına belirlemez: bu bilgi kanal belirleme aşamasından gelmiştir.
+Gerçekte diğer ölçümler de gürültülü olduğundan yeni değerin belirsizliği vardır.
+
+13.2 Şebeke modeliyle onarım: ilk karşılaştırma yöntemi
+
+1. Şüpheli ölçümler dışarıda bırakılır veya ağırlıkları azaltılır. Dışarıda bırakılan durumda kalan
+   küme U olsun.
+
+2. Kalan ölçümlerin durumu belirlemeye yeterli olup olmadığı kontrol edilir.
+3. Bu ölçümlerle SSE çözülür:
+
+                                    xˆU = arg mxin[zU − hU (x)]T RU−1[zU − hU (x)].
+
+4. Her şüpheli kanal için z˜i = hi(xˆU ) hesaplanır. Örneğin bara gerilimleri ve açılarından hat aktif
+   gücü hesaplanır.
+
+5. Değiştirilen kanallar, onarım miktarı ve hata/belirsizlik bilgisi saklanır.
+
+Kalan ölçümler yeterli değilse benzersiz bir onarım elde edilmiş gibi davranılmaz. Geçmiş bilgi
+veya ek varsayım kullanılacaksa kaynağı belirtilir. Bu yöntem fizik kısıtlı GAN gibi öğrenilmiş
+yöntemlerin katkısını ölçmek için anlaşılır bir karşılaştırma sağlar.
+
+13.3 GAN ile onarım: eğitim ve kullanım
+
+GAN (Generative Adversarial Network – Üretici Çekişmeli Ağ) seçilirse, üretici model Gη ölçüm
+karşılıklarını üretir; ayırt edici model D eğitimde gerçek temiz örneklerle üretilen örnekleri ayırt
+etmeye çalışır. Buradaki D, çevrimiçi saldırı classifier’ından farklı bir eğitim bileşenidir.
+
+Eğitim sırasında:
+
+1. Aynı işletme noktasının temiz ve saldırılı ölçümleri hazırlanır.
+2. Üreticiye saldırılı ölçümler, maske ve tasarımda izin verilen topoloji/yan bilgiler verilir.
+3. Üretilen değerler seçilen temiz hedefle karşılaştırılır.
+4. Fiziksel ilişkilere uyum ve temiz kanalların korunması değerlendirilir; model parametreleri
+
+   güncellenir.
+
+Kullanım sırasında: Temiz hedef hazır değildir. Eğitilmiş üretici, mevcut ölçümler ve kestirilen
+maskeyle yeni değerler üretir. Klasik GAN düzeninde ayırt edici, onarımı üretmek için zorunlu
+değildir. Onun skorunu kalite göstergesi yapmak ayrıca doğrulama gerektirir.
+
+                                                              18
+SSE tabanlı güvenilir DSA      Ekip çalışma rehberi v3.1
+
+Maske mi = 1 ise kanal onarılır, mi = 0 ise korunur:
+
+                                      z˜i = (1 − mi)ziatk + mi[Gη(zatk, m, τ )]i.
+
+Örneğin m = [0, 0, 1, 0, 1]T olduğunda yalnız 3. ve 5. çıkış değiştirilir. Gerçek maskeyle eğitilen
+yöntemin kestirilen maskelere duyarlılığı ayrıca sınanır; kullanım testinde gerçek maske verilmez.
+
+13.4 Fizik kısıtı eğitime nasıl katılır?
+
+Önerilen tasarımda toplam eğitim kaybı, yeniden oluşturma hatası, çekişmeli öğrenme ve fiziksel
+uyumsuzluk terimlerini içerebilir:
+
+                                       L = λrecLrec + λadvLadv + λphysLphys.
+
+Bu ifade seçilmiş nihai GAN mimarisi değildir. Lrec üretilen ve hedef ölçümler arasındaki farkı;
+Ladv üreticinin temiz verilere benzer çıktılar üretmesini; Lphys fiziksel denklemlerle uyuşmazlığı
+değerlendirir. Farklı birimlerdeki büyüklükler uygun ölçeklerle normalize edilir.
+Basit güç dengesi örneğinde fiziksel hata, (Pgiren − Pçıkan − Pyük)2 ile ölçülebilir. Tam AC sistemde
+uygun ölçüm ilişkileri veya yardımcı durum değişkeniyle z˜ − hτ (x) uyumu kullanılabilir; gerilim,
+açı ve eksik kanal bilgileri nasıl elde edilecek açıkça tanımlanmalıdır. Bir SSE adımı kayıp içinde
+kullanılacaksa türev hesabı da yöntem tasarımının parçasıdır. Yalnız GAN çıktısına bakarak “fizik
+kısıtlı” denmez. Fiziksel uyum gerçek durumu tek başına kanıtlamaz; sinsi saldırı da yanlış fakat
+modelle uyumlu bir durum gösterebilir.
+
+13.5 Onarım hedefi: gürültülü mü, gürültüsüz mü?
+
+Gerçek değer 80 MW, saldırısız sensör ölçümü 80.4 MW olsun. Hedef 80 MW seçilirse saldırı ile
+birlikte gürültüyü azaltma da amaçlanır. Hedef 80.4 MW seçilirse saldırısız ölçüm geri oluşturulmaya
+çalışılır. İki hedef karıştırılmaz; “gürültüsüz ölçüm değeri” ve “saldırısız gürültülü ölçüm” açıkça
+ayrılır.
+
+13.6 İlk geliştirme kararı
+
+Önce şebeke modeliyle basit onarım çalıştırılır; öğrenilmiş/fizik kısıtlı GAN onarımı bununla aynı
+testlerde karşılaştırılır. GAN mimarisi, eğitim kayıpları, hedef veri türü ve belirsizlik yöntemi henüz
+kesinleşmemiştir. Onarım hatası, temiz kanallara zarar ve DSA/CCT sonuçlarına etkisi birlikte
+ölçülür.
+Teslim ve geçiş koşulu. Girdi–çıktısı açık onarım işlevi; gerçek bir yeniden oluşturma hesabı;
+maske hatası ve bilgi yetersizliği testleri; yöntemlerin aynı örneklerde karşılaştırılması.
+
+14 Adım 9: Yeniden SSE ve belirsizlik aktarımı
+
+Amaç. Onarılan veriyi işletme noktası kestirimine tutarlı biçimde aktarmak.
+Girdi. Onarılmış ölçümler ve onarımın hata/belirsizlik bilgisi.
+Yapılacak iş. Uygun ağırlıklarla SSE’yi tekrar çalıştırın; ilk kestirimle farkı ve yeni kalite göster-
+gelerini saklayın.
+Nasıl yorumlayacağız? Onarım çıktısı sensörden alınmış yeni bağımsız bir ölçüm değildir.
+
+                           19
+SSE tabanlı güvenilir DSA  Ekip çalışma rehberi v3.1
+
+Onarım sonrasında SSE yeniden çalıştırılır. Yeniden SSE yakınsamazsa DSA sonucuna geçilmez;
+durum ve nedeni kaydedilir. Yakınsama sağlandığında yeni durum, artıklar (residuals), yakınsama
+ve değişim büyüklüğü saklanır. Kritik nokta şudur: onarılan kanallar orijinal sensörler kadar
+güvenilir veya birbirinden bağımsız kabul edilemez.
+
+Açıklamalı örnek: Aşırı ağırlıklandırma
+
+Bir sensör için standart sapma 0.01 p.u. iken onarım hatasının doğrulama verisindeki standart
+sapması 0.04 p.u. olsun. Onarılan değeri eski varyansla kullanmak, diyagonal ağırlık açısından kanala
+0.042/0.012 = 16 kat fazla ağırlık vermektir. 0.04 p.u. değerini kullanmak da yalnız gösterimdir;
+gerçek hata modeli ayrıca belirlenir.
+
+Aynı güvenilir ölçümlerden türetilen onarımlar arasında ve onarımlarla özgün ölçümler arasında
+korelasyon bulunabilir. Reff , bağımsız doğrulama hatalarından tahmin edilir veya bu bağımlılığı
+hesaba katan bir yöntem seçilir. Diyagonal yaklaşım kullanılıyorsa yaklaşık olduğu belirtilir ve
+duyarlılık analizi yapılır.
+
+Şebeke modeliyle onarımda şüpheli kanallar z˜M = hM(xˆU ) olarak üretildiği için küçük artık
+kısmen tasarım gereğidir. Aynı veriden üretilen kanalları bağımsız yeni bilgi gibi eklemek güveni
+yapay artırabilir. Baseline’da xˆU ana sonuç olarak korunabilir; ikinci SSE uygulandığında bilgi
+tekrarının etkisi sınanmalıdır.
+
+Teslim ve geçiş koşulu. Onarım sonrası SSE, kullanılan belirsizlik varsayımları ve onarımın
+yapay güven üretmediğini sınayan kontroller.
+
+15 Adım 10: DSA model uygunluğunu kontrol etme
+
+Amaç. Mevcut koşulda seçilen DSA modelinin kullanılmasına izin verilip verilmeyeceğini belirlemek.
+Girdi. Aday işletme noktası, topoloji, olay senaryosu kimliği ve model kartı.
+Yapılacak iş. Önce açık kapsam kurallarını uygulayın; desteklenmeyen koşulu gerekçesiyle ayırın.
+Nasıl yorumlayacağız? Bu adım ilk sürümde yeni bir yapay zekâ modeli gerektirmez.
+İlk sürümde deterministik bir model kartı kontrolü yeterlidir:
+1. Topoloji kimliği doğrulanmış kümede mi?
+2. Gerekli generatör ve kontrol bilgileri mevcut mu?
+3. Yük/üretim ve özellik aralıkları doğrulanmış kapsamda mı?
+4. İstenen κ senaryosu modelin desteklediği senaryolardan mı?
+5. SSE sonucu ve veri zamanlaması geçerli mi?
+OOD (eğitim dağılımı dışı durum) için özellik uzaklığına dayalı ölçütler yardımcı olabilir; kapsam
+içinde olmak doğruluk garantisi, kapsam dışında olmak da kesin yanlışlık anlamına gelmez. To-
+poloji bilgisi girdide bulunmayan tek topolojili bir modelin yeni topolojide kullanılabilir olduğu
+varsayılmaz.
+
+Açıklamalı örnek: Doğru veri, uygun olmayan model
+Bir hat açıldıktan sonra sistem yeni dengeye ulaşsın. Kesici bilgisi ve ölçümler doğru, SSE yakınsamış
+olsun. DSA yalnız eski topolojide doğrulanmışsa model uygunluk kontrolü başarısız olur. Veriyi
+eski topolojiye benzetmek için onarım uygulanmaz; mevcut topolojiyle zaman alanı benzetimi veya
+uygun model kullanılır.
+
+Teslim ve geçiş koşulu. Model kartı, açık kapsam kontrolü ve kapsam dışı örneklerin yönlendirme
+kaydı.
+
+                                                              20
+SSE tabanlı güvenilir DSA                          Ekip çalışma rehberi v3.1
+
+16 Adım 11: Tscore ve sonuç kabul politikasını geliştirme
+
+Amaç. DSA tahminlerini güvenilirliklerine göre değerlendirmek.
+Girdi. Nihai zincirin kalite kayıtları; geliştirme sırasında referans DSA etiketleri.
+Yapılacak iş. Önce hangi doğruluğu ölçmek istediğinizi tanımlayın; sonra skoru kalibre edin ve
+kabul eşiğini bağımsız veride seçin.
+Nasıl yorumlayacağız? Sonucu kabul etmek onun güvenli olduğunu değil, üretilen güvenli veya
+güvensiz tahminin kullanılabilir bulunduğunu ifade eder.
+
+16.1 Önce geçerlilik, sonra derece
+
+G ∈ {0, 1} katı geçerlilik göstergesi olsun. Eksik temel girdi, geçersiz SSE veya desteklenmeyen
+topoloji gibi durumlarda G = 0 olur. Bu durumda Tscore hesaplanamayabilir; “uygulanamaz”
+olarak saklanması, sıfırı fiziksel güvensizlik gibi yorumlamayı önler.
+
+G = 1 örneklerinde önerilen ilk araştırma tanımı:
+
+T = C(e),                  e = [pApre, ppAost, qSSE , qrep, qscope, qDSA, . . .].
+
+Burada e kalite göstergelerinin birlikte tutulduğu vektör, C bunları tek skora dönüştüren önerilen
+eşlemedir. pApre onarım öncesi, ppAost onarım sonrası saldırı skorudur; ikinci skor yalnız bu kullanım
+doğrulanmışsa eklenir. qrep onarım büyüklüğü/belirsizliği, qscope kapsam uygunluğu, qDSA mode-
+
+lin karar bilgilerini temsil eder. Onarım uygulanmayan kayıtlarda eksik değerler bir uygulandı
+
+bayrağıyla birlikte kodlanır. Onarım sonrası düşük saldırı skoru bağımsız doğrulama sayılmaz.
+
+16.2 Skoru neye göre kalibre edeceğiz?
+
+Parametreleri sabit tutulan classifier, onarım, SSE ve DSA işlem zinciri ayrı bir kalibrasyon
+kümesinde çalıştırılır. Her örnek için
+
+                                                      bi = I(yˆi = yi∗)
+
+etiketi oluşturulur. I koşul doğruysa 1, yanlışsa 0 veren gösterge fonksiyonudur. Örneğin DSA
+güvenli demiş ve referans da güvenliyse bi = 1 olur. Basit bir lojistik kalibratör veya uygun bir
+monoton kalibrasyon yöntemi, ei ile bi ilişkisini öğrenebilir. Böylece Tscore’un hedefi “nihai DSA
+kararının doğru olması” şeklinde somutlaşır. Bu, doğrulanmış örnek dağılımındaki ampirik bir
+güven tahminidir; yeni saldırılarda garantili olasılık değildir.
+
+Hata maliyetleri kullanım amacına bağlıdır; genel doğruluk kalibrasyonu tek başına yeterli değildir.
+Hem yanlış güvenli hem yanlış güvensiz kararlar ayrıca ölçülür. Güvenli tahmin altkümesinde
+tehlikeli hata, güvensiz tahmin altkümesinde gereksiz alarm incelenir. Çok az hata içeren kalibrasyon
+verisi güvenilir hata olasılığı öğrenmek için yetersiz olabilir. İlk sürümde keyfî ağırlıklı toplam
+kullanılırsa bunun yalnız sezgisel skor olduğu açıkça belirtilir.
+
+16.3 CCT, kararlılık marjı ve Tscore ayrımı
+
+Mt fiziksel kararlılık sınırına uzaklığı, Tscore ise üretilen tahminin güvenilirliğini anlatır. Küçük
+pozitif marj güvenilir biçimde tahmin edilebilir; yüksek tahmini marj ise saldırılı veriden üretilmiş
+olabilir. Bu nedenle marj doğrudan Tscore sayılmaz.
+Mevcut yaklaşımda Tscore, nihai sınıflandırma kararının güvenilirliğine yöneliktir. Alternatif
+not olarak, ileride CCT regresyonu seçilirse skor hedefi yeniden tanımlanır. Örneğin bağımsız
+kalibrasyonda |tˆCCT − tC∗ CT | ≤ εCCT koşulunun sağlanması veya türetilmiş sınıfın doğruluğu
+
+                                                              21
+SSE tabanlı güvenilir DSA                    Ekip çalışma rehberi v3.1
+
+seçilebilir. Hangi hedefin kullanıldığı skorla birlikte belirtilir. CCT için kabul edilebilir hata ile sınıf
+doğruluğu aynı ölçüt değildir. Referans CCT’nin hesap aralığı da bu değerlendirmeye dahil edilir.
+
+16.4 Kabul kuralı
+
+                                              Kabul = I(G = 1) I(T ≥ γ).
+γ, doğrulama verisinde risk–kapsama ilişkisine göre seçilir. Kabul edilmeyen sonuç “güvensiz sistem”
+değil, ek doğrulama gerektiren değerlendirmedir. DSA zaten güvensiz tahmin etmiş ve güven
+yeterliyse bu karar da normal bir kabul edilen sonuçtur.
+
+Açıklamalı örnek: Aynı DSA tahmini, farklı güven
+İki kayıtta DSA güvenli desin. Birincide onarım yapılmamış, topoloji kapsanmış ve belirsizlik
+düşük olsun. İkincide çok sayıda kanal onarılmış ve onarım belirsizliği yüksek olsun. Tscore’un bu
+iki durumu ayırabilmesi beklenir; hangi skoru vereceği veriden öğrenilir. 0.9 gibi bir değer önceden
+atanmaz.
+
+Teslim ve geçiş koşulu. Tscore hedef tanımı, ayrı kalibrasyon verisi, risk–kapsama eğrisi ve
+testten önce kesinleştirilmiş kabul eşiği.
+
+17 Adım 12: Uçtan uca karşılaştırmalı deney
+
+Amaç. Her bileşenin toplam sisteme katkısını göstermek.
+
+Girdi. Parametreleri sabit tutulan modeller ve daha önce seçimlerde kullanılmamış test grubu.
+
+Yapılacak iş. Aynı kayıtları farklı mimari seçeneklerinde çalıştırın; hata, kapsama ve süreyi
+birlikte karşılaştırın.
+
+Nasıl yorumlayacağız? Tüm örnekleri reddeden bir yöntem düşük hata gösterebilir; bu yüzden
+kabul edilen örnek oranı da mutlaka raporlanır.
+
+Deney                             Amaç
+
+A: Temiz SSE–DSA                  Temiz veri başarımı için karşılaştırma referansı
+B: Saldırılı SSE–DSA              Korumasız akışta saldırının etkisi
+C: Classifier + onarım + SSE–DSA  Onarım zincirinin katkısı ve yanlış yönlendirmenin
+                                  maliyeti
+D: C + Tscore kabulü              Kalan hataları ayırmanın katkısı ve kapsama kaybı
+E: Gerçek maskeyle onarım         Kanal belirleme hatasının etkisini ayıran ideal tanısal
+                                  karşılaştırma
+
+Aynı temel örnekler ve aynı κ bütün karşılaştırmalarda kullanılır. Gerçek fiziksel noktanın CCT,
+marj ve sınıf etiketi değişmez. Saldırılı veya onarılmış SSE noktasından ayrıca CCT hesaplanırsa
+bu yalnız tanısal karşılaştırmadır; gerçek hedefin yerine geçmez. Bilinmeyen saldırılar, daha yüksek
+gürültü ve kapsam dışı topolojiler ayrı stres testleri olarak raporlanır.
+
+17.1 Ölçütler
+
+• SSE: durum bazında RMSE, yakınsamama ve geçersizlik oranı.
+• Classifier: saldırı yakalama, kaçırma ve temiz veride yanlış alarm.
+• Kanal belirleme: kanal kesinliği, duyarlılık ve temiz kanalın yanlış seçilmesi.
+• Onarım: gürültü ölçekleriyle normalize edilmiş hata ve temiz kanallara zarar.
+
+                                                              22
+SSE tabanlı güvenilir DSA                                              Ekip çalışma rehberi v3.1
+
+• DSA: referans CCT ve marja göre sınıra yakın örneklerde sınıflandırma başarımı; karışıklık
+   matrisi; yanlış güvenli ve yanlış güvensiz kararlar ayrı ayrı.
+
+• Tscore: kalibrasyon, kabul edilen örneklerde hata, kapsama ve ek doğrulama yükü.
+• Uygulama: her bloğun süresi ve uçtan uca gecikme.
+
+Paydalar açık olmalıdır. Kabul edilen yanlış güvenli sonuç sayısı NF S,acc ise hem
+
+                           NF S,acc hem de      NF S,acc
+
+                           Nunsaf e             Nsaf e prediction,acc
+
+raporlanabilir. Birincisi tüm gerçek güvensiz örneklere göre kaçışı, ikincisi kabul edilen güvenli
+tahminlerin içindeki tehlikeli hata payını gösterir. Payda sıfırsa oran tanımsız olarak kaydedilir.
+
+Açıklamalı örnek: Tscore katkısı ile kapsama maliyeti
+
+Tamamen varsayımsal 1000 test kaydında 200 gerçek güvensiz örnek bulunsun. Onarım sonrası
+akış 20 yanlış güvenli karar üretmiş olsun. Tscore 1000 kaydın 750’sini kabul etsin ve yanlış güvenli
+kararların 4’ü bu kümede kalsın. Kapsama yüzde 75, tüm gerçek güvensizlere göre kabul edilen
+yanlış güvenli oranı 4/200 = %2 olur. Kabul edilen güvenli tahmin sayısı 500 ise bu tahminlerde
+tehlikeli hata payı 4/500 = %0.8’dir. Reddedilen 250 örnek doğru karara dönüştürülmüş sayılmaz;
+ek değerlendirme gerektirir.
+
+Temel işletme noktası düzeyinde yeniden örnekleme ile belirsizlik aralıkları hesaplanabilir. Aynı
+noktanın çok sayıdaki saldırı türevini bağımsız deney gibi saymak aşırı iyimser aralıklar üretir.
+
+Teslim ve geçiş koşulu. Aynı test grupları üzerinde A–D sonuçları, tanısal E deneyi ve risk–
+kapsama karşılaştırması.
+
+18 Uygulama sırası ve yazılım arayüzleri
+
+Çalışma takvimi kesin süre taahhüdü yerine doğrulama kapılarıyla yönetilmelidir:
+
+1. Simülasyon öncesi kontroller ve CCT hesap yordamı incelenir.
+2. Ölçüm hattı ve temiz SSE tamamlanır.
+3. Temiz verilerle DSA modeli eğitilir; sonraki karşılaştırmalar için parametreleri sabit tutulur.
+4. Saldırılı eşlenikler üretilir; korumasız etki ölçülür.
+5. Classifier ve kanal belirleme eklenir.
+6. Basit onarım ve yeniden SSE eklenir.
+7. Açık model uygunluk kontrolü eklenir.
+8. Tscore kalibre edilir ve uçtan uca test yapılır.
+
+İşlev                      Asgari çıktı
+
+solve_sse                  Durum, artık, amaç, kovaryans yaklaşımı, geçerlilik
+detect_attack              Skor, karar, model sürümü
+localize_channels          Kanal skorları, maske, belirsizlik
+repair_measurements        Onarılmış ölçüm, yöntem, hata modeli, geçerlilik
+check_dsa_scope            Kapsam sonucu ve gerekçe kodları
+predict_dsa                Güvenlik tahmini, model skoru, senaryo kimliği
+evaluate_trust             Tscore, kabul kararı, gerekçe, kalibratör sürümü
+
+Her sonuç kaydı fiziksel zaman, veri yaşı, topoloji/model sürümü, onarım uygulanıp uygulanmadığı
+ve başarısızlık kodunu taşır. SSE yakınsamadı, kapsam dışı veya benzetim başarısız gibi kodlar
+fiziksel güvensizlik etiketiyle karıştırılmaz.
+
+                                            23
+SSE tabanlı güvenilir DSA                                    Ekip çalışma rehberi v3.1
+
+18.1 Ekip içinde işlerin birbirine bağlanması
+
+Aşağıdaki tablo kişi ataması değildir. Bir kişinin birden fazla rol üstlenebileceği çalışma alanlarını
+ve aralarındaki teslimleri gösterir.
+
+Çalışma alanı           Üreteceği teslim                     Kime / ne için aktarılır?
+                                                             SSE, saldırı ve DSA geliştirmesine
+Fiziksel model ve       İşletme noktaları, ölçüm listesi ve  ortak referans
+veri                    özellikleri, dinamik etiketler       Classifier özellikleri ve DSA girdisi
+SSE
+                        Durum kestirimleri, artıklar ve      Yeniden SSE ve kalite
+Saldırı / onarım        geçerlilik                           değerlendirmesi
+                                                             Uygunluk kontrolü ve nihai tahmin
+DSA                     Erişim maskeleri, tespit, kanal
+                        belirleme, onarım                    Uçtan uca başarım raporu
+Bütünleştirme / Ts-
+core                    Eğitilmiş model ve desteklenen
+                        koşullar
+
+                        Ortak kayıt biçimi, kalibrasyon,
+                        karşılaştırma sonuçları
+
+İlk ekip toplantısının çıktısı kişi başına genel bir konu başlığı değil; her teslim için sorumlu, girdi
+dosyası, çıktı alanları ve kabul kontrolü olmalıdır. Modüller aynı kanal sırasını ve aynı etiket
+tanımlarını kullanmalıdır.
+
+18.2 Veri setinde iki bağımsız etiketi koruma
+
+Saldırı etiketi cA ile güvenlik etiketi y∗ farklı alanlardır. Her iki etiketin birlikte saklanması dört
+veri grubuna izin verir:
+
+Saldırı etiketi DSA referans etiketi Anlam
+
+0                    1                    Saldırı yok; seçilen olay senaryosunda güvenli
+                                          Saldırı yok; seçilen olay senaryosunda güvensiz
+0                    0                    Saldırı var; gerçek fiziksel koşul güvenli
+                                          Saldırı var; gerçek fiziksel koşul güvensiz
+1                    1
+
+1                    0
+
+Bu dört grup, saldırı classifier’ının dört sınıflı olduğu anlamına gelmez. Classifier cA’yı, DSA modeli
+y∗’ı hedefler. Kanal maskesi ve Tscore doğruluk etiketi bunlardan ayrı alanlardır.
+
+19 Başlıca hatalar ve önleyici kontroller
+
+Hata                             Kontrol
+
+Fiziksel değişimi saldırı say-   Gerçek yük/topoloji değişimlerinden üretilen temiz örnekleri
+mak                              eğitim ve testte bulundurmak.
+                                 Tespit ve yer belirlemeyi ayrı değerlendirmek.
+Classifier’ı kanal maskesi san-
+mak                              Hata kovaryansını ve veri tekrar kullanımını modellemek.
+
+Onarımı bağımsız ölçüm say-
+mak
+
+                                          24
+SSE tabanlı güvenilir DSA                      Ekip çalışma rehberi v3.1
+
+Hata                              Kontrol
+
+Küçük artığı doğruluk kanıtı      Ground truth hata ve DSA sonuçlarıyla ayrıca sınamak.
+saymak
+                                  Referans etiketini gerçek fiziksel noktadan korumak.
+Saldırılı kestirime göre hedef
+etiketi değiştirmek               Hedefi tanımlamak, kalibrasyon ve risk–kapsama analizi
+                                  yapmak.
+Tscore’u keyfî ağırlıklarla ola-  Kapsama ve ek doğrulama yükünü ayrı raporlamak.
+sılık diye sunmak
+                                  Model kartında desteklenen kapsamı açıkça denetlemek.
+Reddedilen sonucu başarılı
+onarım saymak                     Türev üretmeden önce temel senaryo bazında bölmek.
+
+Yeni topolojiyi eski modele ver-
+mek
+
+Train/test’e aynı noktanın tü-
+revlerini dağıtmak
+
+20 Tamamlanma ölçütleri ve ilk somut görev
+
+İlk sürümün tamamlanması için temiz fiziksel referans, doğru SSE, temiz DSA başarımı, korumasız
+saldırı etkisi, çalışan onarım yolu ve bağımsız Tscore değerlendirmesi birlikte gösterilmelidir.
+Onarımın her örneği iyileştirmesi beklenmez; kötüleşen örneklerin oranı ve nedenleri de sonuçtur.
+
+İlk somut görev, Test Sistemi, Ölçüm, Saldırı ve DSA Tanımları v1 hazırlamaktır. Şu alanlar
+doldurulmalıdır:
+
+1. Benchmark, güç akışı/dinamik model sürümleri ve birimler.
+2. Mevcut topoloji ve desteklenen olası olay senaryosu tanımı.
+3. Ölçüm listesi ve özellikleri, gürültü modeli ve güvenilir kanallar.
+4. Saldırgan erişimi, ilk saldırı ailesi ve sınırları.
+5. CCT hesap yöntemi ve hassasiyeti, referans temizleme süresi, benzetim kararlılık ölçütleri ve
+
+   gözlem süresi.
+6. Eğitim, doğrulama, kalibrasyon ve test gruplarının ayrımı.
+7. Her bileşen için deney öncesinde belirlenecek kabul ölçütleri.
+
+Bu tanımlar kesinleştirildikten sonra ilk kodlama hedefi temiz ölçümler → SSE → öğrenilmiş
+DSA hattıdır. Siber bileşenler bu doğrulanmış referansa eklenir. Nihai katkı, hem hataların
+azaltılması hem de kalan hataların güvenilirlik bilgisiyle görünür kılınması üzerinden gösterilir.
+
+                                           25
+SSE tabanlı güvenilir DSA                                           Ekip çalışma rehberi v3.1
+
+A Doldurulabilir deney kartı
+
+Alan                                            Kaydedilecek bilgi
+
+Deney ve temel nokta kimliği
+Topoloji / model sürümü
+Olası olay senaryosu ve temizleme
+Saldırı ailesi / kanal maskesi
+Gürültü ve tohumlar
+SSE / classifier / onarım sürümü
+DSA / Tscore sürümü
+Referans CCT/marj ve gerçek/tahmini sınıf
+Geçerlilik / kapsam / kabul
+Süreler ve başarısızlık kodları
+
+B Kısaltmalar ve ekip için terim sözlüğü
+
+Terim                      Bu rapordaki anlamı
+
+SSE                        Static State Estimation: statik durum kestirimi; mevcut gerilim ve
+                           açıların ölçümlerden kestirilmesi.
+CCT
+Rescheduling               Critical Clearing Time: kritik arıza temizleme süresi.
+OPF
+WLS                        Generatörler arasındaki aktif güç üretiminin yeniden dağıtılması.
+
+DSA                        Optimal Power Flow: optimal güç akışı.
+
+DSE                        Weighted Least Squares: ağırlıklı en küçük kareler; ölçüm belirsizliklerini
+                           ağırlıklandıran kestirim yaklaşımı.
+FDIA
+                           Dynamic Security Assessment: dinamik güvenlik değerlendirmesi; bu-
+Classifier                 rada belirli olası olay senaryosu için geçici rotor açısı kararlılığıyla
+Localization               sınırlı.
+Onarım maskesi
+                           Dynamic State Estimation: dinamik durum kestirimi; bu ilk uygulama
+GAN                        kapsamında kullanılmıyor.
+
+Tscore                     False Data Injection Attack: ölçümlere kasıtlı yanlış veri eklenmesi; bu
+                           çalışmada SSE’den önce uygulanır.
+Ground truth
+Snapshot                   Sınıflandırıcı. Bu raporda aksi belirtilmedikçe saldırı var/yok modelidir.
+Topology / topoloji
+                           Saldırıdan etkilenen ölçüm kanallarını belirleme.
+
+                           Hangi kanalların değiştirileceğini belirten, ölçüm vektörüyle aynı kanal
+                           sırasındaki işaretler.
+
+                           Generative Adversarial Network: üretici çekişmeli ağ; öğrenilmiş onarım
+                           için değerlendirilebilecek yöntem ailesi.
+
+                           Nihai DSA değerlendirmesine güveni ifade etmesi amaçlanan skor;
+                           formülü ve eşikleri geliştirilecek.
+
+                           Benzetimde bilinen gerçek fiziksel durum veya güvenilir referans sonuç.
+
+                           Aynı işletme anını temsil ettiği kabul edilen ölçüm/durum kaydı.
+
+                           Hangi bara, hat, transformatör ve ekipmanın nasıl bağlı ve devrede
+                           olduğu.
+
+                                                26
+SSE tabanlı güvenilir DSA                           Ekip çalışma rehberi v3.1
+
+Terim                      Bu rapordaki anlamı
+
+Contingency / olası        DSA’da sınanan arıza/açma senaryosu; yeri, türü ve temizleme düzeni
+olay senaryosu             birlikte tanımlanır.
+Residual / artık
+                           Ölçülen değer ile kestirilen durumdan hesaplanan karşılık arasındaki
+OOD                        fark.
+Kalibrasyon
+                           Out-of-distribution: modelin eğitim dağılımının dışındaki koşul.
+Kapsama
+RMSE                       Model skoru ile gözlenen doğruluk/hata sıklığı arasındaki ilişkinin
+                           değerlendirilmesi ve gerektiğinde düzeltilmesi.
+p.u.
+COI                        Nihai sonuç için değerlendirilen kayıtların ne kadarının kabul edildiği.
+
+                           Root Mean Square Error: hata kareleri ortalamasının karekökü; birim
+                           ve durum/kanal türüyle birlikte raporlanır.
+
+                           Per unit: büyüklüğün seçilen baz değere bölünmüş hâli.
+
+                           Center of Inertia: makinelerin ortak bazdaki atalet ağırlıklarıyla tanım-
+                           lanan açı referansı.
+
+Kaynaklar
+
+[1] F. Bellizio, J. L. Cremer ve G. Strbac, “Machine-learned security assessment for changing
+    system topologies,” International Journal of Electrical Power & Energy Systems, cilt 134,
+    107380, 2022. https://doi.org/10.1016/j.ijepes.2021.107380.
+
+[2] “A Confidence-Aware Machine Learning Framework for Dynamic Security Assessment,” IEEE
+    Transactions on Power Systems, cilt 36, sayı 5, ss. 3907–3920, 2021. https://doi.org/10.
+    1109/TPWRS.2021.3059197.
+
+                                                27
+

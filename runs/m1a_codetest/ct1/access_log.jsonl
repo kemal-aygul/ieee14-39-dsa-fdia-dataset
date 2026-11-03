@@ -1,0 +1,5 @@
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/constants.json", "sha256": "ccb363d758f74175b7df9cce1a7e9b3edd955725332a4ed0933d08e14ab5aac9", "kind": "meta (SHA kilitte yok)"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_index.jsonl", "sha256": "b72ec877bf4892953b6e166ca7c1da5e3dbd4c474b9cf121e22fa28555205d33", "kind": "meta (kilit eki Sa)"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g2.npz", "sha256": "e721399091120fdd68748534c40f14c3895aadb519fc77404ff53b195327193c", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "syn", "sha256": "f8a22a8805f272b8167310f602d26da16240929c6f5ef7db007b050b6c9f2395", "kind": "karma: atılan 3 (kümülatif; değerleri okunmadı/saklanmadı)"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "syn", "sha256": "f8a22a8805f272b8167310f602d26da16240929c6f5ef7db007b050b6c9f2395", "kind": "karma: atılan 4 (kümülatif; değerleri okunmadı/saklanmadı)"}

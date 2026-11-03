@@ -1,0 +1,55 @@
+{
+ "version": "ff99e0a34dfd0a3460ef23c2742901f9587d575738b5237c704939e91ae372c0",
+ "theta": 0.25,
+ "cands": [
+  [
+   "Line_2",
+   1
+  ],
+  [
+   "Line_3",
+   2
+  ],
+  [
+   "Line_5",
+   2
+  ],
+  [
+   "Line_3",
+   3
+  ],
+  [
+   "Line_6",
+   3
+  ],
+  [
+   "Line_19",
+   6
+  ],
+  [
+   "Line_10",
+   6
+  ],
+  [
+   "Line_8",
+   6
+  ],
+  [
+   "Line_9",
+   6
+  ],
+  [
+   "Line_11",
+   7
+  ],
+  [
+   "Line_17",
+   7
+  ],
+  [
+   "Line_7",
+   4
+  ]
+ ],
+ "pilot": "E:\\1001 projesi 2026\\ip2_faz0_sse_fdia_dos\\runs\\pilot_v1"
+}

@@ -1,0 +1,2 @@
+{"t": "2026-11-03 14:44:58", "pid": 53168, "event": "start", "nproc": 4, "budget": 600, "proc_plan": {"nproc": 4, "n_by_commit": 4, "n_by_ram": 11, "nproc_cli_cap": 6, "rss_gb": 1.0, "source": "GlobalMemoryStatusEx", "free_commit_gb": 6.26, "commit_limit_gb": 32.72, "phys_gb": 15.21, "avail_phys_gb": 2.28}}
+{"t": "2026-11-03 14:56:31", "pid": 53168, "event": "done", "all_pass": true, "n_tds": 329}

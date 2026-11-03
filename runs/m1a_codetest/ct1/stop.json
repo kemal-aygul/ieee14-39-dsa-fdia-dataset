@@ -1,0 +1,6 @@
+{
+ "dry": true,
+ "stopped": "test/cal ya da izinsiz bölme kayıt dosyası açma girişimi",
+ "group_id": 8,
+ "split": "val"
+}

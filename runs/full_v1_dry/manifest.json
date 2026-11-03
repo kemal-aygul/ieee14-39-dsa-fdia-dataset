@@ -1,0 +1,21 @@
+{
+ "generator_version": "edb2c853992d5df787df99cacbb0c677b245daea68a6d26d527ba7a5aff9d6f0",
+ "gen_core_sha": "2dae164122cc640cf3e27962eae704a1818cbe0f555df1c3c29ac5d7de808829",
+ "case_sha": "ed5a7551ca9258fba9988fc8bdf9d66842f786141d607b99f389a1b6c52bc137",
+ "split_sha": "d7838a87589fd137fbaa03b21bb8256cc6b9410949343ffd7432d154f474399f",
+ "feature_schema_sha": "2bccfd5c6b198ffa7f925af34d9b621c0e1adba11aa61de224180a484a402d35",
+ "seed": 20261031,
+ "q_limit_source": "UW PSTCA IEEE14 / MATPOWER case14",
+ "theta": 0.25,
+ "theta_s": 0.2,
+ "kappa": "Line_1@1",
+ "dry": true,
+ "python": "3.12.10",
+ "andes": "2.0.0",
+ "numpy": "2.3.5",
+ "platform": "Windows-11-10.0.26300-SP0",
+ "cpu": "AMD64 Family 25 Model 116 Stepping 1, AuthenticAMD",
+ "nproc": 6,
+ "ram_gb": 15.2,
+ "tds_budget": 20000
+}

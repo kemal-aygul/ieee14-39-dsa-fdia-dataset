@@ -1,0 +1,125 @@
+[
+ {
+  "kappa": "Line_1@1",
+  "cct_status": "ok",
+  "cct_lo": 0.1990625,
+  "cct_hi": 0.2,
+  "had_fail": false,
+  "n_tds": 11,
+  "cct_probes": [
+   {
+    "tc": 0.02,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "stable",
+    "exit": 0,
+    "maxdev": 53.575,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.5,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "unstable",
+    "exit": 1,
+    "maxdev": 196.075,
+    "unstable_then_fail": true,
+    "attempt": 0
+   },
+   {
+    "tc": 0.26,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "unstable",
+    "exit": 0,
+    "maxdev": 1637.726,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.14,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "stable",
+    "exit": 0,
+    "maxdev": 82.795,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.2,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "unstable",
+    "exit": 0,
+    "maxdev": 1630.889,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.17,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "stable",
+    "exit": 0,
+    "maxdev": 94.115,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.185,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "stable",
+    "exit": 0,
+    "maxdev": 101.4,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.1925,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "stable",
+    "exit": 0,
+    "maxdev": 105.972,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.19625,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "stable",
+    "exit": 0,
+    "maxdev": 108.77,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.198125,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "stable",
+    "exit": 0,
+    "maxdev": 110.439,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.199063,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "stable",
+    "exit": 0,
+    "maxdev": 111.413,
+    "unstable_then_fail": false,
+    "attempt": 0
+   }
+  ],
+  "key": "g35_d4_loadstep1|0",
+  "refined": true,
+  "refine_tds": 2
+ }
+]

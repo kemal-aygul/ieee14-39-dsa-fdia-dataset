@@ -1,0 +1,57 @@
+{
+ "stage": "b",
+ "generator_version": "0411896d3b814d9e360a347d5578792dc1506c4de05d5d3c293e5287623c48b7",
+ "gen_core_sha": "2dae164122cc640cf3e27962eae704a1818cbe0f555df1c3c29ac5d7de808829",
+ "static_core_sha": "b342a9af3f0df855280ae0a6f23170825cfac5c55ab4689126164efcaa4f2ab1",
+ "static_sha": "be8eadc2b07c15a8896a4d301ef9714606cf9fbce336cb061b2ba589937966d5",
+ "case_sha": "ed5a7551ca9258fba9988fc8bdf9d66842f786141d607b99f389a1b6c52bc137",
+ "seed": 20261031,
+ "split_sha_main": "d7838a87589fd137fbaa03b21bb8256cc6b9410949343ffd7432d154f474399f",
+ "split_sha_ext": "a3b6fd0d8ef3be812b24acef1f52929bdc61119159332073042572d763976dd5",
+ "feature_schema_sha": "b6cc2516a744b70edee18aa467c814291b793a244690ecc3061c88b6af325c5e",
+ "lock_sha": "e9f2826625a7233d9403f0666a7ec654088cc34947628d66b7227e2f57fc6cf7",
+ "points_sha_main": "2bf708d3d62c6ee62a3aa4eec1a961344c7f524bf95e52e7017fb3f25b5e9bb5",
+ "points_sha_ext": "7cd72fcac19cf0d4cdd54dfd3cf58b3f4479f558add3bd278f681450a4d13cf7",
+ "sigma_source": "Ek S \u00a73 (A6): V %1, P %2, Q %3, Pf %2, Qf %3, Pg %2, Qg %3 pu; gen_core.SIG_OF ile ayn\u0131; sanal b\u00f6lme 7 P=Q=0 \u03c3=1e-4",
+ "q_limit_source": "UW PSTCA IEEE14 / MATPOWER case14",
+ "ek_s_sha": "567d7546273aa78508c0543226394420ca40d3b0c7bc1336939e9cc057778317",
+ "ek_sb_sha": "cec5d55bf66049e36ad1067b6e467fc0d06ae1730d7c9c9ddfcd49c60bcf9fa8",
+ "n_points": 3600,
+ "n_groups": 120,
+ "families": [
+  "C1",
+  "C2-F",
+  "C2-R",
+  "C2-V",
+  "C2o",
+  "C3",
+  "D1",
+  "D2",
+  "D3"
+ ],
+ "max_records": 129600,
+ "magnitude_pool_n": 2040,
+ "files": {
+  "records_g2.npz": {
+   "n": 1080,
+   "sha256": "78345b2639d800c3755e1cf94e0668a5cb955b6e5383758b56d463e9b042a194"
+  },
+  "records_g3.npz": {
+   "n": 1080,
+   "sha256": "b2372ece3202f40187cec48a71099fbffc57d997586a6be0d4cd63abdfbd24d5"
+  }
+ },
+ "n_records": 2160,
+ "budget_s": 28800.0,
+ "smoke": 2,
+ "static_a_dir": "E:\\1001 projesi 2026\\ip2_faz0_sse_fdia_dos\\runs\\static_a_smoke_0411896d",
+ "static_a_manifest_sha": "d3e28323494eb0ce75fc8a01e367664e7e646df0dd5ff49e21f1f73a621d0a43",
+ "static_a_generator_version": "0411896d3b814d9e360a347d5578792dc1506c4de05d5d3c293e5287623c48b7",
+ "static_a_report_sha": "55370b4f7dd5ad294422a16baa8b6d024e6d2b165ee51de80ee431a991cc5aba",
+ "static_a_audit_sha": "ab020f53fcc67ac3da51a669315eaf40dc71b5be373a363ac712d5e7934af695",
+ "static_a_lock_annex_sha": null,
+ "python": "3.12.10",
+ "andes": "2.0.0",
+ "numpy": "2.3.5",
+ "platform": "Windows-11-10.0.26300-SP0"
+}

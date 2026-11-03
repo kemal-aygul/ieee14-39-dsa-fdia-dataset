@@ -1,0 +1,4 @@
+{"key": "g102_d3_loadstep3", "event": {"type": "loadstep", "pq": 0, "mw": -20}, "settled": true, "exit": 0, "win_ddeg": 0.008589241993639973, "win_dw": 3.2787285353386153e-07, "w_end": 1.0018802486947789, "max_rel_deg": 39.24408996915711, "n_tds": 1}
+{"key": "g102_d0_n14", "event": {"type": "n1", "branch": "Line_4"}, "settled": true, "exit": 0, "win_ddeg": 0.0011015766983710762, "win_dw": 4.407320508548196e-08, "w_end": 1.0001366442837896, "max_rel_deg": 19.36572712938257, "n_tds": 1}
+{"key": "g102_d3_n14", "event": {"type": "n1", "branch": "Line_13"}, "settled": true, "exit": 0, "win_ddeg": 0.002072904165856926, "win_dw": 2.6992033941297677e-08, "w_end": 1.0000633444826905, "max_rel_deg": 38.64278355211338, "n_tds": 1}
+{"key": "g102_d1_loadstep1", "event": {"type": "loadstep", "pq": 5, "mw": -20}, "settled": true, "exit": 0, "win_ddeg": 0.011993684348567513, "win_dw": 2.380185224470921e-07, "w_end": 1.001678324493697, "max_rel_deg": 26.249589307919553, "n_tds": 1}

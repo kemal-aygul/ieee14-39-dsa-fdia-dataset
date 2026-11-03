@@ -1,0 +1,15 @@
+{
+ "generator_version": "0411896d3b814d9e360a347d5578792dc1506c4de05d5d3c293e5287623c48b7",
+ "gen_core_sha": "2dae164122cc640cf3e27962eae704a1818cbe0f555df1c3c29ac5d7de808829",
+ "points_sha_main": "2bf708d3d62c6ee62a3aa4eec1a961344c7f524bf95e52e7017fb3f25b5e9bb5",
+ "points_sha_ext": "7cd72fcac19cf0d4cdd54dfd3cf58b3f4479f558add3bd278f681450a4d13cf7",
+ "split_sha_main": "d7838a87589fd137fbaa03b21bb8256cc6b9410949343ffd7432d154f474399f",
+ "split_sha_ext": "a3b6fd0d8ef3be812b24acef1f52929bdc61119159332073042572d763976dd5",
+ "feature_schema_sha": "b6cc2516a744b70edee18aa467c814291b793a244690ecc3061c88b6af325c5e",
+ "seed": 20261031,
+ "tds": 0,
+ "python": "3.12.10",
+ "andes": "2.0.0",
+ "numpy": "2.3.5",
+ "platform": "Windows-11-10.0.26300-SP0"
+}

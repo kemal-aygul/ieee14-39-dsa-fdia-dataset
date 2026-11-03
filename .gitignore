@@ -1,0 +1,15 @@
+# Ortamlar ve önbellekler
+.venv*/
+__pycache__/
+*.pyc
+*.log
+
+# Büyük veri: ayrı arşivde (DATA_MANIFEST.md); SHA'ları data_release_sha256.json ve kilit eklerinde
+runs/static_a_0411896d/records_g*.npz
+runs/static_a_0411896d/features_primary.npz
+runs/static_a_0411896d/t13b_repro_records.npz
+runs/static_b_0411896d/records_g*.npz
+runs/static_b_0411896d/features_primary.npz
+runs/static_b_0411896d/t13b_repro_records.npz
+runs/static_b_0411896d/attack_log*.jsonl
+data_release/

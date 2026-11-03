@@ -1,0 +1,2 @@
+{"stage": "b", "group_id": 2, "split": "train", "file": "records_g2.npz", "n": 1080, "sha256": "78345b2639d800c3755e1cf94e0668a5cb955b6e5383758b56d463e9b042a194", "n_feasible": 963, "n_ok": 1080}
+{"stage": "b", "group_id": 3, "split": "train", "file": "records_g3.npz", "n": 1080, "sha256": "b2372ece3202f40187cec48a71099fbffc57d997586a6be0d4cd63abdfbd24d5", "n_feasible": 961, "n_ok": 1079}

@@ -1,0 +1,158 @@
+{
+ "old": "e:\\1001 projesi 2026\\ip2_faz0_sse_fdia_dos\\runs\\ieee39_codetest_v1",
+ "new": "e:\\1001 projesi 2026\\ip2_faz0_sse_fdia_dos\\runs\\ieee39_codetest_v2",
+ "manifest_diff": {
+  "gen_core39_sha": [
+   "101eaf70c421dfdaa1ccad478ca9e01add40fba6d39cd719cdf06e02f1ccff03",
+   "e6de3220c705a626bd43861a56f06fb2defe3f990d10031c8b0035746a988533"
+  ],
+  "generator_version": [
+   "3ef9709f5c4ed0f504ea24a9a348cb00b4638ba64985c04941f8a251cb300226",
+   "88579c384188c2c3951b903e61c1d49c6de137e9e2e6d090216998b968f2c2c2"
+  ],
+  "nproc": [
+   6,
+   4
+  ]
+ },
+ "provenance": {
+  "new_core_sha_matches_current": true,
+  "current_gen_core39_sha": "e6de3220c705a626bd43861a56f06fb2defe3f990d10031c8b0035746a988533",
+  "new_generator_version_differs": true
+ },
+ "all_pass_key": {
+  "present": true,
+  "value": true
+ },
+ "manifest_note": "generator_version ve gen_core39_sha (ve --out/nproc/budget kaynakl\u0131 alanlar) farkl\u0131 olmas\u0131 beklenir; \u00f6teki fark varsa incelenir",
+ "required": {
+  "t13_static_row": {
+   "same": true
+  },
+  "split_assignment": {
+   "same": true
+  },
+  "features_primary": {
+   "same": false,
+   "different_columns": [
+    "r_N"
+   ]
+  },
+  "features_secondary": {
+   "same": false,
+   "different_columns": [
+    "r_N"
+   ]
+  },
+  "static_tests": {
+   "same": true,
+   "different": [],
+   "missing": []
+  },
+  "s1_cct": {
+   "same": true,
+   "n_old": 24,
+   "n_new": 24,
+   "different_keys": []
+  },
+  "s1_flat": {
+   "same": true,
+   "n_old": 6,
+   "n_new": 6,
+   "different_keys": []
+  },
+  "s1_refine_forced": {
+   "same": true,
+   "n_old": 1,
+   "n_new": 1,
+   "different_keys": []
+  },
+  "s1_report_tests": {
+   "same": true,
+   "different": [],
+   "missing": []
+  },
+  "report_cct": {
+   "same": true
+  }
+ },
+ "informational": {
+  "t13_tds_rows": {
+   "same": true
+  },
+  "t13_runs": {
+   "same": true,
+   "n_old": 4,
+   "n_new": 4,
+   "different_keys": []
+  },
+  "t15_probes": true,
+  "t15_runs": {
+   "same": true,
+   "n_old": 32,
+   "n_new": 32,
+   "different_keys": []
+  },
+  "b_a1": {
+   "same": true,
+   "n_old": 12,
+   "n_new": 12,
+   "different_keys": []
+  },
+  "b_a7": {
+   "same": true,
+   "n_old": 2,
+   "n_new": 2,
+   "different_keys": []
+  },
+  "note": "N-1/CCT yollar\u0131 de\u011fi\u015fmedi; ba1/ba7/t13 TDS/t15 fark\u0131 beklenmez (deterministik), fark gate'e bildirilir"
+ },
+ "a10_event_time": {
+  "loadstep": {
+   "finished": true,
+   "exit": 0,
+   "effect_w": 0.00037816421208636264,
+   "effect_pass": true,
+   "settled_report_only": true,
+   "delta_omega_measured": 0.00037816421208636264,
+   "event_check": {
+    "pq": 8,
+    "v0": 1.002837083362693,
+    "d_req": 0.9943498893802583,
+    "d_xeq": 0.15061476265612736,
+    "t_apply": 1.0,
+    "req_before": 6.547567268304216,
+    "xeq_before": 0.9917638656401975,
+    "req_after": 7.541917157684474,
+    "xeq_after": 1.1423786282963249,
+    "event_index_last_pre": 120,
+    "event_index_first_post": 121,
+    "t_first_post": 1.0001,
+    "min_dt": 9.999999999976694e-05,
+    "n_steps": 2404,
+    "req_changed": true,
+    "xeq_changed": true,
+    "event_on_grid": true
+   },
+   "t_apply_is_1_0": true,
+   "req_change_first_index": 121,
+   "req_changed_by_expected": true,
+   "xeq_changed_by_expected": true,
+   "event_on_grid": true,
+   "old_v1_finished": false,
+   "pass_": true
+  },
+  "n1": {
+   "finished": true,
+   "effect_deg": 13.747474456074869,
+   "effect_pass": true,
+   "settled_report_only": true,
+   "identical_to_old": true,
+   "pass_": true
+  },
+  "pass_": true
+ },
+ "result": "FAIL",
+ "verdict": "FAIL (bit d\u00fczeyi=False, k\u00f6ken=True, all_pass=True, A10 olay zaman\u0131=True)",
+ "pass_": false
+}

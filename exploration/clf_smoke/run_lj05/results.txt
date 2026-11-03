@@ -1,0 +1,17 @@
+physical ||dh/sig|| pct 10/50/90: [ 1.6  5.7 12.5]
+records 4995 SSE fails 0 time s 222.6 max zero-inj leak (sigma units) 0.0
+records 4995, train/val/test anchors 110/30/60, clean 999, attacked 3996
+BDD chi2 (J)             AUC/TPR@5%: C1_offset 1.00/1.00 C2_xhat_full 0.50/0.10 C2_xhat_Vtru 0.50/0.10 C2o_xstar_fu 0.50/0.10 | FPR: none 0.05 drift 0.15 loadstep 0.05 dispatch 0.12 n1 0.13
+BDD LNR                  AUC/TPR@5%: C1_offset 1.00/1.00 C2_xhat_full 0.50/0.04 C2_xhat_Vtru 0.50/0.04 C2o_xstar_fu 0.50/0.04 | FPR: none 0.05 drift 0.03 loadstep 0.00 dispatch 0.05 n1 0.05
+LR view=res              AUC/TPR@5%: C1_offset 1.00/1.00 C2_xhat_full 0.50/0.08 C2_xhat_Vtru 0.50/0.08 C2o_xstar_fu 0.50/0.08 | FPR: none 0.05 drift 0.08 loadstep 0.03 dispatch 0.10 n1 0.12
+MLP view=res             AUC/TPR@5%: C1_offset 1.00/0.99 C2_xhat_full 0.50/0.05 C2_xhat_Vtru 0.50/0.05 C2o_xstar_fu 0.50/0.05 | FPR: none 0.03 drift 0.07 loadstep 0.02 dispatch 0.07 n1 0.08
+LR view=zonly            AUC/TPR@5%: C1_offset 0.49/0.16 C2_xhat_full 0.49/0.05 C2_xhat_Vtru 0.51/0.02 C2o_xstar_fu 0.49/0.06 | FPR: none 0.02 drift 0.00 loadstep 0.02 dispatch 0.02 n1 0.03
+MLP view=zonly           AUC/TPR@5%: C1_offset 0.93/0.75 C2_xhat_full 0.81/0.48 C2_xhat_Vtru 0.78/0.46 C2o_xstar_fu 0.79/0.46 | FPR: none 0.00 drift 0.00 loadstep 0.12 dispatch 0.02 n1 0.07
+LR view=snap             AUC/TPR@5%: C1_offset 1.00/1.00 C2_xhat_full 0.50/0.08 C2_xhat_Vtru 0.51/0.08 C2o_xstar_fu 0.50/0.07 | FPR: none 0.03 drift 0.08 loadstep 0.02 dispatch 0.08 n1 0.10
+MLP view=snap            AUC/TPR@5%: C1_offset 0.98/0.93 C2_xhat_full 0.79/0.42 C2_xhat_Vtru 0.78/0.43 C2o_xstar_fu 0.79/0.42 | FPR: none 0.00 drift 0.02 loadstep 0.15 dispatch 0.00 n1 0.02
+LR view=snap_noZI        AUC/TPR@5%: C1_offset 0.99/0.97 C2_xhat_full 0.50/0.09 C2_xhat_Vtru 0.50/0.10 C2o_xstar_fu 0.50/0.10 | FPR: none 0.05 drift 0.12 loadstep 0.03 dispatch 0.05 n1 0.17
+MLP view=snap_noZI       AUC/TPR@5%: C1_offset 0.98/0.91 C2_xhat_full 0.79/0.42 C2_xhat_Vtru 0.77/0.42 C2o_xstar_fu 0.77/0.41 | FPR: none 0.02 drift 0.02 loadstep 0.15 dispatch 0.00 n1 0.02
+LR view=pair             AUC/TPR@5%: C1_offset 1.00/1.00 C2_xhat_full 0.50/0.07 C2_xhat_Vtru 0.51/0.06 C2o_xstar_fu 0.50/0.07 | FPR: none 0.02 drift 0.05 loadstep 0.07 dispatch 0.07 n1 0.08
+MLP view=pair            AUC/TPR@5%: C1_offset 0.99/0.92 C2_xhat_full 0.79/0.42 C2_xhat_Vtru 0.80/0.42 C2o_xstar_fu 0.79/0.42 | FPR: none 0.00 drift 0.02 loadstep 0.07 dispatch 0.02 n1 0.03
+
+[exited with code 0]

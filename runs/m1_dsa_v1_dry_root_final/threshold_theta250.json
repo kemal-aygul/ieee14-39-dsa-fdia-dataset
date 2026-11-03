@@ -1,0 +1,84 @@
+{
+ "dry": true,
+ "label": "theta250",
+ "thr": 0.6288766025480648,
+ "status": "tamam",
+ "rule": "p_safe ≥ thr ⇒ güvenli",
+ "frozen": {
+  "arm": "M-MLP",
+  "k": 1,
+  "config": {
+   "hidden": [
+    16,
+    32
+   ],
+   "alpha": 0.02057174403963692,
+   "lr": 0.002862961338509693
+  },
+  "seed": 20261110,
+  "view": "q_B",
+  "info": {
+   "n_epochs_run": 44,
+   "best_epoch": 24,
+   "reached_max_epochs": false,
+   "inner_train_rows": 5100,
+   "inner_stop_rows": 600,
+   "inner_stop_logloss": 0.02472054860549105,
+   "warnings": []
+  },
+  "thr": 0.6288766025480648,
+  "thr_status": "tamam"
+ },
+ "oof": {
+  "thr": 0.6288766025480648,
+  "status": "tamam",
+  "detail": {
+   "n_candidates": 5689,
+   "n_feasible": 3816,
+   "oof_fs": 56,
+   "oof_ba": 0.9684774439473992
+  },
+  "fs_ref_count": 74,
+  "fs_ref_rate": 0.04013015184381779,
+  "n_unsafe_train": 1844,
+  "bp1_fold_t": [
+   0.7696331844497304,
+   0.7706310979895103,
+   0.7659412610928291,
+   0.7699646131991322,
+   0.7696331844497304
+  ],
+  "oof_model": {
+   "ba": 0.9684774439473992,
+   "fs": 0.03036876355748373,
+   "fs_pay2": 0.014791336502905442,
+   "false_unsafe": 0.032676348547717844,
+   "tp": 3730,
+   "fn": 126,
+   "n_fs": 56,
+   "tn": 1788
+  },
+  "oof_bp1": {
+   "ba": 0.952574965571867,
+   "fs": 0.04013015184381779,
+   "fs_pay2": 0.01989782199515999,
+   "false_unsafe": 0.05471991701244813,
+   "tp": 3645,
+   "fn": 211,
+   "n_fs": 74,
+   "tn": 1770
+  },
+  "frozen_model_train": {
+   "ba": 0.9860661695214264,
+   "fs": 0.008676789587852495,
+   "fs_pay2": 0.00421274354923644,
+   "false_unsafe": 0.019190871369294607,
+   "tp": 3782,
+   "fn": 74,
+   "n_fs": 16,
+   "tn": 1828
+  },
+  "seed": 20261110,
+  "note": "kat dışı FS ile dondurulmuş modelin eğitim FS'si yan yana (kart §7.2, N13)"
+ }
+}

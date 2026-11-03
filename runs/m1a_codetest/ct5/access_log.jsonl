@@ -1,0 +1,13 @@
+{"t": "2026-11-03 09:45:41", "step": "derive_h", "path": "generator/gen_core.py", "sha256": "2dae164122cc640cf3e27962eae704a1818cbe0f555df1c3c29ac5d7de808829", "kind": "kod (SHA denetimi)"}
+{"t": "2026-11-03 09:45:41", "step": "derive_h", "path": "on_kayit/analiz_kumesi_kilidi_ieee14.json", "sha256": "e9f2826625a7233d9403f0666a7ec654088cc34947628d66b7227e2f57fc6cf7", "kind": "ana kilit"}
+{"t": "2026-11-03 09:45:41", "step": "derive_h", "path": "on_kayit/analiz_kumesi_kilidi_ieee14_ek_Sa.json", "sha256": "487ddb24149c45c00d0469e18ddeea821714486126407d58601f216143eb38fd", "kind": "kilit eki Sa (static_a_files okundu)"}
+{"t": "2026-11-03 09:45:41", "step": "derive_h", "path": "runs/full_v1/split_assignment.json", "sha256": "d7838a87589fd137fbaa03b21bb8256cc6b9410949343ffd7432d154f474399f", "kind": "b\u00f6lme otoritesi: yaln\u0131z group_id/split okundu"}
+{"t": "2026-11-03 09:45:41", "step": "derive_h", "path": "on_kayit/split_assignment_ext.json", "sha256": "a3b6fd0d8ef3be812b24acef1f52929bdc61119159332073042572d763976dd5", "kind": "b\u00f6lme otoritesi: yaln\u0131z group_id/split okundu"}
+{"t": "2026-11-03 09:45:41", "step": "derive_h", "path": "runs/static_a_0411896d/constants.json", "sha256": "ccb363d758f74175b7df9cce1a7e9b3edd955725332a4ed0933d08e14ab5aac9", "kind": "meta (SHA kilitte yok)"}
+{"t": "2026-11-03 09:45:41", "step": "derive_h", "path": "runs/static_a_0411896d/records_index.jsonl", "sha256": "b72ec877bf4892953b6e166ca7c1da5e3dbd4c474b9cf121e22fa28555205d33", "kind": "meta (kilit eki Sa)"}
+{"t": "2026-11-03 09:45:41", "step": "derive_h", "path": "runs/static_a_0411896d/records_g2.npz", "sha256": "e721399091120fdd68748534c40f14c3895aadb519fc77404ff53b195327193c", "kind": "records:train"}
+{"t": "2026-11-03 09:45:41", "step": "derive_h", "path": "runs/static_a_0411896d/records_g3.npz", "sha256": "d873e8fae5afe84c46f68d2d5d57bf10cf7c0df77e329b380c358f735fa5be90", "kind": "records:train"}
+{"t": "2026-11-03 09:45:41", "step": "derive_h", "path": "runs/static_a_0411896d/records_g4.npz", "sha256": "bd6e850e180038b2bd4446df104231713b6e0ff8858877b96eedaec0bc270264", "kind": "records:train"}
+{"t": "2026-11-03 09:45:41", "step": "derive_h", "path": "runs/static_a_0411896d/records_g5.npz", "sha256": "30f96cd56b6cda26fc161aec7b0d81faccbaf784d4b351ddfc7250f3f3c1969f", "kind": "records:train"}
+{"t": "2026-11-03 09:45:41", "step": "derive_h", "path": "runs/static_a_0411896d/records_g7.npz", "sha256": "856b053ba50f33a904fe496187cb1c1430f055c975352bd50a151ea3fd6d1bce", "kind": "records:train"}
+{"t": "2026-11-03 09:45:41", "step": "derive_h", "path": "runs/static_a_0411896d/records_g10.npz", "sha256": "f0d34f1b5c7967c9de9ff0005a5a728626392d615f368dae486c0f8b76a69e48", "kind": "records:train"}

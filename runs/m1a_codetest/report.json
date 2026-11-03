@@ -1,0 +1,224 @@
+{
+ "code_test": "M1-a CT1-CT8",
+ "dry_dir": "runs/m1_dsa_v1_dry_root_final",
+ "results": {
+  "CT1": {
+   "pass_": true,
+   "stops": {
+    "test": true,
+    "cal": true,
+    "val_in_dry": true
+   },
+   "no_forbidden_file_opened": true,
+   "positive_control_train_opened": true,
+   "labels": {
+    "full": {
+     "n_kept": 3,
+     "dropped": 3,
+     "sentinel_absent": true
+    },
+    "dry": {
+     "n_kept": 2,
+     "dropped": 4,
+     "sentinel_absent": true
+    }
+   },
+   "field_guard": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "seconds": 0.0
+  },
+  "CT2": {
+   "pass_": true,
+   "positive": true,
+   "negatives_rejected": [
+    true,
+    true,
+    true
+   ],
+   "shapes_ok": true,
+   "g1_exclusion_ok": true,
+   "seconds": 0.0
+  },
+  "CT3": {
+   "pass_": true,
+   "n_rows": 7200,
+   "t9": {
+    "n_rows": 7200,
+    "n_pidx_gt4": 0,
+    "n_G_not1": 0,
+    "pidx_le4_iff_G1": true,
+    "y_star_sys_equals_y_star": true,
+    "label_entries_dropped_count_only": 1240,
+    "stats": {
+     "n_records_all": 8640,
+     "n_nonok": 0,
+     "n_attack_or_dos": 0,
+     "n_n1": 1440,
+     "n_dsa_rows": 7200
+    },
+    "n_points_by_split": {
+     "train": 1800
+    },
+    "pass_": true
+   },
+   "negative_G0_rejected": true,
+   "negative_n1_G1_rejected": true,
+   "negative_missing_label_rejected": true,
+   "seconds": 0.3
+  },
+  "CT4": {
+   "pass_": true,
+   "four_copies_same_group_and_split": true,
+   "split_equals_constants_by_group_id": true,
+   "group_has_single_split": true,
+   "groupkfold_disjoint": true,
+   "n_points": 1800,
+   "seconds": 0.0
+  },
+  "CT5": {
+   "pass_": true,
+   "bitwise_equal_gen_core_h": true,
+   "max_abs_err_independent_ybus": 1.9095836023552692e-14,
+   "tamper_detected": true,
+   "n_records_checked": 600,
+   "n_groups": 6,
+   "bus7_excluded": true,
+   "seconds": 2.6
+  },
+  "CT6": {
+   "pass_": true,
+   "epoch_reshuffle_ok": true,
+   "epoch1_same": true,
+   "later_epochs_differ_from_int_seed": true,
+   "arms": {
+    "M-LR": {
+     "same_seed_bitwise": true,
+     "audit_implementation_identical": true,
+     "five_seeds_identical": true,
+     "pass": true
+    },
+    "M-GB": {
+     "same_seed_bitwise": true,
+     "audit_implementation_identical": true,
+     "five_seeds_identical": true,
+     "pass": true
+    },
+    "M-MLP": {
+     "same_seed_bitwise": true,
+     "audit_implementation_identical": true,
+     "five_seeds_identical": false,
+     "pass": true
+    }
+   },
+   "mlp_oof_reproducible": true,
+   "partial_fit_n_iter_after_each_call": [
+    1,
+    1,
+    1
+   ],
+   "partial_fit_t_after_each_call": [
+    720,
+    1440,
+    2160
+   ],
+   "weights_moved_each_call": [
+    true,
+    true
+   ],
+   "mlp_info": {
+    "n_epochs_run": 26,
+    "best_epoch": 6,
+    "reached_max_epochs": false,
+    "inner_train_rows": 630,
+    "inner_stop_rows": 90,
+    "inner_stop_logloss": 0.17382438376293846,
+    "warnings": []
+   },
+   "seconds": 3.2
+  },
+  "CT7": {
+   "pass_": true,
+   "bp1_separable": true,
+   "bp1_and_threshold_vs_naive_and_audit": true,
+   "threshold_hand_counted": true,
+   "bootstrap_stratified_deterministic": true,
+   "row_vs_group_weights_identical": true,
+   "h5_pass_case": true,
+   "h5_impl_agrees_with_audit": true,
+   "h5_identical_predictions_fail_ba": true,
+   "h5_fs_higher_case": true,
+   "h5_undefined_without_unsafe": true,
+   "t_band_known": true,
+   "seconds": 0.2
+  },
+  "CT8": {
+   "pass_": true,
+   "returncode": 0,
+   "missing_outputs": [],
+   "dry_markers": {
+    "manifest.json": true,
+    "feature_manifest.json": true,
+    "hp_space.json": true,
+    "baselines.json": true,
+    "oof_threshold.json": true,
+    "report_val.json": true,
+    "b2_diag.json": true,
+    "threshold_theta250.json": true,
+    "threshold_theta200.json": true,
+    "t7.json": true,
+    "t9.json": true
+   },
+   "model_dry_marker": true,
+   "card_dry_marker": true,
+   "n_trials": 30,
+   "no_val_record_opened": true,
+   "versions": {
+    "sklearn": "1.7.2",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+   },
+   "versions_expected_ok": true,
+   "refusal_without_flag_and_with_conflicting_flags": true,
+   "audit_returncode": 0,
+   "audit_tail": "{\"pass_\": true, \"n_checks\": 37}\n",
+   "wall_seconds": 37.6,
+   "timing": {
+    "mean_fit_seconds": {
+     "M-LR|q_B": 0.009838374993705656,
+     "M-GB|q_B": 0.6787843250058359,
+     "M-MLP|q_B": 0.47594925000157673,
+     "M-GB|q_A": 0.605481199992937,
+     "M-GB|q_C": 0.9580635749953217,
+     "M-GB|q_B-G1": 0.6920682249983656,
+     "M-MLP|q_A": 0.7895945499913068,
+     "M-MLP|q_C": 0.4750447999977041,
+     "M-MLP|q_B-G1": 0.5161252499819966
+    },
+    "n_fits": {
+     "M-LR|q_B": 4,
+     "M-GB|q_B": 4,
+     "M-MLP|q_B": 4,
+     "M-GB|q_A": 4,
+     "M-GB|q_C": 4,
+     "M-GB|q_B-G1": 4,
+     "M-MLP|q_A": 2,
+     "M-MLP|q_C": 2,
+     "M-MLP|q_B-G1": 2
+    },
+    "estimate_full_run_seconds": {
+     "low": 1052.5242487437936,
+     "high": 1560.284864987625,
+     "note": "yalnız deneme eğitimleri; OOF/tohum/bootstrap ek yükü hariç; kuru koşuda kol başına 2 fit ortalamasından kaba kestirim"
+    }
+   },
+   "stdout_tail": "09:45:49 theta250 B-P1 t = 0.76996\n09:45:49 theta250 M-LR arama tamam 1 s\n09:45:50 theta250 M-GB arama tamam 2 s\n09:45:51 theta250 M-MLP arama tamam 3 s\n09:46:00 theta250 ablation tamam 12 s\n09:46:06 theta200 B-P1 t = 0.83029\n09:46:06 theta200 M-LR arama tamam 18 s\n09:46:07 theta200 M-GB arama tamam 19 s\n09:46:08 theta200 M-MLP arama tamam 20 s\n09:46:12 theta200 ablation tamam 24 s\n09:46:24 bitti 36.1 s; eksik Ã§Ä±ktÄ±: []\n",
+   "seconds": 48.8
+  }
+ },
+ "all_pass": true,
+ "t": "2026-11-03 09:46:36"
+}

@@ -1,0 +1,3 @@
+{"t": "2026-11-02 00:47:25", "pid": 34828, "event": "start", "dry": false, "nproc": 6, "budget": 700}
+{"t": "2026-11-02 00:47:25", "pid": 34828, "event": "frozen_definitions", "path": "on_kayit/VERI_URETIMI_TANIMLARI_v1.3.md", "sha": "1f5ce8d056503a6bcf935bce016dc70461d01a4214ada0f3e9bec0aa40826ff5", "frozen_at": "2026-11-01 20:39:10"}
+{"t": "2026-11-02 00:53:49", "pid": 34828, "event": "done", "success": true, "n_tds": 301}

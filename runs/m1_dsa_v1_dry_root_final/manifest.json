@@ -1,0 +1,108 @@
+{
+ "dry": true,
+ "card": {
+  "path": "on_kayit/EK_M1a_KOSU_KARTI.md",
+  "sha256": "52d96aac7e674ce3c1c4365a7cea9b870f858043af09aed5a3a71bd35b56b3a7"
+ },
+ "m1_doc_sha256": "00bb7ee1a38071708e1b547c35bc6024e60a86ed278a24a652359f95a9423975",
+ "annex": {
+  "status": "yok (kuru koşu)"
+ },
+ "code": {
+  "m1a_derive_h.py": "e34ad4f43930c5374c9e194a35606d543a8a54a819d79b8be1756a2f774e8e4c",
+  "m1a_dsa.py": "074bad4feb761a470dc029ba60a0bd4be9ce804611595a86c4c6154f86cde2d6",
+  "audit_m1a.py": "eaf732aee81bbc8f7e4cba93d11d5a3c556d220e825bf0359dc9a3acaaab56fe",
+  "code_test_m1a.py": "a1460f7d50a65a96f5a4a2b9c4707345216a41765355a4532b62fc124a792e22",
+  "gen_core.py": "2dae164122cc640cf3e27962eae704a1818cbe0f555df1c3c29ac5d7de808829"
+ },
+ "data": {
+  "lock_sha": "e9f2826625a7233d9403f0666a7ec654088cc34947628d66b7227e2f57fc6cf7",
+  "sa_lock_sha": "487ddb24149c45c00d0469e18ddeea821714486126407d58601f216143eb38fd",
+  "schema_sha": "b6cc2516a744b70edee18aa467c814291b793a244690ecc3061c88b6af325c5e",
+  "split_main_sha": "d7838a87589fd137fbaa03b21bb8256cc6b9410949343ffd7432d154f474399f",
+  "split_ext_sha": "a3b6fd0d8ef3be812b24acef1f52929bdc61119159332073042572d763976dd5",
+  "label_shas": {
+   "runs/full_v1/labels.json": "42709fbfc196994eb2f2d6f0e28a0c9beb5548d1baa54fa5ec4e8ef27f295c91",
+   "runs/full_v1_ext_1342feda/labels.json": "d27e156bc528865ada10ad7858378f2bf69318eb10e04db8714dcb894f137449"
+  },
+  "n_record_files_opened": 72,
+  "derived_h_sha256": "ced92b41ba01ce5421d9745160c12e35ba1216348a05bfe0223eb3b62d4f43d2"
+ },
+ "env": {
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "sklearn": "1.7.2",
+  "joblib": "1.6.0",
+  "pip_freeze_sha256": "1249a338da5438e451db5c904ed42fe8c856466c27798299b21011429489f147",
+  "threads": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1"
+  }
+ },
+ "seeds": {
+  "train": [
+   20261110
+  ],
+  "frozen": 20261110,
+  "hp": 20261116,
+  "bootstrap": 20261120,
+  "B": 1000
+ },
+ "mode": "dry",
+ "start": "2026-11-03 09:45:49",
+ "budget_s": 14400.0,
+ "dsa": {
+  "stats": {
+   "n_records_all": 8640,
+   "n_nonok": 0,
+   "n_attack_or_dos": 0,
+   "n_n1": 1440,
+   "n_dsa_rows": 7200
+  },
+  "n_rows": 7200
+ },
+ "finished": "2026-11-03 09:46:24",
+ "wall_seconds": 36.1,
+ "timing": {
+  "mean_fit_seconds": {
+   "M-LR|q_B": 0.009838374993705656,
+   "M-GB|q_B": 0.6787843250058359,
+   "M-MLP|q_B": 0.47594925000157673,
+   "M-GB|q_A": 0.605481199992937,
+   "M-GB|q_C": 0.9580635749953217,
+   "M-GB|q_B-G1": 0.6920682249983656,
+   "M-MLP|q_A": 0.7895945499913068,
+   "M-MLP|q_C": 0.4750447999977041,
+   "M-MLP|q_B-G1": 0.5161252499819966
+  },
+  "n_fits": {
+   "M-LR|q_B": 4,
+   "M-GB|q_B": 4,
+   "M-MLP|q_B": 4,
+   "M-GB|q_A": 4,
+   "M-GB|q_C": 4,
+   "M-GB|q_B-G1": 4,
+   "M-MLP|q_A": 2,
+   "M-MLP|q_C": 2,
+   "M-MLP|q_B-G1": 2
+  },
+  "estimate_full_run_seconds": {
+   "low": 1052.5242487437936,
+   "high": 1560.284864987625,
+   "note": "yalnız deneme eğitimleri; OOF/tohum/bootstrap ek yükü hariç; kuru koşuda kol başına 2 fit ortalamasından kaba kestirim"
+  }
+ },
+ "seed_identity_LR_GB": {
+  "theta250": {
+   "M-LR": true,
+   "M-GB": true
+  },
+  "theta200": {
+   "M-LR": true,
+   "M-GB": true
+  }
+ }
+}

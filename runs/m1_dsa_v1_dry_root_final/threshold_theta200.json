@@ -1,0 +1,78 @@
+{
+ "dry": true,
+ "label": "theta200",
+ "thr": 0.8908267311427045,
+ "status": "tamam",
+ "rule": "p_safe ≥ thr ⇒ güvenli",
+ "frozen": {
+  "arm": "M-GB",
+  "k": 0,
+  "config": {
+   "max_depth": 4,
+   "max_iter": 475,
+   "learning_rate": 0.014690769274672033,
+   "min_samples_leaf": 100,
+   "l2_regularization": 0.00025664741129931024
+  },
+  "seed": 20261110,
+  "view": "q_B",
+  "info": {
+   "n_iter": 475,
+   "warnings": []
+  },
+  "thr": 0.8908267311427045,
+  "thr_status": "tamam"
+ },
+ "oof": {
+  "thr": 0.8908267311427045,
+  "status": "tamam",
+  "detail": {
+   "n_candidates": 5548,
+   "n_feasible": 4365,
+   "oof_fs": 13,
+   "oof_ba": 0.9799320666037447
+  },
+  "fs_ref_count": 19,
+  "fs_ref_rate": 0.017463235294117647,
+  "n_unsafe_train": 1088,
+  "bp1_fold_t": [
+   0.8302938351277834,
+   0.830424890382608,
+   0.8297174860296354,
+   0.8302938351277834,
+   0.8297470814218777
+  ],
+  "oof_model": {
+   "ba": 0.9799320666037448,
+   "fs": 0.011948529411764705,
+   "fs_pay2": 0.0028921023359288096,
+   "false_unsafe": 0.02818733738074588,
+   "tp": 4482,
+   "fn": 130,
+   "n_fs": 13,
+   "tn": 1075
+  },
+  "oof_bp1": {
+   "ba": 0.9681764482679456,
+   "fs": 0.017463235294117647,
+   "fs_pay2": 0.004300588501584427,
+   "false_unsafe": 0.04618386816999133,
+   "tp": 4399,
+   "fn": 213,
+   "n_fs": 19,
+   "tn": 1069
+  },
+  "frozen_model_train": {
+   "ba": 0.9902428447528187,
+   "fs": 0.0,
+   "fs_pay2": 0.0,
+   "false_unsafe": 0.019514310494362534,
+   "tp": 4522,
+   "fn": 90,
+   "n_fs": 0,
+   "tn": 1088
+  },
+  "seed": 20261110,
+  "note": "kat dışı FS ile dondurulmuş modelin eğitim FS'si yan yana (kart §7.2, N13)"
+ }
+}

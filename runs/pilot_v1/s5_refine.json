@@ -1,0 +1,657 @@
+[
+ {
+  "kappa": "Line_1@2",
+  "cct_status": "ok",
+  "cct_lo": 0.2496875,
+  "cct_hi": 0.250625,
+  "had_fail": false,
+  "n_tds": 11,
+  "cct_probes": [
+   {
+    "tc": 0.02,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "stable",
+    "exit": 0,
+    "maxdev": 53.725,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.5,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "unstable",
+    "exit": 0,
+    "maxdev": 12142.781,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.26,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "unstable",
+    "exit": 0,
+    "maxdev": 1635.041,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.14,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "stable",
+    "exit": 0,
+    "maxdev": 73.236,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.2,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "stable",
+    "exit": 0,
+    "maxdev": 88.573,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.23,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "stable",
+    "exit": 0,
+    "maxdev": 99.123,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.245,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "stable",
+    "exit": 0,
+    "maxdev": 106.376,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.2525,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "unstable",
+    "exit": 0,
+    "maxdev": 1632.428,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.24875,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "stable",
+    "exit": 0,
+    "maxdev": 108.814,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.250625,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "unstable",
+    "exit": 0,
+    "maxdev": 1627.154,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.249688,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "stable",
+    "exit": 0,
+    "maxdev": 109.529,
+    "unstable_then_fail": false,
+    "attempt": 0
+   }
+  ],
+  "key": "g14_d2_loadstep3|1",
+  "refined": true,
+  "refine_tds": 2
+ },
+ {
+  "kappa": "Line_1@2",
+  "cct_status": "ok",
+  "cct_lo": 0.2496875,
+  "cct_hi": 0.250625,
+  "had_fail": true,
+  "n_tds": 13,
+  "cct_probes": [
+   {
+    "tc": 0.02,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "stable",
+    "exit": 0,
+    "maxdev": 55.56,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.5,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "fail",
+    "exit": 1,
+    "maxdev": 166.885,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.5,
+    "h": 0.0020833333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "fail",
+    "exit": 1,
+    "maxdev": 166.906,
+    "unstable_then_fail": false,
+    "attempt": 1
+   },
+   {
+    "tc": 0.5,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 1.0,
+    "res": "fail",
+    "exit": 1,
+    "maxdev": 166.885,
+    "unstable_then_fail": false,
+    "attempt": 2
+   },
+   {
+    "tc": 0.26,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "unstable",
+    "exit": 0,
+    "maxdev": 1636.029,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.14,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "stable",
+    "exit": 0,
+    "maxdev": 76.809,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.2,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "stable",
+    "exit": 0,
+    "maxdev": 93.046,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.23,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "stable",
+    "exit": 0,
+    "maxdev": 104.147,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.245,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "stable",
+    "exit": 0,
+    "maxdev": 111.698,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.2525,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "unstable",
+    "exit": 0,
+    "maxdev": 1634.255,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.24875,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "stable",
+    "exit": 0,
+    "maxdev": 114.206,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.250625,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "unstable",
+    "exit": 0,
+    "maxdev": 1632.317,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.249688,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "stable",
+    "exit": 0,
+    "maxdev": 114.935,
+    "unstable_then_fail": false,
+    "attempt": 0
+   }
+  ],
+  "key": "g35_d0_loadstep1|1",
+  "refined": true,
+  "refine_tds": 2
+ },
+ {
+  "kappa": "Line_1@1",
+  "cct_status": "ok",
+  "cct_lo": 0.250625,
+  "cct_hi": 0.2515625,
+  "had_fail": true,
+  "n_tds": 13,
+  "cct_probes": [
+   {
+    "tc": 0.02,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "stable",
+    "exit": 0,
+    "maxdev": 48.244,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.5,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "fail",
+    "exit": 1,
+    "maxdev": 177.585,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.5,
+    "h": 0.0020833333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "fail",
+    "exit": 1,
+    "maxdev": 177.578,
+    "unstable_then_fail": false,
+    "attempt": 1
+   },
+   {
+    "tc": 0.5,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 1.0,
+    "res": "fail",
+    "exit": 1,
+    "maxdev": 177.585,
+    "unstable_then_fail": false,
+    "attempt": 2
+   },
+   {
+    "tc": 0.26,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "unstable",
+    "exit": 0,
+    "maxdev": 1028.755,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.14,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "stable",
+    "exit": 0,
+    "maxdev": 73.028,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.2,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "stable",
+    "exit": 0,
+    "maxdev": 91.526,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.23,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "stable",
+    "exit": 0,
+    "maxdev": 104.359,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.245,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "stable",
+    "exit": 0,
+    "maxdev": 113.414,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.2525,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "unstable",
+    "exit": 0,
+    "maxdev": 1027.76,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.24875,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "stable",
+    "exit": 0,
+    "maxdev": 116.572,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.250625,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "stable",
+    "exit": 0,
+    "maxdev": 118.626,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.251563,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "unstable",
+    "exit": 0,
+    "maxdev": 1027.505,
+    "unstable_then_fail": false,
+    "attempt": 0
+   }
+  ],
+  "key": "g35_d0_loadstep3|0",
+  "refined": true,
+  "refine_tds": 2
+ },
+ {
+  "kappa": "Line_1@1",
+  "cct_status": "ok",
+  "cct_lo": 0.24875,
+  "cct_hi": 0.2496875,
+  "had_fail": false,
+  "n_tds": 11,
+  "cct_probes": [
+   {
+    "tc": 0.02,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "stable",
+    "exit": 0,
+    "maxdev": 45.714,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.5,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "unstable",
+    "exit": 0,
+    "maxdev": 12432.506,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.26,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "unstable",
+    "exit": 0,
+    "maxdev": 1332.967,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.14,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "stable",
+    "exit": 0,
+    "maxdev": 70.011,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.2,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "stable",
+    "exit": 0,
+    "maxdev": 88.067,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.23,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "stable",
+    "exit": 0,
+    "maxdev": 100.471,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.245,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "stable",
+    "exit": 0,
+    "maxdev": 109.116,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.2525,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "unstable",
+    "exit": 0,
+    "maxdev": 1331.299,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.24875,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "stable",
+    "exit": 0,
+    "maxdev": 112.139,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.250625,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "unstable",
+    "exit": 0,
+    "maxdev": 1330.053,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.249688,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "unstable",
+    "exit": 0,
+    "maxdev": 1327.089,
+    "unstable_then_fail": false,
+    "attempt": 0
+   }
+  ],
+  "key": "g51_d4_loadstep1|0",
+  "refined": true,
+  "refine_tds": 2
+ },
+ {
+  "kappa": "Line_1@2",
+  "cct_status": "ok",
+  "cct_lo": 0.2515625,
+  "cct_hi": 0.2525,
+  "had_fail": false,
+  "n_tds": 11,
+  "cct_probes": [
+   {
+    "tc": 0.02,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "stable",
+    "exit": 0,
+    "maxdev": 53.288,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.5,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "unstable",
+    "exit": 0,
+    "maxdev": 13734.084,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.26,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "unstable",
+    "exit": 0,
+    "maxdev": 1936.477,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.14,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "stable",
+    "exit": 0,
+    "maxdev": 73.679,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.2,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "stable",
+    "exit": 0,
+    "maxdev": 88.938,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.23,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "stable",
+    "exit": 0,
+    "maxdev": 99.035,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.245,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "stable",
+    "exit": 0,
+    "maxdev": 105.475,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.2525,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "unstable",
+    "exit": 0,
+    "maxdev": 1931.337,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.24875,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "stable",
+    "exit": 0,
+    "maxdev": 107.415,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.250625,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "stable",
+    "exit": 0,
+    "maxdev": 108.482,
+    "unstable_then_fail": false,
+    "attempt": 0
+   },
+   {
+    "tc": 0.251563,
+    "h": 0.008333333333333333,
+    "trip_delay_ms": 0.0,
+    "res": "stable",
+    "exit": 0,
+    "maxdev": 109.05,
+    "unstable_then_fail": false,
+    "attempt": 0
+   }
+  ],
+  "key": "g51_d4_loadstep2|1",
+  "refined": true,
+  "refine_tds": 2
+ }
+]

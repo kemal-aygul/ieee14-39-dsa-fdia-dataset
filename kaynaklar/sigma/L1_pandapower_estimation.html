@@ -1,0 +1,499 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>State Estimation &mdash; pandapower 3.5.6 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=aec73e5d"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <script src="_static/js/versions.js"></script>
+    <link rel="author" title="About these documents" href="about.html" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Controller Simulation" href="control.html" />
+    <link rel="prev" title="Branch Elements" href="shortcircuit/branch_elements.html" /> 
+<script async type="text/javascript" src="/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="pandapower" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/estimation.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            pandapower
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="about.html">About pandapower</a></li>
+<li class="toctree-l1"><a class="reference internal" href="elements.html">Datastructure and Elements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="std_types.html">Standard Type Libraries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="powerflow.html">Power Flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contingency.html">Contingency analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="opf.html">Optimal Power Flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="shortcircuit.html">Short-Circuit</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">State Estimation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#theoretical-background">Theoretical Background</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#amount-of-measurements">Amount of Measurements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#standard-deviation">Standard Deviation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#defining-measurements">Defining Measurements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#running-the-state-estimation">Running the State Estimation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#pandapower.estimation.estimate"><code class="docutils literal notranslate"><span class="pre">estimate()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#handling-of-bad-data">Handling of bad data</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#pandapower.estimation.remove_bad_data"><code class="docutils literal notranslate"><span class="pre">remove_bad_data()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pandapower.estimation.chi2_analysis"><code class="docutils literal notranslate"><span class="pre">chi2_analysis()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#example">Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#further-algorithms-and-estimators">Further Algorithms and Estimators</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="control.html">Controller Simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="timeseries.html">Time Series Simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gridequivalent.html">Grid Equivalent</a></li>
+<li class="toctree-l1"><a class="reference internal" href="topology.html">Topological Searches</a></li>
+<li class="toctree-l1"><a class="reference internal" href="networks.html">Networks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plotting.html">Plotting Networks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_io.html">Save and Load Networks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="converter.html">Converter</a></li>
+<li class="toctree-l1"><a class="reference internal" href="group.html">Groups</a></li>
+<li class="toctree-l1"><a class="reference internal" href="toolbox.html">Toolbox</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protection.html">Protection</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">pandapower</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">State Estimation</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/estimation.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="state-estimation">
+<h1>State Estimation<a class="headerlink" href="#state-estimation" title="Link to this heading"></a></h1>
+<p>The module provides a state estimation for pandapower networks.</p>
+<section id="theoretical-background">
+<h2>Theoretical Background<a class="headerlink" href="#theoretical-background" title="Link to this heading"></a></h2>
+<p>State Estimation is a process to estimate the electrical state of a network by eliminating inaccuracies and errors from measurement data. Various measurements are placed around the network and transferred to the operational control center via SCADA. Unfortunately measurements are not perfect: There are tolerances for each measurement device, which lead to an inherent inaccuracy in the measurement value. Analog transmission of data can change the measurement values through noise. Faulty devices can return completely wrong measurement values. To account for the measurement errors, the state estimation processes all available measurements and uses a regression method to identify the likely real state of the electrical network.
+The <strong>output</strong> of the state estimator is therefore a <strong>set of voltage absolutes and voltage angles</strong> for all buses in the grid. The <strong>input</strong> is the <strong>network</strong> in pandapower format and a number of <strong>measurements</strong>.</p>
+<section id="amount-of-measurements">
+<h3>Amount of Measurements<a class="headerlink" href="#amount-of-measurements" title="Link to this heading"></a></h3>
+<p>There is a minimum amount of required measurements necessary for the regression to be mathematically possible.
+Assuming the network contains <span class="math notranslate nohighlight">\(n\)</span> buses, the network is then described by <span class="math notranslate nohighlight">\(2n\)</span> variables, namely <span class="math notranslate nohighlight">\(n\)</span> voltage absolute values and <span class="math notranslate nohighlight">\(n\)</span> voltage angles.
+A slack bus serves as the reference, its voltage angle is set to zero or the value provided in the corresponding <em>net.ext_grid.va_degree</em> entry (see <em>init</em> parameter) and is not altered in the estimation process.
+The voltage angles of the other network buses are relative to the voltage angles of the connected slack bus. The state estimation therefore has to find <span class="math notranslate nohighlight">\(2n-k\)</span> variables, where <span class="math notranslate nohighlight">\(k\)</span> is the number of defined slack buses.
+The minimum amount of measurements <span class="math notranslate nohighlight">\(m_{min}\)</span> needed for the method to work is therefore:</p>
+<p><span class="math notranslate nohighlight">\(m_{min} = 2n-k\)</span></p>
+<p>To perform well however, the number of redundant measurements should be higher. A value of <span class="math notranslate nohighlight">\(m \approx 4n\)</span> is often considered reasonable for practical purposes.</p>
+</section>
+<section id="standard-deviation">
+<h3>Standard Deviation<a class="headerlink" href="#standard-deviation" title="Link to this heading"></a></h3>
+<p>Since each measurement device may have a different tolerance and a different path length it has to travel to the control center, the accuracy of each measurement can be different.
+Therefore each measurement is assigned an accuracy value in the form of a standard deviation. Typical measurement errors are 1 % for voltage measurements and 1-3 % for power measurements.</p>
+<p>For a more in-depth explanation of the internals of the state estimation method, please see the following sources:</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<ul class="simple">
+<li><p><em>Power System State Estimation: Theory and Implementation</em> by Ali Abur, Antonio Gómez Expósito, CRC Press, 2004.</p></li>
+<li><p><em>State Estimation in Electric Power Systems - A Generalized Approach</em> by A. Monticelli, Springer, 1999.</p></li>
+</ul>
+</div>
+</section>
+</section>
+<section id="defining-measurements">
+<h2>Defining Measurements<a class="headerlink" href="#defining-measurements" title="Link to this heading"></a></h2>
+<p>Measurements are defined via the pandapower <em>“create_measurement”</em> function. There are different physical properties, which can be measured at different elements. The following lists and table clarify the possible combinations.</p>
+<p><strong>Types of Measurements</strong></p>
+<blockquote>
+<div><ul class="simple">
+<li><p><em>“v”</em> for voltage measurements (in per-unit)</p></li>
+<li><p><em>“p”</em> for active power measurements (in MW)</p></li>
+<li><p><em>“q”</em> for reactive power measurements (in MVar)</p></li>
+<li><p><em>“i”</em> for electrical current measurements at a line (in kA)</p></li>
+</ul>
+</div></blockquote>
+<p><strong>Element Types</strong></p>
+<blockquote>
+<div><ul class="simple">
+<li><p><em>“bus”</em> for bus measurements</p></li>
+<li><p><em>“line”</em> for line measurements</p></li>
+<li><p><em>“trafo”</em> for transformer measurements</p></li>
+<li><p><em>“trafo3w”</em> for three-winding-transformer measurements</p></li>
+</ul>
+</div></blockquote>
+<p><strong>Available Measurements per Element</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Element Type</p></th>
+<th class="head"><p>Available Measurement Types</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>bus</p></td>
+<td><p>v, p, q</p></td>
+</tr>
+<tr class="row-odd"><td><p>line</p></td>
+<td><p>i, p, q</p></td>
+</tr>
+<tr class="row-even"><td><p>trafo</p></td>
+<td><p>i, p, q</p></td>
+</tr>
+<tr class="row-odd"><td><p>trafo3w</p></td>
+<td><p>i, p, q</p></td>
+</tr>
+</tbody>
+</table>
+<p>The <em>“create_measurement”</em> function is defined as follows:</p>
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">pandapower.create.</span></span><span class="sig-name descname"><span class="pre">create_measurement</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">net</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">meas_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">element_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">std_dev</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">element</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">side</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">check_existing</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Creates a measurement, which is used by the estimation module. Possible types of measurements     are: v, p, q, i, va, ia</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>meas_type</strong> (<em>Literal</em><em>[</em><em>'v'</em><em>, </em><em>'p'</em><em>, </em><em>'q'</em><em>, </em><em>'i'</em><em>, </em><em>'va'</em><em>, </em><em>'ia'</em><em>]</em>) – Type of measurement. “v”, “p”, “q”, “i”, “va” and “ia” are possible</p></li>
+<li><p><strong>element_type</strong> (<em>Literal</em><em>[</em><em>'bus'</em><em>, </em><em>'line'</em><em>, </em><em>'trafo'</em><em>, </em><em>'trafow3'</em><em>, </em><em>'load'</em><em>, </em><em>'gen'</em><em>, </em><em>'sgen'</em><em>, </em><em>'shunt'</em><em>, </em><em>'ward'</em><em>, </em><em>'xward'</em><em>, </em><em>'ext_grid'</em><em>]</em>) – Clarifies which element is measured. “bus”, “line”, “trafo”, “trafo3w”, “load”, “gen”, “sgen”,
+“shunt”, “ward”, “xward” and “ext_grid” are possible</p></li>
+<li><p><strong>value</strong> (<em>float</em>) – Measurement value.</p></li>
+<li><p><strong>std_dev</strong> (<em>float</em>) – Standard deviation in the same unit as the measurement</p></li>
+<li><p><strong>element</strong> (<em>int</em>) – Index of the measured element</p></li>
+<li><p><strong>side</strong> (<em>int</em><em> | </em><em>Literal</em><em>[</em><em>'from'</em><em>, </em><em>'to'</em><em>] </em><em>| </em><em>~typing.Literal</em><em>[</em><em>'hv'</em><em>, </em><em>'mv'</em><em>, </em><em>'lv'</em><em>] </em><em>| </em><em>None</em>) – Only used for measured lines or transformers. Side defines at which end of the branch the measurement is
+gathered. For lines this may be “from”, “to” to denote the side with the from_bus or to_bus. It can also be
+the index of the from_bus or to_bus. For transformers, it can be “hv”, “mv” or “lv” or the corresponding bus
+index, respectively.</p></li>
+<li><p><strong>check_existing</strong> (<em>bool</em>) – Check for and replace existing measurements for this bus, type and element_type. Set it to False
+for performance improvements which can cause unsafe behavior.</p></li>
+<li><p><strong>index</strong> (<em>int</em><em> | </em><em>integer</em><em> | </em><em>None</em>) – Index of the measurement in the measurement table. Should not exist already.</p></li>
+<li><p><strong>name</strong> (<em>str</em><em> | </em><em>None</em>) – Name of measurement</p></li>
+<li><p><strong>net</strong> (<em>pandapowerNet</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Index of the created measurement</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int | <em>integer</em></p>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<p>2 MW load measurement with 0.05 MW standard deviation on bus 0:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">create_measurement</span><span class="p">(</span><span class="n">net</span><span class="p">,</span> <span class="s2">"p"</span><span class="p">,</span> <span class="s2">"bus"</span><span class="p">,</span> <span class="mf">2.</span><span class="p">,</span> <span class="mf">0.05</span><span class="o">.</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>4.5 MVar line measurement with 0.1 MVAr standard deviation on the “to_bus” side of line 2:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">create_measurement</span><span class="p">(</span><span class="n">net</span><span class="p">,</span> <span class="s2">"q"</span><span class="p">,</span> <span class="s2">"line"</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"to"</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+<section id="running-the-state-estimation">
+<h2>Running the State Estimation<a class="headerlink" href="#running-the-state-estimation" title="Link to this heading"></a></h2>
+<p>The state estimation can be used with the wrapper function <em>“estimate”</em>, which prevents the need to deal with the state_estimation class object and functions. It can be imported from <em>“estimation.state_estimation”</em>.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="pandapower.estimation.estimate">
+<span class="sig-prename descclassname"><span class="pre">pandapower.estimation.</span></span><span class="sig-name descname"><span class="pre">estimate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">net</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">algorithm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'wls'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">init</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'flat'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tolerance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-6</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maximum_iterations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">50</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zero_injection</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'aux_bus'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fuse_buses_with_bb_switch</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'all'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">debug_mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">opt_vars</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pandapower.estimation.estimate" title="Link to this definition"></a></dt>
+<dd><p>Wrapper function for WLS state estimation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>net</strong> (<em>pandapowerNet</em>) – The net within this line should be created</p></li>
+<li><p><strong>init</strong> (<em>string</em>) – Initial voltage for the estimation. ‘flat’ sets 1.0 p.u. / 0° for all buses, ‘results’ uses the
+values from <em>res_bus</em> if available and ‘slack’ considers the slack bus voltage (and optionally, angle) as
+the initial values. Default is ‘flat’</p></li>
+<li><p><strong>tolerance</strong> (<em>float</em>) – When the maximum state change between iterations is less than tolerance, the process stops.
+Default is 1e-6</p></li>
+<li><p><strong>maximum_iterations</strong> (<em>integer</em>) – Maximum number of iterations. Default is 50</p></li>
+<li><p><strong>zero_injection</strong> (<em>str</em><em>, </em><em>iterable</em><em>, </em><em>None</em>) – <p>Defines which buses are zero injection bus or the method to identify zero
+injection bus, with ‘wls_estimator’ virtual measurements will be added, with ‘wls_estimator with zero
+constraints’ the buses will be handled as constraints</p>
+<blockquote>
+<div><ul>
+<li><p>None: no bus will be identified as zero injection bus</p></li>
+<li><p>”aux_bus”: only aux bus will be identified as zero injection bus</p></li>
+<li><p>”no_inj_bus”: aux bus and bus without p,q measurement and without any connected injection                     (load, sgen…) will be identified as zero injection bus</p></li>
+<li><p>”zero_pwr_bus”: aux bus and all bus without p,q measurement that have either no connected injection                     (load, sgen…) or a connected injection (load, sgen…) equal to zero will be identified as                     zero injection bus</p></li>
+<li><p>iterable: the iterable should contain index of the zero injection bus and also aux bus will be                     identified as zero-injection bus</p></li>
+</ul>
+</div></blockquote>
+</p></li>
+<li><p><strong>fuse_buses_with_bb_switch</strong> (<em>str</em><em>, </em><em>iterable</em><em>, </em><em>None</em>) – <p>Defines how buses with closed bb switches should be handled,
+if fuse buses will only fused to one for calculation, if not fuse, an auxiliary bus and auxiliary line will
+be automatically added to the network to make the buses with different p,q injection measurements
+identifiable</p>
+<blockquote>
+<div><ul>
+<li><p>”all”: all buses with bb-switches will be fused, the same as the default behaviour in load flow</p></li>
+<li><p>None: buses with bb-switches and individual p,q measurements will be reconfigurated                     by auxiliary elements</p></li>
+<li><p>iterable: the iterable should contain the index of buses to be fused, the behaviour is contigous                     e.g. if one of the bus among the buses connected through bb switch is given, then all of them will                     still be fused</p></li>
+</ul>
+</div></blockquote>
+</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Was the state estimation successful?</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="handling-of-bad-data">
+<h2>Handling of bad data<a class="headerlink" href="#handling-of-bad-data" title="Link to this heading"></a></h2>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The bad data removal is not very robust at this time. Please treat the results with caution!</p>
+</div>
+<p>The state estimation class allows additionally the removal of bad data, especially single or non-interacting false measurements.
+For detecting bad data the Chi-squared distribution is used to identify the presence of them.
+Afterwards follows the largest normalized residual test that identifies the actual measurements which will be removed at the end.
+Both methods are combined in the <em>perform_rn_max_test</em> function that is part of the state estimation class.
+To access it, the following wrapper function <em>remove_bad_data</em> has been created.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="pandapower.estimation.remove_bad_data">
+<span class="sig-prename descclassname"><span class="pre">pandapower.estimation.</span></span><span class="sig-name descname"><span class="pre">remove_bad_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">net</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">init</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'flat'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tolerance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-6</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maximum_iterations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">calculate_voltage_angles</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rn_max_threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pandapower.estimation.remove_bad_data" title="Link to this definition"></a></dt>
+<dd><p>Wrapper function for bad data removal.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>net</strong> – The net within this line should be created</p></li>
+<li><p><strong>init</strong> (<em>string</em>) – Initial voltage for the estimation. ‘flat’ sets 1.0 p.u. / 0° for all buses, ‘results’ uses the
+values from <em>res_bus_est</em> if available and ‘slack’ considers the slack bus voltage (and optionally, angle)
+as the initial values. Defaults to ‘flat’</p></li>
+<li><p><strong>tolerance</strong> (<em>float</em>) – When the maximum state change between iterations is less than tolerance, the process stops.
+Defaults to 1e-6</p></li>
+<li><p><strong>maximum_iterations</strong> (<em>integer</em>) – Maximum number of iterations. Default is 10</p></li>
+<li><p><strong>calculate_voltage_angles</strong> (<em>boolean</em>) – Take into account absolute voltage angles and phase shifts in transformers,
+if init is ‘slack’. Defaults to True</p></li>
+<li><p><strong>rn_max_threshold</strong> (<em>float</em>) – Identification threshold to determine if the largest normalized residual reflects a
+bad measurement Defaults to 3.0</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Was the state estimation successful?</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p>Nevertheless the Chi-squared test is available as well to allow a identification of topology errors or, as explained, false measurements.
+It is named as <em>chi2_analysis</em>. The detection’s result of present bad data of the Chi-squared test is stored internally as <em>bad_data_present</em> (boolean, class member variable) and returned by the function call.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="pandapower.estimation.chi2_analysis">
+<span class="sig-prename descclassname"><span class="pre">pandapower.estimation.</span></span><span class="sig-name descname"><span class="pre">chi2_analysis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">net</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">init</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'flat'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tolerance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-6</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maximum_iterations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">calculate_voltage_angles</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">chi2_prob_false</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.05</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pandapower.estimation.chi2_analysis" title="Link to this definition"></a></dt>
+<dd><p>Wrapper function for the chi-squared test.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>net</strong> – The net within this line should be created.</p></li>
+<li><p><strong>init</strong> (<em>string</em>) – Initial voltage for the estimation. ‘flat’ sets 1.0 p.u. / 0° for all buses, ‘results’ uses the
+values from <em>res_bus_est</em> if available and ‘slack’ considers the slack bus voltage (and optionally, angle)
+as the initial values. Defaults to ‘flat’</p></li>
+<li><p><strong>tolerance</strong> (<em>float</em>) – When the maximum state change between iterations is less than tolerance, the process stops.
+Defaults to 1e-6</p></li>
+<li><p><strong>maximum_iterations</strong> (<em>integer</em>) – Maximum number of iterations. Defaults to 10</p></li>
+<li><p><strong>calculate_voltage_angles</strong> (<em>boolean</em>) – Take into account absolute voltage angles and phase shifts in transformers,
+if init is ‘slack’. Defaults to True</p></li>
+<li><p><strong>chi2_prob_false</strong> (<em>float</em>) – probability of error / false alarms. Defaults to 0.05</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Returns true if bad data has been detected</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p>Background information about this topic can be sourced from the following literature:</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<ul class="simple">
+<li><p><em>Power System State Estimation: Theory and Implementation</em> by Ali Abur, Antonio Gómez Expósito, CRC Press, 2004.</p></li>
+<li><p><em>Power Generation, Operation, and Control</em> by Allen J. Wood, Bruce Wollenberg, Wiley Interscience Publication, 1996.</p></li>
+</ul>
+</div>
+</section>
+<section id="example">
+<h2>Example<a class="headerlink" href="#example" title="Link to this heading"></a></h2>
+<p>As an example, we will define measurements for a simple pandapower network <em>net</em> with 4 buses. Bus 4 is out-of-service. The external grid is connected at bus 1.</p>
+<p>There are multiple measurements available, which have to be defined for the state estimator. There are two voltage measurements at buses 1 and 2. There are two power measurements (active and reactive power) at bus 2. There are also line power measurements at bus 1. The measurements are both for active and reactive power and are located on the line from bus 1 to bus 2 and from bus 1 to bus 3. This yields the following code:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">pp</span><span class="o">.</span><span class="n">create_measurement</span><span class="p">(</span><span class="n">net</span><span class="p">,</span> <span class="s2">"v"</span><span class="p">,</span> <span class="s2">"bus"</span><span class="p">,</span> <span class="mf">1.006</span><span class="p">,</span> <span class="mf">.004</span><span class="p">,</span> <span class="n">bus1</span><span class="p">)</span>  <span class="c1"># V at bus 1</span>
+    <span class="n">pp</span><span class="o">.</span><span class="n">create_measurement</span><span class="p">(</span><span class="n">net</span><span class="p">,</span> <span class="s2">"v"</span><span class="p">,</span> <span class="s2">"bus"</span><span class="p">,</span> <span class="mf">0.968</span><span class="p">,</span> <span class="mf">.004</span><span class="p">,</span> <span class="n">bus2</span><span class="p">)</span>  <span class="c1"># V at bus 2</span>
+
+    <span class="n">pp</span><span class="o">.</span><span class="n">create_measurement</span><span class="p">(</span><span class="n">net</span><span class="p">,</span> <span class="s2">"p"</span><span class="p">,</span> <span class="s2">"bus"</span><span class="p">,</span> <span class="mi">501</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">bus2</span><span class="p">)</span>     <span class="c1"># P at bus 2</span>
+    <span class="n">pp</span><span class="o">.</span><span class="n">create_measurement</span><span class="p">(</span><span class="n">net</span><span class="p">,</span> <span class="s2">"q"</span><span class="p">,</span> <span class="s2">"bus"</span><span class="p">,</span> <span class="mi">286</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">bus2</span><span class="p">)</span>     <span class="c1"># Q at bus 2</span>
+
+    <span class="n">pp</span><span class="o">.</span><span class="n">create_measurement</span><span class="p">(</span><span class="n">net</span><span class="p">,</span> <span class="s2">"p"</span><span class="p">,</span> <span class="s2">"line"</span><span class="p">,</span> <span class="mi">888</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="n">element</span><span class="o">=</span><span class="n">line1</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s2">"from"</span><span class="p">)</span>   <span class="c1"># P_line (bus 1 -&gt; bus 2) at bus 1</span>
+    <span class="n">pp</span><span class="o">.</span><span class="n">create_measurement</span><span class="p">(</span><span class="n">net</span><span class="p">,</span> <span class="s2">"p"</span><span class="p">,</span> <span class="s2">"line"</span><span class="p">,</span> <span class="mi">1173</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="n">element</span><span class="o">=</span><span class="n">line2</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s2">"from"</span><span class="p">)</span>  <span class="c1"># P_line (bus 1 -&gt; bus 3) at bus 1</span>
+    <span class="c1"># you can either define the side with a string ("from" / "to") or</span>
+    <span class="c1"># using the bus index where the line ends and the measurement is located</span>
+    <span class="n">pp</span><span class="o">.</span><span class="n">create_measurement</span><span class="p">(</span><span class="n">net</span><span class="p">,</span> <span class="s2">"q"</span><span class="p">,</span> <span class="s2">"line"</span><span class="p">,</span> <span class="mi">568</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="n">element</span><span class="o">=</span><span class="n">line1</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="n">bus1</span><span class="p">)</span>     <span class="c1"># Q_line (bus 1 -&gt; bus 2) at bus 1</span>
+    <span class="n">pp</span><span class="o">.</span><span class="n">create_measurement</span><span class="p">(</span><span class="n">net</span><span class="p">,</span> <span class="s2">"q"</span><span class="p">,</span> <span class="s2">"line"</span><span class="p">,</span> <span class="mi">663</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="n">element</span><span class="o">=</span><span class="n">line2</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="n">bus1</span><span class="p">)</span>     <span class="c1"># Q_line (bus 1 -&gt; bus 3) at bus 1</span>
+</pre></div>
+</div>
+<p>Now that the data is ready, the state_estimation can be initialized and run. We want to use the flat start condition, in which all voltages are set to 1.0 p.u..</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">success</span> <span class="o">=</span> <span class="n">estimate</span><span class="p">(</span><span class="n">net</span><span class="p">,</span> <span class="n">init</span><span class="o">=</span><span class="s2">"flat"</span><span class="p">)</span>
+<span class="n">V</span><span class="p">,</span> <span class="n">delta</span> <span class="o">=</span> <span class="n">net</span><span class="o">.</span><span class="n">res_bus_est</span><span class="o">.</span><span class="n">vm_pu</span><span class="p">,</span> <span class="n">net</span><span class="o">.</span><span class="n">res_bus_est</span><span class="o">.</span><span class="n">va_degree</span>
+</pre></div>
+</div>
+<p>The resulting variables now contain the voltage absolute values in <em>V</em>, the voltage angles in <em>delta</em>, an indication of success in <em>success</em>.
+The bus power injections can be accessed similarly with <em>net.res_bus_est.p_mw</em> and <em>net.res_bus_est.q_mvar</em>. Line data is also available in the same format as defined in <em>res_line</em>.</p>
+<p>If we like to check our data for fault measurements, and exclude them in in our state estimation, we use the following code:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">success_rn_max</span> <span class="o">=</span> <span class="n">remove_bad_data</span><span class="p">(</span><span class="n">net</span><span class="p">,</span> <span class="n">init</span><span class="o">=</span><span class="s2">"flat"</span><span class="p">)</span>
+<span class="n">V_rn_max</span><span class="p">,</span> <span class="n">delta_rn_max</span> <span class="o">=</span> <span class="n">net</span><span class="o">.</span><span class="n">res_bus_est</span><span class="o">.</span><span class="n">vm_pu</span><span class="p">,</span> <span class="n">net</span><span class="o">.</span><span class="n">res_bus_est</span><span class="o">.</span><span class="n">va_degree</span>
+</pre></div>
+</div>
+<p>In the case that we only like to know if there is a likelihood of fault measurements (probability of fault can be adjusted), the Chi-squared test should be performed separately.
+If the test detects the possibility of fault data, the value of the added class member variable <em>bad_data_present</em> would be <em>true</em> as well as the boolean variable <em>success_chi2</em> that is used here:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">success_chi2</span> <span class="o">=</span> <span class="n">chi2_analysis</span><span class="p">(</span><span class="n">net</span><span class="p">,</span> <span class="n">init</span><span class="o">=</span><span class="s2">"flat"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="further-algorithms-and-estimators">
+<h2>Further Algorithms and Estimators<a class="headerlink" href="#further-algorithms-and-estimators" title="Link to this heading"></a></h2>
+<p>Since Pandapower 2.0.1 further algorithms and estimators (robust estimators) are available for the state estimation module, these include:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Algorithm</p></th>
+<th class="head"><p>Available Estimators</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>wls (Newton-Gauss)</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>wls with zero injection constraints</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>lp</p></td>
+<td><p>lav</p></td>
+</tr>
+<tr class="row-odd"><td><p>irwls</p></td>
+<td><p>wls, shgm</p></td>
+</tr>
+<tr class="row-even"><td><p>Scipy Optimization Tool</p></td>
+<td><p>wls, lav, ql, qc</p></td>
+</tr>
+</tbody>
+</table>
+<p>Most of the algorithms and estimators are implemented as explained in the <em>Power System State Estimation: Theory and Implementation</em> by Ali Abur, Antonio Gómez Expósito, CRC Press, 2004. While the QC and QL estimators are adjusted mathematically for a better convergence of scipy optimization tool.</p>
+<p>For SHGM: Please see <em>“Robust state estimation based on projection statistics,” IEEE Trans. Power Syst, vol. 11, no. 2, pp. 1118–1127, 1996.</em> by L. Mili, M. Cheniae, N. Vichare, and P. Rousseeuw. The projection statistics was rewritten in Python based on the code published by original authors of the paper.</p>
+<p>Example of using extra estimators:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Using shgm</span>
+<span class="n">success</span> <span class="o">=</span> <span class="n">estimate</span><span class="p">(</span><span class="n">net</span><span class="p">,</span> <span class="n">algorithm</span><span class="o">=</span><span class="s2">"irwls"</span><span class="p">,</span> <span class="n">estimator</span><span class="o">=</span><span class="s1">'shgm'</span><span class="p">,</span> <span class="n">a</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+
+<span class="c1"># Using lav</span>
+<span class="n">success</span> <span class="o">=</span> <span class="n">estimate</span><span class="p">(</span><span class="n">net</span><span class="p">,</span> <span class="n">algorithm</span><span class="o">=</span><span class="s2">"lp"</span><span class="p">)</span>
+
+<span class="c1"># Using ql</span>
+<span class="n">success</span> <span class="o">=</span> <span class="n">estimate</span><span class="p">(</span><span class="n">net</span><span class="p">,</span> <span class="n">algorithm</span><span class="o">=</span><span class="s2">"opt"</span><span class="p">,</span> <span class="n">estimator</span><span class="o">=</span><span class="s2">"ql"</span><span class="p">,</span> <span class="n">a</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Note that:
+The state estimation with Scipy Optimization Tool could collapse in some cases with flat start, it’s suggested to give the algorithm a warm start or try some other optimization’s methods offered by scipy, which preserves the effects of the estimator while helps the convergence.</p>
+<p>Example for chained estimation (warm start for SciPy Optimization Tool):</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Initialize eppci for the algorithm which contains pypower-grid,</span>
+<span class="c1"># measurements and estimated grid state (initial value)</span>
+<span class="n">net</span><span class="p">,</span> <span class="n">ppc</span><span class="p">,</span> <span class="n">eppci</span> <span class="o">=</span> <span class="n">pp2eppci</span><span class="p">(</span><span class="n">net</span><span class="p">)</span>
+
+<span class="c1"># Initialize algorithm</span>
+<span class="n">estimation_wls</span> <span class="o">=</span> <span class="n">WLSAlgorithm</span><span class="p">(</span><span class="mf">1e-3</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+<span class="n">estimation_opt</span> <span class="o">=</span> <span class="n">OptAlgorithm</span><span class="p">(</span><span class="mf">1e-6</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)</span>
+
+<span class="c1"># Start Estimation with specified estimator</span>
+<span class="n">eppci</span> <span class="o">=</span> <span class="n">estimation_wls</span><span class="o">.</span><span class="n">estimate</span><span class="p">(</span><span class="n">eppci</span><span class="p">)</span>
+<span class="c1"># for some estimators extra parameters must be specified</span>
+<span class="n">eppci</span> <span class="o">=</span> <span class="n">estimation_opt</span><span class="o">.</span><span class="n">estimate</span><span class="p">(</span><span class="n">eppci</span><span class="p">,</span> <span class="n">estimator</span><span class="o">=</span><span class="s2">"ql"</span><span class="p">,</span> <span class="n">a</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+
+<span class="c1"># Update the pandapower network with estimated results</span>
+<span class="n">net</span> <span class="o">=</span> <span class="n">eppci2pp</span><span class="p">(</span><span class="n">net</span><span class="p">,</span> <span class="n">ppc</span><span class="p">,</span> <span class="n">eppci</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="shortcircuit/branch_elements.html" class="btn btn-neutral float-left" title="Branch Elements" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="control.html" class="btn btn-neutral float-right" title="Controller Simulation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2016-2026 by Fraunhofer IEE and University of Kassel.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

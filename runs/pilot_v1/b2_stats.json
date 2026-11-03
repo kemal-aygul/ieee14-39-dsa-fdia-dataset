@@ -1,0 +1,10 @@
+{
+ "n": 150,
+ "n_unsafe": 40,
+ "auc_slackP": 0.9922727272727274,
+ "best_threshold": 0.7689644471433104,
+ "best_acc": 0.9733333333333334,
+ "spearman_cct_slackP": -0.9600715376577446,
+ "n_spearman": 144,
+ "note": "etiket: \u03ba1, \u03b8 = 250 ms, v1.2 kural\u0131; Spearman yaln\u0131z ok aramalarda"
+}

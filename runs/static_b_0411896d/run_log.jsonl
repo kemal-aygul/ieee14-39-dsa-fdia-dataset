@@ -1,0 +1,2 @@
+{"t": "2026-11-02 19:27:54", "pid": 48136, "stage": "b", "event": "start", "generator_version": "0411896d3b814d9e360a347d5578792dc1506c4de05d5d3c293e5287623c48b7"}
+{"t": "2026-11-02 22:24:53", "pid": 48136, "stage": "b", "event": "done", "success": true, "n_records": 129600}

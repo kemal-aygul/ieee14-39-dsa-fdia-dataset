@@ -1,0 +1,245 @@
+{
+ "manifest": {
+  "generator_version": "1342fedac1f0d242e58c8bb473399fe843c05bf95fa819194bb9afedd9e3bb40",
+  "gen_core_sha": "2dae164122cc640cf3e27962eae704a1818cbe0f555df1c3c29ac5d7de808829",
+  "case_sha": "ed5a7551ca9258fba9988fc8bdf9d66842f786141d607b99f389a1b6c52bc137",
+  "split_sha": "a3b6fd0d8ef3be812b24acef1f52929bdc61119159332073042572d763976dd5",
+  "feature_schema_sha": "e6ccf95ad519ed391b0904d755fadf46fb56617dbdf3e25b25a324785907842f",
+  "ext": true,
+  "split_seed": 20261103,
+  "run_keys": [
+   108,
+   109,
+   105,
+   106
+  ],
+  "frozen_def_sha": "1f5ce8d056503a6bcf935bce016dc70461d01a4214ada0f3e9bec0aa40826ff5",
+  "seed": 20261031,
+  "q_limit_source": "UW PSTCA IEEE14 / MATPOWER case14",
+  "theta": 0.25,
+  "theta_s": 0.2,
+  "label_unit": "cycle (60 Hz)",
+  "theta_cyc": 15.0,
+  "theta_s_cyc": 12.0,
+  "kappa": "Line_1@1",
+  "dry": false,
+  "smoke": true,
+  "python": "3.12.10",
+  "andes": "2.0.0",
+  "numpy": "2.3.5",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "AMD64 Family 25 Model 116 Stepping 1, AuthenticAMD",
+  "nproc": 6,
+  "ram_gb": 15.2,
+  "tds_budget": 700
+ },
+ "tests": {
+  "T1": {
+   "pass_": true,
+   "max": 3.797800097737891e-07
+  },
+  "T8": {
+   "pass_": true,
+   "combined": {
+    "n_groups": 120,
+    "disjoint": true,
+    "by_band": {
+     "0": {
+      "train": 24,
+      "val": 6,
+      "cal": 4,
+      "test": 6
+     },
+     "1": {
+      "train": 24,
+      "val": 6,
+      "cal": 4,
+      "test": 6
+     },
+     "2": {
+      "train": 24,
+      "val": 6,
+      "cal": 4,
+      "test": 6
+     }
+    }
+   }
+  },
+  "T10": {
+   "pass_": true
+  },
+  "T11": {
+   "pass_": true,
+   "flat_rate": 1.0,
+   "reasons": {
+    "ok": 33
+   }
+  },
+  "T12": {
+   "pass_": true
+  },
+  "T13": {
+   "pass_": true
+  },
+  "T14": {
+   "report": {
+    "by_split": {
+     "train": {
+      "n": 25,
+      "unsafe": 4,
+      "undet": 0,
+      "unsafe_200": 3,
+      "undet_200": 0
+     },
+     "val": {
+      "n": 0,
+      "unsafe": 0,
+      "undet": 0,
+      "unsafe_200": 0,
+      "undet_200": 0
+     },
+     "cal": {
+      "n": 0,
+      "unsafe": 0,
+      "undet": 0,
+      "unsafe_200": 0,
+      "undet_200": 0
+     },
+     "test": {
+      "n": 0,
+      "unsafe": 0,
+      "undet": 0,
+      "unsafe_200": 0,
+      "undet_200": 0
+     }
+    },
+    "status": {
+     "above_range": 3,
+     "ok": 24
+    },
+    "solver_crit_fail": 0,
+    "retry_bounds": 0,
+    "retry_bound_labels": 0
+   }
+  },
+  "T15": {
+   "pass_": true,
+   "checks": 24,
+   "inconsistencies": 0,
+   "complete_searches": 6,
+   "unresolved_fail": 0,
+   "n_tds": 26
+  }
+ },
+ "criteria": {
+  "tests": true,
+  "flat_rate": [
+   1.0,
+   true
+  ],
+  "undet": [
+   0.0,
+   true
+  ],
+  "t15": [
+   0,
+   true
+  ],
+  "limiter": [
+   0.0,
+   true
+  ],
+  "minority_train": [
+   0.16,
+   true
+  ]
+ },
+ "success": true,
+ "n_tds": 301,
+ "criteria_except_minority": true,
+ "wall_s_this_session": 383.5,
+ "n_points": {
+  "candidates": 8,
+  "anchors": 5,
+  "nbrs": 25,
+  "g1": 25,
+  "n1_subset": 2
+ },
+ "a1": {
+  "dispatch_pf_per_candidate": 2.375,
+  "neighbours": {
+   "drift": 5,
+   "loadstep": 15,
+   "n1": 5
+  }
+ },
+ "a10": {
+  "n": 4,
+  "settled": 4,
+  "detail": [
+   {
+    "key": "g102_d3_loadstep3",
+    "event": {
+     "type": "loadstep",
+     "pq": 0,
+     "mw": -20
+    },
+    "settled": true,
+    "exit": 0,
+    "win_ddeg": 0.008589241993639973,
+    "win_dw": 3.2787285353386153e-07,
+    "w_end": 1.0018802486947789,
+    "max_rel_deg": 39.24408996915711,
+    "n_tds": 1
+   },
+   {
+    "key": "g102_d0_n14",
+    "event": {
+     "type": "n1",
+     "branch": "Line_4"
+    },
+    "settled": true,
+    "exit": 0,
+    "win_ddeg": 0.0011015766983710762,
+    "win_dw": 4.407320508548196e-08,
+    "w_end": 1.0001366442837896,
+    "max_rel_deg": 19.36572712938257,
+    "n_tds": 1
+   },
+   {
+    "key": "g102_d3_n14",
+    "event": {
+     "type": "n1",
+     "branch": "Line_13"
+    },
+    "settled": true,
+    "exit": 0,
+    "win_ddeg": 0.002072904165856926,
+    "win_dw": 2.6992033941297677e-08,
+    "w_end": 1.0000633444826905,
+    "max_rel_deg": 38.64278355211338,
+    "n_tds": 1
+   },
+   {
+    "key": "g102_d1_loadstep1",
+    "event": {
+     "type": "loadstep",
+     "pq": 5,
+     "mw": -20
+    },
+    "settled": true,
+    "exit": 0,
+    "win_ddeg": 0.011993684348567513,
+    "win_dw": 2.380185224470921e-07,
+    "w_end": 1.001678324493697,
+    "max_rel_deg": 26.249589307919553,
+    "n_tds": 1
+   }
+  ]
+ },
+ "crit_gen_unstable": {
+  "1": 93
+ },
+ "limiter_rate": 0.0,
+ "b2_train_auc_slackP": 1.0
+}

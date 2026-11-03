@@ -1,0 +1,112 @@
+{
+ "note": "A1 eki; yalnız PF, TDS yok. Örnek: her grubun _d0 çapası (120). Eski Q politikasıyla taban ölçüm: yük basamağı 58/88 (ort. 57), N-1 16/19 (ort. 15,9).",
+ "script_sha": "5c3a625309017b3e08677af10608ee4180a37af7273e60e428e0ff55105307af",
+ "gen_core_sha": "2dae164122cc640cf3e27962eae704a1818cbe0f555df1c3c29ac5d7de808829",
+ "pf_acceptance": {
+  "main": {
+   "candidates": 480,
+   "pf_calls": 1052,
+   "reference_pf_calls": 480,
+   "dispatch_pf_calls": 572,
+   "pf_acceptance_rate": 0.8392,
+   "accepted_per_pf_call_incl_reference": 0.4563,
+   "note": "ön süzgeç (doğrusal slack kestirimi) PF çağırmadan eler; bu elemeler sayılmaz",
+   "anchors_with_full_neighbours": 300
+  },
+  "ext": {
+   "candidates": 480,
+   "pf_calls": 1085,
+   "reference_pf_calls": 480,
+   "dispatch_pf_calls": 605,
+   "pf_acceptance_rate": 0.7934,
+   "accepted_per_pf_call_incl_reference": 0.4424,
+   "note": "ön süzgeç (doğrusal slack kestirimi) PF çağırmadan eler; bu elemeler sayılmaz",
+   "anchors_with_full_neighbours": 300
+  }
+ },
+ "applicability": {
+  "main": {
+   "n_anchors": 60,
+   "loadstep_valid_of_88": {
+    "mean": 56.02,
+    "min": 32,
+    "median": 59.0,
+    "max": 66
+   },
+   "loadstep_rule_ok_of_88": {
+    "mean": 63.78,
+    "min": 60,
+    "median": 64.0,
+    "max": 66
+   },
+   "n1_valid_of_19": {
+    "mean": 18.98,
+    "min": 18,
+    "median": 19.0,
+    "max": 19
+   },
+   "ge3_loadstep_mags": 60,
+   "ge1_n1": 60,
+   "invalid_reasons": {
+    "magnitude_rule": 1453,
+    "slack_p": 466,
+    "v_limit": 1
+   }
+  },
+  "ext": {
+   "n_anchors": 60,
+   "loadstep_valid_of_88": {
+    "mean": 55.97,
+    "min": 31,
+    "median": 59.0,
+    "max": 66
+   },
+   "loadstep_rule_ok_of_88": {
+    "mean": 63.35,
+    "min": 60,
+    "median": 64.0,
+    "max": 66
+   },
+   "n1_valid_of_19": {
+    "mean": 18.95,
+    "min": 18,
+    "median": 19.0,
+    "max": 19
+   },
+   "ge3_loadstep_mags": 60,
+   "ge1_n1": 60,
+   "invalid_reasons": {
+    "slack_p": 446,
+    "magnitude_rule": 1479
+   }
+  },
+  "combined": {
+   "n_anchors": 120,
+   "loadstep_valid_of_88": {
+    "mean": 55.99,
+    "min": 31,
+    "median": 59.0,
+    "max": 66
+   },
+   "loadstep_rule_ok_of_88": {
+    "mean": 63.57,
+    "min": 60,
+    "median": 64.0,
+    "max": 66
+   },
+   "n1_valid_of_19": {
+    "mean": 18.97,
+    "min": 18,
+    "median": 19.0,
+    "max": 19
+   },
+   "ge3_loadstep_mags": 120,
+   "ge1_n1": 120,
+   "invalid_reasons": {
+    "magnitude_rule": 2932,
+    "slack_p": 912,
+    "v_limit": 1
+   }
+  }
+ }
+}

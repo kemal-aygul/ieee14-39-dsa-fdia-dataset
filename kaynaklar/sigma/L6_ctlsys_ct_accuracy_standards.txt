@@ -1,0 +1,13 @@
+Kaynak: Continental Control Systems, "CT Accuracy Standards", https://ctlsys.com/support/ct-accuracy-standards/
+Erişim: 2 Kasım 2026. Sunucu doğrudan indirmeyi reddetti (HTTP 403); bu dosya sayfanın WebFetch ile alınmış ÖZETİDİR, birebir metin değildir.
+Sayfada yayın tarihi yok (alt bilgi: Copyright 1995-2026).
+
+IEC 61869-2 / IEC 60044-1 oran hatası sınırları (anma akımının %100 / %20 / %5'i):
+  Sınıf 1.0      : ±1.0% / ±1.5% / ±3.0%
+  Sınıf 0.5/0.5S : ±0.50% / ±0.50% / ±0.75%
+  Sınıf 0.2/0.2S : ±0.20% / ±0.20% / ±0.35%
+IEEE C57.13 (oran hatası değil, TCF; anma akımının %100-120'si / %10'u):
+  1.2 : ±1.2% / ±2.4%
+  0.6 : ±0.6% / ±1.2%
+  0.3 : ±0.3% / ±1.2%
+Not: Standart metinlerinin kendisi görülmedi (ikincil özet).

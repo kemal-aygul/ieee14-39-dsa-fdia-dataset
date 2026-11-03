@@ -1,0 +1,2 @@
+{"t": "2026-11-01 19:30:52", "pid": 13092, "event": "start", "dry": false}
+{"t": "2026-11-01 19:37:05", "pid": 13092, "event": "done", "success": true, "n_tds": 278}

@@ -1,0 +1,94 @@
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "generator/gen_core.py", "sha256": "2dae164122cc640cf3e27962eae704a1818cbe0f555df1c3c29ac5d7de808829", "kind": "kod (SHA denetimi)"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "on_kayit/EK_M1a_KOSU_KARTI.md", "sha256": "52d96aac7e674ce3c1c4365a7cea9b870f858043af09aed5a3a71bd35b56b3a7", "kind": "dondurulmuş koşu kartı"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "on_kayit/M1_MODELLEME_5_9.md", "sha256": "00bb7ee1a38071708e1b547c35bc6024e60a86ed278a24a652359f95a9423975", "kind": "M1 taslağı (SHA denetimi)"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "feature_schema_1.3.0.json", "sha256": "b6cc2516a744b70edee18aa467c814291b793a244690ecc3061c88b6af325c5e", "kind": "özellik şeması 1.3.0 (izin/yasak listesi)"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "on_kayit/analiz_kumesi_kilidi_ieee14.json", "sha256": "e9f2826625a7233d9403f0666a7ec654088cc34947628d66b7227e2f57fc6cf7", "kind": "ana kilit"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "on_kayit/analiz_kumesi_kilidi_ieee14_ek_Sa.json", "sha256": "487ddb24149c45c00d0469e18ddeea821714486126407d58601f216143eb38fd", "kind": "kilit eki Sa (static_a_files okundu)"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/full_v1/split_assignment.json", "sha256": "d7838a87589fd137fbaa03b21bb8256cc6b9410949343ffd7432d154f474399f", "kind": "bölme otoritesi: yalnız group_id/split okundu"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "on_kayit/split_assignment_ext.json", "sha256": "a3b6fd0d8ef3be812b24acef1f52929bdc61119159332073042572d763976dd5", "kind": "bölme otoritesi: yalnız group_id/split okundu"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/constants.json", "sha256": "ccb363d758f74175b7df9cce1a7e9b3edd955725332a4ed0933d08e14ab5aac9", "kind": "meta (SHA kilitte yok)"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_index.jsonl", "sha256": "b72ec877bf4892953b6e166ca7c1da5e3dbd4c474b9cf121e22fa28555205d33", "kind": "meta (kilit eki Sa)"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/full_v1/labels.json", "sha256": "42709fbfc196994eb2f2d6f0e28a0c9beb5548d1baa54fa5ec4e8ef27f295c91", "kind": "karma: atılan 620 (kümülatif; değerleri okunmadı/saklanmadı)"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/full_v1_ext_1342feda/labels.json", "sha256": "d27e156bc528865ada10ad7858378f2bf69318eb10e04db8714dcb894f137449", "kind": "karma: atılan 1240 (kümülatif; değerleri okunmadı/saklanmadı)"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g2.npz", "sha256": "e721399091120fdd68748534c40f14c3895aadb519fc77404ff53b195327193c", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g2.npz", "sha256": "e721399091120fdd68748534c40f14c3895aadb519fc77404ff53b195327193c", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g3.npz", "sha256": "d873e8fae5afe84c46f68d2d5d57bf10cf7c0df77e329b380c358f735fa5be90", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g4.npz", "sha256": "bd6e850e180038b2bd4446df104231713b6e0ff8858877b96eedaec0bc270264", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g5.npz", "sha256": "30f96cd56b6cda26fc161aec7b0d81faccbaf784d4b351ddfc7250f3f3c1969f", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g7.npz", "sha256": "856b053ba50f33a904fe496187cb1c1430f055c975352bd50a151ea3fd6d1bce", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g10.npz", "sha256": "f0d34f1b5c7967c9de9ff0005a5a728626392d615f368dae486c0f8b76a69e48", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g2.npz", "sha256": "e721399091120fdd68748534c40f14c3895aadb519fc77404ff53b195327193c", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g2.npz", "sha256": "e721399091120fdd68748534c40f14c3895aadb519fc77404ff53b195327193c", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g3.npz", "sha256": "d873e8fae5afe84c46f68d2d5d57bf10cf7c0df77e329b380c358f735fa5be90", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g4.npz", "sha256": "bd6e850e180038b2bd4446df104231713b6e0ff8858877b96eedaec0bc270264", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g5.npz", "sha256": "30f96cd56b6cda26fc161aec7b0d81faccbaf784d4b351ddfc7250f3f3c1969f", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g7.npz", "sha256": "856b053ba50f33a904fe496187cb1c1430f055c975352bd50a151ea3fd6d1bce", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g10.npz", "sha256": "f0d34f1b5c7967c9de9ff0005a5a728626392d615f368dae486c0f8b76a69e48", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g11.npz", "sha256": "868e297ade8e3b345e11218e11c249ac2ffb468a2f30ef362b28aa26ba69344e", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g12.npz", "sha256": "4e3e5e0b0b38f6e90ba1d7f416a724c8668b5a4c687d1177b0b51acbecf37cc3", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g14.npz", "sha256": "ba3ac9285ab31db13f90d0eef40f31ba1135d12c82fe3342c261913c7eb0976b", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g16.npz", "sha256": "3f0e37323936c77de361ef7c65ff5e5771b17afef7a76dd468a435fa3aa54d14", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g18.npz", "sha256": "4994787f8bcfbbf70e300a11044b2b0a9d40f6e4e004543c8b3b3976f52d4e9c", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g19.npz", "sha256": "3bc65ba2c632230d78b15ddfae89c08108dc5bf24722d4fbf4270486362d5aed", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g21.npz", "sha256": "5a1de6aea127c57a47465caff69ff06300acba9f53e8c41cff037cb202db32ba", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g24.npz", "sha256": "eafbc7d319f26e046ac6c09b2525e8dd1850e4e829a86baa67dedaf0268a0f1a", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g25.npz", "sha256": "2df3800fa1d4bf013ed066dfdea14e0118f919bd851efbe1eccca45d137efb32", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g26.npz", "sha256": "de5b02a1d590f30d718975d5f1a986d815869008ee78a64d3920650e08893e2a", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g29.npz", "sha256": "7498bdf2a7731cc3bb926c3bb7d278d85ecc1909fcf7051dc2696b0587ca94c8", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g31.npz", "sha256": "87b9981d9646f0b56e563145533369ed780737707739f740348d3dcd88f86e39", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g32.npz", "sha256": "5b17b309c029de9fdc0e267dcac4b9a03363ee7b9b434fe759cb9644e2601151", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g33.npz", "sha256": "55a941fcd7669ecc6fbafb8c4372ab6681294ae395858fff2a1c73442dceef0f", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g35.npz", "sha256": "0f43137d9819f4181c6a1fbca5c05dad1740a2b51c5e1578bbdf038aae7d1bd7", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g36.npz", "sha256": "8ca49ef82b047f8a7d736fe0f00a80c77c43346af0b5987781386b5d95001eee", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g37.npz", "sha256": "38124fa70e0ad4ef27b67c8d266927e7094bd585040eb95d97397f89980aecb2", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g38.npz", "sha256": "05d67818dd4f22acad8b9de5a656703c8a0aa27115eac6b6e4a77fd12b80733c", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g40.npz", "sha256": "28089b1b159185306943c046d20e0626e79a21c026c962afc345ba2f83b26a23", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g41.npz", "sha256": "f8f870d469d9467f616442724399076230f3cae6d3360d5acecc9ecc59af15cd", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g42.npz", "sha256": "47d654af714addc9af01c1c936e6314f56a5ce071adbc3ad56ea1613e059723c", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g47.npz", "sha256": "5658b18c841349008719869134909c1f3e67e7c1aca30846cb2f2b0611d10835", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g48.npz", "sha256": "fdac7881b56e6384208f03a0a974f4659afc0ce902318615fb6d4ce54be758cd", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g50.npz", "sha256": "8511e7708d2209d313e81aaf0d45f82bea372b74da69548aa53910910b1c1ac5", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g51.npz", "sha256": "f1edee7383164ff417de85eb17cc05a8b981d7a42685970509395f9a637b77c0", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g52.npz", "sha256": "9d1e72ddc054d662d0cfca8ea82331de8380efe725e97b0a8f4682d2c53e47df", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g53.npz", "sha256": "cb6fb787b3a2becf3fd0b7c91f7865c26488642852be54cdf4d42c6d2ce185f5", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g54.npz", "sha256": "492aad3d7605a9a0613e2e119eddeb499d31dd0208e0034dfef4e5d2574dc52f", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g58.npz", "sha256": "c0f10bef65c424e9970dd2842d95b911cb42f1c6de354a5ab970642063709692", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g59.npz", "sha256": "2871bfceb2ce11986d05b4b68cfd4d63d0da4e35c7f765f50304c180da364a30", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g62.npz", "sha256": "dbf4359630fe9180ee5bfefc2303035d743ef68232a64856711b9573534bdd43", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g65.npz", "sha256": "fe86681f78e4bd8207077baac4c3b116d127f9ae6b6aa0856df59172af57743e", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g66.npz", "sha256": "902871ec829c8b27b3706cf80e502383b859e97a7ed6bfd5915867eb57e3c2be", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g67.npz", "sha256": "9c875286a5ea05db61bbf6816ef644678f493c0c58b61fd6fe4b58ec06c3f6e7", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g68.npz", "sha256": "39d898f96dfa341dceecfc1c2d5e145f9481188839b1cba948559bed7a6b22f4", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g71.npz", "sha256": "62b520d8928bf78c89e2d2c7e633c76a7233fb538aa1c00117c45e34ca983490", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g72.npz", "sha256": "a926c9d605ddf1f58587a629317584288093549db1568bb5f00eb837000d7bf4", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g73.npz", "sha256": "cab828966d6a53e6c41de1721298af1efe78ef2631f85e97236ca158911f2952", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g74.npz", "sha256": "aba591657e5dd760efde382ae1b08bfaad2c3d903b3c5c73f46504f0c6dddc45", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g77.npz", "sha256": "7043a2c1857c3921d60293d061542a21899cf64a5205a3da6ceb4f49ad05ef8e", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g78.npz", "sha256": "8d6f5628852adb6710cd86b1ff84141ed1c7e9ddc53df300ee5235be484d61f4", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g79.npz", "sha256": "778bb7d933c14b370919a211d1fa05ce1404a97e29b685028dcaf6d4e3414f19", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g80.npz", "sha256": "a59f496bf7a5f3144222b407f4ff42991f5bbc4bb37152f3d3cee9716863d505", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g81.npz", "sha256": "e50342d9e3929c1a9646f7c951273d53b88aaf740659bbe4073c3161903316d1", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g84.npz", "sha256": "485a29beb71f660fc918e07631431c95a54e13bf33b8615902b38b9eeb1077f9", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g89.npz", "sha256": "68f440c36746d10e1c4bc9689ba2a8bb8d50d2826fd08b8fedb1db6161ab658b", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g90.npz", "sha256": "bfcb3b8f76aa3c88d7a52ec80017e2482b679e0be4d86f7e97fdc9fce7904de2", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g91.npz", "sha256": "24352cebcbe3915a0c70bdb490b2f0fe1ea7698f4c854389cef9d6ef1276b40c", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g92.npz", "sha256": "e5f9d75408201faee92eaf28a92a3019f1f07bf160c9304c419eaf2a68ecdaad", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g93.npz", "sha256": "077fdba3b4bca91084759a7bf764dbc2738f21c007eefbf85d650761bd530437", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g95.npz", "sha256": "610b9eadac7811a82933abbdbbd4beeb7ed139fc52e58624198bb4fffe5ad8b7", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g97.npz", "sha256": "c26b2b876d5d36adb6e80edc6a70dacb1c909b390bd017b4cacccf0c37366418", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g98.npz", "sha256": "36d1ebe78d2d67e3de41c3f7292a74e6b6325ae5c8025ed2515627b9debee4ac", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g99.npz", "sha256": "e97882ccb5edb14a1e045efe7d8ffbbe47caae5991454535519780a6d7fc82a1", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g102.npz", "sha256": "a18bc403b1d3c713bac254d0ce755d0da45b33be042709e9a3e336e6f5cebefa", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g103.npz", "sha256": "b1b76ea2bb85171ff77dfec190d4c696cd2103e29da7bd5ead676f52cf1b55cb", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g104.npz", "sha256": "a61106b277f334d74e066e0558ef25d775fa9eb58cd1f0a55764a8331187c886", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g106.npz", "sha256": "50b0a0013efd58e19c0e0169e2ca7f61f3b5f7c5274eec8e788184a5a04425b0", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g108.npz", "sha256": "b84b389b9da42c8323ca83d7c3ae81ef93bf821cd2eee99f280abf6e1d90956d", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g110.npz", "sha256": "b9b85e99ebd58f3e4563b2b345a0cc5c0e145a836a72b428e8d5457a963afac9", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g113.npz", "sha256": "4341a25f6515b51ca083c270099a232c96f0c68d146ffaaecacd5138fae8223d", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g114.npz", "sha256": "af41650bde93a32fc8638db477ae3a2c998d7e4fcdd1a02f22782ec579feddfd", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g115.npz", "sha256": "d517d4a9c3092a9128dccf66a34cd0209ac93758f2e298eb983b0a27c26ea302", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g116.npz", "sha256": "714c21a93df9178c5df4396ea9a385aab3d3ccbe918377cf96b464a52bc8a621", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g117.npz", "sha256": "b1bb75f70683d50a882100a3c51273e9df9e3988a9ced86ad7aa9a5fcf6581b4", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_g119.npz", "sha256": "a80a8eed6014cf2fa68877afe797ea8e5d357f292c81951bd0b4f3346e1436c6", "kind": "records:train"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/constants.json", "sha256": "ccb363d758f74175b7df9cce1a7e9b3edd955725332a4ed0933d08e14ab5aac9", "kind": "meta (SHA kilitte yok)"}
+{"t": "2026-11-03 09:45:43", "step": "dsa", "path": "runs/static_a_0411896d/records_index.jsonl", "sha256": "b72ec877bf4892953b6e166ca7c1da5e3dbd4c474b9cf121e22fa28555205d33", "kind": "meta (kilit eki Sa)"}

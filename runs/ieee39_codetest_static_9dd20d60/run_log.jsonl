@@ -1,0 +1,2 @@
+{"t": "2026-11-03 15:04:42", "pid": 42256, "event": "start", "nproc": 6, "budget": 600, "proc_plan": null, "blas_threads": {"effective": {"OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"}, "preset_overridden": {}, "threadpoolctl": false}}
+{"t": "2026-11-03 15:05:13", "pid": 42256, "event": "static_done"}

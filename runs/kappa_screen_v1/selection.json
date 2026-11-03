@@ -1,0 +1,372 @@
+{
+ "theta": 0.25,
+ "per_kappa": {
+  "Line_1@1": {
+   "old": true,
+   "n": 150,
+   "det_rate": 1.0,
+   "unsafe": 0.26666666666666666,
+   "auc": {
+    "alpha": 0.5861,
+    "Pg1": 0.9923,
+    "Pg2": 0.6066,
+    "Pg3": 0.6436,
+    "Pg6": 0.5064,
+    "Pg8": 0.6384,
+    "Qg1": 0.9925,
+    "Qg2": 0.7395,
+    "Qg3": 0.707,
+    "Qg6": 0.5658,
+    "Qg8": 0.6007,
+    "sumPV": 0.7502
+   },
+   "eligible": true
+  },
+  "Line_1@2": {
+   "old": true,
+   "n": 150,
+   "det_rate": 0.9866666666666667,
+   "unsafe": 0.14189189189189189,
+   "auc": {
+    "alpha": 0.5067,
+    "Pg1": 0.9914,
+    "Pg2": 0.6747,
+    "Pg3": 0.6481,
+    "Pg6": 0.5784,
+    "Pg8": 0.7017,
+    "Qg1": 0.9865,
+    "Qg2": 0.7863,
+    "Qg3": 0.7199,
+    "Qg6": 0.5534,
+    "Qg8": 0.6074,
+    "sumPV": 0.7366
+   },
+   "eligible": true
+  },
+  "Line_4@2": {
+   "old": true,
+   "n": 150,
+   "det_rate": 1.0,
+   "unsafe": 0.03333333333333333,
+   "auc": {
+    "alpha": 0.6655,
+    "Pg1": 0.9779,
+    "Pg2": 0.7179,
+    "Pg3": 0.98,
+    "Pg6": 0.7138,
+    "Pg8": 0.9372,
+    "Qg1": 1.0,
+    "Qg2": 0.6745,
+    "Qg3": 0.8097,
+    "Qg6": 0.8634,
+    "Qg8": 0.8579,
+    "sumPV": 0.9869
+   },
+   "eligible": false
+  },
+  "Line_7@5": {
+   "old": true,
+   "n": 150,
+   "det_rate": 1.0,
+   "unsafe": 0.0,
+   "auc": {
+    "alpha": NaN,
+    "Pg1": NaN,
+    "Pg2": NaN,
+    "Pg3": NaN,
+    "Pg6": NaN,
+    "Pg8": NaN,
+    "Qg1": NaN,
+    "Qg2": NaN,
+    "Qg3": NaN,
+    "Qg6": NaN,
+    "Qg8": NaN,
+    "sumPV": NaN
+   },
+   "eligible": false
+  },
+  "Line_17@4": {
+   "old": true,
+   "n": 150,
+   "det_rate": 1.0,
+   "unsafe": 0.0,
+   "auc": {
+    "alpha": NaN,
+    "Pg1": NaN,
+    "Pg2": NaN,
+    "Pg3": NaN,
+    "Pg6": NaN,
+    "Pg8": NaN,
+    "Qg1": NaN,
+    "Qg2": NaN,
+    "Qg3": NaN,
+    "Qg6": NaN,
+    "Qg8": NaN,
+    "sumPV": NaN
+   },
+   "eligible": false
+  },
+  "Line_2@1": {
+   "old": false,
+   "n": 150,
+   "det_rate": 1.0,
+   "unsafe": 0.16,
+   "auc": {
+    "alpha": 0.5096,
+    "Pg1": 0.997,
+    "Pg2": 0.6729,
+    "Pg3": 0.6475,
+    "Pg6": 0.6144,
+    "Pg8": 0.7001,
+    "Qg1": 0.994,
+    "Qg2": 0.8062,
+    "Qg3": 0.6872,
+    "Qg6": 0.5678,
+    "Qg8": 0.6095,
+    "sumPV": 0.7411
+   },
+   "eligible": true
+  },
+  "Line_3@2": {
+   "old": false,
+   "n": 150,
+   "det_rate": 1.0,
+   "unsafe": 0.02,
+   "auc": {
+    "alpha": 0.6168,
+    "Pg1": 0.9909,
+    "Pg2": 0.6077,
+    "Pg3": 0.9864,
+    "Pg6": 0.6848,
+    "Pg8": 0.9342,
+    "Qg1": 1.0,
+    "Qg2": 0.7188,
+    "Qg3": 0.8549,
+    "Qg6": 0.7755,
+    "Qg8": 0.7868,
+    "sumPV": 0.9751
+   },
+   "eligible": false
+  },
+  "Line_5@2": {
+   "old": false,
+   "n": 150,
+   "det_rate": 1.0,
+   "unsafe": 0.03333333333333333,
+   "auc": {
+    "alpha": 0.6655,
+    "Pg1": 0.9779,
+    "Pg2": 0.7179,
+    "Pg3": 0.98,
+    "Pg6": 0.7138,
+    "Pg8": 0.9372,
+    "Qg1": 1.0,
+    "Qg2": 0.6745,
+    "Qg3": 0.8097,
+    "Qg6": 0.8634,
+    "Qg8": 0.8579,
+    "sumPV": 0.9869
+   },
+   "eligible": false
+  },
+  "Line_19@6": {
+   "old": false,
+   "n": 150,
+   "det_rate": 1.0,
+   "unsafe": 0.006666666666666667,
+   "auc": {
+    "alpha": 0.5805,
+    "Pg1": 0.9396,
+    "Pg2": 0.5537,
+    "Pg3": 0.5872,
+    "Pg6": 0.9832,
+    "Pg8": 0.7685,
+    "Qg1": 0.8054,
+    "Qg2": 0.6846,
+    "Qg3": 0.6376,
+    "Qg6": 0.7785,
+    "Qg8": 0.6174,
+    "sumPV": 0.7215
+   },
+   "eligible": false
+  },
+  "Line_3@3": {
+   "old": false,
+   "n": 150,
+   "det_rate": 1.0,
+   "unsafe": 0.0,
+   "auc": {
+    "alpha": NaN,
+    "Pg1": NaN,
+    "Pg2": NaN,
+    "Pg3": NaN,
+    "Pg6": NaN,
+    "Pg8": NaN,
+    "Qg1": NaN,
+    "Qg2": NaN,
+    "Qg3": NaN,
+    "Qg6": NaN,
+    "Qg8": NaN,
+    "sumPV": NaN
+   },
+   "eligible": false
+  },
+  "Line_6@3": {
+   "old": false,
+   "n": 150,
+   "det_rate": 1.0,
+   "unsafe": 0.0,
+   "auc": {
+    "alpha": NaN,
+    "Pg1": NaN,
+    "Pg2": NaN,
+    "Pg3": NaN,
+    "Pg6": NaN,
+    "Pg8": NaN,
+    "Qg1": NaN,
+    "Qg2": NaN,
+    "Qg3": NaN,
+    "Qg6": NaN,
+    "Qg8": NaN,
+    "sumPV": NaN
+   },
+   "eligible": false
+  },
+  "Line_8@6": {
+   "old": false,
+   "n": 150,
+   "det_rate": 1.0,
+   "unsafe": 0.0,
+   "auc": {
+    "alpha": NaN,
+    "Pg1": NaN,
+    "Pg2": NaN,
+    "Pg3": NaN,
+    "Pg6": NaN,
+    "Pg8": NaN,
+    "Qg1": NaN,
+    "Qg2": NaN,
+    "Qg3": NaN,
+    "Qg6": NaN,
+    "Qg8": NaN,
+    "sumPV": NaN
+   },
+   "eligible": false
+  },
+  "Line_10@6": {
+   "old": false,
+   "n": 150,
+   "det_rate": 1.0,
+   "unsafe": 0.0,
+   "auc": {
+    "alpha": NaN,
+    "Pg1": NaN,
+    "Pg2": NaN,
+    "Pg3": NaN,
+    "Pg6": NaN,
+    "Pg8": NaN,
+    "Qg1": NaN,
+    "Qg2": NaN,
+    "Qg3": NaN,
+    "Qg6": NaN,
+    "Qg8": NaN,
+    "sumPV": NaN
+   },
+   "eligible": false
+  },
+  "Line_9@6": {
+   "old": false,
+   "n": 150,
+   "det_rate": 1.0,
+   "unsafe": 0.0,
+   "auc": {
+    "alpha": NaN,
+    "Pg1": NaN,
+    "Pg2": NaN,
+    "Pg3": NaN,
+    "Pg6": NaN,
+    "Pg8": NaN,
+    "Qg1": NaN,
+    "Qg2": NaN,
+    "Qg3": NaN,
+    "Qg6": NaN,
+    "Qg8": NaN,
+    "sumPV": NaN
+   },
+   "eligible": false
+  },
+  "Line_11@7": {
+   "old": false,
+   "n": 150,
+   "det_rate": 1.0,
+   "unsafe": 0.0,
+   "auc": {
+    "alpha": NaN,
+    "Pg1": NaN,
+    "Pg2": NaN,
+    "Pg3": NaN,
+    "Pg6": NaN,
+    "Pg8": NaN,
+    "Qg1": NaN,
+    "Qg2": NaN,
+    "Qg3": NaN,
+    "Qg6": NaN,
+    "Qg8": NaN,
+    "sumPV": NaN
+   },
+   "eligible": false
+  },
+  "Line_17@7": {
+   "old": false,
+   "n": 150,
+   "det_rate": 1.0,
+   "unsafe": 0.0,
+   "auc": {
+    "alpha": NaN,
+    "Pg1": NaN,
+    "Pg2": NaN,
+    "Pg3": NaN,
+    "Pg6": NaN,
+    "Pg8": NaN,
+    "Qg1": NaN,
+    "Qg2": NaN,
+    "Qg3": NaN,
+    "Qg6": NaN,
+    "Qg8": NaN,
+    "sumPV": NaN
+   },
+   "eligible": false
+  },
+  "Line_7@4": {
+   "old": false,
+   "n": 150,
+   "det_rate": 1.0,
+   "unsafe": 0.0,
+   "auc": {
+    "alpha": NaN,
+    "Pg1": NaN,
+    "Pg2": NaN,
+    "Pg3": NaN,
+    "Pg6": NaN,
+    "Pg8": NaN,
+    "Qg1": NaN,
+    "Qg2": NaN,
+    "Qg3": NaN,
+    "Qg6": NaN,
+    "Qg8": NaN,
+    "sumPV": NaN
+   },
+   "eligible": false
+  }
+ },
+ "eligible": [
+  "Line_1@1",
+  "Line_1@2",
+  "Line_2@1"
+ ],
+ "n_sets": 0,
+ "top10": [],
+ "best": null,
+ "chosen": null,
+ "logreg_auc_best": null
+}

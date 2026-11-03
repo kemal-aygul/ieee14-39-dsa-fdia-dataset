@@ -1,0 +1,209 @@
+{
+ "manifest": {
+  "generator_version": "9049de35aa4ac027e6dbd1a09ace80571b0712176b666a41f24154186b1cd27b",
+  "gen_core_sha": "2dae164122cc640cf3e27962eae704a1818cbe0f555df1c3c29ac5d7de808829",
+  "case_sha": "ed5a7551ca9258fba9988fc8bdf9d66842f786141d607b99f389a1b6c52bc137",
+  "split_sha": "d7838a87589fd137fbaa03b21bb8256cc6b9410949343ffd7432d154f474399f",
+  "feature_schema_sha": "2bccfd5c6b198ffa7f925af34d9b621c0e1adba11aa61de224180a484a402d35",
+  "seed": 20261031,
+  "q_limit_source": "UW PSTCA IEEE14 / MATPOWER case14",
+  "theta": 0.25,
+  "theta_s": 0.2,
+  "kappa": "Line_1@1",
+  "dry": false,
+  "smoke": true,
+  "python": "3.12.10",
+  "andes": "2.0.0",
+  "numpy": "2.3.5",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "AMD64 Family 25 Model 116 Stepping 1, AuthenticAMD",
+  "nproc": 6,
+  "ram_gb": 15.2,
+  "tds_budget": 700
+ },
+ "tests": {
+  "T1": {
+   "pass_": true,
+   "max": 4.5348304283931995e-07
+  },
+  "T8": {
+   "pass_": true
+  },
+  "T10": {
+   "pass_": true
+  },
+  "T11": {
+   "pass_": true,
+   "flat_rate": 1.0,
+   "reasons": {
+    "ok": 33
+   }
+  },
+  "T12": {
+   "pass_": true
+  },
+  "T13": {
+   "pass_": true
+  },
+  "T14": {
+   "report": {
+    "by_split": {
+     "train": {
+      "n": 25,
+      "unsafe": 8,
+      "undet": 0,
+      "unsafe_200": 6,
+      "undet_200": 0
+     },
+     "val": {
+      "n": 0,
+      "unsafe": 0,
+      "undet": 0,
+      "unsafe_200": 0,
+      "undet_200": 0
+     },
+     "cal": {
+      "n": 0,
+      "unsafe": 0,
+      "undet": 0,
+      "unsafe_200": 0,
+      "undet_200": 0
+     },
+     "test": {
+      "n": 0,
+      "unsafe": 0,
+      "undet": 0,
+      "unsafe_200": 0,
+      "undet_200": 0
+     }
+    },
+    "status": {
+     "ok": 22,
+     "above_range": 5
+    },
+    "solver_crit_fail": 0,
+    "retry_bounds": 0,
+    "retry_bound_labels": 0
+   }
+  },
+  "T15": {
+   "pass_": true,
+   "checks": 24,
+   "inconsistencies": 0,
+   "complete_searches": 6,
+   "unresolved_fail": 0,
+   "n_tds": 24
+  }
+ },
+ "criteria": {
+  "tests": true,
+  "flat_rate": [
+   1.0,
+   true
+  ],
+  "undet": [
+   0.0,
+   true
+  ],
+  "t15": [
+   0,
+   true
+  ],
+  "limiter": [
+   0.0,
+   true
+  ],
+  "minority_train": [
+   0.32,
+   true
+  ]
+ },
+ "success": true,
+ "n_tds": 269,
+ "wall_s_this_session": 1.7,
+ "n_points": {
+  "candidates": 8,
+  "anchors": 5,
+  "nbrs": 25,
+  "g1": 25,
+  "n1_subset": 2
+ },
+ "a1": {
+  "dispatch_pf_per_candidate": 2.125,
+  "neighbours": {
+   "drift": 5,
+   "loadstep": 15,
+   "n1": 5
+  }
+ },
+ "a10": {
+  "n": 4,
+  "settled": 4,
+  "detail": [
+   {
+    "key": "g40_d2_loadstep1",
+    "event": {
+     "type": "loadstep",
+     "pq": 5,
+     "mw": 20
+    },
+    "settled": true,
+    "exit": 0,
+    "win_ddeg": 0.006971472153097125,
+    "win_dw": 8.067876167139332e-08,
+    "w_end": 0.9984708288110818,
+    "max_rel_deg": 20.471461432044485,
+    "n_tds": 1
+   },
+   {
+    "key": "g40_d0_n14",
+    "event": {
+     "type": "n1",
+     "branch": "Line_4"
+    },
+    "settled": true,
+    "exit": 0,
+    "win_ddeg": 0.0010308207011329173,
+    "win_dw": 4.631642602781483e-08,
+    "w_end": 1.0001514689838182,
+    "max_rel_deg": 21.716192630762972,
+    "n_tds": 1
+   },
+   {
+    "key": "g40_d1_loadstep3",
+    "event": {
+     "type": "loadstep",
+     "pq": 5,
+     "mw": -20
+    },
+    "settled": true,
+    "exit": 0,
+    "win_ddeg": 0.00964655977052331,
+    "win_dw": 1.4953564653197304e-07,
+    "w_end": 1.001666262355912,
+    "max_rel_deg": 36.64519849388181,
+    "n_tds": 1
+   },
+   {
+    "key": "g40_d2_n14",
+    "event": {
+     "type": "n1",
+     "branch": "Line_10"
+    },
+    "settled": true,
+    "exit": 0,
+    "win_ddeg": 0.0023096516721636817,
+    "win_dw": 2.2882136407886833e-08,
+    "w_end": 1.0003043991172185,
+    "max_rel_deg": 19.609082637136524,
+    "n_tds": 1
+   }
+  ]
+ },
+ "crit_gen_unstable": {
+  "1": 95,
+  "2": 3
+ },
+ "limiter_rate": 0.0,
+ "b2_train_auc_slackP": 0.9926470588235294
+}

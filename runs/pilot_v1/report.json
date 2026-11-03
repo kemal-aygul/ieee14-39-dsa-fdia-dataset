@@ -1,0 +1,237 @@
+{
+ "generator_version": "415c1fb5a99535e7befcbc3ee28f9e844feadff37528e6052f46616a44e89de4",
+ "case_sha": "ed5a7551ca9258fba9988fc8bdf9d66842f786141d607b99f389a1b6c52bc137",
+ "seed": 20261031,
+ "q_limit_source": "UW PSTCA IEEE14 / MATPOWER case14",
+ "theta": 0.25,
+ "theta_grid": {
+  "0.2": {
+   "n_det": 149,
+   "unsafe_share": 0.1610738255033557,
+   "minority": 0.1610738255033557
+  },
+  "0.21": {
+   "n_det": 150,
+   "unsafe_share": 0.17333333333333334,
+   "minority": 0.17333333333333334
+  },
+  "0.22": {
+   "n_det": 149,
+   "unsafe_share": 0.20134228187919462,
+   "minority": 0.20134228187919462
+  },
+  "0.23": {
+   "n_det": 149,
+   "unsafe_share": 0.2080536912751678,
+   "minority": 0.2080536912751678
+  },
+  "0.24": {
+   "n_det": 149,
+   "unsafe_share": 0.2348993288590604,
+   "minority": 0.2348993288590604
+  },
+  "0.25": {
+   "n_det": 148,
+   "unsafe_share": 0.2635135135135135,
+   "minority": 0.2635135135135135
+  }
+ },
+ "pilot_groups": [
+  14,
+  16,
+  26,
+  35,
+  40,
+  51
+ ],
+ "tests": {
+  "T1": {
+   "pass_": true,
+   "max": 4.5348304283931995e-07
+  },
+  "T2": {
+   "pass_": true,
+   "max_err": 5.776855521721913e-10,
+   "n": 36
+  },
+  "T3": {
+   "pass_": true,
+   "p": 0.6365297262945442,
+   "n": 360,
+   "mean_J": 54.70894936559486
+  },
+  "T4": {
+   "pass_": true,
+   "max_zi_leak": 8.881784197001252e-11
+  },
+  "T5": {
+   "report": {
+    "clean": "287/360",
+    "C1": "12/360",
+    "C2": "287/360",
+    "C2o": "287/360"
+   }
+  },
+  "T6": "pilotta uygulanamaz",
+  "T9": "pilotta uygulanamaz",
+  "T7": {
+   "pass_": true
+  },
+  "T8": {
+   "pass_": true
+  },
+  "T10": {
+   "pass_": true
+  },
+  "T11": {
+   "pass_": true,
+   "flat_rate": 1.0,
+   "reasons": {
+    "ok": 198
+   }
+  },
+  "T12": {
+   "pass_": true
+  },
+  "T13": {
+   "pass_": true,
+   "static_same": true
+  },
+  "T14": {
+   "report": {
+    "status": {
+     "ok": 405,
+     "above_range": 311,
+     "fail_partial": 34
+    },
+    "unsafe_share_kappa": [
+     0.26666666666666666,
+     0.14,
+     0.03333333333333333,
+     0.0,
+     0.0
+    ],
+    "undetermined_sys": 0,
+    "n_sys": 150,
+    "by_band": {
+     "0": 0.38,
+     "1": 0.18,
+     "2": 0.24
+    }
+   }
+  },
+  "T15": {
+   "pass_": true,
+   "inconsistencies": 0,
+   "complete_searches": 52,
+   "unresolved_fail": 9,
+   "incons_detail": []
+  },
+  "T16": {
+   "pass_": true,
+   "max_diff": 2.955888445121957e-08,
+   "nonconv": "0",
+   "n": 400
+  }
+ },
+ "criteria": {
+  "tests": true,
+  "flat_rate": [
+   1.0,
+   true
+  ],
+  "solver_undet": [
+   0.0,
+   true
+  ],
+  "sys_undet": [
+   0.0,
+   true
+  ],
+  "minority": [
+   0.2635135135135135,
+   true
+  ],
+  "t15": [
+   0,
+   true
+  ],
+  "limiter": [
+   0.0,
+   true
+  ]
+ },
+ "pilot_pass": true,
+ "n_tds": 5631,
+ "wall_s": 4569.2,
+ "n_points": {
+  "anchors": 30,
+  "g1": 150,
+  "all": 180
+ },
+ "cct_status": {
+  "ok": 405,
+  "above_range": 311,
+  "fail_partial": 34
+ },
+ "dispatch_spread": {
+  "0": {
+   "pv_sum": [
+    1.207516,
+    1.5535990000000002,
+    1.670616
+   ],
+   "pv_min": [
+    0.106,
+    0.124,
+    0.316,
+    0.321
+   ],
+   "pv_max": [
+    0.712,
+    0.472,
+    0.605,
+    0.728
+   ]
+  },
+  "1": {
+   "pv_sum": [
+    1.320736,
+    1.6832280000000002,
+    1.837371
+   ],
+   "pv_min": [
+    0.138,
+    0.115,
+    0.307,
+    0.326
+   ],
+   "pv_max": [
+    0.595,
+    0.618,
+    0.794,
+    0.737
+   ]
+  },
+  "2": {
+   "pv_sum": [
+    1.789612,
+    2.005023,
+    2.197259
+   ],
+   "pv_min": [
+    0.158,
+    0.179,
+    0.321,
+    0.302
+   ],
+   "pv_max": [
+    0.746,
+    0.702,
+    0.736,
+    0.769
+   ]
+  }
+ },
+ "limiter_rate": 0.0
+}

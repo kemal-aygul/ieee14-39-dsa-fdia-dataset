@@ -1,0 +1,599 @@
+{
+ "manifest": {
+  "generator_version": "0411896d3b814d9e360a347d5578792dc1506c4de05d5d3c293e5287623c48b7",
+  "gen_core_sha": "2dae164122cc640cf3e27962eae704a1818cbe0f555df1c3c29ac5d7de808829",
+  "points_sha_main": "2bf708d3d62c6ee62a3aa4eec1a961344c7f524bf95e52e7017fb3f25b5e9bb5",
+  "points_sha_ext": "7cd72fcac19cf0d4cdd54dfd3cf58b3f4479f558add3bd278f681450a4d13cf7",
+  "split_sha_main": "d7838a87589fd137fbaa03b21bb8256cc6b9410949343ffd7432d154f474399f",
+  "split_sha_ext": "a3b6fd0d8ef3be812b24acef1f52929bdc61119159332073042572d763976dd5",
+  "feature_schema_sha": "b6cc2516a744b70edee18aa467c814291b793a244690ecc3061c88b6af325c5e",
+  "seed": 20261031,
+  "tds": 0,
+  "python": "3.12.10",
+  "andes": "2.0.0",
+  "numpy": "2.3.5",
+  "platform": "Windows-11-10.0.26300-SP0"
+ },
+ "tests": {
+  "S_T0": {
+   "pass_": true,
+   "n": 50,
+   "same": 50
+  },
+  "S_T1": {
+   "pass_": true,
+   "sample": {
+    "pass_": true,
+    "n": 48,
+    "columns": [
+     "J",
+     "channel_meta",
+     "iters",
+     "kappa_id",
+     "mask_avail",
+     "r",
+     "r_N",
+     "se_code",
+     "sigma",
+     "topology_id",
+     "x_hat",
+     "z"
+    ],
+    "columns_ref": [
+     "J",
+     "channel_meta",
+     "iters",
+     "kappa_id",
+     "mask_avail",
+     "r",
+     "r_N",
+     "se_code",
+     "sigma",
+     "topology_id",
+     "x_hat",
+     "z"
+    ],
+    "column_match": true,
+    "T1_max_h_mismatch": 1.4678164933501492e-10,
+    "T2_max_err": 2.772670981698866e-12,
+    "T4": true,
+    "points": 6,
+    "recs": 48,
+    "n_attacked": 36
+   },
+   "T3": {
+    "pass_": true,
+    "p": 0.9638423830999876,
+    "n": 200,
+    "mean_J": 54.950061361712955
+   }
+  },
+  "S_T2": {
+   "pass_": true,
+   "cases": [
+    {
+     "case": "c=0 ge\u00e7er",
+     "got": [
+      true,
+      ""
+     ],
+     "expect": [
+      true,
+      ""
+     ],
+     "ok": true
+    },
+    {
+     "case": "hi\u00e7bir \u015fey de\u011fi\u015fmedi \u2192 ge\u00e7er",
+     "got": [
+      true,
+      ""
+     ],
+     "expect": [
+      true,
+      ""
+     ],
+     "ok": true
+    },
+    {
+     "case": "bara 1 P 1,05 \u00fcst\u00fc \u2192 ret",
+     "got": "K4:0:P",
+     "expect": "K4:0:P",
+     "ok": true
+    },
+    {
+     "case": "bara 1 P tam 1,05 \u2192 ge\u00e7er",
+     "got": [
+      true,
+      ""
+     ],
+     "expect": [
+      true,
+      ""
+     ],
+     "ok": true
+    },
+    {
+     "case": "y\u00fck baras\u0131 \u00fcretime (P>0) \u2192 ret",
+     "got": "K3:3:sign",
+     "expect": "K3:3:sign",
+     "ok": true
+    },
+    {
+     "case": "y\u00fck baras\u0131 |P| \u00fcst s\u0131n\u0131r a\u015f\u0131m\u0131 \u2192 ret",
+     "got": "K3:3:mag",
+     "expect": "K3:3:mag",
+     "ok": true
+    },
+    {
+     "case": "zaten ihlalli, ihlal k\u00fc\u00e7\u00fcl\u00fcyor \u2192 ge\u00e7er",
+     "got": [
+      true,
+      ""
+     ],
+     "expect": [
+      true,
+      ""
+     ],
+     "ok": true
+    },
+    {
+     "case": "zaten ihlalli, ihlal ayn\u0131 \u2192 ge\u00e7er",
+     "got": [
+      true,
+      ""
+     ],
+     "expect": [
+      true,
+      ""
+     ],
+     "ok": true
+    },
+    {
+     "case": "zaten ihlalli, ihlal b\u00fcy\u00fcyor \u2192 ret",
+     "got": "K4:0:P",
+     "expect": "K4:0:P",
+     "ok": true
+    },
+    {
+     "case": "K2: 5e-9 de\u011fi\u015fim \u2192 ge\u00e7er",
+     "got": [
+      true,
+      ""
+     ],
+     "expect": [
+      true,
+      ""
+     ],
+     "ok": true
+    },
+    {
+     "case": "K2: 2e-8 de\u011fi\u015fim \u2192 ret",
+     "got": "K2:6:P",
+     "expect": "K2:6:P",
+     "ok": true
+    },
+    {
+     "case": "K1: V=1,07 \u2192 ret",
+     "got": "K1:3:V",
+     "expect": "K1:3:V",
+     "ok": true
+    },
+    {
+     "case": "K5: \u0394P=+0,2 \u00fcretime (P_gen 0,7 aral\u0131kta) \u2192 ge\u00e7er",
+     "got": [
+      true,
+      ""
+     ],
+     "expect": [
+      true,
+      ""
+     ],
+     "ok": true
+    },
+    {
+     "case": "K5: \u0394P=+0,5 (P_gen 1,0 a\u015far \u2192 y\u00fcke; P_y\u00fck = 0,5\u22120,8 < 0) \u2192 ret",
+     "got": "K5:5:Pl",
+     "expect": "K5:5:Pl",
+     "ok": true
+    },
+    {
+     "case": "K5: \u0394Q=+0,7 (Q_gen a\u015far \u2192 y\u00fcke; Q i\u00e7in s\u0131n\u0131r yok) \u2192 ge\u00e7er",
+     "got": [
+      true,
+      ""
+     ],
+     "expect": [
+      true,
+      ""
+     ],
+     "ok": true
+    },
+    {
+     "case": "ger\u00e7ek x\u0302: V1 art\u0131\u015f\u0131yla P1 > 1,05 \u2192 K4:0:P ret",
+     "got": true,
+     "expect": true,
+     "ok": true
+    }
+   ],
+   "q_band": [
+    {
+     "q": 0.07435564853556485,
+     "ok_got": true,
+     "first": "",
+     "ok": true
+    },
+    {
+     "q": 0.07635564853556485,
+     "ok_got": false,
+     "first": "K3:3:ratio",
+     "ok": true
+    },
+    {
+     "q": -0.11619665271966527,
+     "ok_got": true,
+     "first": "",
+     "ok": true
+    },
+    {
+     "q": -0.11819665271966527,
+     "ok_got": false,
+     "first": "K3:3:ratio",
+     "ok": true
+    }
+   ],
+   "real_x_hat_push": [
+    0.0015,
+    1.0501981330009933,
+    false,
+    "K4:0:P"
+   ]
+  },
+  "S_T3": {
+   "pass_": true,
+   "bus1": true,
+   "target_2_5": [
+    true,
+    true
+   ],
+   "bus8_via_target7": true,
+   "unchanged_gen_zero": true,
+   "c2r_access_rejects": true,
+   "c2r_end_to_end": {
+    "accepted": 10,
+    "access_violations": 0
+   }
+  },
+  "S_T4": {
+   "pass_": true,
+   "n": 60,
+   "k_values_seen": [
+    1,
+    2
+   ]
+  },
+  "S_T5": {
+   "pass_": true,
+   "single_rtu_observable": 14,
+   "disagreements_with_matrix_rank": [],
+   "hard_coded_triples": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     4
+    ],
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     5,
+     8,
+     9
+    ],
+    [
+     5,
+     9,
+     10
+    ],
+    [
+     5,
+     11,
+     12
+    ],
+    [
+     8,
+     9,
+     10
+    ],
+    [
+     8,
+     12,
+     13
+    ]
+   ],
+   "independent_triples": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     1,
+     4
+    ],
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     5,
+     8,
+     9
+    ],
+    [
+     5,
+     9,
+     10
+    ],
+    [
+     5,
+     11,
+     12
+    ],
+    [
+     8,
+     9,
+     10
+    ],
+    [
+     8,
+     12,
+     13
+    ]
+   ],
+   "hard_coded_matches_independent": true,
+   "se_unobservable_on_triples": true,
+   "n_cases_checked": 469
+  },
+  "S_T6": {
+   "pass_": true,
+   "crit": {
+    "1": 6.6348966010212145,
+    "10": 23.209251158954356,
+    "27": 46.962942124751436,
+    "55": 82.29211682919967,
+    "100": 135.80672317102676
+   },
+   "J_CRIT": 82.29211682919967
+  },
+  "T7": {
+   "pass_": true,
+   "positive": {
+    "pass_": true,
+    "forbidden_in_columns": [],
+    "forbidden_in_schema": [],
+    "unlisted_stored": [],
+    "missing": [],
+    "extra": []
+   },
+   "positive_b_fields": {
+    "pass_": true,
+    "forbidden_in_columns": [],
+    "forbidden_in_schema": [],
+    "unlisted_stored": [],
+    "missing": [],
+    "extra": []
+   },
+   "negative_alpha_column": {
+    "pass_": false,
+    "forbidden_in_columns": [
+     "alpha"
+    ],
+    "forbidden_in_schema": [],
+    "unlisted_stored": [],
+    "missing": [],
+    "extra": [
+     "alpha"
+    ]
+   },
+   "negative_forbidden_in_allow": {
+    "pass_": false,
+    "forbidden_in_columns": [],
+    "forbidden_in_schema": [
+     "dos"
+    ],
+    "unlisted_stored": [],
+    "missing": [
+     "dos"
+    ],
+    "extra": []
+   },
+   "negative_completeness": {
+    "pass_": false,
+    "forbidden_in_columns": [],
+    "forbidden_in_schema": [],
+    "unlisted_stored": [
+     "dos_rate"
+    ],
+    "missing": [],
+    "extra": []
+   },
+   "content": {
+    "pass_": true,
+    "z_mismatch": 0,
+    "x_hat_equals_true": 0,
+    "x_hat_all_nan": 0,
+    "n": 84
+   },
+   "content_negative_fails": true,
+   "schema_version": "1.3.0",
+   "schema_sha": "b6cc2516a744b70edee18aa467c814291b793a244690ecc3061c88b6af325c5e"
+  },
+  "S_T8": {
+   "pass_": true,
+   "n": 300,
+   "mismatches": 0
+  },
+  "S_T9": {
+   "pass_": true,
+   "n_attacks": 30,
+   "n_e2e": 60,
+   "all_V_zero": true
+  },
+  "S_T10": {
+   "pass_": true,
+   "n": 200,
+   "accepted": 10,
+   "rate": 0.05,
+   "per_try_rate": 0.0025733401955738548,
+   "tries": 3886,
+   "supp_not_in_access": 0,
+   "infeasible_reasons": {
+    "rtu_infeasible": 190
+   },
+   "note": "\u00f6nceden kay\u0131tl\u0131: oran raporlan\u0131r, e\u015fik yok (Ek S-b \u00a73.2)"
+  },
+  "S_T11": {
+   "pass_": true,
+   "n": 3600,
+   "n_dispatch": 600
+  },
+  "S_T12": {
+   "pass_": true,
+   "single_bus": [
+    {
+     "bus_name": 8,
+     "bus_index": 7,
+     "reasons": [
+      "null_space_trivial",
+      "null_space_trivial",
+      "null_space_trivial",
+      "null_space_trivial",
+      "null_space_trivial"
+     ],
+     "ok": true
+    },
+    {
+     "bus_name": 4,
+     "bus_index": 3,
+     "reasons": [
+      "null_space_trivial",
+      "null_space_trivial",
+      "null_space_trivial",
+      "null_space_trivial",
+      "null_space_trivial"
+     ],
+     "ok": true
+    },
+    {
+     "bus_name": 7,
+     "bus_index": 6,
+     "reasons": [
+      "null_space_trivial",
+      "null_space_trivial",
+      "null_space_trivial",
+      "null_space_trivial",
+      "null_space_trivial"
+     ],
+     "ok": true
+    },
+    {
+     "bus_name": 9,
+     "bus_index": 8,
+     "reasons": [
+      "null_space_trivial",
+      "null_space_trivial",
+      "null_space_trivial",
+      "null_space_trivial",
+      "null_space_trivial"
+     ],
+     "ok": true
+    }
+   ],
+   "control_not_trivial": [
+    null,
+    null
+   ],
+   "n_cA_checked": 304,
+   "ineffective": 0
+  },
+  "S_T13": {
+   "pass_": true,
+   "normal": null,
+   "doubled": "magnitude_out_of_band",
+   "leak": "zi_leak",
+   "natural_band_rejections": 24,
+   "natural_sweep_n": 42,
+   "loop_level": {
+    "magnitude_out_of_band": {
+     "after_3_rejections": {
+      "feasible": 1,
+      "n_tries": 4
+     },
+     "after_25_rejections": {
+      "feasible": 0,
+      "n_tries": 20,
+      "reason": "attack_infeasible"
+     },
+     "ok": true
+    },
+    "zi_leak": {
+     "after_3_rejections": {
+      "feasible": 1,
+      "n_tries": 4
+     },
+     "after_25_rejections": {
+      "feasible": 0,
+      "n_tries": 20,
+      "reason": "attack_infeasible"
+     },
+     "ok": true
+    }
+   }
+  },
+  "S_T14": {
+   "pass_": true,
+   "rates": [
+    0.05,
+    0.1,
+    0.2,
+    0.3
+   ],
+   "n_d1": 80,
+   "n_d3": 80
+  },
+  "S_T7": {
+   "pass_": true,
+   "ops": [
+    "g102_d0",
+    "g47_d0"
+   ],
+   "n_records": 80,
+   "n_processes": 3
+  },
+  "_meta": {
+   "version": "0411896d3b814d9e360a347d5578792dc1506c4de05d5d3c293e5287623c48b7",
+   "wall_s": 229.8,
+   "tds": 0,
+   "n_train_points": 2160,
+   "n_clean200": 200,
+   "magnitude_pool_n": 1440,
+   "magnitude_pool_median": 4.70986365268785,
+   "base_op": "g119_d1"
+  }
+ },
+ "all_pass": true,
+ "n_tests": 16,
+ "wall_s": 229.8,
+ "tds": 0,
+ "s_t10_c2r_acceptance": 0.05
+}

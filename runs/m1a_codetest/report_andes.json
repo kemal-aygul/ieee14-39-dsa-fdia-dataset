@@ -1,0 +1,16 @@
+{
+ "part": "andes",
+ "results": {
+  "CT5": {
+   "pass_": true,
+   "bitwise_equal_gen_core_h": true,
+   "max_abs_err_independent_ybus": 1.9095836023552692e-14,
+   "tamper_detected": true,
+   "n_records_checked": 600,
+   "n_groups": 6,
+   "bus7_excluded": true,
+   "seconds": 2.6
+  }
+ },
+ "pass_": true
+}

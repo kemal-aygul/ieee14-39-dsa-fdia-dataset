@@ -1,0 +1,44 @@
+{
+ "groups": 6,
+ "anchors": 30,
+ "groups_short": [],
+ "cands_by_band": {
+  "0": 16,
+  "1": 16,
+  "2": 16
+ },
+ "n_pf_mean": 1.125,
+ "neighbours": {
+  "drift": 30,
+  "loadstep": 90,
+  "n1": 30
+ },
+ "g1_points": 150,
+ "n1_kappa_incompatible": 2,
+ "n1_subset": {
+  "train": 5,
+  "val": 0,
+  "cal": 0,
+  "test": 0
+ },
+ "searches": 620,
+ "slack_range": [
+  3.0835445191834245,
+  8.664442356825655
+ ],
+ "vrange": [
+  1.0015611996297156,
+  1.090462131003903
+ ],
+ "loadstep100": 27,
+ "tds_estimate": {
+  "flat": 198,
+  "cct": 5580,
+  "t15": 464,
+  "refine": 9,
+  "settle": 20,
+  "t13": 40,
+  "total": 6311
+ },
+ "wall_s": 91.4
+}

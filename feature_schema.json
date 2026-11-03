@@ -1,0 +1,18 @@
+{
+ "version": "1.2.1",
+ "source": "VERI_URETIMI_TANIMLARI_v1.md §10 (v1.2). Elle yazıldı; üretim kodundan türetilmez (B3).",
+ "allow": ["topology_id", "kappa_id", "z", "sigma", "mask_avail", "channel_meta", "x_hat", "r", "r_N", "J", "iters", "se_code"],
+ "forbid": {
+  "meta": ["record_id", "op_id", "anchor_id", "group_id", "parent_id", "load_id", "dispatch_id", "noise_id", "attack_id", "split",
+           "case_sha", "generator_version", "seed", "split_sha", "feature_schema_sha", "q_limit_source",
+           "settling_verified", "validity_code", "flat_dev_delta", "flat_dev_omega", "limiter_warnings",
+           "attack_family", "access_model", "feasible", "stealth_pass", "mask_access"],
+  "kahin": ["alpha", "load_jitter", "dispatch", "slack_pq", "pf_flags", "event_type", "event_bus", "event_branch", "event_mw",
+            "event_rel", "balance_model", "x_true", "h_true", "z_clean", "a"],
+  "etiket": ["G", "G_reason", "cct_lo", "cct_hi", "cct_status", "had_fail", "refined_at_theta", "cct_probes", "crit_gen",
+             "margin", "margin_censored", "y_star", "near_flag", "theta", "M_min", "M_min_censored", "M_min_partial", "y_star_sys",
+             "y_star_200", "margin_200", "y_star_sys_200", "M_min_200", "c_A", "mask_true",
+             "unit", "cct_lo_cyc", "cct_hi_cyc", "refined_at_theta_cyc", "theta_cyc", "margin_cyc", "M_min_cyc",
+             "theta_s_cyc", "margin_200_cyc", "M_min_200_cyc"]
+ }
+}

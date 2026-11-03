@@ -1,0 +1,39 @@
+{
+ "g1": [
+  "g102_d0",
+  "g102_d1",
+  "g102_d2",
+  "g102_d3",
+  "g102_d4",
+  "g102_d0_drift0",
+  "g102_d0_loadstep1",
+  "g102_d0_loadstep2",
+  "g102_d0_loadstep3",
+  "g102_d1_drift0",
+  "g102_d1_loadstep1",
+  "g102_d1_loadstep2",
+  "g102_d1_loadstep3",
+  "g102_d2_drift0",
+  "g102_d2_loadstep1",
+  "g102_d2_loadstep2",
+  "g102_d2_loadstep3",
+  "g102_d3_drift0",
+  "g102_d3_loadstep1",
+  "g102_d3_loadstep2",
+  "g102_d3_loadstep3",
+  "g102_d4_drift0",
+  "g102_d4_loadstep1",
+  "g102_d4_loadstep2",
+  "g102_d4_loadstep3"
+ ],
+ "n1_subset": [
+  "g102_d1_n14",
+  "g102_d3_n14"
+ ],
+ "n1_split": {
+  "train": 2,
+  "val": 0,
+  "cal": 0,
+  "test": 0
+ }
+}

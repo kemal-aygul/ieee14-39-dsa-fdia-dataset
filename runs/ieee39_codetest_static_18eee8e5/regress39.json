@@ -1,0 +1,51 @@
+{
+ "old": "e:\\1001 projesi 2026\\ip2_faz0_sse_fdia_dos\\runs\\ieee39_codetest_v1",
+ "new": "e:\\1001 projesi 2026\\ip2_faz0_sse_fdia_dos\\runs\\ieee39_codetest_static_18eee8e5",
+ "manifest_diff": {
+  "gen_core39_sha": [
+   "101eaf70c421dfdaa1ccad478ca9e01add40fba6d39cd719cdf06e02f1ccff03",
+   "e6de3220c705a626bd43861a56f06fb2defe3f990d10031c8b0035746a988533"
+  ],
+  "generator_version": [
+   "3ef9709f5c4ed0f504ea24a9a348cb00b4638ba64985c04941f8a251cb300226",
+   "18eee8e5f88f78061b51e9923c365a6918023b75ea181ab7d21387ce268ef960"
+  ]
+ },
+ "provenance": {
+  "new_core_sha_matches_current": true,
+  "current_gen_core39_sha": "e6de3220c705a626bd43861a56f06fb2defe3f990d10031c8b0035746a988533",
+  "new_generator_version_differs": true
+ },
+ "all_pass_key": {
+  "present": false,
+  "value": null
+ },
+ "manifest_note": "generator_version ve gen_core39_sha (ve --out/nproc/budget kaynakl\u0131 alanlar) farkl\u0131 olmas\u0131 beklenir; \u00f6teki fark varsa incelenir",
+ "required": {
+  "t13_static_row": {
+   "same": true
+  },
+  "split_assignment": {
+   "same": true
+  },
+  "features_primary": {
+   "same": true,
+   "different_columns": []
+  },
+  "features_secondary": {
+   "same": true,
+   "different_columns": []
+  },
+  "static_tests": {
+   "same": true,
+   "different": [],
+   "missing": []
+  }
+ },
+ "a10_event_time": {
+  "note": "--static-only: TDS yok, A10 denetlenemez"
+ },
+ "result": "PARTIAL",
+ "verdict": "PARTIAL (--static-only: yaln\u0131z statik b\u00f6l\u00fcmler; bit d\u00fczeyi=True, k\u00f6ken=True); TDS/A10/all_pass denetlenmedi",
+ "pass_": false
+}

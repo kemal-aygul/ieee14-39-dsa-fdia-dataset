@@ -1,0 +1,4 @@
+{"t": "2026-11-01 19:07:21", "pid": 37892, "event": "start", "dry": false}
+{"t": "2026-11-01 19:13:15", "pid": 37892, "event": "done", "success": true, "n_tds": 278}
+{"t": "2026-11-01 19:13:54", "pid": 13568, "event": "resume", "note": "kald\u0131\u011f\u0131 yerden s\u00fcrd\u00fcrme"}
+{"t": "2026-11-01 19:13:56", "pid": 13568, "event": "done", "success": true, "n_tds": 269}

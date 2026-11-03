@@ -1,0 +1,33 @@
+{
+ "anchors": 300,
+ "groups_short": [],
+ "neighbours": {
+  "drift": 300,
+  "loadstep": 900,
+  "n1": 300
+ },
+ "g1_points": 1500,
+ "n1_points": 300,
+ "n1_kappa_incompatible": 14,
+ "n1_subset": {
+  "train": 30,
+  "val": 8,
+  "cal": 5,
+  "test": 7
+ },
+ "drift_alpha": [
+  0.9017631492539318,
+  1.199490122027669
+ ],
+ "loadstep20": 224,
+ "tds_estimate": {
+  "flat": 1980,
+  "cct": 13950,
+  "t15": 452,
+  "refine": 22,
+  "settle": 20,
+  "t13": 10,
+  "total": 16434
+ },
+ "wall_s": 309.6
+}

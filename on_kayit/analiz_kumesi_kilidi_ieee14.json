@@ -1,0 +1,48 @@
+{
+ "locked_at": "2026-11-02 09:32:01",
+ "scope": "IEEE14 birincil DSA analiz kümesi (v1.3 §13.3 \"Analiz kümesinin kilitlenmesi\")",
+ "branch": "a",
+ "analysis_set": {
+  "runs": [
+   "runs/full_v1",
+   "runs/full_v1_ext_1342feda"
+  ],
+  "n_groups": 120,
+  "split_groups": {
+   "train": 72,
+   "val": 18,
+   "cal": 12,
+   "test": 18
+  },
+  "fallback": "(c) uygulanmadı"
+ },
+ "gate": "gate-reviewer ortak rapor denetimi: tur 1 BLOCK (A1 eksik), tur 2 PASS (A1 eki)",
+ "dsa_test_evaluation_before_lock": false,
+ "note": "Kilitten sonra bulunan hata (ii)/(vi) ile ele alınır; veri ya da analiz kümesi değişirse önceki ve sonraki sonuçlar raporlanır ve test sonrası sapma olarak kaydedilir.",
+ "sha256": {
+  "runs/full_v1/labels.json": "42709fbfc196994eb2f2d6f0e28a0c9beb5548d1baa54fa5ec4e8ef27f295c91",
+  "runs/full_v1/points.json": "2bf708d3d62c6ee62a3aa4eec1a961344c7f524bf95e52e7017fb3f25b5e9bb5",
+  "runs/full_v1/report.json": "b8a05296e00f58851148dff968092c78ee59962af8695b17aa291a5358fd7d32",
+  "runs/full_v1/audit.json": "02ec2a914c71b8696c4670a1917a08f70cc5e45d358c7b81374ddbf2567d12e3",
+  "runs/full_v1/manifest.json": "5206dd1f0a8511666447d6b32159a4f9eca75f7f7f913f3c671b4898aa09c0dd",
+  "runs/full_v1/split_assignment.json": "d7838a87589fd137fbaa03b21bb8256cc6b9410949343ffd7432d154f474399f",
+  "runs/full_v1/s4_cct.jsonl": "186317ae5c17310a833e74561ce810d8808762583775616aad2fec83a144efa0",
+  "runs/full_v1/s5_refine.jsonl": "1bdaf351901f06ee6fafe5c063fbd74e3bb46d86cadd584980c8a256a8595723",
+  "runs/full_v1_ext_1342feda/labels.json": "d27e156bc528865ada10ad7858378f2bf69318eb10e04db8714dcb894f137449",
+  "runs/full_v1_ext_1342feda/points.json": "7cd72fcac19cf0d4cdd54dfd3cf58b3f4479f558add3bd278f681450a4d13cf7",
+  "runs/full_v1_ext_1342feda/report.json": "b453d0c6c6255485a754b755a867cfa75d56749aee6bc0f3df6192fa0a5e5228",
+  "runs/full_v1_ext_1342feda/audit.json": "7d441bdd38f3b062251a70df09cabe22e6b6e0f6503ab9df6e72fa13d8d7a52d",
+  "runs/full_v1_ext_1342feda/manifest.json": "f6f4835a9663137105ba87aa5d2f3ca8217413c7224f7b66deac5c5fb160568f",
+  "runs/full_v1_ext_1342feda/split_assignment.json": "a3b6fd0d8ef3be812b24acef1f52929bdc61119159332073042572d763976dd5",
+  "runs/full_v1_ext_1342feda/s4_cct.jsonl": "507c596db52f334a42264a492beeae6ad6a8439c9c5cdf4de8047c5b4e64bdf1",
+  "runs/full_v1_ext_1342feda/s5_refine.jsonl": "61622c5c89f678addeb9d5b46c832264b0626620f1949974377032638dfdf64c",
+  "runs/combined_v1/report.json": "8b14ec2e30ad023efee4478be23a2226f85843fec8cd680b563037b186c0bf6f",
+  "runs/combined_v1/a1_addendum.json": "4f5a8ee309ba11e40d1d1e25455ca0c3e01433b6f93578c6a537834487f29af6",
+  "runs/combined_v1/a1_rows.jsonl": "d91bbe68807d0bdb36d1d7dd68993371f638781eb2ce502b29beb2a7621928a1",
+  "on_kayit/VERI_URETIMI_TANIMLARI_v1.3.md": "1f5ce8d056503a6bcf935bce016dc70461d01a4214ada0f3e9bec0aa40826ff5",
+  "on_kayit/split_assignment_ext.json": "a3b6fd0d8ef3be812b24acef1f52929bdc61119159332073042572d763976dd5",
+  "generator/gen_core.py": "2dae164122cc640cf3e27962eae704a1818cbe0f555df1c3c29ac5d7de808829",
+  "generator/combined_report.py": "fb4558570e66dcf61ffa8f5af33b225376d9ecfdd14ba5e0533418696285be68",
+  "generator/a1_addendum.py": "5c3a625309017b3e08677af10608ee4180a37af7273e60e428e0ff55105307af"
+ }
+}

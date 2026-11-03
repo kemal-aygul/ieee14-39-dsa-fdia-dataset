@@ -1,0 +1,41 @@
+{
+ "old": "E:\\1001 projesi 2026\\ip2_faz0_sse_fdia_dos\\runs\\ieee39_codetest_v1",
+ "new": "E:\\1001 projesi 2026\\ip2_faz0_sse_fdia_dos\\runs\\ieee39_codetest_static_018d26f0",
+ "manifest_diff": {
+  "gen_core39_sha": [
+   "101eaf70c421dfdaa1ccad478ca9e01add40fba6d39cd719cdf06e02f1ccff03",
+   "bd03b4559580b08c5d7f8fa695b62b1b1a95e96da341210c6e2bb56aa956eec1"
+  ],
+  "generator_version": [
+   "3ef9709f5c4ed0f504ea24a9a348cb00b4638ba64985c04941f8a251cb300226",
+   "018d26f0c7a809633d9b3d340077d6341a9711bae58b1d641139dcbd13039d75"
+  ]
+ },
+ "manifest_note": "generator_version ve gen_core39_sha (ve --out/nproc/budget kaynakl\u0131 alanlar) farkl\u0131 olmas\u0131 beklenir; \u00f6teki fark varsa incelenir",
+ "required": {
+  "t13_static_row": {
+   "same": true
+  },
+  "split_assignment": {
+   "same": true
+  },
+  "features_primary": {
+   "same": true,
+   "different_columns": []
+  },
+  "features_secondary": {
+   "same": true,
+   "different_columns": []
+  },
+  "static_tests": {
+   "same": true,
+   "different": [],
+   "missing": []
+  }
+ },
+ "a10_event_time": {
+  "note": "statik klas\u00f6r: TDS yok, A10 denetlenemez"
+ },
+ "pass_": true,
+ "verdict": "PASS (zorunlu bit d\u00fczeyi kar\u015f\u0131la\u015ft\u0131rma: True, A10 denetlenmedi)"
+}

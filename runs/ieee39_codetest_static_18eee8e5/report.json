@@ -1,0 +1,335 @@
+{
+ "manifest": {
+  "generator_version": "18eee8e5f88f78061b51e9923c365a6918023b75ea181ab7d21387ce268ef960",
+  "gen_core39_sha": "e6de3220c705a626bd43861a56f06fb2defe3f990d10031c8b0035746a988533",
+  "source_core_sha": "2dae164122cc640cf3e27962eae704a1818cbe0f555df1c3c29ac5d7de808829",
+  "case_sha": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+  "split_sha": "6c414cea1adae8c41b2e0360e9ed943441c25f4184d7c3b17808f1c2e9910c17",
+  "split_seed": 20261104,
+  "feature_schema_sha": "8d6c6ef51b99beb9a0abe5dee650c7fd29f97c06f42664479c4e54ecd3175051",
+  "seed": 20261105,
+  "kappa": [
+   "Line_4@2",
+   "Line_11@6",
+   "Line_17@10",
+   "Line_30@25"
+  ],
+  "s_star_provisional": [
+   "Line_11@6",
+   "Line_30@25"
+  ],
+  "xf": 0.001,
+  "theta": 0.25,
+  "theta_s": 0.2,
+  "q_limit_source": "ANDES ieee39 varyant\u0131 (ieee39_full.xlsx PV qmax/qmin)",
+  "tds_budget": 600,
+  "python": "3.12.10",
+  "andes": "2.0.0",
+  "numpy": "2.3.5",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "nproc": 6
+ },
+ "tests": {
+  "T8": {
+   "pass_": true
+  },
+  "S2": {
+   "pass_": true,
+   "cases": [
+    {
+     "case": "cct_hi = \u03b8 \u2192 0",
+     "got": 0,
+     "expect": 0,
+     "ok": true
+    },
+    {
+     "case": "cct_lo = \u03b8 \u2192 1",
+     "got": 1,
+     "expect": 1,
+     "ok": true
+    },
+    {
+     "case": "lo < \u03b8 < hi \u2192 belirsiz",
+     "got": null,
+     "expect": null,
+     "ok": true
+    },
+    {
+     "case": "lo = \u03b8 \u2212 0,4 \u00b5s \u2192 1",
+     "got": 1,
+     "expect": 1,
+     "ok": true
+    },
+    {
+     "case": "hi = \u03b8 + 0,4 \u00b5s \u2192 0",
+     "got": 0,
+     "expect": 0,
+     "ok": true
+    },
+    {
+     "case": "above_range \u2192 1",
+     "got": 1,
+     "expect": 1,
+     "ok": true
+    },
+    {
+     "case": "below_range \u2192 0",
+     "got": 0,
+     "expect": 0,
+     "ok": true
+    },
+    {
+     "case": "fail_none \u2192 belirsiz",
+     "got": null,
+     "expect": null,
+     "ok": true
+    },
+    {
+     "case": "straddles",
+     "got": true,
+     "expect": true,
+     "ok": true
+    },
+    {
+     "case": "birincil: g\u00fcvenli + g\u00fcvensiz \u2192 0",
+     "got": 0,
+     "expect": 0,
+     "ok": true
+    },
+    {
+     "case": "birincil: iki g\u00fcvenli \u2192 1",
+     "got": 1,
+     "expect": 1,
+     "ok": true
+    },
+    {
+     "case": "birincil: g\u00fcvenli + belirsiz \u2192 belirsiz",
+     "got": null,
+     "expect": null,
+     "ok": true
+    },
+    {
+     "case": "birincil: g\u00fcvensiz + belirsiz \u2192 0",
+     "got": 0,
+     "expect": 0,
+     "ok": true
+    },
+    {
+     "case": "birincil marj = min",
+     "got": 0.0525,
+     "expect": 0.0525,
+     "ok": true
+    },
+    {
+     "case": "birincil: S*'te uyumsuz \u03ba \u2192 prim_incompatible",
+     "got": true,
+     "expect": true,
+     "ok": true
+    },
+    {
+     "case": "crit_fail: fail_none",
+     "got": true,
+     "expect": true,
+     "ok": true
+    },
+    {
+     "case": "crit_fail: fail_partial \u03b8 belirli de\u011fil",
+     "got": true,
+     "expect": true,
+     "ok": true
+    },
+    {
+     "case": "crit_fail: fail_partial \u03b8 belirli",
+     "got": false,
+     "expect": false,
+     "ok": true
+    }
+   ]
+  },
+  "T1": {
+   "pass_": true,
+   "max": 2.6005864128819667e-12
+  },
+  "T2": {
+   "pass_": true,
+   "max_err": 4.317657342767234e-13
+  },
+  "B_A2": {
+   "pass_": true,
+   "detail": [
+    {
+     "op": "g40_d0",
+     "rank_H": 77,
+     "n_state": 77,
+     "cond_G": 10138304493.03028,
+     "sv_min": 115.39353819865184,
+     "sv_max": 11618876.75170769
+    },
+    {
+     "op": "g40_d0_drift0",
+     "rank_H": 77,
+     "n_state": 77,
+     "cond_G": 10196159322.610468,
+     "sv_min": 115.27240754706666,
+     "sv_max": 11639750.539623987
+    },
+    {
+     "op": "g40_d0_loadstep1",
+     "rank_H": 77,
+     "n_state": 77,
+     "cond_G": 10140676841.656876,
+     "sv_min": 115.37963813882467,
+     "sv_max": 11618836.548399428
+    },
+    {
+     "op": "g40_d0_loadstep2",
+     "rank_H": 77,
+     "n_state": 77,
+     "cond_G": 10048331800.065767,
+     "sv_min": 115.26106683943175,
+     "sv_max": 11553927.186393114
+    },
+    {
+     "op": "g40_d0_loadstep3",
+     "rank_H": 77,
+     "n_state": 77,
+     "cond_G": 10112422449.521704,
+     "sv_min": 115.39289493152681,
+     "sv_max": 11603971.39922294
+    },
+    {
+     "op": "g40_d0_n14",
+     "rank_H": 77,
+     "n_state": 77,
+     "cond_G": 10071043596.00769,
+     "sv_min": 115.36327998681453,
+     "sv_max": 11577234.620635256
+    }
+   ],
+   "note": "ko\u015ful say\u0131s\u0131 yaln\u0131z raporlan\u0131r"
+  },
+  "T3": {
+   "pass_": true,
+   "p": 0.9509435683206678,
+   "n": 200
+  },
+  "T4": {
+   "pass_": true
+  },
+  "T5": {
+   "report": {
+    "clean": "8/12",
+    "C1": "0/12",
+    "C2": "8/12",
+    "C2o": "8/12"
+   },
+   "zi_leak_max": 2.6645352591003757e-09
+  },
+  "T16": {
+   "pass_": true,
+   "max_diff": 2.642853269563261e-09
+  },
+  "T13_static": {
+   "pass_": true
+  },
+  "S5": {
+   "pass_": true,
+   "positive_primary": {
+    "pass_": true,
+    "forbidden_in_columns": [],
+    "forbidden_in_schema": [],
+    "missing": [],
+    "extra": []
+   },
+   "positive_secondary": {
+    "pass_": true,
+    "forbidden_in_columns": [],
+    "forbidden_in_schema": [],
+    "missing": [],
+    "extra": []
+   },
+   "negative_column": {
+    "pass_": false,
+    "forbidden_in_columns": [
+     "alpha"
+    ],
+    "forbidden_in_schema": [],
+    "missing": [],
+    "extra": [
+     "alpha"
+    ]
+   },
+   "negative_schema": {
+    "pass_": false,
+    "forbidden_in_columns": [],
+    "forbidden_in_schema": [
+     "alpha"
+    ],
+    "missing": [
+     "alpha"
+    ],
+    "extra": []
+   },
+   "negative_kappa_label": {
+    "pass_": false,
+    "forbidden_in_columns": [
+     "y_star__Line_11@6"
+    ],
+    "forbidden_in_schema": [],
+    "missing": [],
+    "extra": [
+     "y_star__Line_11@6"
+    ]
+   },
+   "negative_primary_kappa_id": {
+    "pass_": false,
+    "forbidden_in_columns": [],
+    "forbidden_in_schema": [],
+    "missing": [],
+    "extra": [
+     "kappa_id"
+    ]
+   },
+   "content": {
+    "pass_": true,
+    "z_mismatch": 0,
+    "x_hat_equals_true": 0,
+    "n": 48
+   },
+   "secondary_onehot": true,
+   "columns": [
+    "topology_id",
+    "z",
+    "sigma",
+    "mask_avail",
+    "channel_meta",
+    "x_hat",
+    "r",
+    "r_N",
+    "J",
+    "iters",
+    "se_code"
+   ],
+   "columns_secondary": [
+    "topology_id",
+    "kappa_id",
+    "z",
+    "sigma",
+    "mask_avail",
+    "channel_meta",
+    "x_hat",
+    "r",
+    "r_N",
+    "J",
+    "iters",
+    "se_code"
+   ],
+   "dims": {
+    "z": 229,
+    "x_hat": 77,
+    "r": 209
+   }
+  }
+ },
+ "static_only": true
+}

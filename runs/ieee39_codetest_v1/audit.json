@@ -1,0 +1,51 @@
+{
+ "t15": {
+  "checks": 32,
+  "inconsistencies": 0,
+  "complete_searches": 7,
+  "unresolved_fail": 1,
+  "n_tds": 38
+ },
+ "t15_by_kappa": {
+  "Line_11@6": {
+   "checks": 8,
+   "inconsistencies": 0,
+   "complete_searches": 1,
+   "unresolved_fail": 1,
+   "n_tds": 11
+  },
+  "Line_17@10": {
+   "checks": 8,
+   "inconsistencies": 0,
+   "complete_searches": 2,
+   "unresolved_fail": 0,
+   "n_tds": 10
+  },
+  "Line_30@25": {
+   "checks": 8,
+   "inconsistencies": 0,
+   "complete_searches": 2,
+   "unresolved_fail": 0,
+   "n_tds": 8
+  },
+  "Line_4@2": {
+   "checks": 8,
+   "inconsistencies": 0,
+   "complete_searches": 2,
+   "unresolved_fail": 0,
+   "n_tds": 9
+  }
+ },
+ "t15_matches_report": true,
+ "t13_static_same": true,
+ "t13_tds_same": true,
+ "t13_rows": 4,
+ "t13_kappas": [
+  "Line_4@2",
+  "Line_11@6",
+  "Line_17@10",
+  "Line_30@25"
+ ],
+ "t13_matches_report": true,
+ "pass_": true
+}

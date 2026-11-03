@@ -1,0 +1,29 @@
+{
+ "generator_version": "59a3ecd5d79901659634a74c5693ae5e5a31b1447650302ee6c7b4a19cefed7c",
+ "source_core_sha": "2dae164122cc640cf3e27962eae704a1818cbe0f555df1c3c29ac5d7de808829",
+ "case_sha": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+ "split_sha": "6c414cea1adae8c41b2e0360e9ed943441c25f4184d7c3b17808f1c2e9910c17",
+ "split_seed": 20261104,
+ "feature_schema_sha": "79ce213808bbf11402f9297c66663cb8b2733c4471004acd58cbe87ac25364bd",
+ "seed": 20261105,
+ "kappa": [
+  "Line_4@2",
+  "Line_11@6",
+  "Line_17@10",
+  "Line_30@25"
+ ],
+ "s_star_provisional": [
+  "Line_11@6",
+  "Line_30@25"
+ ],
+ "xf": 0.001,
+ "theta": 0.25,
+ "theta_s": 0.2,
+ "q_limit_source": "ANDES ieee39 varyant\u0131 (ieee39_full.xlsx PV qmax/qmin)",
+ "tds_budget": 600,
+ "python": "3.12.10",
+ "andes": "2.0.0",
+ "numpy": "2.3.5",
+ "platform": "Windows-11-10.0.26300-SP0",
+ "nproc": 6
+}

@@ -1,0 +1,99 @@
+{
+ "stage": "b",
+ "run": "E:\\1001 projesi 2026\\ip2_faz0_sse_fdia_dos\\runs\\static_b_smoke_0411896d",
+ "pass_": true,
+ "checks": {
+  "counts": {
+   "pass_": true,
+   "n": 2160,
+   "expected_max": 2160,
+   "groups": 2
+  },
+  "format": {
+   "pass_": true,
+   "parent": 0,
+   "parent_files": 0,
+   "zc": 0,
+   "mask_nan": 0,
+   "virt_nan": 0,
+   "J": 0,
+   "resid": 0,
+   "stealth_flag": 0,
+   "dof": 0,
+   "unobs_flag": 0,
+   "unobs_est": 0,
+   "resid_nan": 0,
+   "supp": 0,
+   "zi_a": 0,
+   "band": 0,
+   "leak": 0,
+   "a_recon": 0,
+   "tel": 0,
+   "c3": 0,
+   "c3_mask_true": 0,
+   "d2": 0,
+   "d1": 0,
+   "d3": 0,
+   "c2r": 0,
+   "seed": 0,
+   "flags": 0,
+   "ca_effective": 0,
+   "c2v_v": 0,
+   "xhat_eq_xtrue": 0
+  },
+  "observability_sample": {
+   "pass_": true,
+   "obs": 206,
+   "obs_bad": 0,
+   "ncrit_bad": 0,
+   "rn_bad": 0
+  },
+  "T13b": {
+   "pass_": true,
+   "n_records": 72,
+   "bad": 0,
+   "anchors": [
+    "g2_d0",
+    "g3_d0"
+   ],
+   "per_anchor_ok": true,
+   "anchors_ok": true
+  },
+  "by_family": {
+   "C1": 240,
+   "C2-F": 240,
+   "C2-R": 240,
+   "C2-V": 240,
+   "C2o": 240,
+   "C3": 240,
+   "D1": 240,
+   "D2": 240,
+   "D3": 240
+  },
+  "feasible_reason": {
+   "rtu_infeasible": 232,
+   "c3_infeasible": 4
+  },
+  "n_by_split": {
+   "train": 2160
+  },
+  "manifest_file_shas": {
+   "pass_": true
+  }
+ },
+ "provenance": {
+  "generator/gen_core.py": {
+   "ok": true,
+   "sha": "2dae164122cc640cf3e27962eae704a1818cbe0f555df1c3c29ac5d7de808829"
+  },
+  "generator/static_core.py": {
+   "ok": true,
+   "sha": "b342a9af3f0df855280ae0a6f23170825cfac5c55ab4689126164efcaa4f2ab1"
+  },
+  "generator/static.py": {
+   "ok": true,
+   "sha": "be8eadc2b07c15a8896a4d301ef9714606cf9fbce336cb061b2ba589937966d5"
+  }
+ },
+ "smoke": true
+}

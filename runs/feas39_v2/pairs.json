@@ -1,0 +1,109 @@
+{
+ "per_kappa": {
+  "Line_4@2": {
+   "unsafe": 0.325,
+   "best_var": "Pg30",
+   "best_disc": 1.0
+  },
+  "Line_11@6": {
+   "unsafe": 0.25,
+   "best_var": "Pg31",
+   "best_disc": 0.8966666666666667
+  },
+  "Line_17@10": {
+   "unsafe": 0.475,
+   "best_var": "Pg32",
+   "best_disc": 1.0
+  },
+  "Line_30@25": {
+   "unsafe": 0.225,
+   "best_var": "Pg37",
+   "best_disc": 0.9892473118279569
+  }
+ },
+ "pairs": [
+  {
+   "pair": [
+    "Line_11@6",
+    "Line_30@25"
+   ],
+   "minority": 0.475,
+   "undet": 0,
+   "best_var": "Pg33",
+   "best_disc": 0.7568922305764412
+  },
+  {
+   "pair": [
+    "Line_4@2",
+    "Line_11@6"
+   ],
+   "minority": 0.5,
+   "undet": 0,
+   "best_var": "Pg30",
+   "best_disc": 0.8324999999999999
+  },
+  {
+   "pair": [
+    "Line_17@10",
+    "Line_30@25"
+   ],
+   "minority": 0.4,
+   "undet": 0,
+   "best_var": "Pg32",
+   "best_disc": 0.8671875
+  },
+  {
+   "pair": [
+    "Line_4@2",
+    "Line_30@25"
+   ],
+   "minority": 0.475,
+   "undet": 0,
+   "best_var": "Qg30",
+   "best_disc": 0.8947368421052632
+  },
+  {
+   "pair": [
+    "Line_4@2",
+    "Line_17@10"
+   ],
+   "minority": 0.375,
+   "undet": 0,
+   "best_var": "Pg32",
+   "best_disc": 0.9279999999999999
+  },
+  {
+   "pair": [
+    "Line_11@6",
+    "Line_17@10"
+   ],
+   "minority": 0.44999999999999996,
+   "undet": 0,
+   "best_var": "Pg32",
+   "best_disc": 0.9494949494949494
+  }
+ ],
+ "baselines": {
+  "composite": {
+   "thresholds": {
+    "Line_11@6": 6.078327552473614,
+    "Line_30@25": 5.307417146174921
+   },
+   "bal_acc": 0.899749373433584,
+   "false_safe": 0.10526315789473684,
+   "note": "\u00f6rneklem i\u00e7i, iyimser"
+  },
+  "single": {
+   "var": "Pg37",
+   "threshold": 5.272501799992124,
+   "direction": 1,
+   "bal_acc": 0.7894736842105263,
+   "false_safe": 0.42105263157894735,
+   "note": "\u00f6rneklem i\u00e7i, iyimser"
+  }
+ },
+ "S_star": [
+  "Line_11@6",
+  "Line_30@25"
+ ]
+}

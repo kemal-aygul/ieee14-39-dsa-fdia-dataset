@@ -1,0 +1,98 @@
+{
+ "stage": "a",
+ "run": "E:\\1001 projesi 2026\\ip2_faz0_sse_fdia_dos\\runs\\static_a_smoke_0411896d",
+ "pass_": true,
+ "checks": {
+  "counts": {
+   "pass_": true,
+   "n": 240,
+   "expected": 240,
+   "groups": 2,
+   "points_without_4_samples": 0,
+   "n_by_split": {
+    "train": 240
+   }
+  },
+  "format": {
+   "pass_": true,
+   "group": 0,
+   "mask": 0,
+   "nonfinite": 0,
+   "virtual_nonzero": 0,
+   "z_ne_zclean": 0,
+   "a_nonzero": 0,
+   "flags": 0,
+   "J_mismatch": 0,
+   "resid_mismatch": 0,
+   "split_mismatch": 0,
+   "seed_pidx": 0,
+   "hnotpoint": 0,
+   "parent_dup": 0
+  },
+  "noise_consistency": {
+   "pass_": true,
+   "n": 21600,
+   "mean": 0.00765322375300262,
+   "std": 1.0016763341154764,
+   "max_abs": 4.067822578490876,
+   "note": "(z \u2212 h_true)/\u03c3, 90 sens\u00f6r kanal\u0131, yaln\u0131z test d\u0131\u015f\u0131"
+  },
+  "T3": {
+   "pass_": true,
+   "p": 0.16135561453516345,
+   "n": 240,
+   "mean_J": 56.14467740308972
+  },
+  "T8": {
+   "pass_": true,
+   "split_mismatch": 0
+  },
+  "T13b": {
+   "pass_": true,
+   "info": {
+    "n_records": 8,
+    "bad": 0,
+    "anchors": [
+     "g2_d0",
+     "g3_d0"
+    ],
+    "per_anchor_ok": true,
+    "anchors_ok": true
+   }
+  },
+  "se_code": {
+   "pass_": true,
+   "counts": {
+    "nontest": {
+     "ok": 240
+    }
+   }
+  },
+  "virtual_residual": {
+   "pass_": true,
+   "p0": 2.654358699505366e-08,
+   "p5": 1.0860821534619536e-07,
+   "p50": 3.358061132219259e-07,
+   "p95": 7.463069905844221e-07,
+   "p100": 1.1609602220685744e-06
+  },
+  "manifest_file_shas": {
+   "pass_": true
+  }
+ },
+ "provenance": {
+  "generator/gen_core.py": {
+   "ok": true,
+   "sha": "2dae164122cc640cf3e27962eae704a1818cbe0f555df1c3c29ac5d7de808829"
+  },
+  "generator/static_core.py": {
+   "ok": true,
+   "sha": "b342a9af3f0df855280ae0a6f23170825cfac5c55ab4689126164efcaa4f2ab1"
+  },
+  "generator/static.py": {
+   "ok": true,
+   "sha": "be8eadc2b07c15a8896a4d301ef9714606cf9fbce336cb061b2ba589937966d5"
+  }
+ },
+ "smoke": true
+}

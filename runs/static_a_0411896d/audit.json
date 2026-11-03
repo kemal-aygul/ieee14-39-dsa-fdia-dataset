@@ -1,0 +1,112 @@
+{
+ "stage": "a",
+ "run": "E:\\1001 projesi 2026\\ip2_faz0_sse_fdia_dos\\runs\\static_a_0411896d",
+ "pass_": true,
+ "checks": {
+  "counts": {
+   "pass_": true,
+   "n": 14400,
+   "expected": 14400,
+   "groups": 120,
+   "points_without_4_samples": 0,
+   "n_by_split": {
+    "cal": 1440,
+    "test": 2160,
+    "train": 8640,
+    "val": 2160
+   }
+  },
+  "format": {
+   "pass_": true,
+   "group": 0,
+   "mask": 0,
+   "nonfinite": 0,
+   "virtual_nonzero": 0,
+   "z_ne_zclean": 0,
+   "a_nonzero": 0,
+   "flags": 0,
+   "J_mismatch": 0,
+   "resid_mismatch": 0,
+   "split_mismatch": 0,
+   "seed_pidx": 0,
+   "hnotpoint": 0,
+   "parent_dup": 0
+  },
+  "noise_consistency": {
+   "pass_": true,
+   "n": 1101600,
+   "mean": -0.0003042048632668169,
+   "std": 0.9991639478617527,
+   "max_abs": 4.82006961242607,
+   "note": "(z \u2212 h_true)/\u03c3, 90 sens\u00f6r kanal\u0131, yaln\u0131z test d\u0131\u015f\u0131"
+  },
+  "T3": {
+   "pass_": true,
+   "p": 0.15900745162180896,
+   "n": 12240,
+   "mean_J": 54.883152634321284
+  },
+  "T8": {
+   "pass_": true,
+   "split_mismatch": 0
+  },
+  "T13b": {
+   "pass_": true,
+   "info": {
+    "n_records": 40,
+    "bad": 0,
+    "anchors": [
+     "g106_d3",
+     "g107_d0",
+     "g108_d2",
+     "g14_d3",
+     "g39_d2",
+     "g42_d0",
+     "g51_d2",
+     "g6_d1",
+     "g76_d4",
+     "g86_d0"
+    ],
+    "per_anchor_ok": true,
+    "anchors_ok": true
+   }
+  },
+  "se_code": {
+   "pass_": true,
+   "counts": {
+    "nontest": {
+     "ok": 12240
+    },
+    "test": {
+     "ok": 2160
+    }
+   }
+  },
+  "virtual_residual": {
+   "pass_": true,
+   "p0": 5.1604889250711494e-09,
+   "p5": 8.808679812233322e-08,
+   "p50": 3.273508468182307e-07,
+   "p95": 7.282401894098677e-07,
+   "p100": 1.52939359271409e-06
+  },
+  "manifest_file_shas": {
+   "pass_": true
+  }
+ },
+ "provenance": {
+  "generator/gen_core.py": {
+   "ok": true,
+   "sha": "2dae164122cc640cf3e27962eae704a1818cbe0f555df1c3c29ac5d7de808829"
+  },
+  "generator/static_core.py": {
+   "ok": true,
+   "sha": "b342a9af3f0df855280ae0a6f23170825cfac5c55ab4689126164efcaa4f2ab1"
+  },
+  "generator/static.py": {
+   "ok": true,
+   "sha": "be8eadc2b07c15a8896a4d301ef9714606cf9fbce336cb061b2ba589937966d5"
+  }
+ },
+ "smoke": false
+}
