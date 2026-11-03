@@ -9,7 +9,7 @@ IEEE14 statik adım kayıtları: **365 dosya, 607.2 MB**. GitHub'ın dosya baş�
 
 **İçerik:** `records_g<N>.npz` (grup başına kayıtlar), `features_primary.npz` (şema 1.3.0 dışa aktarımı; satır kimliği yok — modelleme kodu kayıt dosyalarını kullanır), `t13b_repro_records.npz` (T13b yeniden üretim), `attack_log*.jsonl` (S-b bütün denemeler ve ret nedenleri).
 
-**Dağıtım:** arşiv `data_release/ieee14_static_v1.zip` (537,9 MB, SHA-256 `7040166fff256d4171fac438138ef94e70e31c65d9a7c6e7770232e859091b1a`; yerelde hazır, git dışı) paylaşım anında GitHub Release ya da kurum sürücüsüne yüklenir; yer burada güncellenir: _(henüz yüklenmedi)_.
+**Dağıtım:** arşiv `data_release/ieee14_static_v1.zip` (537,9 MB, SHA-256 `7040166fff256d4171fac438138ef94e70e31c65d9a7c6e7770232e859091b1a`; git dışı) GitHub Release olarak yüklendi (3 Kasım 2026): <https://github.com/kemal-aygul/ieee14-39-dsa-fdia-dataset/releases/tag/data-ieee14-static-v1>. İndirme: `gh release download data-ieee14-static-v1 --repo kemal-aygul/ieee14-39-dsa-fdia-dataset --dir data_release` (özel repo; erişim yetkisi gerekir).
 
 **Kurulum ve doğrulama:** arşivi repo köküne açın (yollar `runs/static_*_0411896d/...` olarak gelir), sonra:
 

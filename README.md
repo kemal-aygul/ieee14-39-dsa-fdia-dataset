@@ -64,7 +64,7 @@ export PYTHONIOENCODING=utf-8
 
 ## Büyük veri
 
-IEEE14 S-a ve S-b kayıt dosyaları (≈ 0,6 GB; 365 dosya; en büyüğü 197 MB) GitHub sınırları nedeniyle repoda değildir. Ayrı arşivde dağıtılır; ayrıntı [`DATA_MANIFEST.md`](DATA_MANIFEST.md). Arşiv açıldıktan sonra:
+IEEE14 S-a ve S-b kayıt dosyaları (≈ 0,6 GB; 365 dosya; en büyüğü 197 MB) GitHub sınırları nedeniyle repoda değildir. GitHub Release [`data-ieee14-static-v1`](https://github.com/kemal-aygul/ieee14-39-dsa-fdia-dataset/releases/tag/data-ieee14-static-v1) olarak dağıtılır; ayrıntı [`DATA_MANIFEST.md`](DATA_MANIFEST.md). Arşiv açıldıktan sonra:
 
 ```bash
 "$ANDES_PY" verify_locks.py      # yalnız standart kütüphane; çıkış 0 = her şey eşleşti
