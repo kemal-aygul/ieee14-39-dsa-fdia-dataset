@@ -22,4 +22,4 @@ Bu repo TÜBİTAK 1001 İP-2 ön analizinin IEEE14 / IEEE39 veri üretimi ve mod
 
 ## IEEE39 dağıtık üretim
 
-Kullanıcı IEEE39 üretimini (dağıtık/4 makine) başlatmak ya da sürdürmek isterse [`IEEE39_MAKINE_TALIMATI.md`](IEEE39_MAKINE_TALIMATI.md)'yi izle: önce makine numarasını (1–4) sor, yalnız o makinenin işini yap. Üretim yalnız `on_kayit/IEEE39_SOZLESME_DEGISIKLIK_S6.md`, `on_kayit/ieee39_shard_plan.json` ve `on_kayit/ieee39_freeze.json` repoda varken başlar; biri yoksa talimat taslaktır, durum bildirilir ve durulur.
+Kullanıcı IEEE39 üretimini (dağıtık/4 makine) başlatmak ya da sürdürmek isterse [`IEEE39_MAKINE_TALIMATI.md`](IEEE39_MAKINE_TALIMATI.md)'yi izle: önce makine numarasını (1–4) sor, yalnız o makinenin işini yap. Üretim yalnız `on_kayit/IEEE39_SOZLESME_DEGISIKLIK_S6.md`, `on_kayit/ieee39_shard_plan.json` ve `on_kayit/ieee39_freeze.json` repoda varken başlar; biri yoksa talimat taslaktır, durum bildirilir ve durulur (yalnız talimat §0a'daki TDS'siz makine bilgisi adımı yapılabilir).

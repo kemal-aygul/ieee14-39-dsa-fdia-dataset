@@ -1,6 +1,6 @@
 # IEEE39 dağıtık üretim: makine talimatı (Claude Code için) — taslak v0.3.1
 
-> **Taslak; uygulanmaz.** Üretim yalnız şu üç dosya repoda (`origin/main`) varken başlayabilir: yürütme protokolü `on_kayit/IEEE39_SOZLESME_DEGISIKLIK_S6.md`, parça planı `on_kayit/ieee39_shard_plan.json` ve pilot dondurma kaydı `on_kayit/ieee39_freeze.json`. Biri yoksa yalnız durumu bildir ve dur. Aşağıdaki komutlar, faz H'de yazılıp kod gate'inden geçecek kodun hedef arayüzüdür. Ayrıntı: `plan_taslak/IEEE39_DAGITIK_URETIM_PLANI.md`.
+> **Taslak; uygulanmaz.** Üretim yalnız şu üç dosya repoda (`origin/main`) varken başlayabilir: yürütme protokolü `on_kayit/IEEE39_SOZLESME_DEGISIKLIK_S6.md`, parça planı `on_kayit/ieee39_shard_plan.json` ve pilot dondurma kaydı `on_kayit/ieee39_freeze.json`. Biri yoksa yalnız durumu bildir; kullanıcı isterse §0a'daki makine bilgisi adımını yap (TDS yok) ve dur. Aşağıdaki komutlar, faz H'de yazılıp kod gate'inden geçecek kodun hedef arayüzüdür. Ayrıntı: `plan_taslak/IEEE39_DAGITIK_URETIM_PLANI.md`.
 
 Bu dosya, dört makinenin her birinde çalışan Claude Code oturumu içindir. Repo kuralları (`AGENTS.md`) her zaman geçerlidir; bu talimat yalnız dağıtık üretimin işleyişini ekler. Makineler: **Makine 1–4** (kısa Mk1–Mk4); Mk1 koordinatördür.
 
@@ -16,6 +16,15 @@ Bu dosya, dört makinenin her birinde çalışan Claude Code oturumu içindir. R
 4. Durumu belirle (§1) ve kullanıcıya **bu makinenin buradan sonuna kadar** yapacağı işleri göster: adımlar, toplam TDS, tahmini süre, eşitleme beklemeleri, makine dalına push'lar, sabitlenecek commit. Statik iş ve Release yüklemeleri varsa ayrı onay gerektirdiklerini belirt.
 5. **Tek onay [K, kullanıcı, 3 Kasım]:** kullanıcıdan bir kez açık "evet" al. Bu onay, sabitlenmiş commit'le bu makinenin kalan bütün **dinamik** adımlarındaki (F0, ana ve ek koşu parçaları) TDS koşularını, eşitleme beklemelerini, BEKLIYOR sonrası yeniden başlatmayı ve makine dalına push'ları kapsar. İş HALT olmadıkça başka onay sorma. Statik iş ve Release yüklemeleri bu onayın dışındadır (§1 son satırlar). Onaydan sonra sürücüyü başlat (§2).
 6. Makine 1 değilsen: bilimsel karar, gate, dondurma, kilit, `main`'e push, Release yayımlama ve başka makinenin dalına ya da varlığına dokunmak **yasak**. Mk1'de koordinatör işleri (pilot, eşdeğerlik sınaması, duman, birleştirme, gate'ler, kilitler, `main`) sürücünün dışındadır ve her biri ayrı kullanıcı onayı ister.
+
+## 0a. Makine bilgisi (üretimden önce; TDS yok)
+
+Üç başlangıç dosyası henüz yokken de yapılabilir; amacı parça planından önce makineleri tanımaktır (plan §11, D-7).
+
+1. Makine numarasını sor (§0.1) ve kullanıcıya bu adımın ne yapacağını söyle: donanım bilgisini toplamak ve makine dalına küçük bir JSON göndermek. Bu push için kullanıcıdan açık "evet" al.
+2. Topla: işletim sistemi ve sürümü, işlemci modeli, fiziksel ve mantıksal çekirdek, fiziksel RAM, boş RAM, commit sınırı ve boş commit (Windows), boş disk, `python --version` (3.12 kurulu mu), `git` ve `gh` sürümleri, `gh api user --jq .login`, yazma yetkisi (`gh api repos/kemal-aygul/ieee14-39-dsa-fdia-dataset --jq .permissions.push`). Kişisel veri (kullanıcı adı dışında), parola ya da belirteç **toplama**.
+3. S5 kuralına göre bu makinede kaç süreç çıkacağını hesapla: min(4, ⌊(boş commit − 2 GB) / 1 GB⌋, ⌊(RAM − 4 GB) / 1 GB⌋); 2'nin altındaysa kullanıcıya söyle.
+4. `makine_bilgisi/mk<k>.json` olarak `uretim/ieee39-mk<k>` dalına (yoksa oluşturarak) commit + push et. `main`'e push etme. Başka bir şey yapma.
 
 ## 1. Durum belirleme
 

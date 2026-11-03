@@ -146,9 +146,13 @@ Statik dağıtım IEEE39 statik koduyla birlikte ayrı kartta (**S7**) tasarlan�
 - **Ekip üyeleri:** Mk2–Mk4'teki GitHub hesapları repoya **yazma** yetkisiyle eklenir. Makineler proje ekibine aitse kodun onlara kopyalanması dış paylaşım sayılmaz; değilse ayrı onay [A, D-6].
 - **Onay modeli [K, kullanıcı, 3 Kasım; `docs/DURUM.md`'de aynen]:** her makinede kullanıcı **bir kez** onay verir (F0'da). Bu onay sabitlenmiş sürümle o makinenin kalan bütün **dinamik** adımlarındaki (F0, ana ve ek koşu parçaları) TDS koşularını, eşitleme beklemelerini, BEKLIYOR sonrası yeniden başlatmayı ve makine dalına yüklemeleri kapsar. Statik iş (S7) ve Release yüklemeleri yeni sabit commit ve yeni onay ister (§8). Sürüm değişirse ya da HALT'tan sonra yeniden onay gerekir. Bu, AGENTS.md kural 6'nın bu iş için kullanıcı kararıyla gevşetilmesidir. Mk1'deki bilimsel kararlar ve koordinatör koşuları (pilot, F1b, duman, gate'ler, dondurma, kilitler, `main`'e gönderim) kapsam dışıdır; her biri kendi onayını ister.
 
-## 11. Açık kararlar
+## 11. Kararlar
 
-| No | Karar | Öneri |
+**Kullanıcı kararları [K, 3 Kasım]:** "Öneriler kabul", "D8 için de öneri kabul": D-1, D-2, D-3, D-4, D-5 ve D-8 aşağıdaki önerilerle kabul edildi. D-6: "proje ekibine ait" (makineler proje ekibinin; kodun kopyalanması dış paylaşım değil). D-7: "bu bilgileri bilmiyorum" → makine bilgisi her makinede TDS'siz bir adımla toplanır (talimat §0a), parça planı (H2) bu bilgilerden sonra dondurulur. D-1 ve D-2 ayrıca S6 gate'inin madde sınıflandırmasına bağlıdır.
+
+**En düşük makine gereksinimi [Ö]:** Python 3.12 kurulabilir; ≥ 8 GB fiziksel RAM; S5 kuralının en az 2 süreç vermesi (≥ 4 GB boş commit); ≈ 5 GB boş disk; GitHub erişimi. 4 süreç için ≥ 6 GB boş commit ve ≥ 8 GB RAM.
+
+| No | Karar | Öneri (kabul edildi, D-7 hariç) |
 |---|---|---|
 | D-1 | Parça/eşitleme/birleştirme kiplerinin eklenmesi kart `--ext` emsaliyle kabul edilen bir ekleme; S6 yalnız yürütme ve ana + ek koşuya aynen uygulanır | Evet; gate'in madde sınıflandırması koşuluyla |
 | D-2 | Dalga 1 = tek koşunun gönderim sırasında test dışı ilk 50 arama | Kabul; gate onayına bağlı |
@@ -156,7 +160,7 @@ Statik dağıtım IEEE39 statik koduyla birlikte ayrı kartta (**S7**) tasarlan�
 | D-4 | İşletim sistemi | Dört makine de Windows (bu makineyle aynı); değilse çapraz OS kabulü F0'da ölçülür |
 | D-5 | Parça planı | Eşit; hızlar önceden bilinir ve %20'den fazla ayrışırsa ağırlıklı |
 | D-6 | Makinelerin sahipliği, hesaplar | Ekip makineleri, yazma yetkili hesaplar |
-| D-7 | Diğer üç makinenin özellikleri | Bilgi gerekli (çekirdek, RAM, OS) |
+| D-7 | Diğer üç makinenin özellikleri | Kullanıcı bilmiyor → talimat §0a ile her makineden toplanır (TDS yok); H2'den önce |
 | D-8 | Sıra | H0 → pilot (şimdiki sürüm) + H1 ayrı çalışma ağacında → dondurma → H1 kod gate → F1b → H2 (S6) |
 
 ## 12. Gate geçmişi
