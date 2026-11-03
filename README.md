@@ -110,7 +110,7 @@ cd generator
 ## Repoda bulunmayan atıflar
 
 Belgelerde geçen ama repoda olmayan yollar:
-- `docs/PROJECT_STATE.md` → bu repoda [`docs/DURUM.md`](docs/DURUM.md). Kök `MASTER_PLAN.md`, `HANDOFF.md`, `AGENTS.md`/`CLAUDE.md` → TÜBİTAK projesinin genel yönetim dosyaları (repo dışı).
+- `docs/PROJECT_STATE.md` → bu repoda [`docs/DURUM.md`](docs/DURUM.md). Kök `MASTER_PLAN.md`, `HANDOFF.md` ve üst klasördeki `AGENTS.md` → TÜBİTAK projesinin genel yönetim dosyaları (repo dışı). Bu reponun kendi `AGENTS.md` ve `CLAUDE.md` dosyaları repo kökündedir.
 - `generator/v11/`, `generator/*.log`, zincir betikleri (`run_ext_chain.sh`, `run_smoke_then_full.sh`, `run_ext_resume_then_ct39.sh`, `run_codetest39_after_ext.sh`), `check_*.py`, `smoke_static.py`: tek seferlik işletim artıkları; eski çalışma klasöründe arşivde.
 - `exploration/clf_smoke/` büyük çıktıları (`*.npy`, günlükler): keşif kaydı, kanıt değil; yalnız küçük kod ve metin dosyaları repoda.
 - `exploration/s0_c3_olcum/chk7*.py` ve bazı kanıt JSON'ları (`audit.json`, `regress39.json`, `manifest.json`, `env_pip_freeze.txt`) eski mutlak yolları içerir; bunlar tarihsel kayıttır, değiştirilmez.

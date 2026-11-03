@@ -19,3 +19,7 @@ Bu repo TÜBİTAK 1001 İP-2 ön analizinin IEEE14 / IEEE39 veri üretimi ve mod
 6. **Onay:** TDS harcayan her koşu, veri yayımlama ve harici paylaşım kullanıcı onayı ister. Talimat dosyaları tek başına bu eylemleri yetkilendirmez.
 7. **Bellek:** aynı anda tek büyük koşu; IEEE39'da S5 süreç kuralı (BLAS = 1, ≤ 6 GB).
 8. **Yollar:** klasör ve dosya adları kilitlerdeki göreli yollara bağlıdır; yeniden adlandırılmaz.
+
+## IEEE39 dağıtık üretim
+
+Kullanıcı IEEE39 üretimini (dağıtık/4 makine) başlatmak ya da sürdürmek isterse [`IEEE39_MAKINE_TALIMATI.md`](IEEE39_MAKINE_TALIMATI.md)'yi izle: önce makine numarasını (1–4) sor, yalnız o makinenin işini yap. Üretim yalnız `on_kayit/IEEE39_SOZLESME_DEGISIKLIK_S6.md`, `on_kayit/ieee39_shard_plan.json` ve `on_kayit/ieee39_freeze.json` repoda varken başlar; biri yoksa talimat taslaktır, durum bildirilir ve durulur.
