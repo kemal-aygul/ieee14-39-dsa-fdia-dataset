@@ -13,3 +13,7 @@ runs/static_b_0411896d/features_primary.npz
 runs/static_b_0411896d/t13b_repro_records.npz
 runs/static_b_0411896d/attack_log*.jsonl
 data_release/
+
+# İşletim sistemi / eşitleme artıkları
+desktop.ini
+Thumbs.db
