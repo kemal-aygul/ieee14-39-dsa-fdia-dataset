@@ -16,6 +16,8 @@ TÜBİTAK 1001 İP-2 (proje no. 126E431) ön analiz çalışması. ANDES 2.0.0 i
 | IEEE39 kod (A10 düzeltmesi, D1) | Kod sınaması geçti (`runs/ieee39_codetest_v2/`) |
 | IEEE39 pilot / tam üretim / statik adım | **Yapılmadı** (sıradaki iş: pilot, kullanıcı onayıyla) |
 
+**Başlangıç için:** [`TEKNIK_RAPOR.md`](TEKNIK_RAPOR.md) ([PDF](TEKNIK_RAPOR.pdf)) — dinamik benzetimlerden veri yapısına ve modelleme planına kadar bütün çalışmanın akıcı anlatımı.
+
 Ayrıntılı günlük: [`docs/DURUM.md`](docs/DURUM.md). Ayrıntılı veri anlatımı: [`VERI_URETIMI_VE_REHBER.md`](VERI_URETIMI_VE_REHBER.md).
 
 ## İddia sınırları
