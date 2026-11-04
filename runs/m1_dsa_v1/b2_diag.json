@@ -1,0 +1,7 @@
+{
+ "r2_P1hat_on_qB_minus_G1_train": 0.9979267506338309,
+ "n_train_rows": 7200,
+ "n_columns": 34,
+ "train_only": true,
+ "note": "kanal çıkarma B2 bilgisini kaldırmaz (kart §5.3)"
+}

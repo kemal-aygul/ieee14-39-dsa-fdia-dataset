@@ -1,7 +1,7 @@
 ---
 title: "Saldırı ve Ölçüm Kaybı Altında Dinamik Güvenlik Değerlendirmesi için Veri Kümesi Üretimi"
 subtitle: "IEEE14 ve IEEE39 sistemleri — teknik rapor"
-date: "3 Kasım 2026"
+date: "3 Kasım 2026 (4 Kasım 2026: §13 eklendi, Özet ve §10 M1-a durumu güncellendi)"
 lang: tr
 ---
 
@@ -11,7 +11,7 @@ Bu rapor, elektrik iletim sistemlerinde **dinamik güvenlik değerlendirmesinin 
 
 Temel fikir şudur: Bir işletme noktasının güvenli olup olmadığı fiziksel benzetimle (zaman alanında, arızadan sonra senkron makinelerin kararlı kalıp kalmadığına bakarak) kesin olarak belirlenir. Operatör ise bu noktayı doğrudan görmez; gürültülü ve saldırıya açık ölçümlerden **durum kestirimi (SSE)** yaparak tahmin eder. Veri kümesi, aynı fiziksel noktanın "gerçek" hâlini, temiz ölçümlerden kestirilen hâlini ve saldırı ya da veri kaybı altındaki kestirilen hâlini yan yana tutar. Böylece bir DSA modelinin ne zaman yanıldığı ve bu yanılgının saldırıdan mı, kayıptan mı, yoksa modelin kendisinden mi geldiği ayrıştırılabilir.
 
-IEEE14 için veri kümesi tamamlanmış ve kilitlenmiştir: 120 yük seviyesi grubu, 3.600 fiziksel nokta, 14.400 temiz ölçüm kaydı ve 129.600 saldırı/kayıp türevi. IEEE39 için sözleşme dondurulmuş, kod hazırlanmış ve sınanmıştır; pilot ve üretim henüz yapılmamıştır. Modelleme aşaması (öğrenilmiş DSA, saldırı tespiti, onarım) ön kayıtlı koşu kartlarıyla hazırdır; hiçbir modelin test bölmesi henüz açılmamıştır.
+IEEE14 için veri kümesi tamamlanmış ve kilitlenmiştir: 120 yük seviyesi grubu, 3.600 fiziksel nokta, 14.400 temiz ölçüm kaydı ve 129.600 saldırı/kayıp türevi. IEEE39 için sözleşme dondurulmuş, kod hazırlanmış ve sınanmıştır; pilot ve üretim henüz yapılmamıştır. Modelleme aşamasının ilk adımı olan temiz öğrenilmiş DSA (M1-a) ön kayıtlı koşu kartıyla yürütüldü ve doğrulama bölmesinde tamamlandı; saldırı tespiti ve onarım adımlarının planı ön kayıtlı modelleme belgesinde, koşu kartları henüz yazılmadı. Hiçbir modelin test bölmesi henüz açılmamıştır.
 
 # 1. Problem ve yaklaşım
 
@@ -216,7 +216,7 @@ Veri kümesi şu zinciri değerlendirmek için kurulmuştur:
 
 Bu zincirin her halkası ayrı bir ön kayıtlı aşamadır:
 
-- **M1-a — temiz öğrenilmiş DSA:** kestirilen durum ve jeneratör telemetrisinden güvenlik tahmini; zorunlu karşılaştırma tek değişkenli fiziksel eşiktir (P̂_slack). Hipotez, öğrenilmiş modelin bu eşikten daha yüksek dengeli doğruluk vermesi ve yanlış güvenli oranının daha yüksek olmamasıdır. Koşu kartı, eşik seçiminin doğrulama verisinden bağımsız yapılmasını, grup düzeyinde bootstrap aralıklarını ve 30 × 5 eşit arama bütçesini önceden sabitler. Kod hazır, koşu bekliyor.
+- **M1-a — temiz öğrenilmiş DSA:** kestirilen durum ve jeneratör telemetrisinden güvenlik tahmini; zorunlu karşılaştırma tek değişkenli fiziksel eşiktir (slack makinesinin kestirilen gücü; §13'te P̂_1). Hipotez, öğrenilmiş modelin bu eşikten daha yüksek dengeli doğruluk vermesi ve yanlış güvenli oranının daha yüksek olmamasıdır. Koşu kartı, eşik seçiminin doğrulama verisinden bağımsız yapılmasını, grup düzeyinde bootstrap aralıklarını ve 30 × 5 eşit arama bütçesini önceden sabitler. Koşu 4 Kasım'da yapıldı ve bağımsız gate'ten geçti (yalnız doğrulama bölmesi; sonuçlar §13.3'te).
 - **M1-b — saldırı tespiti ve kanal belirleme:** J ve |r_N| tabanlı klasik testlere karşı öğrenilmiş sınıflandırıcı; %5 temiz yanlış alarm çalışma noktası.
 - **M1-c — onarım ve yeniden kestirim:** şüpheli kanalların ağ modeliyle onarılması ve onarımın "yapay güven" üretip üretmediğinin sınanması.
 - **M2 — kapsam, güven skoru ve tek test açılışı:** N-1 noktalarıyla kapsam dışı tanıma, kalibrasyon bölmesiyle güven skoru ve bütün zincirin kilitli test bölmesinde bir kez değerlendirilmesi.
@@ -234,3 +234,59 @@ IEEE14'te tek kritik makine sınırı nedeniyle öğrenilmiş DSA'nın fiziksel 
 # 12. Repo ve yeniden üretim
 
 Repo, bütün tanımları (`on_kayit/`), üretim ve denetim kodunu (`generator/`), kanıt koşularını (`runs/`) ve kaynak arşivlerini (`kaynaklar/`) içerir. Büyük S-a/S-b kayıt dosyaları ayrı bir arşivde dağıtılır. `verify_locks.py` bütün kilitleri yeniden hesaplar; kurulum ve adım adım yeniden üretim komutları `README.md`'dedir. Ayrıntılı karar ve doğrulama günlüğü `docs/DURUM.md`'de, rehberle karşılaştırmalı ayrıntılı anlatım `VERI_URETIMI_VE_REHBER.md`'dedir.
+
+# 13. Ekip rehberine göre yapılanlar ve farklılıklar
+
+Çalışma, ekibin *SSE tabanlı güvenilir DSA — ekip çalışma rehberi* (sürüm 3.1, 29 Ekim 2026) dosyasındaki tarife göre yürütülür. Rehber işi 12 adıma ayırır ve uygulama sırasını doğrulama kapılarıyla tanımlar (rehber §6–§18). Bu bölüm, her adımda neyin yapıldığını, nerede rehberden farklılaştığımızı ve nedenini özetler. Konu düzeyinde ayrıntılı karşılaştırma `VERI_URETIMI_VE_REHBER.md` §14–§15'tedir.
+
+Tablodaki **durum** sütunu şöyle okunur:
+
+- **Tamam:** adımın IEEE14 için yapılması gereken işi bitti, bağımsız denetimden geçti.
+- **Kısmen:** adımın bir bölümü yapıldı; kalan bölüm belirtilir.
+- **Hazır:** tanımı ve verisi hazır, model ya da yöntem henüz çalıştırılmadı.
+- **Bekliyor:** başlamadı.
+
+## 13.1 Adım adım durum
+
+| Rehber adımı | Bizde ne yapıldı | Durum | Fark ve gerekçe |
+|------------|-------------------|-----|---------------|
+| **1.** Deney planı ve saldırgan varsayımları (§6) | Tanımlar v1 → v1.3 yazıldı ve donduruldu: benchmark, kanal listesi, tek arıza, θ, saldırgan erişimi (tam, 3–4 RTU, gerilim korumalı), bölmeler | Tamam | Kapsama DoS eklendi; rehbere göre çalışmanın ilk sürümünde saldırılar ölçüm bütünlüğünü hedefler (§4.2) (1) |
+| **2.** Simülasyon öncesi kontroller ve CCT (§7) | Güç akışı, sınır, dinamik başlatma ve 5 s arızasız benzetim kontrolleri; CCT ikili aramayla; çözücü hatası sınır sayılmaz; T15 tek geçiş denetimi | Tamam (açık nokta: 4) | Hazır CCT işlevi yerine ikili arama (2); sabit temizleme eşiği θ = 250 ms (3); hat yüklenmesi denetlenemiyor (4) |
+| **3.** İşletme noktaları ve ölçümler (§8) | α ∈ [0,9; 1,2] ve bara başına ±%5; yük seviyesi başına 5 üretim dağılımı; çapa çevresinde kayma, yük basamağı ve N-1; 92 kanal; kayıt başına köken alanları | Tamam | Jeneratör telemetrisi ayrı kanal grubu olarak eklendi (5); rehberin vermediği grup sayısı 120 seçildi (6) |
+| **4.** WLS-SSE'nin bağımsız doğrulanması (§9) | Gürültüsüz geri bulma, J–χ² uyumu, bozulmuş başlangıç denemeleri; 14.400 temiz kayıt (S-a) | Tamam | En büyük \|r_N\| > 3 eşiğini biz koyduk; rehber eşik vermez (7) |
+| **5.** Temiz öğrenilmiş DSA (§10) | M1-a: LR, GB ve MLP aileleri, eşit arama bütçesi; dondurulan model LR; P̂_1 eşiği taban çizgisine karşı H5 doğrulama bölmesinde geçti | Kısmen | Zorunlu fiziksel taban çizgisi eklendi (8); test değerlendirmesi M2'ye bırakıldı (9) |
+| **6.** Saldırılı eşlenik veri (§11) | S-b: C1, C2-F/R/V, C2o, C3 ve D1–D3; 129.600 türev; gerçek maske ve saldırı vektörü ayrı alanlarda | Tamam | x̂ tabanlı C2 ve akla yatkın hedefli C3 eklendi (10); saldırı büyüklüğü fiziksel olay dağılımından (11); sıra farkı (12) |
+| **7.** Saldırı sınıflandırıcısı ve kanal belirleme (§12) | M1-b planı ön kayıtta: hedef FDIA varlığı (c_A), BDD taban çizgileri (J, \|r_N\|), %5 temiz yanlış alarm çalışma noktası | Hazır | DoS kayıtlarının sınıfı (1); koşu kartı yazılacak |
+| **8.** Şüpheli ölçümlerin onarımı (§13) | M1-c planı: önce şebeke modeliyle onarım (R1), gerçek maskeyle onarım tanısal kol | Bekliyor | Rehberle aynı sıra; GAN onarımı ayrı karar (13) |
+| **9.** Yeniden SSE ve belirsizlik aktarımı (§14) | M1-c planı: onarılan kanallara doğrulamada kestirilen etkin varyans (σ_eff) | Bekliyor | Rehberle aynı |
+| **10.** DSA model uygunluğu (§15) | M2-a taslağı: deterministik model kartı kontrolü ve OOD skoru; veride N-1 noktaları kapsam dışı örnek olarak saklandı | Bekliyor | Rehberle aynı; G sembolü çakışması (14) |
+| **11.** Tscore ve kabul politikası (§16) | M2-b taslağı: hedef I(ŷ = y\*), kalibrasyon bölmesinde kalibratör, γ risk–kapsama eğrisinden | Bekliyor | Taslak; işletme noktaları ve taban çizgisi kolları bizim önerimiz (15) |
+| **12.** Uçtan uca deney (§17) | M2-c taslağı: A, B, C1, C2, D, E ve DoS kolları; kilitli testte tek açılış | Bekliyor | C kolu ikiye ayrıldı (16); DoS kolları ayrı raporlanır (1) |
+
+## 13.2 Farklılıkların gerekçeleri
+
+1. **DoS (ölçüm kaybı) kapsamı.** Rehber, çalışmanın ilk sürümünde saldırıların ölçüm bütünlüğünü hedeflediğini yazar (§4.2). Proje ve kitap bölümü PMU/SCADA erişilebilirlik kaybını da kapsadığı için D1–D3 ailelerini ekledik [K]. DoS kayıtları ayrı aile koduyla tutulur; rehberin bütünlük zinciri bundan etkilenmez ve DoS'suz alt küme her zaman ayrılabilir. Uçtan uca deneyde DoS kolları FDIA sonuçlarıyla birleştirilmez. Sınıflandırıcı hedefi FDIA varlığıdır; yalnız kayıp içeren kayıtların (D1, D2) temiz sınıfta yer alması önerisi M1-b kartında karara bağlanacaktır [A].
+2. **CCT için ikili arama.** Rehber hazır CCT işlevini öncelikli sayar. ANDES 2.0'da böyle bir işlev yoktur; rehberin tanımladığı alternatif yol uygulandı: [20; 500] ms aralığında 5 ms çözünürlüklü ikili arama, çözücü hatasının sınır sayılmaması ve tek geçiş varsayımının bağımsız denetimi (T15, 0 tutarsızlık [S]).
+3. **Sabit temizleme eşiği θ.** Rehber etiketi marjın işaretinden üretir ama esas alınan temizleme süresi için sayı vermez. Tek arızalı, önceden kayıtlı bir veri kümesi için sabit bir değer gerekiyordu: θ = 250 ms birincil, θ_s = 200 ms ayrı hat. Değer literatürle tutarlı bir çalışma varsayımıdır, standarttan türetilmemiştir. Rehberde θ bara açısının sembolüdür; yayın metninde ayrı sembol kullanılmalıdır.
+4. **Hat yüklenmesi denetimi.** Rehber güç akışı kontrollerine hat yüklenmesini de sayar. ANDES IEEE14 vakasında hat sınırları tanımsızdır (`rate_a = 0`); bu denetim yapılamadı. Dal akışları kaydedilir; sınır açıkça belgelenmiştir. Ayrıca 180° kararlılık ölçütünün yörüngelerle ayrıca gösterilmesi (rehber §7.5) açık noktadır.
+5. **Jeneratör telemetrisi.** Rehberde ayrı bir kanal grubu olarak geçmez. Karma baralarda yük ile üretimi ayırmak ve saldırı altında telemetri–kestirim tutarlılığını kurmak için 10 kanal eklendi; durum kestiriminde kullanılmaz, DSA girdisidir.
+6. **Grup sayısı 120 (sayı bizim kararımız).** Rehber grup ya da örnek sayısı vermez; yeterli örnek sayısını başarım ve kapsama incelemelerine bırakır (§8.2). Bu bir fark değil, rehberin açık bıraktığı bir ayrıntının doldurulmasıdır: test güven aralıklarını daraltmak için ilk 60 gruba ek 60 grup üretildi [K]; ek grupların bölme dosyası etiketler görülmeden önceden kaydedildi.
+7. **Normalize artık eşiği.** Rehber normalize artığı tanımlar ama eşik vermez ve büyük artığın tek başına saldırı kanıtı olmadığını vurgular. Klasik BDD için J–χ² testinin yanında en büyük \|r_N\| > 3 sınaması kullanıldı. IEEE14 temiz kayıtlarının ≈ %18,5'i bu birleşik klasik testten geçemez [S, `docs/DURUM.md`]; bu oran M1-b'de taban çizgilerinin yanlış alarm çalışma noktasıyla birlikte raporlanır.
+8. **Zorunlu fiziksel taban çizgisi.** Rehberde yok. IEEE14'te tek kritik makine nedeniyle slack makinesinin kestirilen gücü (P̂_1) etiketi neredeyse tek başına ayırır (eğitimde AUC 0,994–0,995 [S]). Öğrenilmiş DSA'nın bu kısa yoldan fazlasını öğrenip öğrenmediğini görmek için her karşılaştırmada "P̂_1 ≥ t" kuralı aynı zincirle koşturulur. M1-a'da öğrenilmiş model bu kurala göre doğrulama bölmesinde daha yüksek dengeli doğruluk (0,980 / 0,949) ve daha düşük yanlış güvenli oranı (0,007 / 0,044) verdi [S]. Model ailesi doğrulamada seçildiği için bu sonucun güven aralıkları (§13.3) iyimserdir; ayrıca jeneratör 1 kanalları çıkarılmış karşılaştırma P̂_1 bilgisini tamamen kaldırmaz. Bu yüzden "P̂_1'in ötesinde bilgi öğrenildi" denmez.
+9. **Temiz DSA'nın bağımsız veride ölçülmesi.** Rehber adım 5'te "bağımsız temiz veride" iki hata yönünün ölçülmesini ister. M1-a'da model ailesi ve konfigürasyon doğrulama bölmesinde, karar eşiği (p_safe) ise eğitim bölmesinin grup koruyan kat dışı tahminlerinden seçildi [K, `on_kayit/EK_M1a_KOSU_KARTI.md`]. Adım 5'in bağımsız temiz test teslimi, rehber §3.3 ve §17'deki "test, bütün seçimlerden sonra bir kez" ilkesi gereği M2-c'ye bırakıldı; test bölmesi bütün zincir dondurulduktan sonra yalnız bir kez açılacaktır.
+10. **Sinsi saldırı aileleri.** Rehberin tanımı a = h(x\* + c) − h(x\*) gerçek durumun bilinmesini gerektirir; bunu üst sınır olarak C2o adıyla birebir tuttuk. Gerçekçi bir saldırgan gerçek durumu bilmez, bu yüzden kestirilen durumla kurulan C2 eklendi. Rastgele yönlü saldırının fiziksel olarak anlamsız hedeflere gitmesi bir öğrenme kısa yolu yaratacağı için akla yatkın hedefli C3 de eklendi [K].
+11. **Saldırı büyüklüğü ve olay türü.** Rehber fiziksel değişimlerin temiz sınıfta bulunmasını ve saldırı büyüklüklerinin olağan değişimlerle örtüşmesini ister. Bunu işlemselleştirdik: ‖a/σ‖, gerçek olayların büyüklük dağılımından çekilir (medyan 4,71 / 4,72 [S]) ve saldırılar her olay türüne bindirilir; böylece ne büyüklük ne olay türü kısa yol olur.
+12. **Uygulama sırası.** Rehber §18, temiz DSA'nın eğitilmesini saldırılı eşleniklerin üretilmesinden önce koyar ve korumasız etkinin o aşamada ölçülmesini önerir. Biz önce bütün veri katmanlarını (dinamik, S-a, S-b) üretip kilitledik, sonra modellemeye geçtik. Gerekçe: statik katmanlar ucuzdur ve veri kümesinin model sonuçlarından bağımsız olarak dondurulması, sonuca bakarak veri tanımı değiştirme riskini kaldırır. M1-a yalnız temiz kayıtlarla eğitildi; saldırılı kayıtlar ona girmedi. Korumasız etki (B kolu) M2'de kilitli testte ölçülecektir.
+13. **GAN onarımı.** Rehber önce şebeke modeliyle onarımı, sonra öğrenilmiş/fizik kısıtlı GAN onarımının aynı testlerle karşılaştırılmasını önerir. Şebeke modeliyle onarım zorunlu ilk yöntemdir; GAN onarımının kapsamı (ve hesap maliyeti) ayrı kullanıcı kararıdır [A].
+14. **G sembolü.** Rehberde G katı geçerlilik göstergesidir; bizim veri kümemizde G kapsam göstergesidir (N-1 noktaları G = 0). Yayın metninde iki kavram ayrı sembollerle yazılmalıdır.
+15. **Tscore taslağı.** Hedef, girdi bileşenleri, kalibrasyonun ayrı bölmede yapılması ve kabul kuralı rehberden gelir. IEEE14'e özgü girdi karşılıkları, kalibratör ailesi, %80 ve %90 kapsama işletme noktaları, "zayıf kalibrasyon" eşiği ve T0–T4 taban çizgisi kolları bizim önerimizdir ve M2 ön kaydında karara bağlanacaktır [Ö, A].
+16. **Uçtan uca deney kolları.** (Buradaki C1/C2 deney kollarıdır; §6'daki C1/C2 saldırı aileleriyle karıştırılmamalıdır.) Rehberin C deneyi (sınıflandırıcı + onarım + SSE–DSA) iki kola ayrıldı: C1 "tespit et ve reddet", C2 "tespit et, onar, yeniden kestir". Böylece onarımın katkısı, salt reddetme politikasından ayrı ölçülür. Her kolda P̂_1 taban çizgisi de koşturulur (8).
+
+## 13.3 Rehberin dışında kalan ek işler
+
+- **IEEE39 genişletmesi.** Rehber tek benchmark öngörür. IEEE39, IEEE14'ün tek kritik makine sınırını aşmak için ayrı bir veri kümesi olarak hazırlanıyor (§7); iki küme birleştirilmez.
+- **Ön kayıt ve kilitler.** Rehber doğrulama kapılarını tanımlar ama ön kayıt biçimini vermez. Tanımlar, bölme dosyaları ve koşu kartları ilgili sonuçlar görülmeden SHA-256 ile kaydedildi (θ gibi pilotta seçilen değerler yalnız pilotun eğitim verisinden seçilip ana üretimden önce donduruldu); tamamlanan katmanlar kilitlendi (`verify_locks.py`).
+- **Bağımsız denetim ve kabul testleri.** Rehberin doğrulama ilkeleri T1–T16 makine sınamalarına ve üretim kodunu kullanmayan denetim betiklerine dönüştürüldü; her koşu sonucu bağımsız bir gözden geçirmeden (gate) geçti.
+- **M1-a sonucu (4 Kasım).** Doğrulama bölmesinde (1.800 kayıt, 18 grup), θ = 250 ms için dondurulan lojistik regresyon modeli H5'i geçti: dengeli doğruluk farkı +0,031 (%95 aralık 0,017–0,048), yanlış güvenli oranı farkı −0,038 [S, `runs/m1_dsa_v1/report_val.json`]. θ_s = 200 ms hattında da geçti (+0,026 / −0,018). Kesin yargı M2'deki kilitli testtedir.
+
+Rehberin tamamlanma ölçütü (§20) altı bileşenin birlikte gösterilmesini ister: temiz fiziksel referans, doğru SSE, temiz DSA başarımı, korumasız saldırı etkisi, çalışan onarım yolu ve bağımsız Tscore değerlendirmesi. IEEE14'te ilk ikisi tamamlandı; temiz DSA başarımı doğrulama bölmesinde gösterildi, test değerlendirmesi bekliyor; son üçü M1-b, M1-c ve M2'nin konusudur.

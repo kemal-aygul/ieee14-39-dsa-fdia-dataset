@@ -1,0 +1,20 @@
+{
+ "n_rows": 9000,
+ "n_pidx_gt4": 0,
+ "n_G_not1": 0,
+ "pidx_le4_iff_G1": true,
+ "y_star_sys_equals_y_star": true,
+ "label_entries_dropped_count_only": 774,
+ "stats": {
+  "n_records_all": 10800,
+  "n_nonok": 0,
+  "n_attack_or_dos": 0,
+  "n_n1": 1800,
+  "n_dsa_rows": 9000
+ },
+ "n_points_by_split": {
+  "train": 1800,
+  "val": 450
+ },
+ "pass_": true
+}

@@ -1,0 +1,18 @@
+{
+  "kod_sha256": {
+    "m1a_derive_h.py": "e34ad4f43930c5374c9e194a35606d543a8a54a819d79b8be1756a2f774e8e4c",
+    "m1a_dsa.py": "074bad4feb761a470dc029ba60a0bd4be9ce804611595a86c4c6154f86cde2d6",
+    "audit_m1a.py": "eaf732aee81bbc8f7e4cba93d11d5a3c556d220e825bf0359dc9a3acaaab56fe",
+    "code_test_m1a.py": "a1460f7d50a65a96f5a4a2b9c4707345216a41765355a4532b62fc124a792e22",
+    "gen_core.py": "2dae164122cc640cf3e27962eae704a1818cbe0f555df1c3c29ac5d7de808829"
+  },
+  "kart_sha256": "52d96aac7e674ce3c1c4365a7cea9b870f858043af09aed5a3a71bd35b56b3a7",
+  "pip_freeze_sha256": {
+    "m1": "1249a338da5438e451db5c904ed42fe8c856466c27798299b21011429489f147",
+    "andes": "5ffaab289ea9a9eaecde8a3b891807fa125e5c61b1ab81fde4c7704e9efce9e9"
+  },
+  "kodtest_rapor_sha256": "8ac46f54605b1b0499ed7782c4893e6f92a55b05ba46ee879562aa4d5832ea36",
+  "sorumlu": "Kök ajan Claude Opus 5.5 koşuyu başlatır ve izler; koşu onayı kullanıcıda (Kemal Aygül); denetim ve gate bağımsız ajanda (gate-reviewer, Opus 5.5)",
+  "donanim": "AMD Ryzen 9 7940HS (8 çekirdek/16 iş parçacığı), 15,2 GB RAM, Windows 11 Home 10.0.26300; tek süreç, BLAS = 1",
+  "kullanici_onay_tarihi": "2026-11-04 (kullanıcı mesajı: \"M1ayı çalıştıralım\")"
+}

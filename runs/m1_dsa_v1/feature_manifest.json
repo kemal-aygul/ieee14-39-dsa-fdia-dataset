@@ -1,0 +1,961 @@
+{
+ "schema_version": "1.3.0",
+ "schema_sha": "b6cc2516a744b70edee18aa467c814291b793a244690ecc3061c88b6af325c5e",
+ "columns": [
+  {
+   "name": "x_hat[0]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "derivation": "ham alan",
+   "views": [
+    "q_A",
+    "q_B",
+    "q_C",
+    "q_B-G1"
+   ]
+  },
+  {
+   "name": "x_hat[1]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "derivation": "ham alan",
+   "views": [
+    "q_A",
+    "q_B",
+    "q_C",
+    "q_B-G1"
+   ]
+  },
+  {
+   "name": "x_hat[2]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "derivation": "ham alan",
+   "views": [
+    "q_A",
+    "q_B",
+    "q_C",
+    "q_B-G1"
+   ]
+  },
+  {
+   "name": "x_hat[3]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "derivation": "ham alan",
+   "views": [
+    "q_A",
+    "q_B",
+    "q_C",
+    "q_B-G1"
+   ]
+  },
+  {
+   "name": "x_hat[4]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "derivation": "ham alan",
+   "views": [
+    "q_A",
+    "q_B",
+    "q_C",
+    "q_B-G1"
+   ]
+  },
+  {
+   "name": "x_hat[5]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "derivation": "ham alan",
+   "views": [
+    "q_A",
+    "q_B",
+    "q_C",
+    "q_B-G1"
+   ]
+  },
+  {
+   "name": "x_hat[6]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "derivation": "ham alan",
+   "views": [
+    "q_A",
+    "q_B",
+    "q_C",
+    "q_B-G1"
+   ]
+  },
+  {
+   "name": "x_hat[7]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "derivation": "ham alan",
+   "views": [
+    "q_A",
+    "q_B",
+    "q_C",
+    "q_B-G1"
+   ]
+  },
+  {
+   "name": "x_hat[8]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "derivation": "ham alan",
+   "views": [
+    "q_A",
+    "q_B",
+    "q_C",
+    "q_B-G1"
+   ]
+  },
+  {
+   "name": "x_hat[9]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "derivation": "ham alan",
+   "views": [
+    "q_A",
+    "q_B",
+    "q_C",
+    "q_B-G1"
+   ]
+  },
+  {
+   "name": "x_hat[10]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "derivation": "ham alan",
+   "views": [
+    "q_A",
+    "q_B",
+    "q_C",
+    "q_B-G1"
+   ]
+  },
+  {
+   "name": "x_hat[11]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "derivation": "ham alan",
+   "views": [
+    "q_A",
+    "q_B",
+    "q_C",
+    "q_B-G1"
+   ]
+  },
+  {
+   "name": "x_hat[12]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "derivation": "ham alan",
+   "views": [
+    "q_A",
+    "q_B",
+    "q_C",
+    "q_B-G1"
+   ]
+  },
+  {
+   "name": "x_hat[13]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "derivation": "ham alan",
+   "views": [
+    "q_A",
+    "q_B",
+    "q_C"
+   ]
+  },
+  {
+   "name": "x_hat[14]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "derivation": "ham alan",
+   "views": [
+    "q_A",
+    "q_B",
+    "q_C",
+    "q_B-G1"
+   ]
+  },
+  {
+   "name": "x_hat[15]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "derivation": "ham alan",
+   "views": [
+    "q_A",
+    "q_B",
+    "q_C",
+    "q_B-G1"
+   ]
+  },
+  {
+   "name": "x_hat[16]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "derivation": "ham alan",
+   "views": [
+    "q_A",
+    "q_B",
+    "q_C",
+    "q_B-G1"
+   ]
+  },
+  {
+   "name": "x_hat[17]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "derivation": "ham alan",
+   "views": [
+    "q_A",
+    "q_B",
+    "q_C",
+    "q_B-G1"
+   ]
+  },
+  {
+   "name": "x_hat[18]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "derivation": "ham alan",
+   "views": [
+    "q_A",
+    "q_B",
+    "q_C",
+    "q_B-G1"
+   ]
+  },
+  {
+   "name": "x_hat[19]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "derivation": "ham alan",
+   "views": [
+    "q_A",
+    "q_B",
+    "q_C",
+    "q_B-G1"
+   ]
+  },
+  {
+   "name": "x_hat[20]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "derivation": "ham alan",
+   "views": [
+    "q_A",
+    "q_B",
+    "q_C",
+    "q_B-G1"
+   ]
+  },
+  {
+   "name": "x_hat[21]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "derivation": "ham alan",
+   "views": [
+    "q_A",
+    "q_B",
+    "q_C",
+    "q_B-G1"
+   ]
+  },
+  {
+   "name": "x_hat[22]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "derivation": "ham alan",
+   "views": [
+    "q_A",
+    "q_B",
+    "q_C",
+    "q_B-G1"
+   ]
+  },
+  {
+   "name": "x_hat[23]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "derivation": "ham alan",
+   "views": [
+    "q_A",
+    "q_B",
+    "q_C",
+    "q_B-G1"
+   ]
+  },
+  {
+   "name": "x_hat[24]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "derivation": "ham alan",
+   "views": [
+    "q_A",
+    "q_B",
+    "q_C",
+    "q_B-G1"
+   ]
+  },
+  {
+   "name": "x_hat[25]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "derivation": "ham alan",
+   "views": [
+    "q_A",
+    "q_B",
+    "q_C",
+    "q_B-G1"
+   ]
+  },
+  {
+   "name": "x_hat[26]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "derivation": "ham alan",
+   "views": [
+    "q_A",
+    "q_B",
+    "q_C",
+    "q_B-G1"
+   ]
+  },
+  {
+   "name": "z[82]",
+   "source_fields": [
+    "z"
+   ],
+   "derivation": "z kanalı (jeneratör telemetrisi)",
+   "views": [
+    "q_B",
+    "q_C"
+   ]
+  },
+  {
+   "name": "z[83]",
+   "source_fields": [
+    "z"
+   ],
+   "derivation": "z kanalı (jeneratör telemetrisi)",
+   "views": [
+    "q_B",
+    "q_C",
+    "q_B-G1"
+   ]
+  },
+  {
+   "name": "z[84]",
+   "source_fields": [
+    "z"
+   ],
+   "derivation": "z kanalı (jeneratör telemetrisi)",
+   "views": [
+    "q_B",
+    "q_C",
+    "q_B-G1"
+   ]
+  },
+  {
+   "name": "z[85]",
+   "source_fields": [
+    "z"
+   ],
+   "derivation": "z kanalı (jeneratör telemetrisi)",
+   "views": [
+    "q_B",
+    "q_C",
+    "q_B-G1"
+   ]
+  },
+  {
+   "name": "z[86]",
+   "source_fields": [
+    "z"
+   ],
+   "derivation": "z kanalı (jeneratör telemetrisi)",
+   "views": [
+    "q_B",
+    "q_C",
+    "q_B-G1"
+   ]
+  },
+  {
+   "name": "z[87]",
+   "source_fields": [
+    "z"
+   ],
+   "derivation": "z kanalı (jeneratör telemetrisi)",
+   "views": [
+    "q_B",
+    "q_C"
+   ]
+  },
+  {
+   "name": "z[88]",
+   "source_fields": [
+    "z"
+   ],
+   "derivation": "z kanalı (jeneratör telemetrisi)",
+   "views": [
+    "q_B",
+    "q_C",
+    "q_B-G1"
+   ]
+  },
+  {
+   "name": "z[89]",
+   "source_fields": [
+    "z"
+   ],
+   "derivation": "z kanalı (jeneratör telemetrisi)",
+   "views": [
+    "q_B",
+    "q_C",
+    "q_B-G1"
+   ]
+  },
+  {
+   "name": "z[90]",
+   "source_fields": [
+    "z"
+   ],
+   "derivation": "z kanalı (jeneratör telemetrisi)",
+   "views": [
+    "q_B",
+    "q_C",
+    "q_B-G1"
+   ]
+  },
+  {
+   "name": "z[91]",
+   "source_fields": [
+    "z"
+   ],
+   "derivation": "z kanalı (jeneratör telemetrisi)",
+   "views": [
+    "q_B",
+    "q_C",
+    "q_B-G1"
+   ]
+  },
+  {
+   "name": "h_P[bus1]",
+   "source_fields": [
+    "x_hat",
+    "topology_id"
+   ],
+   "derivation": "h(x̂) enjeksiyonu, gen_core.hx, u=1 (taban topoloji); Adım 0",
+   "views": [
+    "q_C"
+   ]
+  },
+  {
+   "name": "h_P[bus2]",
+   "source_fields": [
+    "x_hat",
+    "topology_id"
+   ],
+   "derivation": "h(x̂) enjeksiyonu, gen_core.hx, u=1 (taban topoloji); Adım 0",
+   "views": [
+    "q_C"
+   ]
+  },
+  {
+   "name": "h_P[bus3]",
+   "source_fields": [
+    "x_hat",
+    "topology_id"
+   ],
+   "derivation": "h(x̂) enjeksiyonu, gen_core.hx, u=1 (taban topoloji); Adım 0",
+   "views": [
+    "q_C"
+   ]
+  },
+  {
+   "name": "h_P[bus4]",
+   "source_fields": [
+    "x_hat",
+    "topology_id"
+   ],
+   "derivation": "h(x̂) enjeksiyonu, gen_core.hx, u=1 (taban topoloji); Adım 0",
+   "views": [
+    "q_C"
+   ]
+  },
+  {
+   "name": "h_P[bus5]",
+   "source_fields": [
+    "x_hat",
+    "topology_id"
+   ],
+   "derivation": "h(x̂) enjeksiyonu, gen_core.hx, u=1 (taban topoloji); Adım 0",
+   "views": [
+    "q_C"
+   ]
+  },
+  {
+   "name": "h_P[bus6]",
+   "source_fields": [
+    "x_hat",
+    "topology_id"
+   ],
+   "derivation": "h(x̂) enjeksiyonu, gen_core.hx, u=1 (taban topoloji); Adım 0",
+   "views": [
+    "q_C"
+   ]
+  },
+  {
+   "name": "h_P[bus8]",
+   "source_fields": [
+    "x_hat",
+    "topology_id"
+   ],
+   "derivation": "h(x̂) enjeksiyonu, gen_core.hx, u=1 (taban topoloji); Adım 0",
+   "views": [
+    "q_C"
+   ]
+  },
+  {
+   "name": "h_P[bus9]",
+   "source_fields": [
+    "x_hat",
+    "topology_id"
+   ],
+   "derivation": "h(x̂) enjeksiyonu, gen_core.hx, u=1 (taban topoloji); Adım 0",
+   "views": [
+    "q_C"
+   ]
+  },
+  {
+   "name": "h_P[bus10]",
+   "source_fields": [
+    "x_hat",
+    "topology_id"
+   ],
+   "derivation": "h(x̂) enjeksiyonu, gen_core.hx, u=1 (taban topoloji); Adım 0",
+   "views": [
+    "q_C"
+   ]
+  },
+  {
+   "name": "h_P[bus11]",
+   "source_fields": [
+    "x_hat",
+    "topology_id"
+   ],
+   "derivation": "h(x̂) enjeksiyonu, gen_core.hx, u=1 (taban topoloji); Adım 0",
+   "views": [
+    "q_C"
+   ]
+  },
+  {
+   "name": "h_P[bus12]",
+   "source_fields": [
+    "x_hat",
+    "topology_id"
+   ],
+   "derivation": "h(x̂) enjeksiyonu, gen_core.hx, u=1 (taban topoloji); Adım 0",
+   "views": [
+    "q_C"
+   ]
+  },
+  {
+   "name": "h_P[bus13]",
+   "source_fields": [
+    "x_hat",
+    "topology_id"
+   ],
+   "derivation": "h(x̂) enjeksiyonu, gen_core.hx, u=1 (taban topoloji); Adım 0",
+   "views": [
+    "q_C"
+   ]
+  },
+  {
+   "name": "h_P[bus14]",
+   "source_fields": [
+    "x_hat",
+    "topology_id"
+   ],
+   "derivation": "h(x̂) enjeksiyonu, gen_core.hx, u=1 (taban topoloji); Adım 0",
+   "views": [
+    "q_C"
+   ]
+  },
+  {
+   "name": "h_Q[bus1]",
+   "source_fields": [
+    "x_hat",
+    "topology_id"
+   ],
+   "derivation": "h(x̂) enjeksiyonu, gen_core.hx, u=1 (taban topoloji); Adım 0",
+   "views": [
+    "q_C"
+   ]
+  },
+  {
+   "name": "h_Q[bus2]",
+   "source_fields": [
+    "x_hat",
+    "topology_id"
+   ],
+   "derivation": "h(x̂) enjeksiyonu, gen_core.hx, u=1 (taban topoloji); Adım 0",
+   "views": [
+    "q_C"
+   ]
+  },
+  {
+   "name": "h_Q[bus3]",
+   "source_fields": [
+    "x_hat",
+    "topology_id"
+   ],
+   "derivation": "h(x̂) enjeksiyonu, gen_core.hx, u=1 (taban topoloji); Adım 0",
+   "views": [
+    "q_C"
+   ]
+  },
+  {
+   "name": "h_Q[bus4]",
+   "source_fields": [
+    "x_hat",
+    "topology_id"
+   ],
+   "derivation": "h(x̂) enjeksiyonu, gen_core.hx, u=1 (taban topoloji); Adım 0",
+   "views": [
+    "q_C"
+   ]
+  },
+  {
+   "name": "h_Q[bus5]",
+   "source_fields": [
+    "x_hat",
+    "topology_id"
+   ],
+   "derivation": "h(x̂) enjeksiyonu, gen_core.hx, u=1 (taban topoloji); Adım 0",
+   "views": [
+    "q_C"
+   ]
+  },
+  {
+   "name": "h_Q[bus6]",
+   "source_fields": [
+    "x_hat",
+    "topology_id"
+   ],
+   "derivation": "h(x̂) enjeksiyonu, gen_core.hx, u=1 (taban topoloji); Adım 0",
+   "views": [
+    "q_C"
+   ]
+  },
+  {
+   "name": "h_Q[bus8]",
+   "source_fields": [
+    "x_hat",
+    "topology_id"
+   ],
+   "derivation": "h(x̂) enjeksiyonu, gen_core.hx, u=1 (taban topoloji); Adım 0",
+   "views": [
+    "q_C"
+   ]
+  },
+  {
+   "name": "h_Q[bus9]",
+   "source_fields": [
+    "x_hat",
+    "topology_id"
+   ],
+   "derivation": "h(x̂) enjeksiyonu, gen_core.hx, u=1 (taban topoloji); Adım 0",
+   "views": [
+    "q_C"
+   ]
+  },
+  {
+   "name": "h_Q[bus10]",
+   "source_fields": [
+    "x_hat",
+    "topology_id"
+   ],
+   "derivation": "h(x̂) enjeksiyonu, gen_core.hx, u=1 (taban topoloji); Adım 0",
+   "views": [
+    "q_C"
+   ]
+  },
+  {
+   "name": "h_Q[bus11]",
+   "source_fields": [
+    "x_hat",
+    "topology_id"
+   ],
+   "derivation": "h(x̂) enjeksiyonu, gen_core.hx, u=1 (taban topoloji); Adım 0",
+   "views": [
+    "q_C"
+   ]
+  },
+  {
+   "name": "h_Q[bus12]",
+   "source_fields": [
+    "x_hat",
+    "topology_id"
+   ],
+   "derivation": "h(x̂) enjeksiyonu, gen_core.hx, u=1 (taban topoloji); Adım 0",
+   "views": [
+    "q_C"
+   ]
+  },
+  {
+   "name": "h_Q[bus13]",
+   "source_fields": [
+    "x_hat",
+    "topology_id"
+   ],
+   "derivation": "h(x̂) enjeksiyonu, gen_core.hx, u=1 (taban topoloji); Adım 0",
+   "views": [
+    "q_C"
+   ]
+  },
+  {
+   "name": "h_Q[bus14]",
+   "source_fields": [
+    "x_hat",
+    "topology_id"
+   ],
+   "derivation": "h(x̂) enjeksiyonu, gen_core.hx, u=1 (taban topoloji); Adım 0",
+   "views": [
+    "q_C"
+   ]
+  },
+  {
+   "name": "P1_hat",
+   "source_fields": [
+    "x_hat",
+    "topology_id"
+   ],
+   "derivation": "h(x̂) bara 1 P enjeksiyonu (h dizini 14); B-P1/B-LR1 tek girdisi; Adım 0",
+   "views": [
+    "B-P1",
+    "B-LR1",
+    "incremental"
+   ]
+  }
+ ],
+ "views": {
+  "q_A": [
+   "x_hat[0]",
+   "x_hat[1]",
+   "x_hat[2]",
+   "x_hat[3]",
+   "x_hat[4]",
+   "x_hat[5]",
+   "x_hat[6]",
+   "x_hat[7]",
+   "x_hat[8]",
+   "x_hat[9]",
+   "x_hat[10]",
+   "x_hat[11]",
+   "x_hat[12]",
+   "x_hat[13]",
+   "x_hat[14]",
+   "x_hat[15]",
+   "x_hat[16]",
+   "x_hat[17]",
+   "x_hat[18]",
+   "x_hat[19]",
+   "x_hat[20]",
+   "x_hat[21]",
+   "x_hat[22]",
+   "x_hat[23]",
+   "x_hat[24]",
+   "x_hat[25]",
+   "x_hat[26]"
+  ],
+  "q_B": [
+   "x_hat[0]",
+   "x_hat[1]",
+   "x_hat[2]",
+   "x_hat[3]",
+   "x_hat[4]",
+   "x_hat[5]",
+   "x_hat[6]",
+   "x_hat[7]",
+   "x_hat[8]",
+   "x_hat[9]",
+   "x_hat[10]",
+   "x_hat[11]",
+   "x_hat[12]",
+   "x_hat[13]",
+   "x_hat[14]",
+   "x_hat[15]",
+   "x_hat[16]",
+   "x_hat[17]",
+   "x_hat[18]",
+   "x_hat[19]",
+   "x_hat[20]",
+   "x_hat[21]",
+   "x_hat[22]",
+   "x_hat[23]",
+   "x_hat[24]",
+   "x_hat[25]",
+   "x_hat[26]",
+   "z[82]",
+   "z[83]",
+   "z[84]",
+   "z[85]",
+   "z[86]",
+   "z[87]",
+   "z[88]",
+   "z[89]",
+   "z[90]",
+   "z[91]"
+  ],
+  "q_C": [
+   "x_hat[0]",
+   "x_hat[1]",
+   "x_hat[2]",
+   "x_hat[3]",
+   "x_hat[4]",
+   "x_hat[5]",
+   "x_hat[6]",
+   "x_hat[7]",
+   "x_hat[8]",
+   "x_hat[9]",
+   "x_hat[10]",
+   "x_hat[11]",
+   "x_hat[12]",
+   "x_hat[13]",
+   "x_hat[14]",
+   "x_hat[15]",
+   "x_hat[16]",
+   "x_hat[17]",
+   "x_hat[18]",
+   "x_hat[19]",
+   "x_hat[20]",
+   "x_hat[21]",
+   "x_hat[22]",
+   "x_hat[23]",
+   "x_hat[24]",
+   "x_hat[25]",
+   "x_hat[26]",
+   "z[82]",
+   "z[83]",
+   "z[84]",
+   "z[85]",
+   "z[86]",
+   "z[87]",
+   "z[88]",
+   "z[89]",
+   "z[90]",
+   "z[91]",
+   "h_P[bus1]",
+   "h_P[bus2]",
+   "h_P[bus3]",
+   "h_P[bus4]",
+   "h_P[bus5]",
+   "h_P[bus6]",
+   "h_P[bus8]",
+   "h_P[bus9]",
+   "h_P[bus10]",
+   "h_P[bus11]",
+   "h_P[bus12]",
+   "h_P[bus13]",
+   "h_P[bus14]",
+   "h_Q[bus1]",
+   "h_Q[bus2]",
+   "h_Q[bus3]",
+   "h_Q[bus4]",
+   "h_Q[bus5]",
+   "h_Q[bus6]",
+   "h_Q[bus8]",
+   "h_Q[bus9]",
+   "h_Q[bus10]",
+   "h_Q[bus11]",
+   "h_Q[bus12]",
+   "h_Q[bus13]",
+   "h_Q[bus14]"
+  ],
+  "q_B-G1": [
+   "x_hat[0]",
+   "x_hat[1]",
+   "x_hat[2]",
+   "x_hat[3]",
+   "x_hat[4]",
+   "x_hat[5]",
+   "x_hat[6]",
+   "x_hat[7]",
+   "x_hat[8]",
+   "x_hat[9]",
+   "x_hat[10]",
+   "x_hat[11]",
+   "x_hat[12]",
+   "x_hat[14]",
+   "x_hat[15]",
+   "x_hat[16]",
+   "x_hat[17]",
+   "x_hat[18]",
+   "x_hat[19]",
+   "x_hat[20]",
+   "x_hat[21]",
+   "x_hat[22]",
+   "x_hat[23]",
+   "x_hat[24]",
+   "x_hat[25]",
+   "x_hat[26]",
+   "z[83]",
+   "z[84]",
+   "z[85]",
+   "z[86]",
+   "z[88]",
+   "z[89]",
+   "z[90]",
+   "z[91]"
+  ]
+ },
+ "fixed_inputs_not_features": [
+  "kappa_id",
+  "topology_id"
+ ],
+ "tel_channels": [
+  82,
+  83,
+  84,
+  85,
+  86,
+  87,
+  88,
+  89,
+  90,
+  91
+ ],
+ "derived_h_sha256": "aa40334101e3203c42f7c5cfb1a6653a651afc745846acb28aa64e41d4cac984"
+}

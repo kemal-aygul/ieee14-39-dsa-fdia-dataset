@@ -1,0 +1,10 @@
+{"t": "2026-11-04 16:58:32", "pid": 10060, "step": "derive_h", "event": "start", "splits": ["train", "val"], "gen_core_sha": "2dae164122cc640cf3e27962eae704a1818cbe0f555df1c3c29ac5d7de808829"}
+{"t": "2026-11-04 16:58:33", "pid": 10060, "step": "derive_h", "event": "annex_ok", "annex_sha256": "6ee2f4db81d5abb2db97ac75184f316d553398538e31312cc8067d214b441696"}
+{"t": "2026-11-04 16:58:34", "pid": 10060, "step": "derive_h", "event": "done", "n": 9000, "sha256": "aa40334101e3203c42f7c5cfb1a6653a651afc745846acb28aa64e41d4cac984", "seconds": 1.7}
+{"t": "2026-11-04 16:58:42", "pid": 45684, "step": "dsa", "dry": false, "event": "start", "allowed": ["train", "val"], "python": "3.12.10", "sklearn": "1.7.2"}
+{"t": "2026-11-04 16:58:42", "pid": 45684, "step": "dsa", "dry": false, "event": "annex", "annex_sha256": "6ee2f4db81d5abb2db97ac75184f316d553398538e31312cc8067d214b441696", "mismatches": []}
+{"t": "2026-11-04 17:10:30", "pid": 45684, "step": "dsa", "dry": false, "event": "line_threshold", "label": "theta250", "thr": 0.7260731508335789, "status": "tamam"}
+{"t": "2026-11-04 17:10:38", "pid": 45684, "step": "dsa", "dry": false, "event": "line_done", "label": "theta250", "h5": "geçti", "seconds": 716}
+{"t": "2026-11-04 17:22:30", "pid": 45684, "step": "dsa", "dry": false, "event": "line_threshold", "label": "theta200", "thr": 0.8885706889819135, "status": "tamam"}
+{"t": "2026-11-04 17:22:38", "pid": 45684, "step": "dsa", "dry": false, "event": "line_done", "label": "theta200", "h5": "geçti", "seconds": 1437}
+{"t": "2026-11-04 17:22:38", "pid": 45684, "step": "dsa", "dry": false, "event": "done", "wall_seconds": 1436.6, "missing_outputs": []}
