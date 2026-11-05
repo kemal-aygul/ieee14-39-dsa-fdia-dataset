@@ -1,0 +1,46 @@
+{
+    "makine":  2,
+    "toplama_zamani_utc":  "2026-11-05T10:38:59Z",
+    "isletim_sistemi":  {
+                            "ad":  "Microsoft Windows 11 Pro for Workstations",
+                            "surum":  "10.0.26200",
+                            "derleme":  "26200",
+                            "mimari":  "64-bit"
+                        },
+    "islemci":  {
+                    "model":  "Intel(R) Xeon(R) W-2123 CPU @ 3.60GHz",
+                    "soket":  1,
+                    "fiziksel_cekirdek":  4,
+                    "mantiksal_cekirdek":  8
+                },
+    "bellek_gb":  {
+                      "fiziksel_ram":  15.68,
+                      "bos_ram":  8.07,
+                      "commit_siniri":  16.68,
+                      "bos_commit":  8
+                  },
+    "disk_gb":  {
+                    "surucu":  "C:",
+                    "bos":  21.07,
+                    "toplam":  236.75
+                },
+    "yazilim":  {
+                    "python_version_ciktisi":  "Python 2.7.15",
+                    "python_3_12_kurulu":  false,
+                    "py_launcher_surumleri":  [
+                                                  "3.13",
+                                                  "2.7-32"
+                                              ],
+                    "git":  "2.56.0.windows.4",
+                    "gh":  "2.103.3",
+                    "git_bash":  true
+                },
+    "github":  {
+                   "login":  "istemihangenc-del",
+                   "push_yetkisi":  true
+               },
+    "s5_surec_sayisi":  {
+                            "formul":  "min(4, floor((bos_commit - 2 GB) / 1 GB), floor((RAM - 4 GB) / 1 GB))",
+                            "sonuc":  4
+                        }
+}
