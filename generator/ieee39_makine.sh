@@ -417,8 +417,9 @@ run_tracked() {   # run_tracked <komut …>: TDS alt süreci arka planda, pid iz
 run_py() { run_tracked "$PY" generator/full39.py "$@"; }
 
 run_step() {   # run_step <n>
-    local n="$1" rc tries=0 tries_c=0 pk part="$WT/runs/${RUN}_parca$K"
+    local n="$1" rc tries=0 tries_c=0 pk tries_c_max part="$WT/runs/${RUN}_parca$K"
     CUR_STEP="$KIND:P$n"; tree_identity; disk_check
+    tries_c_max="$(pyh jget "$WT/$FREEZE_REL" crash_threshold 2>/dev/null)"; [[ "$tries_c_max" =~ ^[0-9]+$ ]] || tries_c_max=1000; tries_c_max=$((tries_c_max + 100))     # dondurulmuş çökme eşiği t + 100
     while true; do
         if [[ -f "$part/phase_done_P$n.json" ]]; then rc=0                      # python adımı tamamdı; önceki oturum audit/commit'ten önce kesilmiş olabilir
         else
@@ -434,7 +435,7 @@ run_step() {   # run_step <n>
                     # tavan kullanımın üstüne çıkmadıysa TDS'siz bekle (diğer makinelerin bütçeyi bırakması); sayaç yalnız GERÇEK artışları sayar
                     pk="$(pyh jget "$part/BEKLIYOR.json" kind 2>/dev/null)"
                     pyh pay-headroom "$part" || wait_poll "Mk1 payı kullanımı aşmıyor: diğer makinelerin bütçeyi bırakması bekleniyor ($RUN P$n)" mk1_headroom
-                    if [[ "$pk" == "crash" ]]; then (( ++tries_c > 1000 )) && halt pay_loop "Mk1 çökme payı 1000 kez artırıldı"      # çökme artışları crash_limit kararına kadar sürer; ayrı ve yüksek sınır
+                    if [[ "$pk" == "crash" ]]; then (( ++tries_c > tries_c_max )) && halt pay_loop "Mk1 çökme payı $tries_c_max kez artırıldı"      # her çökme payı toplam çökmeyi ≥ 1 artırır: crash_limit kararı (toplam ≥ t) en geç t turda gelir, bu sınır (t + 100) ondan sonra
                     else (( ++tries > 20 )) && halt pay_loop "Mk1 bütçe payı 20 kez GERÇEKTEN artırılarak yeniden dağıtıldı"; fi
                     continue
                 fi

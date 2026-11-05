@@ -1135,26 +1135,46 @@ def merge_cross_check(**kw):
     if 't15' in kw and not (kw['t15'] == [(j['key'], j['kappa'], j['tcl'], j['alt'], j['expect']) for j in y3['t15']['jobs']]): bad.append('Y3 (T15 iş listesi)')
     if bad: stop('merge_cross_check', mismatch=bad)
 
+def train_rates():
+    """B6-1: arızasız geçme ve sınırlayıcı oranları YALNIZ split == 'train' noktalardan, birleşik/tek koşu klasöründeki ham dosyalardan (s1.json + s3_nbrs.json noktaları, s2_flat.jsonl + s3_flat.jsonl sonuçları).
+    Nokta kümesi ve ölçüler tek koşu kodundakiyle aynı (cands + nbrs; flat_ok; limiter_changes), yalnız bölme filtresi 'train' (tek koşu havuzu test dışı tüm bölmelerdir). Önce bölmeye göre süzülür:
+    doğrulama/kalibrasyon/test noktalarının sonuçlarına bakılmaz ve hiçbir istatistik hesaplanmaz (v0.2 §10.3: karara dayanak sayılar yalnız eğitim bölmesinden)."""
+    pts = [q for q in jload('s1.json') + jload('s3_nbrs.json') if q['split'] == 'train']
+    fl = {}
+    for fn in ('s2_flat.jsonl', 's3_flat.jsonl'):
+        for r in jl_read(fn): fl[r['key']] = r
+    miss = [q['op_id'] for q in pts if q['op_id'] not in fl]
+    if miss: sys.exit(f'eğitim noktalarının arızasız sonuçları eksik ({len(miss)}): {miss[:3]}')
+    flat = float(np.mean([fl[q['op_id']]['flat_ok'] for q in pts])) if pts else float('nan')
+    lim = [bool(fl[q['op_id']].get('limiter_changes')) for q in pts if 'limiter_changes' in fl[q['op_id']]]
+    return dict(n_train_points=len(pts), flat_rate=flat, limiter_rate=float(np.mean(lim)) if lim else float('nan'))
+
 def mark_done():
     """Birleşik koşu ya da duman klasörü için phase_done_<ad>.json (kart §2 ön koşulları; plan §4 E2/F3a). Yazılması için report.json + audit.json geçmeli.
     BAŞARI TANIMI = dondurulmuş on_kayit/VERI_URETIMI_TANIMLARI_IEEE39_v0.2.md §10.3 "Tam üretim" (kullanıcı kararı, B6); report.json'da 'success' alanı yoktur:
       success = bütün testler geçer ∧ audit_raw39 geçer ∧ arızasız benzetim geçme oranı ≥ %90 ∧ sınırlayıcı değişikliği ≤ %5 ∧ κ başına T15'te 0 tutarsızlık ∧
                 S* DIŞINDAKİ her κ için çözücü kaynaklı belirsizlik ≤ %5.
     S*'teki bir κ çözücü ölçütünü geçmezse bu ENGEL DEĞİL (önceden kayıtlı yedek): birincil analiz 'yapılamadı' raporlanır (primary_analysis yalnız bilgi olarak kayda yazılır).
-    Ölçütlerden biri (S* dışı κ çözücü dahil) geçmezse işaret YAZILMAZ, çıkış 1 ve hangi ölçüt/κ olduğu yazılır (karar kullanıcıya). Sınıf payı ölçütleri ve test/doğrulama/kalibrasyon
-    sayıları karara girmez. Değerler report.json'daki mevcut alanlardan okunur (criteria.flat_rate/limiter/solver/t15, manifest.s_star/kappa; per_kappa yalnız eğitim bölmesi). Duman: yalnız testler + audit."""
+    Ölçütlerden biri (S* dışı κ çözücü dahil) geçmezse işaret YAZILMAZ, çıkış 1 ve hangi ölçüt/κ olduğu yazılır (karar kullanıcıya). Sınıf payı ölçütleri karara girmez.
+    TEST HİJYENİ (v0.2 §10.3: karara dayanak sayılar yalnız eğitim bölmesinden; test/doğrulama/kalibrasyon sayıları hiçbir karara girmez): arızasız oran ve sınırlayıcı oranı KARAR için ham dosyalardan YALNIZ
+    eğitim noktalarıyla hesaplanır (train_rates); report.json'daki test-dışı havuz değerleri (criteria.flat_rate/limiter) yalnız BİLGİ olarak kayda yazılır. Çözücü belirsizlik (criteria.solver) report.json'da
+    eğitim bölmesi G = 1 aramalarından gelir (N-1 alt kümesi dışarıda; pilotla tutarlı). SÖZLEŞME YORUMU: T15 κ başına tutarsızlık (criteria.t15) ve tests bölümü (T10–T12, T15, …) bütün bölmelerin aramalarını
+    kapsar (§10.2 T15 tanımı bütün aramalar; yalnız bölme bazlı istatistik değil, tutarlılık sınaması; ihtiyatlı yönde: yanlış ret olabilir, yanlış kabul olmaz). Duman: yalnız testler + audit."""
     if not (os.path.exists(P('report.json')) and os.path.exists(P('audit.json'))): sys.exit('report.json ve audit.json (audit_raw39.py) gerekli')
     rep = jload('report.json'); aud = jload('audit.json'); tests_ok = all(v['pass_'] for v in rep['tests'].values())
-    cr = rep['criteria']; kids = rep['manifest']['kappa']; sstar = rep['manifest']['s_star']; why = []
+    cr = rep['criteria']; kids = rep['manifest']['kappa']; sstar = rep['manifest']['s_star']; why = []; tr = None
     if not SMOKE:
-        if not cr['flat_rate'][1]: why.append(f"arızasız benzetim geçme oranı {cr['flat_rate'][0]:.4f} < 0,90")
-        if not cr['limiter'][1]: why.append(f"sınırlayıcı değişikliği oranı {cr['limiter'][0]:.4f} > 0,05")
+        tr = train_rates()
+        if not tr['flat_rate'] >= 0.90: why.append(f"arızasız benzetim geçme oranı (eğitim, {tr['n_train_points']} nokta) {tr['flat_rate']:.4f} < 0,90")
+        if not tr['limiter_rate'] <= 0.05: why.append(f"sınırlayıcı değişikliği oranı (eğitim) {tr['limiter_rate']:.4f} > 0,05")
         why += [f'T15 tutarsızlık: {k}' for k in kids if not cr['t15'].get(k)]
         why += [f'çözücü belirsizlik > %5 (S* dışı κ): {k}' for k in kids if k not in sstar and not cr['solver'].get(k)]
     sstar_bad = [k for k in sstar if not cr['solver'].get(k)]                              # engel DEĞİL: önceden kayıtlı yedek (birincil analiz yapılamadı)
     crit_ok = not why
     ok = bool(tests_ok and aud.get('pass_') and crit_ok)
     rec = dict(kind=MARK, run=RUN_NAME, success=ok, tests_ok=tests_ok, audit_pass=bool(aud.get('pass_')), criteria_ok=bool(crit_ok), criteria_failed=why,
+               decision_train_flat_rate=None if tr is None else tr['flat_rate'], decision_train_limiter_rate=None if tr is None else tr['limiter_rate'], n_train_points=None if tr is None else tr['n_train_points'],
+               info_pool_flat_rate=cr['flat_rate'][0], info_pool_limiter_rate=cr['limiter'][0],                                  # test dışı havuz (report.json): YALNIZ bilgi
                primary_analysis=rep.get('primary_analysis'), solver_failed_in_sstar=sstar_bad, s_star=sstar, generator_version=rep['manifest']['generator_version'],
                audit_sha=g.file_sha(P('audit.json')), time=time.strftime('%Y-%m-%d %H:%M:%S'),
                files={f: g.file_sha(P(f)) for f in sorted(os.listdir(OUT)) if is_data_file(f)})

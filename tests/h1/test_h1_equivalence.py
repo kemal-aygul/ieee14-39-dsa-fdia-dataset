@@ -269,34 +269,49 @@ def scen_f1b():
     check('reddedilen çağrılar hiçbir üretim klasörü yaratmadı', not [d for d in os.listdir(os.path.join(S2, 'runs')) if d.startswith('ieee39_full_v1') or d.startswith('ieee39_f1b')])
 
 def scen_mark():
-    """B6: --mark-done başarı tanımı = dondurulmuş v0.2 §10.3 'Tam üretim' (S* dışı κ çözücü, T15, arızasız ≥ %90, sınırlayıcı ≤ %5; S* κ çözücü engel değil)."""
+    """B6/B6-1: --mark-done başarı tanımı = dondurulmuş v0.2 §10.3 'Tam üretim'; arızasız oran ve sınırlayıcı KARAR için ham dosyalardan YALNIZ eğitim noktalarıyla (report.json havuz değeri yalnız bilgi)."""
     S = fresh('hMk'); K4 = ['Line_4@2', 'Line_11@6', 'Line_17@10', 'Line_30@25']; SS = ['Line_11@6', 'Line_30@25']
     h = hashlib.sha256(); [h.update(open(os.path.join(REAL, 'generator', f), 'rb').read()) for f in ('gen_core39.py', 'full39.py')]; v8 = h.hexdigest()[:8]
-    def mk(d, flat=(0.95, True), lim=(0.01, True), solver=None, t15=None, tests=True, audit=True, primary='yapılabilir'):
-        os.makedirs(d, exist_ok=True)
+    def raw(d, tr_ok=20, tr_lim=0):
+        """20 eğitim (tr_ok'u arızasız geçer, tr_lim'inde sınırlayıcı değişikliği), 20 doğrulama (hepsi iyi), 10 test (hepsi KÖTÜ: test sonuçları karara girmemeli) noktası; yarısı s1, yarısı s3_nbrs."""
+        pts = [dict(op_id=f'g1_d{i}', split='train', ok=i < tr_ok, lim=i < tr_lim) for i in range(20)] + [dict(op_id=f'g2_d{i}', split='val', ok=True, lim=False) for i in range(20)] \
+            + [dict(op_id=f'g3_d{i}', split='test', ok=False, lim=True) for i in range(10)]
+        a, b = pts[0::2], pts[1::2]
+        json.dump([dict(op_id=q['op_id'], split=q['split']) for q in a], open(os.path.join(d, 's1.json'), 'w')); json.dump([dict(op_id=q['op_id'], split=q['split']) for q in b], open(os.path.join(d, 's3_nbrs.json'), 'w'))
+        for fn, L in (('s2_flat.jsonl', a), ('s3_flat.jsonl', b)):
+            open(os.path.join(d, fn), 'w').write(chr(10).join(json.dumps(dict(key=q['op_id'], flat_ok=q['ok'], limiter_changes={'IEEEX1.x': 1} if q['lim'] else {})) for q in L) + chr(10))
+    def mk(d, flat=(0.95, True), lim=(0.01, True), solver=None, t15=None, tests=True, audit=True, primary='yapılabilir', tr_ok=20, tr_lim=0):
+        os.makedirs(d, exist_ok=True); raw(d, tr_ok, tr_lim)
         rep = dict(tests=dict(T1=dict(pass_=True), T15=dict(pass_=tests)), criteria=dict(flat_rate=list(flat), limiter=list(lim), tests=tests, solver=solver or {k: True for k in K4}, t15=t15 or {k: True for k in K4}),
                    primary_analysis=primary, manifest=dict(generator_version='x', s_star=SS, kappa=K4))
         json.dump(rep, open(os.path.join(d, 'report.json'), 'w')); json.dump(dict(pass_=audit), open(os.path.join(d, 'audit.json'), 'w'))
-        for f in ('phase_done_main.json', 'phase_done_ext_smoke.json'):
+        for f in ('phase_done_main.json', 'phase_done_ext_smoke.json', 'phase_done_ext.json'):
             if os.path.exists(os.path.join(d, f)): os.remove(os.path.join(d, f))
     d = os.path.join(S, 'runs', 'ieee39_full_v1'); mkr = os.path.join(d, 'phase_done_main.json')
     def go(**kw):
         mk(d, **kw); r = run(S, '--full', '--mark-done', 'main', expect=None); return r, os.path.exists(mkr)
-    r, w = go(); check('(i) her şey geçer → işaret yazılır (çıkış 0)', r.returncode == 0 and w, r.stdout[-300:] + r.stderr[-300:])
+    r, w = go(); check('(i) her şey geçer (test noktaları kötü olsa da) → işaret yazılır (çıkış 0)', r.returncode == 0 and w, r.stdout[-300:] + r.stderr[-300:])
     r, w = go(solver={**{k: True for k in K4}, 'Line_11@6': False}, primary='yapılamadı'); rec = J(mkr) if w else {}
     check('(ii) yalnız S* κ çözücü belirsizlik > %5 → işaret YAZILIR; primary_analysis yapılamadı bilgi olarak', r.returncode == 0 and w and rec.get('primary_analysis') == 'yapılamadı' and rec.get('solver_failed_in_sstar') == ['Line_11@6'] and rec.get('success') is True, r.stdout[-300:])
     r, w = go(solver={**{k: True for k in K4}, 'Line_4@2': False}); check('(iii) S* DIŞI κ çözücü belirsizlik > %5 → işaret yok, çıkış 1, κ yazılı', r.returncode == 1 and not w and 'Line_4@2' in r.stdout, r.stdout[-300:])
     r, w = go(t15={**{k: True for k in K4}, 'Line_17@10': False}); check('(iv) T15 tutarsızlık → işaret yok, çıkış 1', r.returncode == 1 and not w and 'T15' in r.stdout, r.stdout[-300:])
-    r, w = go(flat=(0.85, False)); check('arızasız oran < %90 → işaret yok, çıkış 1', r.returncode == 1 and not w)
-    r, w = go(lim=(0.07, False)); check('sınırlayıcı > %5 → işaret yok, çıkış 1', r.returncode == 1 and not w)
+    # B6-1: eğitim ve havuz değerleri eşiğin iki yanında
+    r, w = go(tr_ok=17, flat=(0.95, True)); check('B6-1: eğitim arızasız 0,85 < 0,90 ama report havuz 0,95 ≥ 0,90 → işaret YOK, çıkış 1, mesaj eğitim', r.returncode == 1 and not w and 'eğitim' in r.stdout, r.stdout[-300:])
+    r, w = go(tr_ok=19, flat=(0.85, False)); rec = J(mkr) if w else {}
+    check('B6-1: eğitim 0,95 ≥ 0,90 ama report havuz 0,85 < 0,90 → işaret YAZILIR; karar değeri eğitim, havuz yalnız bilgi', r.returncode == 0 and w and abs(rec['decision_train_flat_rate'] - 0.95) < 1e-9 and abs(rec['info_pool_flat_rate'] - 0.85) < 1e-9, r.stdout[-300:] + r.stderr[-300:])
+    r, w = go(tr_lim=2, lim=(0.02, True)); check('B6-1: eğitim sınırlayıcı 0,10 > 0,05 ama report havuz 0,02 → işaret YOK, çıkış 1', r.returncode == 1 and not w and 'sınırlayıcı' in r.stdout, r.stdout[-300:])
+    r, w = go(tr_lim=0, lim=(0.07, False)); check('B6-1: eğitim sınırlayıcı 0 ≤ 0,05 ama report havuz 0,07 → işaret YAZILIR', r.returncode == 0 and w)
     r, w = go(tests=False); check('bir test geçmezse → işaret yok', r.returncode == 1 and not w)
     r, w = go(audit=False); check('audit geçmezse → işaret yok', r.returncode == 1 and not w)
-    r, w = go(solver={k: False for k in K4}, primary='yapılamadı', t15={k: True for k in K4}); check('S* dışı çözücü de geçmiyorsa (hepsi) → işaret yok', r.returncode == 1 and not w)
+    r, w = go(solver={k: False for k in K4}, primary='yapılamadı'); check('S* dışı çözücü de geçmiyorsa (hepsi) → işaret yok', r.returncode == 1 and not w)
     ds = os.path.join(S, 'runs', f'ieee39_full_v1_ext_smoke_{v8}'); mks = os.path.join(ds, 'phase_done_ext_smoke.json')
     def gos(**kw):
         mk(ds, **kw); r = run(S, '--full', '--ext', '--smoke', '--mark-done', 'ext_smoke', expect=None); return r, os.path.exists(mks)
-    r, w = gos(flat=(0.85, False), lim=(0.2, False), solver={k: False for k in K4}, t15={k: False for k in K4}); check('(v) duman: ölçütler yok sayılır (yalnız testler + audit) → işaret yazılır', r.returncode == 0 and w, r.stdout[-300:] + r.stderr[-300:])
+    r, w = gos(flat=(0.85, False), lim=(0.2, False), solver={k: False for k in K4}, t15={k: False for k in K4}, tr_ok=0, tr_lim=20); check('(v) duman: ölçütler (eğitim dahil) yok sayılır (yalnız testler + audit) → işaret yazılır', r.returncode == 0 and w, r.stdout[-300:] + r.stderr[-300:])
     r, w = gos(tests=False); check('(v) duman: test geçmezse işaret yok', r.returncode == 1 and not w)
+    de = os.path.join(S, 'runs', f'ieee39_full_v1_ext_{v8}'); mke = os.path.join(de, 'phase_done_ext.json')
+    mk(de, tr_ok=17, flat=(0.95, True)); r = run(S, '--full', '--ext', '--mark-done', 'ext', expect=None); check('--mark-done ext: aynı eğitim-yalnız kuralı (eğitim 0,85 → işaret yok)', r.returncode == 1 and not os.path.exists(mke), r.stdout[-300:] + r.stderr[-300:])
+    mk(de, tr_ok=19, flat=(0.85, False)); r = run(S, '--full', '--ext', '--mark-done', 'ext', expect=None); check('--mark-done ext: eğitim 0,95 → işaret yazılır', r.returncode == 0 and os.path.exists(mke), r.stdout[-300:] + r.stderr[-300:])
     r = run(S, '--mark-done', 'main', expect=None); check('--mark-done --full olmadan reddedilir', r.returncode != 0)
 
 for s in SCEN: print(f'===== senaryo {s}'); globals()[f'scen_{s}']()
