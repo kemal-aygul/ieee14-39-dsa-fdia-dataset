@@ -13,7 +13,13 @@ def shard_audit(run):
     pdf = os.path.join(run, 'phase_done_P4.json')
     if not os.path.exists(pdf): out = dict(pass_=False, reason='phase_done_P4.json yok (parça tamamlanmamış)'); json.dump(out, open(os.path.join(run, 'audit.json'), 'w', encoding='utf-8'), indent=1); print(out); return 1
     pd = J('phase_done_P4.json'); k = pd['shard']
-    bad = [n for n, h in pd['files'].items() if not os.path.exists(os.path.join(run, n)) or hashlib.sha256(open(os.path.join(run, n), 'rb').read()).hexdigest() != h]
+    def ok_file(n, h):
+        p = os.path.join(run, n)
+        if not os.path.exists(p): return False
+        data = open(p, 'rb').read(); sz = pd.get('sizes', {}).get(n)
+        if sz is None: return hashlib.sha256(data).hexdigest() == h
+        return len(data) == sz and hashlib.sha256(data).hexdigest() == h
+    bad = [n for n, h in pd['files'].items() if not ok_file(n, h)]
     s3 = J('sync_Y3.json'); man = J('manifest.json'); kids = man['kappa']
     mine = [j for j in s3['t15']['jobs'] if j['owner'] == k]; rows = jl(os.path.join(run, 't15_probes.jsonl')) if os.path.exists(os.path.join(run, 't15_probes.jsonl')) else []
     match = len(rows) == len(mine) and all(r['key'] == j['key'] and r['expect'] == j['expect'] and r['kappa'] == j['kappa'] for r, j in zip(rows, mine))

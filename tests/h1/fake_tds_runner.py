@@ -26,15 +26,16 @@ NG = int(os.environ.get('H1_NGROUPS', '6'))
 _real_split = g.split_assignment
 def fake_split(seed=g.SPLIT_SEED):
     allg = _real_split(seed); out = []
-    for (b, s) in [(0, 'train'), (0, 'test'), (1, 'train'), (1, 'val'), (2, 'train'), (2, 'cal')][:NG]:
-        out.append(next(G for G in allg if G['band'] == b and G['split'] == s))
+    for (b, s, i) in [(0, 'train', 0), (0, 'test', 0), (1, 'train', 0), (1, 'val', 0), (2, 'train', 0), (2, 'cal', 0), (0, 'train', 1), (0, 'train', 2), (0, 'train', 3)][:NG]:   # NG=9: band 0'da 4 eğitim grubu (ilk 2'si pilot, 2'si pilot dışı)
+        out.append([G for G in allg if G['band'] == b and G['split'] == s][i])
     return sorted(out, key=lambda G: G['group_id'])
 g.split_assignment = fake_split
 
 # ---- sahte TDS
-_calls = [0]; _crash_at = {int(x) for x in os.environ.get('H1_FAKE_CRASH_AT', '').split(',') if x}
+_calls = [0]; _crash_at = {int(x) for x in os.environ.get('H1_FAKE_CRASH_AT', '').split(',') if x}; _kill_at = int(os.environ.get('H1_FAKE_KILL_AT', '0'))
 def _tick():
     _calls[0] += 1
+    if _calls[0] == _kill_at: os._exit(137)                       # süreç öldürülmesi (kill -9 benzeri): hiçbir temizlik/olay yazılmaz
     if _calls[0] in _crash_at: raise BrokenProcessPool('sahte işçi çökmesi')
 def fake_flat_run(pt):
     _tick(); ok = H('flat', pt['op_id']) % 30 != 0
@@ -57,13 +58,22 @@ def fake_a1(args):
     return dict(key=key, op_id=a['op_id'], group_id=a['group_id'], band=a['band'], loadstep=[dict(k=0, mw=10, rule=True, valid=True, reason=None)],
                 n1=[dict(line='Line_1', valid=True, reason=None, kappa_incompatible=[])])
 
+class LazyFuture:
+    """İş, sonuç istenince (as_completed sırasında) çalışır: gerçek havuza benzer şekilde sonuçlar tek tek yazılır; bir iş çökerse kalanlar hiç çalışmaz."""
+    def __init__(self, fn, a): self.fn, self.a, self.done_ = fn, a, False
+    def result(self):
+        if not self.done_:
+            try: self.val = self.fn(*self.a); self.exc = None
+            except BaseException as e: self.val = None; self.exc = e
+            self.done_ = True
+        if self.exc is not None: raise self.exc
+        return self.val
+def lazy_as_completed(fs):
+    for f in list(fs): yield f
+
 class SerialExecutor:
     def __init__(self, *a, **k): pass
-    def submit(self, fn, *a):
-        f = Future()
-        try: f.set_result(fn(*a))
-        except BaseException as e: f.set_exception(e)
-        return f
+    def submit(self, fn, *a): return LazyFuture(fn, a)
     def map(self, fn, it): return [fn(x) for x in it]
     def shutdown(self, *a, **k): pass
     def __enter__(self): return self
@@ -85,10 +95,14 @@ def prepare():
         shutil.copy(os.path.join(REAL, 'on_kayit', rel), os.path.join(scratch, 'on_kayit', rel))
 
 if args and args[0] == '--make-plan':
-    out, n = args[1], int(args[2]); main_g = [G['group_id'] for G in fake_split()]; ext_g = [G['group_id'] + 60 for G in fake_split(20261107)]
+    out, n = args[1], int(args[2]); main_g = [G['group_id'] for G in fake_split()]
+    if '--groups' in args: main_g = [int(x) for x in args[args.index('--groups') + 1].split(',')]
+    ext_g = [G['group_id'] + 60 for G in fake_split(20261107)]
     mk = lambda ids: {str(k): [x for i, x in enumerate(ids) if i % n == k - 1] for k in range(1, n + 1)}
     json.dump(dict(schema='ieee39_shard_plan/1', n_machines=n, github={str(k): f'test-user-{k}' for k in range(1, n + 1)}, runs=dict(main=mk(main_g), ext=mk(ext_g))), open(out, 'w', encoding='utf-8'), indent=1)
     print('plan yazıldı', out); sys.exit(0)
+if args and args[0] == '--f1b-groups':                                # band 0'ın pilot dışı iki eğitim grubu (F1b sınaması)
+    print(','.join(str(x) for x in [G['group_id'] for G in fake_split() if G['band'] == 0 and G['split'] == 'train'][2:4])); sys.exit(0)
 
 prepare()
 SRC = os.environ.get('H1_SOURCE', os.path.join(GEN, 'full39.py'))      # varsayılan: şimdiki kod; H1_SOURCE=generator/v39_main/full39.py → H0 arşivi (H1 öncesi) ile karşılaştırma
@@ -100,8 +114,33 @@ ns = {'__name__': '__main__', '__file__': fake_file}
 spl0 = os.path.join(scratch, 'split_test_main.json'); json.dump(g.split_assignment(), open(spl0, 'w', encoding='utf-8'), indent=1); g.SPLIT_FILE, g.SPLIT_SHA = spl0, g.file_sha(spl0)   # ana kip alt kümesi (H1 öncesi ve sonrası kod g.SPLIT_* okur)
 exec(compile(head, SRC, 'exec'), ns)
 mem = dict(source='fake', free_commit_gb=64.0, commit_limit_gb=128.0, phys_gb=64.0, avail_phys_gb=48.0)
-ns.update(ProcessPoolExecutor=SerialExecutor, mem_state=lambda: dict(mem), MEM_LIMIT_GB=60.0, a1_job=fake_a1,
+ns.update(ProcessPoolExecutor=SerialExecutor, as_completed=lazy_as_completed, mem_state=lambda: dict(mem), MEM_LIMIT_GB=60.0, a1_job=fake_a1,
           plan_nproc=lambda *a, **k: dict(nproc=2, n_by_commit=2, n_by_ram=2, nproc_cli_cap=2, rss_gb=1.0, **{k_: v for k_, v in mem.items()}))
+if args and args[0] == '--caps-test':                                  # B2: compute_caps rastgele özellik sınaması (TDS yok)
+    import random
+    rnd = random.Random(7); n_bad = 0; trials = 0
+    for t in range(400):
+        B = rnd.randint(200, 80000); n = rnd.randint(2, 4); T_ = rnd.randint(1, 12); cnt = [rnd.randint(1, 20) for _ in range(n)]; tot = sum(cnt)
+        sh = {k: cnt[k - 1] / tot for k in range(1, n + 1)}
+        pb = {k: int(B * sh[k]) for k in sh}; pc = {k: max(1, int(T_ * sh[k])) for k in sh}
+        used = {k: 0 for k in sh}; cr = {k: 0 for k in sh}
+        for rd in range(12):
+            for k in sh:                                              # koşan makineler tavanlarına doğru ilerler (arada küçük aşma: tek iş ≤ 30 TDS)
+                room = pb[k] - used[k]; used[k] += rnd.randint(0, max(0, room)) + (rnd.randint(1, 30) if rnd.random() < 0.15 else 0)
+                if rnd.random() < 0.2 and cr[k] < pc[k]: cr[k] += 1
+            waiting = {k: (used[k] >= pb[k] or rnd.random() < 0.3) for k in sh}
+            usage = {k: dict(n_tds=used[k], crashes=cr[k]) for k in sh}
+            bc, cc, dec, res, U, T = ns['compute_caps'](usage, waiting, pb, pc, B, T_, sh)
+            over = sum(max(0, used[k] - pb[k]) for k in sh); trials += 1
+            # değişmezler: (1) koşan makinenin tavanı ASLA değişmez/düşmez, (2) bekleyenin tavanı ≥ kullanımı, (3) toplam tavan ≤ max(bütçe, rezervasyonlar toplamı) (yalnız GERÇEK aşma toplamı büyütebilir),
+            # (4) önceki toplam tavan ≤ bütçe ve kimse tavanı aşmadıysa yeni toplam tavan ≤ bütçe
+            ok = sum(bc.values()) <= max(B, sum(res.values())) and all(bc[k] == pb[k] and cc[k] == pc[k] for k in sh if not waiting[k]) and all(bc[k] >= used[k] for k in sh if waiting[k])
+            if over == 0 and sum(pb.values()) <= B and sum(bc.values()) > B: ok = False
+            if dec == 'budget' and not U > B: ok = False
+            if not ok: n_bad += 1; print('İHLAL', B, used, pb, waiting, bc, over)
+            if dec: break
+            pb, pc = bc, cc
+    print(f'CAPS: {trials} tur, ihlal {n_bad}'); sys.exit(1 if n_bad else 0)
 if ns.get('EXT'):                                                      # --ext: ek alt küme bölme dosyası (T8 SHA denetimi bu dosyaya göre)
     spl = os.path.join(scratch, 'split_test_ext.json'); ns['SPLIT_FILE_RUN'] = spl
     json.dump(ns['run_groups'](), open(spl, 'w', encoding='utf-8'), indent=1); ns['SPLIT_SHA_RUN'] = g.file_sha(spl)

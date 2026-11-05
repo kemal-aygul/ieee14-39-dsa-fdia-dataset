@@ -2,6 +2,8 @@
 # =====================================================================================================================================================
 # IEEE39 dağıtık üretim sürücüsü (plan IEEE39_DAGITIK_URETIM_PLANI.md §7; talimat IEEE39_MAKINE_TALIMATI.md §1–§4). Her ekip makinesinde, makine numarasıyla:
 #     bash generator/ieee39_makine.sh <k> [--repin] [--reapproved]
+#     bash generator/ieee39_makine.sh <k> --lock-run -- <komut …>   Mk1 koordinatör TDS işleri (pilot, F1b, duman) için: cpu.lock'u (role=koordinator) alır, komutu çalıştırır, kilidi bırakır;
+#                                                                  kilit başka süreçteyse komut çalışmaz (çıkış 78). Sürücü de aynı kilidi kullandığından iki büyük koşu aynı anda olmaz.
 #   Windows: Start-Process -WindowStyle Hidden bash -ArgumentList "generator/ieee39_makine.sh <k>"   Linux: setsid nohup bash generator/ieee39_makine.sh <k> >/dev/null 2>&1 &
 #   --repin       (yalnız YENİ kullanıcı onayından sonra) sabit commit'i ana ağacın şimdiki HEAD'ine taşır
 #   --reapproved  (yalnız HALT sonrası yeni onaydan sonra) HALT.json'u kaldırır ve sürer
@@ -46,12 +48,13 @@
 set -u -o pipefail
 K="${1:-}"; shift || true
 [[ "$K" =~ ^[1-9]$ ]] || { echo "kullanım: bash generator/ieee39_makine.sh <k: 1-9> [--repin] [--reapproved]" >&2; exit 64; }
-REPIN=0; REAPPROVED=0
-for a in "$@"; do case "$a" in --repin) REPIN=1;; --reapproved) REAPPROVED=1;; *) echo "bilinmeyen bayrak: $a" >&2; exit 64;; esac; done
+REPIN=0; REAPPROVED=0; LOCKCMD=()
+while (( $# )); do case "$1" in --repin) REPIN=1;; --reapproved) REAPPROVED=1;; --lock-run) shift; [[ "${1:-}" == "--" ]] && shift; LOCKCMD=("$@"); break;; *) echo "bilinmeyen bayrak: $1" >&2; exit 64;; esac; shift; done
 REPO_SLUG="kemal-aygul/ieee14-39-dsa-fdia-dataset"
 POLL_S="${IEEE39_POLL_S:-900}"                 # eşitleme/bekleme yoklaması: 15 dk (talimat §2)
 WAIT_MAX_S="${IEEE39_WAIT_MAX_S:-172800}"      # bekleme üst sınırı: 48 sa (plan §7) → BEKLIYOR
 HB_S="${IEEE39_HB_S:-21600}"                   # HEARTBEAT: 6 sa
+PUSH_BACKOFF="${IEEE39_PUSH_BACKOFF:-20}"      # push yeniden deneme beklemesi (s; 1., 2., 3. denemede ×1, ×2, ×3)
 WATCH_S="${IEEE39_WATCH_S:-300}"               # Mk1: adım sürerken diğerlerinin BEKLIYOR işaretini yoklama aralığı
 MIN_FREE_MB="${IEEE39_MIN_FREE_MB:-2048}"
 BR="uretim/ieee39-mk$K"; MK1BR="uretim/ieee39-mk1"
@@ -62,7 +65,7 @@ if (( WIN )); then MDIR="$(cygpath -u "${LOCALAPPDATA:-$HOME/AppData/Local}" 2>/
 MKD="$MDIR/mk$K"; mkdir -p "$MKD/snap" "$MKD/state" 2>/dev/null; LOGF="$MKD/surucu.log"; PINREC="$MKD/PINNED_COMMIT"
 if (( WIN )) && [[ -r /proc/$$/winpid ]]; then MYPID="$(cat /proc/$$/winpid)"; else MYPID="$$"; fi
 HOST="$(hostname 2>/dev/null || echo bilinmiyor)"
-CUR_STEP="baslangic"; LAST_HB=0; HELD_CPU=0; HELD_SURUCU=0; PAYARG=(); PY=""; WT=""; PINNED=""; RUN=""; KIND=""; EXT=(); NM=1; V8=""
+STEP_PID=""; CUR_STEP="baslangic"; LAST_HB=0; HELD_CPU=0; HELD_SURUCU=0; PAYARG=(); PY=""; WT=""; PINNED=""; RUN=""; KIND=""; EXT=(); NM=1; V8=""
 
 log() { local m; m="$(date '+%Y-%m-%d %H:%M:%S') mk$K $*"; echo "$m" >> "$LOGF" 2>/dev/null; echo "$m"; }
 nowt() { date +%s; }
@@ -148,6 +151,7 @@ def maxpay(d):
             m = re.fullmatch(r'pay_(\d+)\.json', f)
             if m and int(m.group(1)) > best[0]: best = (int(m.group(1)), os.path.join(d, f))
     print(best[1])
+def sha_stdin(): print(hashlib.sha256(sys.stdin.buffer.read()).hexdigest()[:16])
 def write_json(path, **kw): json.dump(kw, open(path, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
 def ozet(path, mk, branch, pinned, head, host, parts):
     write_json(path, machine=int(mk), branch=branch, pinned_commit=pinned, head_before_summary=head, host=host, finished=time.strftime('%Y-%m-%d %H:%M:%S'),
@@ -160,17 +164,26 @@ def norm_eq(a, b):
 cmd = sys.argv[1]; args = sys.argv[2:]
 {'jget': jget, 'sha': lambda p: print(sha(p)), 'lock-acquire': lambda *a: sys.exit(lock_acquire(*a)), 'lock-release': lock_release, 's6-verify': s6_verify, 'plan-get': plan_get,
  'snap-prune': snap_prune, 'part-info': part_info, 'v8': v8, 'maxpay': maxpay, 'write-json': lambda p, *kv: write_json(p, **dict(x.split('=', 1) for x in kv)), 'ozet': lambda *a: ozet(*a[:6], json.loads(a[6])),
- 'pass-true': pass_true, 'norm-eq': norm_eq}[cmd](*args)
+ 'pass-true': pass_true, 'norm-eq': norm_eq, 'sha-stdin': sha_stdin}[cmd](*args)
 PYEOF
 
 pyh() { "$PY" -c "$PYH" "$@"; }
 
+descendants() { local c; for c in $(pgrep -P "$1" 2>/dev/null); do descendants "$c"; echo "$c"; done; }
+kill_step_tree() {   # B3: TDS alt sürecini (python + havuz işçileri) ÖLDÜR ve bekle; kilitler bundan SONRA bırakılır (yetim işçi, kilitsiz koşmasın)
+    [[ -n "${STEP_PID:-}" ]] || return 0
+    local p="$STEP_PID" w d
+    if (( WIN )); then w="$(cat "/proc/$p/winpid" 2>/dev/null || echo "$p")"; taskkill //PID "$w" //T //F >/dev/null 2>&1
+    else for d in $(descendants "$p"); do kill -KILL "$d" 2>/dev/null; done; fi
+    kill -KILL "$p" 2>/dev/null; wait "$p" 2>/dev/null; STEP_PID=""
+}
 release_locks() { (( HELD_CPU )) && { pyh lock-release "$MDIR/cpu.lock" "$MYPID"; HELD_CPU=0; }; (( HELD_SURUCU )) && { pyh lock-release "$MDIR/surucu.lock" "$MYPID"; HELD_SURUCU=0; }; return 0; }
 die() { log "BAŞLAMADI: $*"; release_locks; exit 78; }                       # ön koşul eksik: TDS yok, HALT.json yok
 gw() { git -C "$WT" -c core.autocrlf=false -c core.safecrlf=false "$@"; }   # satır sonu dönüşümü YOK: çalışma ağacı baytları blob baytlarıdır (S6/kilit SHA'ları bunlara göredir)
 
-halt() {   # halt <neden> [ayrıntı…]  → HALT.json (makine dalı kökü) push edilir, sürücü durur; yeniden başlatma yeni onay ister
+halt() {   # halt <neden> [ayrıntı…]  → önce TDS alt süreç ağacı öldürülür (B3), HALT.json (makine dalı kökü) push edilir, sürücü durur; yeniden başlatma yeni onay ister
     local reason="$1"; shift; local detail="$*"
+    kill_step_tree
     log "HALT: $reason $detail"
     if [[ -n "${WT:-}" && -d "$WT" ]]; then
         local tail_; tail_="$(tail -n 15 "$LOGF" 2>/dev/null | tr '\n"' ' _' | cut -c1-1500)"
@@ -182,7 +195,7 @@ halt() {   # halt <neden> [ayrıntı…]  → HALT.json (makine dalı kökü) pu
     release_locks; exit 2
 }
 
-push_branch() { local i; for i in 1 2 3; do gw push -q origin "HEAD:refs/heads/$BR" && return 0; log "push başarısız ($i/3)"; sleep $((20 * i)); done; return 1; }
+push_branch() { local i; for i in 1 2 3; do gw push -q origin "HEAD:refs/heads/$BR" && return 0; log "push başarısız ($i/3)"; sleep $((PUSH_BACKOFF * i)); done; return 1; }
 fetch_all() { local i; for i in 1 2 3; do gw fetch -q origin --prune && return 0; sleep $((10 * i)); done; return 1; }
 rexists() { gw cat-file -e "$1" 2>/dev/null; }
 free_mb() { df -Pm "$WT" 2>/dev/null | awk 'NR==2{print $4}'; }
@@ -217,7 +230,7 @@ lock_cpu() {   # TDS adımı için; koordinatör işi tutuyorsa bekle (WAIT_MAX_
 unlock_cpu() { pyh lock-release "$MDIR/cpu.lock" "$MYPID"; HELD_CPU=0; }
 
 bekliyor_exit() {   # bekliyor_exit <tür> <ayrıntı>: BEKLIYOR işareti (dal kökü) push; temiz çıkış 75
-    local kind="$1"; shift; log "BEKLIYOR: $kind $*"
+    local kind="$1"; shift; log "BEKLIYOR: $kind $*"; kill_step_tree
     local part="$WT/runs/${RUN:-x}_parca$K"
     if [[ -f "$part/BEKLIYOR.json" ]]; then cp "$part/BEKLIYOR.json" "$WT/BEKLIYOR.json"
     else pyh write-json "$WT/BEKLIYOR.json" "kind=$kind" "machine=$K" "run=${RUN:-}" "detail=$*" "time=$(date '+%Y-%m-%d %H:%M:%S')" "n_tds=$(pyh part-info "$part")"; fi
@@ -287,7 +300,7 @@ bootstrap() {   # aşama 1: ana ağaçtan çalışır
 }
 run_stage2() {   # sabitlenmiş ağaçtaki kopyayı ÇOCUK süreç olarak çalıştır (exec değil: MSYS'te exec Windows pid'ini değiştirebilir; surucu.lock bu sürecin pid'ine bağlı kalır)
     IEEE39_STAGE2=1 IEEE39_MAIN_TREE="$MAIN_TREE" IEEE39_PY="$PY" IEEE39_PINNED="$PINNED" IEEE39_WT="$WT" bash "$WT/generator/ieee39_makine.sh" "$K" &
-    CHILD=$!; trap 'log "sinyal alındı; çocuk sürece iletiliyor"; kill "$CHILD" 2>/dev/null; wait "$CHILD" 2>/dev/null; release_locks; exit 130' INT TERM
+    CHILD=$!; trap 'log "sinyal alındı; çocuk sürece iletiliyor"; kill "$CHILD" 2>/dev/null; wait "$CHILD" 2>/dev/null; release_locks; exit 130' INT TERM      # çocuk (aşama 2) kendi tuzağıyla TDS ağacını öldürür
     wait "$CHILD"; local rc=$?; release_locks; exit $rc
 }
 
@@ -332,16 +345,18 @@ wait_poll() {   # wait_poll <açıklama> <denetim işlevi>: POLL_S aralıkla fet
     done
 }
 
-watch_pay() {   # yalnız Mk1: diğer makinelerin BEKLIYOR işareti (dal kökü) → payları yeniden dağıt
-    local j b sig run dirs d
+watch_pay() {   # yalnız Mk1: BEKLIYOR işareti olan bir makine varken, diğer makinelerin işaret/phase_done durumu değiştikçe payları yeniden dağıt (boşta kalan payı serbest bırakır)
+    local j b run="" sig="" psig
     for ((j = 2; j <= NM; j++)); do
         b="$(gw show "origin/uretim/ieee39-mk$j:BEKLIYOR.json" 2>/dev/null)" || continue
-        sig="$(printf '%s' "$b" | "$PY" -c "import sys,hashlib; print(hashlib.sha256(sys.stdin.buffer.read()).hexdigest()[:16])")"
-        [[ -f "$MKD/state/handled_bekliyor_${j}_$sig" ]] && continue
-        run="$(printf '%s' "$b" | "$PY" -c "import sys,json; print(json.load(sys.stdin).get('run',''))" 2>/dev/null)"; [[ -n "$run" ]] || { touch "$MKD/state/handled_bekliyor_${j}_$sig"; continue; }
-        log "BEKLIYOR işareti görüldü: makine $j ($run); paylar yeniden dağıtılıyor"
-        compute_pay "$run" && touch "$MKD/state/handled_bekliyor_${j}_$sig"
+        run="$(printf '%s' "$b" | "$PY" -c "import sys,json; print(json.load(sys.stdin).get('run',''))" 2>/dev/null)"; sig+="b$j:$(printf '%s' "$b" | pyh sha-stdin);"
     done
+    [[ -n "$run" ]] || return 0
+    for ((j = 2; j <= NM; j++)); do psig="$(gw ls-tree --name-only "origin/uretim/ieee39-mk$j" "runs/${run}_parca$j/" 2>/dev/null | grep -E 'phase_done_P[0-9]\.json$' | tr '\n' ' ')"; sig+="p$j:$psig;"; done
+    sig="$(printf '%s' "$sig" | pyh sha-stdin)"
+    [[ -f "$MKD/state/handled_pay_$sig" ]] && return 0
+    log "BEKLIYOR işareti / durum değişikliği: paylar yeniden dağıtılıyor ($run)"
+    compute_pay "$run" && touch "$MKD/state/handled_pay_$sig"
 }
 
 compute_pay() {   # compute_pay <koşu adı>: Mk1; bilinen kullanıma göre pay_<n>.json yaz + push
@@ -364,14 +379,15 @@ compute_pay() {   # compute_pay <koşu adı>: Mk1; bilinen kullanıma göre pay_
 
 # ---- adımlar
 disk_check() { local f; f="$(free_mb)"; [[ -n "$f" && "$f" -ge "$MIN_FREE_MB" ]] || halt disk "boş disk ${f:-?} MB < $MIN_FREE_MB MB"; }
-run_py() {   # run_py <log öneki> <full39 argümanları…>; çıkış kodu döner; Mk1 adım sürerken BEKLIYOR izler
-    ( cd "$WT" && "$PY" generator/full39.py "$@" >> "$LOGF" 2>&1 ) & local pid=$! i
-    while kill -0 "$pid" 2>/dev/null; do
-        for ((i = 0; i < WATCH_S; i += 5)); do kill -0 "$pid" 2>/dev/null || break; sleep 5; done
-        kill -0 "$pid" 2>/dev/null && { heartbeat_if_due; [[ "$K" == "1" ]] && { fetch_all >/dev/null 2>&1; watch_pay; }; }
+run_tracked() {   # run_tracked <komut …>: TDS alt süreci arka planda, pid izlenir (B3: halt/bekliyor/tuzaklar ağacı öldürür); çıkış kodu döner; Mk1 adım sürerken BEKLIYOR izler
+    ( cd "$WT" && "$@" >> "$LOGF" 2>&1 ) & STEP_PID=$!; local i rc
+    while kill -0 "$STEP_PID" 2>/dev/null; do
+        for ((i = 0; i < WATCH_S; i += 5)); do kill -0 "$STEP_PID" 2>/dev/null || break; sleep 5; done
+        kill -0 "$STEP_PID" 2>/dev/null && { heartbeat_if_due; [[ "$K" == "1" ]] && { fetch_all >/dev/null 2>&1; watch_pay; }; }
     done
-    wait "$pid"; return $?
+    wait "$STEP_PID"; rc=$?; STEP_PID=""; return $rc
 }
+run_py() { run_tracked "$PY" generator/full39.py "$@"; }
 
 run_step() {   # run_step <n>
     local n="$1" rc tries=0 part="$WT/runs/${RUN}_parca$K"
@@ -439,7 +455,7 @@ do_f0() {
     local out="runs/ieee39_codetest_mk$K"
     ( cd "$WT" && "$PY" verify_locks.py >> "$LOGF" 2>&1 ) || halt verify_locks "verify_locks.py FAIL"
     if [[ ! -f "$WT/$out/report.json" ]]; then
-        lock_cpu; ( cd "$WT" && "$PY" generator/code_test39.py --approved --out "ieee39_codetest_mk$K" >> "$LOGF" 2>&1 ); local rc=$?; unlock_cpu
+        lock_cpu; run_tracked "$PY" generator/code_test39.py --approved --out "ieee39_codetest_mk$K"; local rc=$?; unlock_cpu
         [[ $rc -eq 0 ]] || halt codetest_failed "code_test39.py çıkış $rc"
     fi
     ( cd "$WT" && "$PY" generator/compare39.py "$out" runs/ieee39_codetest_v2 >> "$LOGF" 2>&1 ) || halt compare_fail "compare39.py FAIL (makine kabul edilmedi; compare_v2.json'a bakın)"
@@ -484,9 +500,16 @@ main_loop() {
     done
 }
 
+lock_run() {   # --lock-run: koordinatör TDS işi için cpu.lock
+    MAIN_TREE="$(git -C "$SELF_DIR" rev-parse --show-toplevel 2>/dev/null)" || MAIN_TREE="$(cd "$SELF_DIR/.." && pwd)"; WT="$(dirname "$MAIN_TREE")/ieee39-uretim-mk$K"; find_py      # yalnız python'u bulmak için; git gerekmez
+    pyh lock-acquire "$MDIR/cpu.lock" koordinator "$K" "$MYPID" "${LOCKCMD[*]}" >/dev/null || die "cpu.lock başka süreçte: $(cut -c1-200 "$MDIR/cpu.lock" 2>/dev/null)"; HELD_CPU=1
+    "${LOCKCMD[@]}"; local rc=$?; unlock_cpu; exit $rc
+}
+
 if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
-    trap 'release_locks' EXIT
-    trap 'log "sinyal alındı; çıkılıyor"; release_locks; exit 130' INT TERM
+    trap 'kill_step_tree; release_locks' EXIT
+    trap 'log "sinyal alındı; TDS ağacı öldürülüyor, çıkılıyor"; kill_step_tree; release_locks; exit 130' INT TERM
+    if (( ${#LOCKCMD[@]} )); then lock_run; fi
     if [[ -z "${IEEE39_STAGE2:-}" ]]; then bootstrap
     else
         MAIN_TREE="$IEEE39_MAIN_TREE"; PY="$IEEE39_PY"; PINNED="$IEEE39_PINNED"; WT="$IEEE39_WT"; HELD_SURUCU=0       # surucu.lock'u üst süreç tutar

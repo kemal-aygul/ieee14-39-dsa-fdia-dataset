@@ -57,6 +57,8 @@ elif '--sync' in a:
     json.dump(dict(sync=f'Y{n}', run=run, inputs=shas), open(os.path.join(part, f'sync_Y{n}.json'), 'w'), indent=1)
     if K == 1:
         seq = 1 + max([int(m.group(1)) for f in os.listdir(part) for m in [re.fullmatch(r'pay_(\d+)\.json', f)] if m] + [0]); json.dump(dict(seq=seq, decision=None), open(os.path.join(part, f'pay_{seq}.json'), 'w'))
+elif '--pay' in a:
+    os.makedirs(part, exist_ok=True); seq = 1 + max([int(m.group(1)) for f in os.listdir(part) for m in [re.fullmatch(r'pay_(\d+)\.json', f)] if m] + [0]); json.dump(dict(seq=seq, decision=None, via='pay'), open(os.path.join(part, f'pay_{seq}.json'), 'w'))
 else: sys.exit('desteklenmeyen kip (kısa devre)')
 EOF
 cat > generator/audit_raw39.py <<'EOF'
@@ -109,4 +111,11 @@ t "main dalına sürücüler push etmedi (yalnız koordinatör işaretleri)" '[[
 t "makine dalında main'in koordinatör işareti YOK (origin/main birleştirilmedi)" '! git -C "$ORI" cat-file -e uretim/ieee39-mk1:runs/ieee39_full_v1/phase_done_main.json 2>/dev/null'
 t "kilitler bırakıldı" '[[ ! -e "$SC/m1/localapp/ieee39/cpu.lock" && ! -e "$SC/m1/localapp/ieee39/surucu.lock" && ! -e "$SC/m2/localapp/ieee39/surucu.lock" ]]'
 t "sahte crash/HALT yok" '! rexist uretim/ieee39-mk1:HALT.json && ! rexist uretim/ieee39-mk2:HALT.json'
+echo "===== B2: Mk1 sürücüsü bir BEKLIYOR işaretini görünce payları yeniden dağıtır (sürücüler bittikten sonra watch_pay doğrudan çağrılır)"
+B2C="$SC/b2c"; git clone -q -b uretim/ieee39-mk2 "$ORI" "$B2C" 2>/dev/null; git -C "$B2C" config user.name u2; git -C "$B2C" config user.email u2@x
+echo '{"run": "ieee39_full_v1", "kind": "budget", "n_tds": 5, "crashes": 0, "machine": 2}' > "$B2C/BEKLIYOR.json"; git -C "$B2C" add -A >/dev/null 2>&1; git -C "$B2C" commit -q -m "BEKLIYOR (test)"; git -C "$B2C" push -q origin uretim/ieee39-mk2 2>/dev/null
+export LOCALAPPDATA="$SC/m1/localapp"; source "$REAL/generator/ieee39_makine.sh" 1 >/dev/null 2>&1; PY="$PYX"; WT="$SC/m1/ieee39-uretim-mk1"; NM=2; RUN=ieee39_full_v1
+NPAY0="$(ls "$WT"/runs/ieee39_full_v1_parca1/pay_*.json | wc -l)"; fetch_all; watch_pay >/dev/null 2>&1
+t "watch_pay: yeni pay_<n>.json yazıldı ve push edildi" '[[ "$(ls "$WT"/runs/ieee39_full_v1_parca1/pay_*.json | wc -l)" -eq $((NPAY0 + 1)) ]] && rexist "uretim/ieee39-mk1:runs/ieee39_full_v1_parca1/pay_$((NPAY0 + 1)).json"'
+watch_pay >/dev/null 2>&1; t "aynı durum için ikinci watch_pay yeni pay yazmaz (işlenmiş)" '[[ "$(ls "$WT"/runs/ieee39_full_v1_parca1/pay_*.json | wc -l)" -eq $((NPAY0 + 1)) ]]'
 echo; [[ $FAIL -eq 0 ]] && echo "SONUÇ: HEPSİ GEÇTİ" || { echo "SONUÇ: BAŞARISIZ ($FAIL)"; tail -n 15 "$SC/m1/driver.log" "$SC/m2/driver.log"; }; exit $FAIL

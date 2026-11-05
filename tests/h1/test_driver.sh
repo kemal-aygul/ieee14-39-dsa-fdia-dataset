@@ -34,6 +34,12 @@ printf 'a\r\nb\r\n' > "$SC/n1"; printf 'a\nb\n' > "$SC/n2"; t "norm-eq: CRLF/LF 
 echo '{"schema": "x", "n_machines": 4, "github": {"2": "kullanici2"}}' > "$SC/plan.json"; t "plan-get n/user" '[[ "$(pyh plan-get "$SC/plan.json" n)" == 4 && "$(pyh plan-get "$SC/plan.json" user 2)" == kullanici2 ]]'
 t "v8 = code_version[:8] (full39+gen_core39 bayt birleşimi)" '[[ "$(pyh v8 "$REAL/generator")" == "$("$PY" -c "import hashlib; h=hashlib.sha256(); [h.update(open(\"$(cygpath -m "$REAL")/generator/\"+f,\"rb\").read()) for f in (\"gen_core39.py\",\"full39.py\")]; print(h.hexdigest()[:8])")" ]]'
 
+echo "===== --lock-run (Mk1 koordinatör TDS işleri cpu.lock'u alır)"
+( bash "$REAL/generator/ieee39_makine.sh" 1 --lock-run -- bash -c 'sleep 8' > "$SC/lockrun.log" 2>&1; echo $? > "$SC/lockrun.rc" ) &
+sleep 4
+t "lock-run: cpu.lock role=koordinator tutuluyor" 'grep -q koordinator "$LOCALAPPDATA/ieee39/cpu.lock"'
+t "lock-run sürerken başka bir talip (sürücü) meşgul görür" '! pyh lock-acquire "$LOCALAPPDATA/ieee39/cpu.lock" surucu 1 "$MYPID" x >/dev/null'
+wait; t "lock-run: komut bitince çıkış 0 ve kilit bırakıldı" '[[ "$(cat "$SC/lockrun.rc")" == 0 && ! -e "$LOCALAPPDATA/ieee39/cpu.lock" ]]'
 echo "===== sahte uzak depo: önyükleme, eski dalı devralma, HALT"
 ORI="$SC/origin.git"; MAIN="$SC/proje"; git init -q --bare "$ORI"; git clone -q "$ORI" "$MAIN" 2>/dev/null; cd "$MAIN" || exit 1
 git config user.name test-user-1; git config user.email "1+test-user-1@users.noreply.github.com"; git checkout -q -b main 2>/dev/null
