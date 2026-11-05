@@ -67,4 +67,14 @@ wait $DPID 2>/dev/null; RC=$?
 t "stub ÖLDÜ (b)" '! alive $SP'; t "işçi ÖLDÜ (b)" '! alive $WP'
 t "HALT.json yazıldı (neden push_fail)" 'grep -q push_fail "$SC/m1/ieee39-uretim-mk1/HALT.json"'
 t "kilitler bırakıldı (b)" '[[ ! -e "$LA/ieee39/cpu.lock" && ! -e "$LA/ieee39/surucu.lock" ]]'
+echo "===== (c) BELGELENEN durdurma yöntemi: /usr/bin/kill -W -s TERM <surucu.lock pid'i = Windows pid'i>"
+git -C "$SC/m1/proje" remote set-url origin "$ORI"
+launch --reapproved; t "(c) TDS alt süreci çalışıyor" 'waitfor "[[ -s $PIDF ]]" 90'
+read -r SP WP < "$PIDF"; LP="$("$PYX" -c "import json,sys; print(json.load(open(sys.argv[1]))['pid'])" "$LA/ieee39/surucu.lock")"
+t "(c) surucu.lock pid'i canlı (psutil + başlangıç zamanı, sürücünün kendi denetimi gibi)" 'alive $LP'
+if [[ "$(uname -s)" == MINGW* || "$(uname -s)" == MSYS* ]]; then /usr/bin/kill -W -s TERM "$LP"; else kill -TERM "$LP"; fi
+t "(c) sürücü durdu (en çok 40 sn; bekleme sırasında 15 dk'ya kadar sürebilir)" 'waitfor "! alive $LP" 40'
+t "(c) stub ÖLDÜ" '! alive $SP'; t "(c) işçi ÖLDÜ" '! alive $WP'
+t "(c) kilitler bırakıldı" '[[ ! -e "$LA/ieee39/cpu.lock" && ! -e "$LA/ieee39/surucu.lock" ]]'
+t "(c) günlük: sinyal alındı" 'grep -q "sinyal alındı" "$SC/m1/driver.log"'
 echo; [[ $FAIL -eq 0 ]] && echo "SONUÇ: HEPSİ GEÇTİ" || { echo "SONUÇ: BAŞARISIZ ($FAIL)"; tail -n 12 "$SC/m1/driver.log"; }; exit $FAIL

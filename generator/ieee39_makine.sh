@@ -46,6 +46,7 @@
 #   Kimlik: gh api user --jq .login parça planındaki github[k] ile aynı; yazma yetkisi true. HALT nedenleri: sıfır olmayan çıkış, stop.json, denetim/karşılaştırma FAIL, SHA uyuşmazlığı, yazar/kimlik hatası, ikinci makine, disk, push hatası.
 # =====================================================================================================================================================
 set -u -o pipefail
+export PYTHONIOENCODING=utf-8 PYTHONUTF8=1       # başlatma yönteminden bağımsız: Windows'ta cp1252/cp1254 stdout Türkçe karakterlerde (verify_locks.py, full39 günlükleri) UnicodeEncodeError verir
 K="${1:-}"; shift || true
 [[ "$K" =~ ^[1-9]$ ]] || { echo "kullanım: bash generator/ieee39_makine.sh <k: 1-9> [--repin] [--reapproved]" >&2; exit 64; }
 REPIN=0; REAPPROVED=0; LOCKCMD=()

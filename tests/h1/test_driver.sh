@@ -47,6 +47,8 @@ sleep 4
 t "lock-run: cpu.lock role=koordinator tutuluyor" 'grep -q koordinator "$LOCALAPPDATA/ieee39/cpu.lock"'
 t "lock-run sürerken başka bir talip (sürücü) meşgul görür" '! pyh lock-acquire "$LOCALAPPDATA/ieee39/cpu.lock" surucu 1 "$MYPID" x >/dev/null'
 wait; t "lock-run: komut bitince çıkış 0 ve kilit bırakıldı" '[[ "$(cat "$SC/lockrun.rc")" == 0 && ! -e "$LOCALAPPDATA/ieee39/cpu.lock" ]]'
+ENVF="$SC/env_out.txt"; env -u PYTHONIOENCODING -u PYTHONUTF8 bash "$REAL/generator/ieee39_makine.sh" 1 --lock-run -- bash -c 'echo "$PYTHONIOENCODING $PYTHONUTF8" > "$0"' "$ENVF" > /dev/null 2>&1
+t "sürücü PYTHONIOENCODING=utf-8 ve PYTHONUTF8=1'i KENDİSİ export eder (ortamda yokken)" '[[ "$(tr -d "" < "$ENVF")" == "utf-8 1" ]]'
 echo "===== sahte uzak depo: önyükleme, eski dalı devralma, HALT"
 ORI="$SC/origin.git"; MAIN="$SC/proje"; git init -q --bare "$ORI"; git clone -q "$ORI" "$MAIN" 2>/dev/null; cd "$MAIN" || exit 1
 git config user.name test-user-1; git config user.email "1+test-user-1@users.noreply.github.com"; git checkout -q -b main 2>/dev/null
