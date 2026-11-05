@@ -20,7 +20,7 @@
 #       mk<k>/surucu.log        sürücü günlüğü
 #       mk<k>/snap/, mk<k>/pay_current.json, mk<k>/state/   diğer makinelerin parça anlık görüntüleri (yalnız phase_done manifestindeki dosyalar), Mk1'in son pay dosyası, adım işaretleri
 #   Çalışma ağacı  <ana çalışma ağacının yanında>/ieee39-uretim-mk<k>/  (git worktree; dal uretim/ieee39-mk<k>); ana çalışma ağacına yalnız `git fetch` ve `git worktree add` dokunur
-#   Dal kökü işaretleri (makine dalında): HALT.json, BEKLIYOR.json (parçadaki BEKLIYOR.json'un kopyası; çözülünce kaldırılır), HEARTBEAT (6 saatte bir), MAKINE_TAMAM,
+#   Dal kökü işaretleri (makine dalında): HALT.json, BEKLIYOR.json (YALNIZ pay işareti, kind budget|crash: parçadaki BEKLIYOR.json'un kopyası; adım bitince kaldırılır), BEKLEME_ASIMI.json (pay dışı: 48 sa bekleme/kilit zaman aşımı; pay mantığını etkilemez; sürücü yeniden başlayınca kaldırılır), HEARTBEAT (6 saatte bir), MAKINE_TAMAM,
 #       runs/ieee39_makine_mk<k>_ozet.json. Parça çıktıları: runs/<koşu>_parca<k>/ (adım sonunda phase_done_<adım>.json); F0: runs/ieee39_codetest_mk<k>/.
 # ÇIKIŞ KODLARI  0 MAKINE_TAMAM (dinamik) | 2 HALT (HALT.json yazıldı) | 64 kullanım | 75 BEKLIYOR (temiz çıkış; talimat §2) | 78 başlamadı (ön koşul/kilit; TDS yok, HALT.json yok)
 #
@@ -156,6 +156,7 @@ def pay_headroom(part):
     bk = os.path.join(part, 'BEKLIYOR.json')
     if not os.path.exists(bk): sys.exit(0)
     b = json.load(open(bk, encoding='utf-8')); best = (0, None)
+    if b.get('kind') not in ('budget', 'crash'): sys.exit(0)                          # pay türü olmayan işaret bir pay beklemesi değildir
     for f in os.listdir(part):
         m = re.fullmatch(r'pay_(\d+)\.json', f)
         if m and int(m.group(1)) > best[0]: best = (int(m.group(1)), f)
@@ -180,12 +181,16 @@ PYEOF
 
 pyh() { "$PY" -c "$PYH" "$@"; }
 
+descendants_pre() { local c; for c in $(pgrep -P "$1" 2>/dev/null); do echo "$c"; descendants_pre "$c"; done; }
 descendants() { local c; for c in $(pgrep -P "$1" 2>/dev/null); do descendants "$c"; echo "$c"; done; }
 kill_step_tree() {   # B3: TDS alt sürecini (python + havuz işçileri) ÖLDÜR ve bekle; kilitler bundan SONRA bırakılır (yetim işçi, kilitsiz koşmasın)
     [[ -n "${STEP_PID:-}" ]] || return 0
     local p="$STEP_PID" w d ds=""
     if (( WIN )); then w="$(cat "/proc/$p/winpid" 2>/dev/null || echo "$p")"; taskkill //PID "$w" //T //F >/dev/null 2>&1
-    else ds="$(descendants "$p")"; kill -KILL "$p" 2>/dev/null; for d in $ds; do kill -KILL "$d" 2>/dev/null; done; fi      # Linux: önce ebeveyn (yeni işçi doğurmasın), sonra önceden alınan torunlar
+    else                                                                                   # Linux: önce yukarıdan aşağı DONDUR (SIGSTOP; havuz yöneticisi yeni işçi doğuramaz), sonra hepsini öldür
+        ds="$(descendants_pre "$p")"; kill -STOP "$p" 2>/dev/null; for d in $ds; do kill -STOP "$d" 2>/dev/null; done
+        ds="$ds $(descendants_pre "$p")"; for d in $ds; do kill -KILL "$d" 2>/dev/null; done; kill -KILL "$p" 2>/dev/null
+    fi
     kill -KILL "$p" 2>/dev/null; wait "$p" 2>/dev/null; STEP_PID=""
 }
 release_locks() { (( HELD_CPU )) && { pyh lock-release "$MDIR/cpu.lock" "$MYPID"; HELD_CPU=0; }; (( HELD_SURUCU )) && { pyh lock-release "$MDIR/surucu.lock" "$MYPID"; HELD_SURUCU=0; }; return 0; }
@@ -243,9 +248,13 @@ unlock_cpu() { pyh lock-release "$MDIR/cpu.lock" "$MYPID"; HELD_CPU=0; }
 bekliyor_exit() {   # bekliyor_exit <tür> <ayrıntı>: BEKLIYOR işareti (dal kökü) push; temiz çıkış 75
     local kind="$1"; shift; log "BEKLIYOR: $kind $*"; kill_step_tree
     local part="$WT/runs/${RUN:-x}_parca$K"
-    if [[ -f "$part/BEKLIYOR.json" ]]; then cp "$part/BEKLIYOR.json" "$WT/BEKLIYOR.json"
-    else pyh write-json "$WT/BEKLIYOR.json" "kind=$kind" "machine=$K" "run=${RUN:-}" "detail=$*" "time=$(date '+%Y-%m-%d %H:%M:%S')" "n_tds=$(pyh part-info "$part")"; fi
-    commit_push "IEEE39 mk$K BEKLIYOR: $kind" BEKLIYOR.json
+    local pk=""; [[ -f "$part/BEKLIYOR.json" ]] && pk="$(pyh jget "$part/BEKLIYOR.json" kind 2>/dev/null)"
+    if [[ "$pk" == "budget" || "$pk" == "crash" ]]; then                          # PAY işareti (parçadaki BEKLIYOR.json'un kopyası): Mk1 bunu pay yeniden dağıtımında "bekleyen/alıcı" sayar
+        cp "$part/BEKLIYOR.json" "$WT/BEKLIYOR.json"; commit_push "IEEE39 mk$K BEKLIYOR: $pk" BEKLIYOR.json
+    else                                                                           # pay dışı (bekleme zaman aşımı, kilit beklemesi…): AYRI dosya; pay mantığını ETKİLEMEZ (B-1)
+        pyh write-json "$WT/BEKLEME_ASIMI.json" "kind=$kind" "machine=$K" "run=${RUN:-}" "detail=$*" "time=$(date '+%Y-%m-%d %H:%M:%S')" "n_tds=$(pyh part-info "$part")"
+        commit_push "IEEE39 mk$K BEKLEME_ASIMI: $kind" BEKLEME_ASIMI.json
+    fi
     release_locks; exit 75
 }
 
@@ -264,7 +273,7 @@ tree_identity() {   # değişmezlik (başlık madde 3)
     while IFS= read -r line; do
         [[ -z "$line" ]] && continue; st="${line%%$'\t'*}"; path="${line#*$'\t'}"
         case "$st" in
-            A) [[ "$path" =~ ^(makine_bilgisi/|runs/ieee39_codetest_mk[0-9]+/|runs/ieee39_full_v1[^/]*_parca[0-9]+/|runs/ieee39_makine_mk[0-9]+_ozet\.json$|HALT\.json$|BEKLIYOR\.json$|HEARTBEAT$|MAKINE_TAMAM$) ]] || bad+="yeni izlenen dosya: $path; ";;
+            A) [[ "$path" =~ ^(makine_bilgisi/|runs/ieee39_codetest_mk[0-9]+/|runs/ieee39_full_v1[^/]*_parca[0-9]+/|runs/ieee39_makine_mk[0-9]+_ozet\.json$|HALT\.json$|BEKLIYOR\.json$|BEKLEME_ASIMI\.json$|HEARTBEAT$|MAKINE_TAMAM$) ]] || bad+="yeni izlenen dosya: $path; ";;
             *) bad+="$st $path; ";;
         esac
     done <<< "$out"
@@ -360,10 +369,11 @@ watch_pay() {   # yalnız Mk1: BEKLIYOR işareti olan bir makine (diğerleri YA 
     local j b run="" sig="" psig own osig
     for ((j = 2; j <= NM; j++)); do
         b="$(gw show "origin/uretim/ieee39-mk$j:BEKLIYOR.json" 2>/dev/null)" || continue
-        run="$(printf '%s' "$b" | "$PY" -c "import sys,json; print(json.load(sys.stdin).get('run',''))" 2>/dev/null)"; sig+="b$j:$(printf '%s' "$b" | pyh sha-stdin);"
+        r_="$(printf '%s' "$b" | "$PY" -c "import sys,json; d=json.load(sys.stdin); print(d.get('run','') if d.get('kind') in ('budget','crash') else '')" 2>/dev/null)"; [[ -n "$r_" ]] || continue     # pay türü olmayan işaret yok sayılır
+        run="$r_"; sig+="b$j:$(printf '%s' "$b" | pyh sha-stdin);"
     done
     own="$WT/runs/${RUN}_parca1"
-    [[ -z "$run" && -f "$own/BEKLIYOR.json" ]] && run="$RUN"
+    [[ -z "$run" && -f "$own/BEKLIYOR.json" && "$(pyh jget "$own/BEKLIYOR.json" kind 2>/dev/null)" =~ ^(budget|crash)$ ]] && run="$RUN"
     [[ -n "$run" ]] || return 0
     for ((j = 2; j <= NM; j++)); do psig="$(gw ls-tree --name-only "origin/uretim/ieee39-mk$j" "runs/${run}_parca$j/" 2>/dev/null | grep -E 'phase_done_P[0-9]\.json$' | tr '\n' ' ')"; sig+="p$j:$psig;"; done
     osig="$(cd "$WT/runs/${run}_parca1" 2>/dev/null && ls 2>/dev/null | grep -E '^(phase_done_P[0-9]|sync_Y[0-9]|BEKLIYOR)' | tr '\n' ' ')$(cat "$WT/runs/${run}_parca1/BEKLIYOR.json" 2>/dev/null | pyh sha-stdin)"; sig+="m1:$osig;"
@@ -393,6 +403,9 @@ compute_pay() {   # compute_pay <koşu adı>: Mk1; bilinen kullanıma göre pay_
 
 # ---- adımlar
 disk_check() { local f; f="$(free_mb)"; [[ -n "$f" && "$f" -ge "$MIN_FREE_MB" ]] || halt disk "boş disk ${f:-?} MB < $MIN_FREE_MB MB"; }
+clear_markers() {   # bir adım temiz bitince / sürücü yeniden başlayınca kök BEKLIYOR.json ve BEKLEME_ASIMI.json kaldırılır (bayat işaret pay mantığını kilitlemesin)
+    local f; for f in BEKLIYOR.json BEKLEME_ASIMI.json; do if [[ -f "$WT/$f" ]]; then gw rm -q -f --ignore-unmatch "$f" >/dev/null 2>&1; rm -f "$WT/$f"; fi; done
+}
 run_tracked() {   # run_tracked <komut …>: TDS alt süreci arka planda, pid izlenir (B3: halt/bekliyor/tuzaklar ağacı öldürür); çıkış kodu döner; Mk1 adım sürerken BEKLIYOR izler
     ( cd "$WT" && "$@" >> "$LOGF" 2>&1 ) & STEP_PID=$!; local i rc
     while kill -0 "$STEP_PID" 2>/dev/null; do
@@ -404,7 +417,7 @@ run_tracked() {   # run_tracked <komut …>: TDS alt süreci arka planda, pid iz
 run_py() { run_tracked "$PY" generator/full39.py "$@"; }
 
 run_step() {   # run_step <n>
-    local n="$1" rc tries=0 part="$WT/runs/${RUN}_parca$K"
+    local n="$1" rc tries=0 tries_c=0 pk part="$WT/runs/${RUN}_parca$K"
     CUR_STEP="$KIND:P$n"; tree_identity; disk_check
     while true; do
         if [[ -f "$part/phase_done_P$n.json" ]]; then rc=0                      # python adımı tamamdı; önceki oturum audit/commit'ten önce kesilmiş olabilir
@@ -419,8 +432,10 @@ run_step() {   # run_step <n>
                 if [[ "$K" == "1" ]]; then
                     compute_pay "$RUN" || halt pay_fail "pay hesaplanamadı"
                     # tavan kullanımın üstüne çıkmadıysa TDS'siz bekle (diğer makinelerin bütçeyi bırakması); sayaç yalnız GERÇEK artışları sayar
+                    pk="$(pyh jget "$part/BEKLIYOR.json" kind 2>/dev/null)"
                     pyh pay-headroom "$part" || wait_poll "Mk1 payı kullanımı aşmıyor: diğer makinelerin bütçeyi bırakması bekleniyor ($RUN P$n)" mk1_headroom
-                    (( ++tries > 20 )) && halt pay_loop "Mk1 payı 20 kez GERÇEKTEN artırılarak yeniden dağıtıldı"
+                    if [[ "$pk" == "crash" ]]; then (( ++tries_c > 1000 )) && halt pay_loop "Mk1 çökme payı 1000 kez artırıldı"      # çökme artışları crash_limit kararına kadar sürer; ayrı ve yüksek sınır
+                    else (( ++tries > 20 )) && halt pay_loop "Mk1 bütçe payı 20 kez GERÇEKTEN artırılarak yeniden dağıtıldı"; fi
                     continue
                 fi
                 bekliyor_exit pay "makine $K $RUN P$n payı doldu";;
@@ -428,7 +443,7 @@ run_step() {   # run_step <n>
         esac
     done
     if (( n == 4 )); then ( cd "$WT" && "$PY" generator/audit_raw39.py "runs/${RUN}_parca$K" --shard >> "$LOGF" 2>&1 ) || halt audit_fail "audit_raw39 --shard FAIL"; fi
-    if [[ -f "$WT/BEKLIYOR.json" ]]; then gw rm -q -f --ignore-unmatch BEKLIYOR.json >/dev/null 2>&1; rm -f "$WT/BEKLIYOR.json"; fi
+    clear_markers
     commit_push "IEEE39 $RUN P$n mk$K: tamam" "runs/${RUN}_parca$K"
 }
 
@@ -499,6 +514,7 @@ finish() {   # MAKINE_TAMAM (dinamik)
 main_loop() {
     NM="$(pyh plan-get "$WT/$PLAN_REL" n)"; V8="$(pyh v8 "$WT/generator")"; RUN="ieee39_full_v1"
     heartbeat_if_due
+    [[ -f "$WT/BEKLEME_ASIMI.json" ]] && { clear_markers; gw commit -q -m "IEEE39 mk$K: BEKLEME_ASIMI işareti kaldırıldı (yeniden başlatma)" >/dev/null 2>&1 && push_branch; }
     while true; do
         fetch_all || halt net_fail "git fetch 3 kez başarısız"
         tree_identity

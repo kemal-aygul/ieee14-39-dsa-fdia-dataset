@@ -37,6 +37,9 @@ t "v8 = code_version[:8] (full39+gen_core39 bayt birleşimi)" '[[ "$(pyh v8 "$RE
 HR="$SC/hr"; mkdir -p "$HR"; echo '{"kind": "budget", "machine": 1, "n_tds": 50, "crashes": 0}' > "$HR/BEKLIYOR.json"
 echo '{"budget_cap": {"1": 50}, "crash_cap": {"1": 2}}' > "$HR/pay_1.json"; t "pay-headroom: tavan = kullanım → artış yok (çıkış 1)" '! pyh pay-headroom "$HR"'
 echo '{"budget_cap": {"1": 51}, "crash_cap": {"1": 2}}' > "$HR/pay_2.json"; t "pay-headroom: tavan > kullanım → artış var (0)" 'pyh pay-headroom "$HR"'
+echo '{"kind": "crash", "machine": 1, "n_tds": 5, "crashes": 2}' > "$HR/BEKLIYOR.json"; echo '{"budget_cap": {"1": 99}, "crash_cap": {"1": 2}}' > "$HR/pay_3.json"; t "pay-headroom (crash): çökme tavanı = çökme → artış yok (1)" '! pyh pay-headroom "$HR"'
+echo '{"budget_cap": {"1": 99}, "crash_cap": {"1": 3}}' > "$HR/pay_4.json"; t "pay-headroom (crash): çökme tavanı > çökme → artış var (0)" 'pyh pay-headroom "$HR"'
+echo '{"kind": "wait_timeout", "machine": 1, "n_tds": 5}' > "$HR/BEKLIYOR.json"; t "pay-headroom: pay türü olmayan işaret pay beklemesi değil (0)" 'pyh pay-headroom "$HR"'
 rm "$HR/BEKLIYOR.json"; t "pay-headroom: BEKLIYOR yoksa 0" 'pyh pay-headroom "$HR"'
 echo "===== --lock-run (Mk1 koordinatör TDS işleri cpu.lock'u alır)"
 ( bash "$REAL/generator/ieee39_makine.sh" 1 --lock-run -- bash -c 'sleep 8' > "$SC/lockrun.log" 2>&1; echo $? > "$SC/lockrun.rc" ) &

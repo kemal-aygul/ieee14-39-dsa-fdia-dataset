@@ -476,9 +476,14 @@ def finalize_freeze():
 #    "runs": {"main": {"1": [gid, …], "2": […], …}, "ext": {…}}}      her koşunun grupları makinelere ayrık ve tam bölünür; pay = grup sayısı / toplam
 # Parça klasörleri: runs/<koşu>_parca<K>/ ; adım sonunda phase_done_<adım>.json = {dosya adı: SHA-256} (yalnız veri dosyaları: phase_done_*, BEKLIYOR*, HALT,
 #   stop.json, audit.json, compare_*, pay_*, HEARTBEAT, MAKINE_TAMAM listeye girmez) + n_tds, crashes, pay (bütçe/çökme tavanı).
-# Pay dosyası pay_<n>.json (yalnız Mk1 yazar; n = artan sıra): {run, shard_plan_sha, run_budget, crash_limit, usage, budget_cap{K}, crash_cap{K}, decision, self_sha}.
-#   Bütçe tavanı K = kullanılan_K + ⌊(75.000 − toplam kullanılan) × pay_K⌋ ; çökme tavanı K = çökme_K + max(1, ⌊(t − toplam çökme) × pay_K⌋)  (plan §3).
-#   Başlangıç (pay dosyası yok): ⌊bütçe × pay_K⌋ ve max(1, ⌊t × pay_K⌋). Parça tavana gelince BEKLIYOR.json yazar, çıkış 75.
+# Pay dosyası pay_<n>.json (yalnız Mk1 yazar; n = artan sıra): {run, shard_plan_sha, run_budget, crash_limit, usage, waiting, recipients, prev_budget_cap, reserved, budget_cap{K}, crash_cap{K}, decision, self_sha}.
+#   Başlangıç (pay dosyası yok): ⌊bütçe × pay_K⌋ ve max(1, ⌊t × pay_K⌋). Parça tavana gelince BEKLIYOR.json (kind budget|crash) yazar, çıkış 75. Yeniden dağıtım (compute_caps):
+#   * KOŞAN makinenin tavanı hiç düşürülmez; rezervasyonu max(verilmiş tavan, bilinen kullanım). Bekleyen (BEKLIYOR.json kind budget|crash ve yürürlükteki tavan tükenmiş) ya da boşta (bariyerde: phase_done_P<n> var,
+#     Mk1'in sync_Y<n>.json'u yok; ya da P4 bitti) makine rezervasyonunu kullanıma indirir. Başka türde BEKLIYOR işareti (örn. bekleme zaman aşımı) pay işareti SAYILMAZ.
+#   * Serbest bütçe = bütçe − rezervasyonlar; YALNIZ alıcılara (BEKLIYOR işaretli makineler; eşitlemede hepsi) paylarıyla orantılı ⌊serbest × pay_K / Σpay_alıcı⌋ dağıtılır, yuvarlama kalıntısı en büyük paylı
+#     alıcıya verilir (kayıp yok). Bütçe tavanı K = kullanım_K + dağıtılan; alıcı olmayan bekleyen/boşta: tavan = kullanım. Çökme tavanı alıcıda çökme_K + max(1, ⌊(t − toplam çökme) × pay_K⌋), öteki aynen.
+#   * Hiç koşan makine yok ve serbest bütçe 0 ise ilk alıcıya TEK iş payı (kullanım+1) verilir (tek koşudaki 'aşılınca dur'). Toplam aşım ≤ makine sayısı × bir iş; karar YALNIZ toplam kullanım > bütçe
+#     (budget) ya da toplam çökme ≥ t (crash_limit) olduğunda verilir. Tavan = kullanım ise BEKLIYOR çözülmez (yalnız kullanım < tavan çözer).
 # Sürücü, eşitlemede diğer parçaları "phase_done_<adım>.json'ın eklendiği commit"ten dışa aktarılmış klasörler olarak verir (--parts); böylece hızlı bir makinenin
 #   sonraki adımları SHA denetimini bozmaz. Eşitleme yalnız adıma ait veri dosyalarının SHA'sını denetler (run_log vb. büyümeye devam eder).
 PLAN_SCHEMA = 'ieee39_shard_plan/1'
@@ -617,6 +622,10 @@ def read_pay(path):
     if pay.get('self_sha') != pay_body_sha(pay): sys.exit(f'pay dosyası bozuk (self_sha): {path}')
     return pay
 
+def bekliyor_cozulur(kind, used, cap_b, crashes, cap_c):
+    """BEKLIYOR yalnız GERÇEK artışta çözülür: bütçe türünde kullanım < tavan, çökme türünde çökme < tavan (tavan = kullanım ise çözülmez). Başka tür pay işareti değildir (False)."""
+    return (kind == 'budget' and used < cap_b) or (kind == 'crash' and crashes < cap_c)
+
 def h1_prepare():
     """Parça/birleştirme: planı yükle; parça kipinde bütçe ve çökme tavanını (pay dosyası ya da plan payı) kur; BEKLIYOR işaretini denetle."""
     global TDS_BUDGET, RUN_BUDGET, PAY_SEQ
@@ -635,7 +644,7 @@ def h1_prepare():
     TDS_BUDGET, Ctx.crash_limit = cap_b, cap_c
     bk = P('BEKLIYOR.json')
     if os.path.exists(bk):
-        b = jload('BEKLIYOR.json'); ok = (b['kind'] == 'budget' and part_tds_total() < TDS_BUDGET) or (b['kind'] == 'crash' and n_crash_tol() < Ctx.crash_limit)
+        b = jload('BEKLIYOR.json'); ok = bekliyor_cozulur(b['kind'], part_tds_total(), TDS_BUDGET, n_crash_tol(), Ctx.crash_limit)
         if PAY_SEQ <= int(b.get('pay_seq', 0)) or not ok:
             print(f"BEKLIYOR sürüyor ({b['kind']}): tavan kullanımın ÜSTÜNE çıkmadı (kullanım {part_tds_total()}, tavan {TDS_BUDGET}, çökme {n_crash_tol()}/{Ctx.crash_limit}); Mk1'den yeni pay_<n>.json gerekli (--pay-file); TDS koşulmadı", flush=True); sys.exit(EXIT_WAIT)
         os.replace(bk, P(f'BEKLIYOR_cozuldu_{PAY_SEQ}.json')); runlog('bekliyor_resolved', pay_seq=PAY_SEQ, budget_cap=TDS_BUDGET, crash_cap=Ctx.crash_limit)
@@ -1006,7 +1015,8 @@ def part_state(d, prev_b, prev_c):
     bk = os.path.join(d, 'BEKLIYOR.json')
     if os.path.exists(bk):
         b = jload_abs(bk)
-        return 'marked' if ((b['kind'] == 'budget' and int(b['n_tds']) >= prev_b) or (b['kind'] == 'crash' and int(b['crashes']) >= prev_c)) else 'running'
+        if b.get('kind') in ('budget', 'crash'):                                       # yalnız PAY türü işaretler pay işaretidir; başka tür (örn. wait_timeout) phase_done/sync mantığına düşer
+            return 'marked' if not bekliyor_cozulur(b['kind'], int(b['n_tds']), prev_b, int(b['crashes']), prev_c) else 'running'
     steps = [int(m.group(1)) for f in os.listdir(d) for m in [re.fullmatch(r'phase_done_P(\d)\.json', f)] if m]
     if not steps: return 'running'
     n = max(steps)
@@ -1060,8 +1070,10 @@ def merge_assemble(man):
         MERGE_SYNC[f'Y{n}'] = jload_abs(os.path.join(by[1]['dir'], f'sync_Y{n}.json'))
         if MERGE_SYNC[f'Y{n}'].get('decision'): sys.exit(f"sync_Y{n} koşunun durduğunu bildiriyor: {MERGE_SYNC[f'Y{n}']['decision']}")
     for k in by:                                                                      # Y2'nin s4_cct öneki ve Y3 girdileri parçalarda aynen duruyor mu (P3 yalnız ekledi)
-        d_ = by[k]['dir']; y2, y3 = MERGE_SYNC['Y2'], MERGE_SYNC['Y3']; nm = 's4_cct.jsonl'
+        d_ = by[k]['dir']; y1, y2, y3 = MERGE_SYNC['Y1'], MERGE_SYNC['Y2'], MERGE_SYNC['Y3']; nm = 's4_cct.jsonl'
         if nm in y2['inputs'][str(k)] and not prefix_ok(os.path.join(d_, nm), y2['input_sizes'][str(k)][nm], y2['inputs'][str(k)][nm], nm): sys.exit(f'makine {k}: {nm} Y2 önekiyle uyuşmuyor')
+        for nm1, h1_ in y1['inputs'][str(k)].items():                                  # Y1 ve Y3'ün ortak girdileri (s1, s2_flat, s3_nbrs, s3_flat) aynı kalmış olmalı
+            if nm1 in y3['inputs'][str(k)] and (y3['inputs'][str(k)][nm1] != h1_ or y3['input_sizes'][str(k)][nm1] != y1['input_sizes'][str(k)][nm1]): sys.exit(f'makine {k}: {nm1} Y1 ve Y3 girdilerinde farklı')
         for nm3, sz in y3['input_sizes'][str(k)].items():
             if not prefix_ok(os.path.join(d_, nm3), sz, y3['inputs'][str(k)][nm3], nm3, strict=True): sys.exit(f'makine {k}: {nm3} Y3 girdisiyle (boyut {sz}) uyuşmuyor')
     order = {G['group_id']: i for i, G in enumerate(groups)}
@@ -1125,15 +1137,28 @@ def merge_cross_check(**kw):
 
 def mark_done():
     """Birleşik koşu ya da duman klasörü için phase_done_<ad>.json (kart §2 ön koşulları; plan §4 E2/F3a). Yazılması için report.json + audit.json geçmeli.
-    sözleşme yorumu: report.json'da 'success' alanı yok; başarı = bütün testler geçer ∧ audit_raw39 geçer ∧ (duman değilse) arızasız oran ≥ %90, sınırlayıcı ≤ %5, birincil analiz yapılabilir."""
+    BAŞARI TANIMI = dondurulmuş on_kayit/VERI_URETIMI_TANIMLARI_IEEE39_v0.2.md §10.3 "Tam üretim" (kullanıcı kararı, B6); report.json'da 'success' alanı yoktur:
+      success = bütün testler geçer ∧ audit_raw39 geçer ∧ arızasız benzetim geçme oranı ≥ %90 ∧ sınırlayıcı değişikliği ≤ %5 ∧ κ başına T15'te 0 tutarsızlık ∧
+                S* DIŞINDAKİ her κ için çözücü kaynaklı belirsizlik ≤ %5.
+    S*'teki bir κ çözücü ölçütünü geçmezse bu ENGEL DEĞİL (önceden kayıtlı yedek): birincil analiz 'yapılamadı' raporlanır (primary_analysis yalnız bilgi olarak kayda yazılır).
+    Ölçütlerden biri (S* dışı κ çözücü dahil) geçmezse işaret YAZILMAZ, çıkış 1 ve hangi ölçüt/κ olduğu yazılır (karar kullanıcıya). Sınıf payı ölçütleri ve test/doğrulama/kalibrasyon
+    sayıları karara girmez. Değerler report.json'daki mevcut alanlardan okunur (criteria.flat_rate/limiter/solver/t15, manifest.s_star/kappa; per_kappa yalnız eğitim bölmesi). Duman: yalnız testler + audit."""
     if not (os.path.exists(P('report.json')) and os.path.exists(P('audit.json'))): sys.exit('report.json ve audit.json (audit_raw39.py) gerekli')
     rep = jload('report.json'); aud = jload('audit.json'); tests_ok = all(v['pass_'] for v in rep['tests'].values())
-    crit_ok = SMOKE or (rep['criteria']['flat_rate'][1] and rep['criteria']['limiter'][1] and rep.get('primary_analysis') == 'yapılabilir')
+    cr = rep['criteria']; kids = rep['manifest']['kappa']; sstar = rep['manifest']['s_star']; why = []
+    if not SMOKE:
+        if not cr['flat_rate'][1]: why.append(f"arızasız benzetim geçme oranı {cr['flat_rate'][0]:.4f} < 0,90")
+        if not cr['limiter'][1]: why.append(f"sınırlayıcı değişikliği oranı {cr['limiter'][0]:.4f} > 0,05")
+        why += [f'T15 tutarsızlık: {k}' for k in kids if not cr['t15'].get(k)]
+        why += [f'çözücü belirsizlik > %5 (S* dışı κ): {k}' for k in kids if k not in sstar and not cr['solver'].get(k)]
+    sstar_bad = [k for k in sstar if not cr['solver'].get(k)]                              # engel DEĞİL: önceden kayıtlı yedek (birincil analiz yapılamadı)
+    crit_ok = not why
     ok = bool(tests_ok and aud.get('pass_') and crit_ok)
-    rec = dict(kind=MARK, run=RUN_NAME, success=ok, tests_ok=tests_ok, audit_pass=bool(aud.get('pass_')), criteria_ok=bool(crit_ok), generator_version=rep['manifest']['generator_version'],
+    rec = dict(kind=MARK, run=RUN_NAME, success=ok, tests_ok=tests_ok, audit_pass=bool(aud.get('pass_')), criteria_ok=bool(crit_ok), criteria_failed=why,
+               primary_analysis=rep.get('primary_analysis'), solver_failed_in_sstar=sstar_bad, s_star=sstar, generator_version=rep['manifest']['generator_version'],
                audit_sha=g.file_sha(P('audit.json')), time=time.strftime('%Y-%m-%d %H:%M:%S'),
                files={f: g.file_sha(P(f)) for f in sorted(os.listdir(OUT)) if is_data_file(f)})
-    if not ok: print('işaret yazılmadı: success = false', json.dumps({k: rec[k] for k in ('tests_ok', 'audit_pass', 'criteria_ok')})); sys.exit(1)
+    if not ok: print('işaret yazılmadı: success = false', json.dumps({k: rec[k] for k in ('tests_ok', 'audit_pass', 'criteria_ok', 'criteria_failed')}, ensure_ascii=False)); sys.exit(1)
     jdump(rec, f'phase_done_{MARK}.json'); print(f'phase_done_{MARK}.json yazıldı'); sys.exit(0)
 
 if __name__ == '__main__':

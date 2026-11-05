@@ -121,4 +121,6 @@ watch_pay >/dev/null 2>&1; t "aynı durum için ikinci watch_pay yeni pay yazmaz
 git -C "$B2C" rm -q BEKLIYOR.json; git -C "$B2C" commit -q -m "BEKLIYOR kaldırıldı (test)"; git -C "$B2C" push -q origin uretim/ieee39-mk2 2>/dev/null; fetch_all
 echo '{"kind": "budget", "machine": 1, "n_tds": 5, "crashes": 0}' > "$WT/runs/ieee39_full_v1_parca1/BEKLIYOR.json"; rm -f "$MKD"/state/handled_pay_*; NPAY1="$(ls "$WT"/runs/ieee39_full_v1_parca1/pay_*.json | wc -l)"
 watch_pay >/dev/null 2>&1; t "watch_pay: Mk1'in KENDİ BEKLIYOR'u da pay yeniden dağıtımını tetikler (c)" '[[ "$(ls "$WT"/runs/ieee39_full_v1_parca1/pay_*.json | wc -l)" -ge $((NPAY1 + 1)) ]]'
+rm -f "$WT/runs/ieee39_full_v1_parca1/BEKLIYOR.json"; ( RUN=ieee39_full_v1; bekliyor_exit wait_timeout "test" ) >/dev/null 2>&1; BRC=$?
+t "B-1: bekleme zaman aşımı çıkış 75; kök BEKLEME_ASIMI.json push edildi, kök BEKLIYOR.json YOK (pay işareti sayılmaz)" '[[ $BRC -eq 75 ]] && rexist uretim/ieee39-mk1:BEKLEME_ASIMI.json && ! rexist uretim/ieee39-mk1:BEKLIYOR.json'
 echo; [[ $FAIL -eq 0 ]] && echo "SONUÇ: HEPSİ GEÇTİ" || { echo "SONUÇ: BAŞARISIZ ($FAIL)"; tail -n 15 "$SC/m1/driver.log" "$SC/m2/driver.log"; }; exit $FAIL

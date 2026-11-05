@@ -85,6 +85,11 @@ def scen_eq():
     r = subprocess.run([PY, AUDIT, b], capture_output=True, text=True, encoding='utf-8'); check('audit_raw39 (birleşik B) çıkış 0', r.returncode == 0, r.stdout[-400:])
     for sc, nm in ((A, 'A'), (B, 'B')):
         r = run(sc, '--full', '--mark-done', 'main'); print(f'  mark-done main ({nm}) çıkış {r.returncode}: {r.stdout.strip()[-200:]}')
+        check(f'mark-done main ({nm}): gerçek report.json/audit.json alanlarıyla işaret yazıldı (çıkış 0)', r.returncode == 0, r.stdout[-300:] + r.stderr[-300:])
+    if os.path.isdir(b):                                                           # negatif: Y2'nin s4_cct önekini değiştir + P4 manifestini uydur → birleştirme reddetmeli
+        shutil.rmtree(b); f4 = os.path.join(parts[0], 's4_cct.jsonl'); raw4 = bytearray(open(f4, 'rb').read()); idx = next(i for i, c in enumerate(raw4[:400]) if c in b'123456789'); raw4[idx] = ord('0') if raw4[idx] != ord('0') else ord('1')
+        open(f4, 'wb').write(bytes(raw4)); pdf = os.path.join(parts[0], 'phase_done_P4.json'); pd4 = J(pdf); pd4['files']['s4_cct.jsonl'] = fsha(f4); json.dump(pd4, open(pdf, 'w'), indent=1)
+        rn = run(B, '--full', '--nproc', '2', '--merge', '--shard-plan', plan, '--parts', *parts, expect=None); check('birleştirme: Y2 önekiyle uyuşmayan s4_cct (P4 manifesti uydurulmuş) reddedilir', rn.returncode != 0 and 'Y2 önekiyle' in rn.stderr, f'{rn.returncode} {rn.stderr[-300:]}')
 
 def scen_pay():
     S = fresh('hP'); n = 3; plan = make_plan(S, n); parts = [part(S, k) for k in range(1, n + 1)]
@@ -123,7 +128,9 @@ def scen_pay2():
     r = run(S, *step(1), '--pay-file', pf(), expect=None); check('Mk1 yeniden başlatma: çözülmez (75), ek TDS yok, HALT yok', r.returncode == 75 and J(os.path.join(parts[0], 'BEKLIYOR.json'))['n_tds'] == bk['n_tds'], f'{r.returncode} {r.stderr[-200:]}')
     for k in (2, 3):
         r = run(S, *step(k), '--pay-file', pf(), expect=None); check(f'Mk{k} P2 tavanın altında tamam', r.returncode == 0, f'{r.returncode} {r.stderr[-300:]}')
-    check('--pay (Mk2/3 bariyerde)', pay().returncode == 0); p2 = J(pf()); print('   pay:', {k: p2[k] for k in ('waiting', 'recipients', 'budget_cap', 'reserved')})
+    for k in (1, 2):                                                               # B-1: anlık görüntüde phase_done_P2 + BEKLIYOR(kind=wait_timeout) taşıyan makine yine boşta/bekleyen sayılmalı
+        json.dump(dict(kind='wait_timeout', machine=k + 1, run='ieee39_full_v1', n_tds=1), open(os.path.join(parts[k], 'BEKLIYOR.json'), 'w'))
+    check('--pay (Mk2/3 bariyerde, kind=wait_timeout işaretli)', pay().returncode == 0); p2 = J(pf()); print('   pay:', {k: p2[k] for k in ('waiting', 'recipients', 'budget_cap', 'reserved')})
     free = 3000 - sum(p2['usage'][k]['n_tds'] for k in '123')
     check('Mk2/Mk3 bariyerde: rezervasyonu bıraktı, pay ALMADI; serbest bütçenin TAMAMI Mk1\'e', p2['waiting'] == {'1': True, '2': True, '3': True} and p2['recipients'] == [1] and p2['budget_cap']['1'] == bk['n_tds'] + free and p2['budget_cap']['2'] == p2['usage']['2']['n_tds'], str(p2))
     r = run(S, *step(1), '--pay-file', pf(), expect=None); check('Mk1 yeni payla çözüldü ve P2 tamam (0)', r.returncode == 0, f'{r.returncode} {r.stderr[-300:]}')
@@ -219,13 +226,13 @@ def scen_p3():
     r = run(S, *base(2), '--pay-file', pf, expect=None); check('(b) üçüncü başlatma: çökme payı (2) doldu → BEKLIYOR (75), HALT değil', r.returncode == 75 and not bad(r), f'{r.returncode} {r.stderr[-300:]}')
     r = run(S, *FULL, '--pay', '--shard', '1', '--shard-plan', plan, '--parts', *parts); check('(b) --pay çıkış 0', r.returncode == 0, r.stderr[-400:])
     pays = read_pays(parts[0]); newpay = pays[-1]; print('   son pay:', {k: newpay[k] for k in ('seq', 'waiting', 'crash_cap', 'decision')})
-    check('(b) bekleyen yalnız makine 2; çökme tavanı arttı', newpay['waiting']['2'] and newpay['crash_cap']['2'] > 2 and newpay['decision'] is None, str(newpay))
+    check('(b) ALICI yalnız makine 2 (Mk1 bariyerde: boşta, pay almaz); çökme tavanı arttı', newpay['recipients'] == [2] and newpay['crash_cap']['2'] > 2 and newpay['crash_cap']['1'] == newpay['crash_cap']['1'] and newpay['decision'] is None, str(newpay))
     r = run(S, *base(2), '--pay-file', os.path.join(parts[0], f"pay_{newpay['seq']}.json"), expect=None); check('(b) pay ile sürdürme: P3 tamam (0), girdisi değişmiş HALT yok', r.returncode == 0 and not bad(r), f'{r.returncode} {r.stderr[-400:]}')
     r = run(S, *base(3), expect=None); check('makine 3 P3 tamam', r.returncode == 0, r.stderr[-300:])
     for k in (1, 2, 3):
         r = run(S, *FULL, '--sync', 'Y3', '--shard', str(k), '--shard-plan', plan, '--parts', *parts); check(f'Y3 makine {k} (P3 sonrası dosyalarla)', r.returncode == 0, r.stderr[-300:])
-    f1 = os.path.join(parts[2], 's1.json'); raw = open(f1, 'rb').read(); open(f1, 'ab').write(b'\n')
-    r = run(S, *base(3, 'P4'), expect=None); check('önek gevşekliği yalnız Y2→P3 s4_cct: başka girdiye (s1.json) ekleme P4 başlarken yakalanır', r.returncode != 0 and 'girdisi değişmiş' in r.stderr + r.stdout, f'{r.returncode} {r.stderr[-200:]}')
+    f1 = os.path.join(parts[2], 's3_flat.jsonl'); raw = open(f1, 'rb').read(); open(f1, 'ab').write((json.dumps(dict(key='zz_yeni_anahtar', flat_ok=True)) + chr(10)).encode())
+    r = run(S, *base(3, 'P4'), expect=None); check('önek gevşekliği YALNIZ Y2→P3 s4_cct.jsonl: s3_flat.jsonl\'a yeni anahtar eklemek (eski gevşek kabulde geçerdi) P4 başlarken yakalanır', r.returncode != 0 and 'girdisi değişmiş' in r.stderr + r.stdout, f'{r.returncode} {r.stderr[-200:]}')
     open(f1, 'wb').write(raw)
     r = run(S, *base(3, 'P4'), expect=None); check('P4 makine 3 (Y3 girdileri önek denetimiyle geçti)', r.returncode == 0, r.stderr[-300:])
     check('pay dosyalarının hiçbirinde yürürlükteki tavan toplamı bütçeyi aşmıyor', all(sum(pp['budget_cap'].values()) <= max(75000, sum(pp['reserved'].values())) for pp in read_pays(parts[0])))
@@ -260,6 +267,37 @@ def scen_f1b():
     chk('pilot grubu reddedilir', ['--groups', '0', '--run-root', 'ieee39_f1b_x'], '')
     rr = subprocess.run([PY, RUNNER, S2, '--full', '--nproc', '2', '--groups', '99', '--run-root', 'ieee39_f1b_x', '--approved'], capture_output=True, text=True, encoding='utf-8', env=dict(os.environ, **e2)); check('olmayan/eğitim dışı grup reddedilir', rr.returncode != 0)
     check('reddedilen çağrılar hiçbir üretim klasörü yaratmadı', not [d for d in os.listdir(os.path.join(S2, 'runs')) if d.startswith('ieee39_full_v1') or d.startswith('ieee39_f1b')])
+
+def scen_mark():
+    """B6: --mark-done başarı tanımı = dondurulmuş v0.2 §10.3 'Tam üretim' (S* dışı κ çözücü, T15, arızasız ≥ %90, sınırlayıcı ≤ %5; S* κ çözücü engel değil)."""
+    S = fresh('hMk'); K4 = ['Line_4@2', 'Line_11@6', 'Line_17@10', 'Line_30@25']; SS = ['Line_11@6', 'Line_30@25']
+    h = hashlib.sha256(); [h.update(open(os.path.join(REAL, 'generator', f), 'rb').read()) for f in ('gen_core39.py', 'full39.py')]; v8 = h.hexdigest()[:8]
+    def mk(d, flat=(0.95, True), lim=(0.01, True), solver=None, t15=None, tests=True, audit=True, primary='yapılabilir'):
+        os.makedirs(d, exist_ok=True)
+        rep = dict(tests=dict(T1=dict(pass_=True), T15=dict(pass_=tests)), criteria=dict(flat_rate=list(flat), limiter=list(lim), tests=tests, solver=solver or {k: True for k in K4}, t15=t15 or {k: True for k in K4}),
+                   primary_analysis=primary, manifest=dict(generator_version='x', s_star=SS, kappa=K4))
+        json.dump(rep, open(os.path.join(d, 'report.json'), 'w')); json.dump(dict(pass_=audit), open(os.path.join(d, 'audit.json'), 'w'))
+        for f in ('phase_done_main.json', 'phase_done_ext_smoke.json'):
+            if os.path.exists(os.path.join(d, f)): os.remove(os.path.join(d, f))
+    d = os.path.join(S, 'runs', 'ieee39_full_v1'); mkr = os.path.join(d, 'phase_done_main.json')
+    def go(**kw):
+        mk(d, **kw); r = run(S, '--full', '--mark-done', 'main', expect=None); return r, os.path.exists(mkr)
+    r, w = go(); check('(i) her şey geçer → işaret yazılır (çıkış 0)', r.returncode == 0 and w, r.stdout[-300:] + r.stderr[-300:])
+    r, w = go(solver={**{k: True for k in K4}, 'Line_11@6': False}, primary='yapılamadı'); rec = J(mkr) if w else {}
+    check('(ii) yalnız S* κ çözücü belirsizlik > %5 → işaret YAZILIR; primary_analysis yapılamadı bilgi olarak', r.returncode == 0 and w and rec.get('primary_analysis') == 'yapılamadı' and rec.get('solver_failed_in_sstar') == ['Line_11@6'] and rec.get('success') is True, r.stdout[-300:])
+    r, w = go(solver={**{k: True for k in K4}, 'Line_4@2': False}); check('(iii) S* DIŞI κ çözücü belirsizlik > %5 → işaret yok, çıkış 1, κ yazılı', r.returncode == 1 and not w and 'Line_4@2' in r.stdout, r.stdout[-300:])
+    r, w = go(t15={**{k: True for k in K4}, 'Line_17@10': False}); check('(iv) T15 tutarsızlık → işaret yok, çıkış 1', r.returncode == 1 and not w and 'T15' in r.stdout, r.stdout[-300:])
+    r, w = go(flat=(0.85, False)); check('arızasız oran < %90 → işaret yok, çıkış 1', r.returncode == 1 and not w)
+    r, w = go(lim=(0.07, False)); check('sınırlayıcı > %5 → işaret yok, çıkış 1', r.returncode == 1 and not w)
+    r, w = go(tests=False); check('bir test geçmezse → işaret yok', r.returncode == 1 and not w)
+    r, w = go(audit=False); check('audit geçmezse → işaret yok', r.returncode == 1 and not w)
+    r, w = go(solver={k: False for k in K4}, primary='yapılamadı', t15={k: True for k in K4}); check('S* dışı çözücü de geçmiyorsa (hepsi) → işaret yok', r.returncode == 1 and not w)
+    ds = os.path.join(S, 'runs', f'ieee39_full_v1_ext_smoke_{v8}'); mks = os.path.join(ds, 'phase_done_ext_smoke.json')
+    def gos(**kw):
+        mk(ds, **kw); r = run(S, '--full', '--ext', '--smoke', '--mark-done', 'ext_smoke', expect=None); return r, os.path.exists(mks)
+    r, w = gos(flat=(0.85, False), lim=(0.2, False), solver={k: False for k in K4}, t15={k: False for k in K4}); check('(v) duman: ölçütler yok sayılır (yalnız testler + audit) → işaret yazılır', r.returncode == 0 and w, r.stdout[-300:] + r.stderr[-300:])
+    r, w = gos(tests=False); check('(v) duman: test geçmezse işaret yok', r.returncode == 1 and not w)
+    r = run(S, '--mark-done', 'main', expect=None); check('--mark-done --full olmadan reddedilir', r.returncode != 0)
 
 for s in SCEN: print(f'===== senaryo {s}'); globals()[f'scen_{s}']()
 print('\nSONUÇ:', 'HEPSİ GEÇTİ' if not FAILS else f'BAŞARISIZ ({len(FAILS)}): {FAILS}'); sys.exit(0 if not FAILS else 1)

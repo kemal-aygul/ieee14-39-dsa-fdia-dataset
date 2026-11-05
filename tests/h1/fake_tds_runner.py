@@ -144,8 +144,10 @@ if args and args[0] == '--caps-test':                                  # B2: com
             if recip and not dec and free > 0: ok &= sum(bc[k] - used[k] for k in recip if waiting[k]) == free         # (6) serbest bütçenin TAMAMI alıcılara (yuvarlama kaybı yok)
             if final: ok &= sum(bc[k] - used[k] for k in sh) == 1                                                       # (7) son iş: tam bir iş payı
             if dec == 'budget': ok &= U > B
-            for k in sh:                                              # (8) tavan = kullanım ise makine çözülmez (full39: yalnız kullanım < tavan çözer)
-                if waiting[k] and bc[k] == used[k]: ok &= not (used[k] < bc[k])
+            for k in sh:                                              # (8) full39.bekliyor_cozulur: tavan = kullanım ise çözülmez; alıcı olmayan bekleyen asla; pay dışı tür (wait_timeout) hiçbir tavanda çözülmez
+                if waiting[k] and bc[k] <= used[k]: ok &= not ns['bekliyor_cozulur']('budget', used[k], bc[k], 0, 10 ** 9)
+                if k in recip and bc[k] > used[k]: ok &= ns['bekliyor_cozulur']('budget', used[k], bc[k], 0, 10 ** 9)
+                ok &= not ns['bekliyor_cozulur']('wait_timeout', 0, 10 ** 9, 0, 10 ** 9)
             if not ok: n_bad += 1; print('İHLAL', B, used, pb, waiting, recip, bc, over)
             if dec: break
             pb, pc = bc, cc
