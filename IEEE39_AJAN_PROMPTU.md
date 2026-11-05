@@ -2,7 +2,7 @@
 
 Aşağıdaki metni ekip makinesinde, repo klasöründe açılan Claude Code oturumuna olduğu gibi yapıştırın. Ön koşullar: GitHub hesabı *Write* yetkisiyle collaborator olarak davet edilmiş ve davet kabul edilmiş; makinede `gh auth login` yapılmış.
 
-Durum [K, 5 Kasım 2026]: v4 (talimat v0.3.1): gate PASS (tur 1 Fable BLOCK, tur 2 Opus BLOCK, tur 3 Opus PASS; ardından beş küçük ifade düzeltmesi, yeniden incelenmedi). v5 (talimat v0.3.2): B5 belge gate'i bekliyor. Kapsam: talimat taslak v0.3.2. Sürücü (`generator/ieee39_makine.sh`) H1'de yazıldı; v5, prompttaki kilit, bayrak, çıkış kodu ve BEKLIYOR ifadelerini sürücünün gerçek davranışına göre düzeltir (§0a dalını sürücü devralır: talimat §2b). Kod ve belgeler S6 ile H2'de dondurulunca yeniden denetlenmeli.
+Durum [K, 5 Kasım 2026]: v4 (talimat v0.3.1): gate PASS (tur 1 Fable BLOCK, tur 2 Opus BLOCK, tur 3 Opus PASS; ardından beş küçük ifade düzeltmesi, yeniden incelenmedi). v5 (talimat v0.3.2): B5 belge gate'i PASS (tur 1 ve 2 Opus BLOCK, tur 3 Opus PASS, `febbaa3`; ardından yalnız bu durum satırı ve iki gerekçe cümlesi değişti). Kapsam: talimat taslak v0.3.2. Sürücü (`generator/ieee39_makine.sh`) H1'de yazıldı; v5, prompttaki kilit, bayrak, çıkış kodu ve BEKLIYOR ifadelerini sürücünün gerçek davranışına göre düzeltir (§0a dalını sürücü devralır: talimat §2b). Kod ve belgeler S6 ile H2'de dondurulunca yeniden denetlenmeli.
 
 Üretim dosyaları `main`e gelene kadar bu prompt yalnız §0a makine bilgisi adımını yapar ve durur.
 

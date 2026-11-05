@@ -50,7 +50,7 @@ Windows (PowerShell, bağımsız süreç; Git Bash'in tam yolu: `<Git kurulum kl
 ```powershell
 $env:PYTHONIOENCODING='utf-8'; Start-Process -WindowStyle Hidden -FilePath "C:\Program Files\Git\bin\bash.exe" -ArgumentList "generator/ieee39_makine.sh <k>" -WorkingDirectory <repo>
 ```
-(Sürücü `PYTHONIOENCODING=utf-8` ve `PYTHONUTF8=1`'i başlatma yönteminden bağımsız kendisi de export eder, `ieee39_makine.sh:49`; Windows'un ANSI stdout'u (cp1252'de Türkçe harfler, cp1254'te `≠` gibi simgeler) `verify_locks.py` ve `full39.py` günlüklerinde UnicodeEncodeError verirdi.) Başlama reddedildiyse (çıkış 78) Start-Process hata göstermez; sebep günlükte `BAŞLAMADI:` satırıdır (`surucu.log`).
+(Sürücü `PYTHONIOENCODING=utf-8` ve `PYTHONUTF8=1`'i başlatma yönteminden bağımsız kendisi de export eder, `ieee39_makine.sh:49`; Windows'un ANSI stdout'u UnicodeEncodeError verebilir: cp1252'de Türkçe harfler (`verify_locks.py`, `full39.py` günlükleri), cp1254'te de `≠`, `α` gibi simgeler (sürücü iletileri, `code_test39.py`).) Başlama reddedildiyse (çıkış 78) Start-Process hata göstermez; sebep günlükte `BAŞLAMADI:` satırıdır (`surucu.log`).
 Linux:
 ```bash
 setsid nohup bash generator/ieee39_makine.sh <k> >/dev/null 2>&1 &
