@@ -118,29 +118,47 @@ ns.update(ProcessPoolExecutor=SerialExecutor, as_completed=lazy_as_completed, me
           plan_nproc=lambda *a, **k: dict(nproc=2, n_by_commit=2, n_by_ram=2, nproc_cli_cap=2, rss_gb=1.0, **{k_: v for k_, v in mem.items()}))
 if args and args[0] == '--caps-test':                                  # B2: compute_caps rastgele özellik sınaması (TDS yok)
     import random
-    rnd = random.Random(7); n_bad = 0; trials = 0
-    for t in range(400):
+    rnd = random.Random(7); n_bad = 0; trials = 0; n_final = 0
+    for t in range(600):
         B = rnd.randint(200, 80000); n = rnd.randint(2, 4); T_ = rnd.randint(1, 12); cnt = [rnd.randint(1, 20) for _ in range(n)]; tot = sum(cnt)
         sh = {k: cnt[k - 1] / tot for k in range(1, n + 1)}
         pb = {k: int(B * sh[k]) for k in sh}; pc = {k: max(1, int(T_ * sh[k])) for k in sh}
         used = {k: 0 for k in sh}; cr = {k: 0 for k in sh}
-        for rd in range(12):
+        for rd in range(14):
             for k in sh:                                              # koşan makineler tavanlarına doğru ilerler (arada küçük aşma: tek iş ≤ 30 TDS)
                 room = pb[k] - used[k]; used[k] += rnd.randint(0, max(0, room)) + (rnd.randint(1, 30) if rnd.random() < 0.15 else 0)
                 if rnd.random() < 0.2 and cr[k] < pc[k]: cr[k] += 1
             waiting = {k: (used[k] >= pb[k] or rnd.random() < 0.3) for k in sh}
+            recip = {k for k in sh if waiting[k] and rnd.random() < 0.6}
             usage = {k: dict(n_tds=used[k], crashes=cr[k]) for k in sh}
-            bc, cc, dec, res, U, T = ns['compute_caps'](usage, waiting, pb, pc, B, T_, sh)
+            bc, cc, dec, res, U, T = ns['compute_caps'](usage, waiting, recip, pb, pc, B, T_, sh)
             over = sum(max(0, used[k] - pb[k]) for k in sh); trials += 1
-            # değişmezler: (1) koşan makinenin tavanı ASLA değişmez/düşmez, (2) bekleyenin tavanı ≥ kullanımı, (3) toplam tavan ≤ max(bütçe, rezervasyonlar toplamı) (yalnız GERÇEK aşma toplamı büyütebilir),
-            # (4) önceki toplam tavan ≤ bütçe ve kimse tavanı aşmadıysa yeni toplam tavan ≤ bütçe
-            ok = sum(bc.values()) <= max(B, sum(res.values())) and all(bc[k] == pb[k] and cc[k] == pc[k] for k in sh if not waiting[k]) and all(bc[k] >= used[k] for k in sh if waiting[k])
-            if over == 0 and sum(pb.values()) <= B and sum(bc.values()) > B: ok = False
-            if dec == 'budget' and not U > B: ok = False
-            if not ok: n_bad += 1; print('İHLAL', B, used, pb, waiting, bc, over)
+            free = max(0, B - sum(res.values())); allw = all(waiting.values()); final = (not dec) and recip and free == 0 and allw
+            n_final += bool(final)
+            ok = True
+            ok &= all(bc[k] == pb[k] and cc[k] == pc[k] for k in sh if not waiting[k])                                  # (1) koşanın tavanı değişmez
+            ok &= all(bc[k] >= used[k] for k in sh if waiting[k])                                                       # (2) bekleyenin tavanı ≥ kullanım
+            ok &= sum(bc.values()) <= max(B, sum(res.values())) + (1 if final else 0)                                   # (3) toplam tavan ≤ max(bütçe, rezervasyonlar) (+ tek son iş)
+            if over == 0 and sum(pb.values()) <= B and not final and sum(bc.values()) > B: ok = False                  # (4) aşma yoksa toplam ≤ bütçe
+            ok &= all(bc[k] == used[k] for k in sh if waiting[k] and k not in recip)                                    # (5) alıcı olmayan bekleyen/boşta yeni pay ALMAZ: tavan = kullanım → çözülmez
+            if recip and not dec and free > 0: ok &= sum(bc[k] - used[k] for k in recip if waiting[k]) == free         # (6) serbest bütçenin TAMAMI alıcılara (yuvarlama kaybı yok)
+            if final: ok &= sum(bc[k] - used[k] for k in sh) == 1                                                       # (7) son iş: tam bir iş payı
+            if dec == 'budget': ok &= U > B
+            for k in sh:                                              # (8) tavan = kullanım ise makine çözülmez (full39: yalnız kullanım < tavan çözer)
+                if waiting[k] and bc[k] == used[k]: ok &= not (used[k] < bc[k])
+            if not ok: n_bad += 1; print('İHLAL', B, used, pb, waiting, recip, bc, over)
             if dec: break
             pb, pc = bc, cc
-    print(f'CAPS: {trials} tur, ihlal {n_bad}'); sys.exit(1 if n_bad else 0)
+    print(f'CAPS: {trials} tur, {n_final} son-iş turu, ihlal {n_bad}'); sys.exit(1 if n_bad else 0)
+if args and args[0] == '--optional-test':                               # (nb3) manifestte olmayan ve diskte olmayan isteğe bağlı girdi (örn. dalga 1 işi olmayan makinede s4_cct.jsonl) verify_part'ı durdurmaz
+    import tempfile
+    d = tempfile.mkdtemp(dir=scratch); open(os.path.join(d, 'manifest.json'), 'w').write('{}')
+    json.dump(dict(files={'manifest.json': g.file_sha(os.path.join(d, 'manifest.json'))}, sizes={'manifest.json': 2}), open(os.path.join(d, 'phase_done_P2.json'), 'w'))
+    pd = ns['verify_part'](d, 'P2', ['manifest.json', 's4_cct.jsonl']); ok1 = pd is not None
+    open(os.path.join(d, 's4_cct.jsonl'), 'w').write('x')                        # dosya var ama manifestte yok → reddedilmeli
+    try: ns['verify_part'](d, 'P2', ['manifest.json', 's4_cct.jsonl']); ok2 = False
+    except SystemExit: ok2 = True
+    print('OPTIONAL:', ok1, ok2); sys.exit(0 if ok1 and ok2 else 1)
 if ns.get('EXT'):                                                      # --ext: ek alt küme bölme dosyası (T8 SHA denetimi bu dosyaya göre)
     spl = os.path.join(scratch, 'split_test_ext.json'); ns['SPLIT_FILE_RUN'] = spl
     json.dump(ns['run_groups'](), open(spl, 'w', encoding='utf-8'), indent=1); ns['SPLIT_SHA_RUN'] = g.file_sha(spl)

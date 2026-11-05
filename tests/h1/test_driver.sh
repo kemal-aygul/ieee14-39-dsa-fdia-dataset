@@ -34,6 +34,10 @@ printf 'a\r\nb\r\n' > "$SC/n1"; printf 'a\nb\n' > "$SC/n2"; t "norm-eq: CRLF/LF 
 echo '{"schema": "x", "n_machines": 4, "github": {"2": "kullanici2"}}' > "$SC/plan.json"; t "plan-get n/user" '[[ "$(pyh plan-get "$SC/plan.json" n)" == 4 && "$(pyh plan-get "$SC/plan.json" user 2)" == kullanici2 ]]'
 t "v8 = code_version[:8] (full39+gen_core39 bayt birleşimi)" '[[ "$(pyh v8 "$REAL/generator")" == "$("$PY" -c "import hashlib; h=hashlib.sha256(); [h.update(open(\"$(cygpath -m "$REAL")/generator/\"+f,\"rb\").read()) for f in (\"gen_core39.py\",\"full39.py\")]; print(h.hexdigest()[:8])")" ]]'
 
+HR="$SC/hr"; mkdir -p "$HR"; echo '{"kind": "budget", "machine": 1, "n_tds": 50, "crashes": 0}' > "$HR/BEKLIYOR.json"
+echo '{"budget_cap": {"1": 50}, "crash_cap": {"1": 2}}' > "$HR/pay_1.json"; t "pay-headroom: tavan = kullanım → artış yok (çıkış 1)" '! pyh pay-headroom "$HR"'
+echo '{"budget_cap": {"1": 51}, "crash_cap": {"1": 2}}' > "$HR/pay_2.json"; t "pay-headroom: tavan > kullanım → artış var (0)" 'pyh pay-headroom "$HR"'
+rm "$HR/BEKLIYOR.json"; t "pay-headroom: BEKLIYOR yoksa 0" 'pyh pay-headroom "$HR"'
 echo "===== --lock-run (Mk1 koordinatör TDS işleri cpu.lock'u alır)"
 ( bash "$REAL/generator/ieee39_makine.sh" 1 --lock-run -- bash -c 'sleep 8' > "$SC/lockrun.log" 2>&1; echo $? > "$SC/lockrun.rc" ) &
 sleep 4

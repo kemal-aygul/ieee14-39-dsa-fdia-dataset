@@ -118,4 +118,7 @@ export LOCALAPPDATA="$SC/m1/localapp"; source "$REAL/generator/ieee39_makine.sh"
 NPAY0="$(ls "$WT"/runs/ieee39_full_v1_parca1/pay_*.json | wc -l)"; fetch_all; watch_pay >/dev/null 2>&1
 t "watch_pay: yeni pay_<n>.json yazıldı ve push edildi" '[[ "$(ls "$WT"/runs/ieee39_full_v1_parca1/pay_*.json | wc -l)" -eq $((NPAY0 + 1)) ]] && rexist "uretim/ieee39-mk1:runs/ieee39_full_v1_parca1/pay_$((NPAY0 + 1)).json"'
 watch_pay >/dev/null 2>&1; t "aynı durum için ikinci watch_pay yeni pay yazmaz (işlenmiş)" '[[ "$(ls "$WT"/runs/ieee39_full_v1_parca1/pay_*.json | wc -l)" -eq $((NPAY0 + 1)) ]]'
+git -C "$B2C" rm -q BEKLIYOR.json; git -C "$B2C" commit -q -m "BEKLIYOR kaldırıldı (test)"; git -C "$B2C" push -q origin uretim/ieee39-mk2 2>/dev/null; fetch_all
+echo '{"kind": "budget", "machine": 1, "n_tds": 5, "crashes": 0}' > "$WT/runs/ieee39_full_v1_parca1/BEKLIYOR.json"; rm -f "$MKD"/state/handled_pay_*; NPAY1="$(ls "$WT"/runs/ieee39_full_v1_parca1/pay_*.json | wc -l)"
+watch_pay >/dev/null 2>&1; t "watch_pay: Mk1'in KENDİ BEKLIYOR'u da pay yeniden dağıtımını tetikler (c)" '[[ "$(ls "$WT"/runs/ieee39_full_v1_parca1/pay_*.json | wc -l)" -ge $((NPAY1 + 1)) ]]'
 echo; [[ $FAIL -eq 0 ]] && echo "SONUÇ: HEPSİ GEÇTİ" || { echo "SONUÇ: BAŞARISIZ ($FAIL)"; tail -n 15 "$SC/m1/driver.log" "$SC/m2/driver.log"; }; exit $FAIL

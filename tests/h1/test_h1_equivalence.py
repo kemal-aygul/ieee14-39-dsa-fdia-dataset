@@ -97,19 +97,38 @@ def scen_pay():
     check('pay_1: Mk1 tavanı ≥ kullanım (öteki makinelerin rezervasyonları yüzünden artmayabilir) ve karar yok', pay['budget_cap']['1'] >= bk['n_tds'] and pay['decision'] is None)
     check('pay_1: yürürlükteki tavanlar toplamı ≤ max(bütçe, rezervasyonlar) (B2)', sum(pay['budget_cap'].values()) <= max(60, sum(pay['reserved'].values())), str(pay))
     check('pay_1: bekleyen yalnız BEKLIYOR işaretli makine (öteki koşan sayıldı, tavanı korundu)', pay['waiting'] == {'1': True, '2': False, '3': False} and pay['budget_cap']['2'] == pay['prev_budget_cap']['2'], str(pay))
-    pf = os.path.join(parts[0], 'pay_1.json'); r = run(S, *base, '--pay-file', pf, expect=None); print('  pay ile sürdürme çıkış', r.returncode)
-    check('pay ile sürdürme: 75 (yeni tavan) ya da 0', r.returncode in (0, 75))
-    check('run_log: bekliyor_resolved var, sahte crash yok', any(e.get('event') == 'bekliyor_resolved' for e in jl(os.path.join(parts[0], 'run_log.jsonl'))) and not [e for e in jl(os.path.join(parts[0], 'run_log.jsonl')) if e.get('event') == 'crash'])
-    # tavan toplamı aşınca karar
-    for i in range(6):
-        r = run(S, *FULL, '--pay', '--shard', '1', '--shard-plan', plan, '--parts', *parts, '--budget', '60'); seq = max(int(re.fullmatch(r'pay_(\d+)\.json', f).group(1)) for f in os.listdir(parts[0]) if re.fullmatch(r'pay_(\d+)\.json', f))
-        pay = J(os.path.join(parts[0], f'pay_{seq}.json'))
-        if pay['decision']: break
-        r = run(S, *base, '--pay-file', os.path.join(parts[0], f'pay_{seq}.json'), expect=None)
-        if r.returncode == 0: break
-    pays = read_pays(parts[0]); print('  pay dosyası sayısı', len(pays), 'son çıkış', r.returncode, 'karar', pays[-1]['decision'])
-    check('B2: her pay dosyasında yürürlükteki tavanlar toplamı ≤ max(60, rezervasyonlar); koşan (başlamamış) makinelerin tavanı hiç düşmedi', all(sum(pp['budget_cap'].values()) <= max(60, sum(pp['reserved'].values())) and pp['budget_cap']['2'] == 20 and pp['budget_cap']['3'] == 20 for pp in pays))
-    check('pay döngüsü hiçbir çağrıda HALT/hata (1) üretmedi', r.returncode in (0, 75))
+    tds0 = lambda: sum(len(jl(os.path.join(parts[0], f))) for f in ('s2_flat.jsonl', 's3_flat.jsonl')); n0 = tds0()
+    for i in range(1, 5):                                                          # tavan kullanıma EŞİT: BEKLIYOR çözülmez, ek TDS yok, HALT yok ("sürünme" yok)
+        pf = os.path.join(parts[0], f'pay_{i}.json')
+        r = run(S, *base, '--pay-file', pf, expect=None); check(f'pay_{i} ile yeniden başlatma: çözülmez (75), HALT/hata yok', r.returncode == 75, f'{r.returncode} {r.stderr[-200:]}')
+        check(f'pay_{i}: ek TDS koşulmadı (flat kayıt sayısı sabit)', tds0() == n0 and J(os.path.join(parts[0], 'BEKLIYOR.json'))['n_tds'] == bk['n_tds'])
+        r = run(S, *FULL, '--pay', '--shard', '1', '--shard-plan', plan, '--parts', *parts, '--budget', '60'); check(f'--pay döngüsü {i} çıkış 0', r.returncode == 0)
+    pays = read_pays(parts[0]); print('  pay dosyası sayısı', len(pays), [pp['budget_cap'] for pp in pays][-1], 'kullanım', bk['n_tds'])
+    check('hiçbir pay döngüsünde Mk1 kullanımı artmadı; tavan = kullanım (serbest bütçe yok)', all(pp['budget_cap']['1'] == bk['n_tds'] and pp['usage']['1']['n_tds'] == bk['n_tds'] for pp in pays))
+    check('B2: her pay dosyasında tavanlar toplamı ≤ max(60, rezervasyonlar); başlamamış (koşan) makinelerin tavanı hiç düşmedi', all(sum(pp['budget_cap'].values()) <= max(60, sum(pp['reserved'].values())) and pp['budget_cap']['2'] == 20 and pp['budget_cap']['3'] == 20 for pp in pays))
+    check('run_log: bekliyor_resolved yok, crash yok', not any(e.get('event') in ('bekliyor_resolved', 'crash') for e in jl(os.path.join(parts[0], 'run_log.jsonl'))))
+
+def scen_pay2():
+    """B2(d): Mk1 BEKLIYOR iken Mk2/Mk3 koşuyor → çözülme yok; Mk2/Mk3 phase_done gelince (bariyer) Mk1 serbest bütçeyi alır ve sürer. Bütçe 3000 (tavan 1000): P2'de Mk1 1201, Mk2 256, Mk3 642 TDS."""
+    S = fresh('hP2'); n = 3; plan = make_plan(S, n); parts = [part(S, k) for k in range(1, n + 1)]; ex = ('--budget', '3000')
+    ok, why = shard_all(S, plan, n, steps=('P1',), extra=ex); check('P1 + Y1 (bütçe 3000)', ok, why)
+    if not ok: return
+    pf = lambda: max((os.path.join(parts[0], f) for f in os.listdir(parts[0]) if re.fullmatch(r'pay_\d+\.json', f)), key=lambda f: int(re.search(r'(\d+)', os.path.basename(f)).group(1)))
+    step = lambda k, st='P2': [*FULL, '--shard', str(k), '--shard-plan', plan, '--step', st, '--approved', *ex]
+    r = run(S, *step(1), '--pay-file', pf(), expect=None); check('Mk1 P2: tavan (1000) dolunca BEKLIYOR (75)', r.returncode == 75, f'{r.returncode} {r.stderr[-300:]}')
+    bk = J(os.path.join(parts[0], 'BEKLIYOR.json')); check('Mk1 BEKLIYOR: kullanım tavanı aştı, en çok bir iş (≤ +80)', 1000 < bk['n_tds'] <= 1080, str(bk['n_tds']))
+    pay = lambda: run(S, *FULL, '--pay', '--shard', '1', '--shard-plan', plan, '--parts', *parts, *ex)
+    check('--pay çıkış 0', pay().returncode == 0); p1 = J(pf()); print('   pay:', {k: p1[k] for k in ('waiting', 'recipients', 'budget_cap', 'reserved')})
+    check('Mk2/Mk3 koşuyor (rezervasyon tutuldu): Mk1 yeni pay almadı (tavan = kullanım)', p1['waiting'] == {'1': True, '2': False, '3': False} and p1['budget_cap']['1'] == bk['n_tds'] and p1['budget_cap']['2'] == 1000 and p1['budget_cap']['3'] == 1000, str(p1))
+    r = run(S, *step(1), '--pay-file', pf(), expect=None); check('Mk1 yeniden başlatma: çözülmez (75), ek TDS yok, HALT yok', r.returncode == 75 and J(os.path.join(parts[0], 'BEKLIYOR.json'))['n_tds'] == bk['n_tds'], f'{r.returncode} {r.stderr[-200:]}')
+    for k in (2, 3):
+        r = run(S, *step(k), '--pay-file', pf(), expect=None); check(f'Mk{k} P2 tavanın altında tamam', r.returncode == 0, f'{r.returncode} {r.stderr[-300:]}')
+    check('--pay (Mk2/3 bariyerde)', pay().returncode == 0); p2 = J(pf()); print('   pay:', {k: p2[k] for k in ('waiting', 'recipients', 'budget_cap', 'reserved')})
+    free = 3000 - sum(p2['usage'][k]['n_tds'] for k in '123')
+    check('Mk2/Mk3 bariyerde: rezervasyonu bıraktı, pay ALMADI; serbest bütçenin TAMAMI Mk1\'e', p2['waiting'] == {'1': True, '2': True, '3': True} and p2['recipients'] == [1] and p2['budget_cap']['1'] == bk['n_tds'] + free and p2['budget_cap']['2'] == p2['usage']['2']['n_tds'], str(p2))
+    r = run(S, *step(1), '--pay-file', pf(), expect=None); check('Mk1 yeni payla çözüldü ve P2 tamam (0)', r.returncode == 0, f'{r.returncode} {r.stderr[-300:]}')
+    check('Mk1 P2 en çok tavan + bir iş', J(os.path.join(parts[0], 'phase_done_P2.json'))['n_tds'] <= p2['budget_cap']['1'] + 80)
+    check('tüm pay dosyalarında tavanlar toplamı ≤ max(3000, rezervasyonlar)', all(sum(pp['budget_cap'].values()) <= max(3000, sum(pp['reserved'].values())) for pp in read_pays(parts[0])))
 
 def scen_crash():
     S = fresh('hC'); n = 3; plan = make_plan(S, n); parts = [part(S, k) for k in range(1, n + 1)]
@@ -180,6 +199,8 @@ def scen_caps():
     r = subprocess.run([PY, RUNNER, os.path.join(ROOT, 'hcaps'), '--caps-test'], capture_output=True, text=True, encoding='utf-8')
     print('  ', r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr[-400:])
     check('B2: compute_caps rastgele sınaması (koşan tavanı düşmez; toplam tavan bütçeyi aşmaz; yalnız gerçek aşma büyütebilir)', r.returncode == 0, r.stdout[-600:])
+    r2 = subprocess.run([PY, RUNNER, os.path.join(ROOT, 'hcaps'), '--optional-test'], capture_output=True, text=True, encoding='utf-8')
+    check('isteğe bağlı eşitleme girdisi (örn. dalga 1 işi olmayan makinede s4_cct.jsonl): manifestte ve diskte yoksa verify_part geçer; diskte var ama manifestte yoksa reddeder', r2.returncode == 0, r2.stdout[-300:] + r2.stderr[-300:])
 
 def scen_p3():
     """B1: P3 sürdürülebilir: (a) süreç öldürülür (kill -9 benzeri) → yeniden başlat; (b) iki öldürme → çökme payı (2) dolar → BEKLIYOR → pay → sürdürme. 'girdisi değişmiş' HİÇBİR yerde çıkmamalı."""
@@ -203,7 +224,10 @@ def scen_p3():
     r = run(S, *base(3), expect=None); check('makine 3 P3 tamam', r.returncode == 0, r.stderr[-300:])
     for k in (1, 2, 3):
         r = run(S, *FULL, '--sync', 'Y3', '--shard', str(k), '--shard-plan', plan, '--parts', *parts); check(f'Y3 makine {k} (P3 sonrası dosyalarla)', r.returncode == 0, r.stderr[-300:])
-    r = run(S, *base(1, 'P4'), expect=None); check('P4 makine 1 (Y3 girdileri önek denetimiyle geçti)', r.returncode == 0, r.stderr[-300:])
+    f1 = os.path.join(parts[2], 's1.json'); raw = open(f1, 'rb').read(); open(f1, 'ab').write(b'\n')
+    r = run(S, *base(3, 'P4'), expect=None); check('önek gevşekliği yalnız Y2→P3 s4_cct: başka girdiye (s1.json) ekleme P4 başlarken yakalanır', r.returncode != 0 and 'girdisi değişmiş' in r.stderr + r.stdout, f'{r.returncode} {r.stderr[-200:]}')
+    open(f1, 'wb').write(raw)
+    r = run(S, *base(3, 'P4'), expect=None); check('P4 makine 3 (Y3 girdileri önek denetimiyle geçti)', r.returncode == 0, r.stderr[-300:])
     check('pay dosyalarının hiçbirinde yürürlükteki tavan toplamı bütçeyi aşmıyor', all(sum(pp['budget_cap'].values()) <= max(75000, sum(pp['reserved'].values())) for pp in read_pays(parts[0])))
 
 def cmp_dirs(a, b, label):

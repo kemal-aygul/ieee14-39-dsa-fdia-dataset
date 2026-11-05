@@ -151,6 +151,17 @@ def maxpay(d):
             m = re.fullmatch(r'pay_(\d+)\.json', f)
             if m and int(m.group(1)) > best[0]: best = (int(m.group(1)), os.path.join(d, f))
     print(best[1])
+def pay_headroom(part):
+    """Mk1'in kendi BEKLIYOR'u için en son pay tavanı kullanımın ÜSTÜNDE mi? (BEKLIYOR yoksa 0)"""
+    bk = os.path.join(part, 'BEKLIYOR.json')
+    if not os.path.exists(bk): sys.exit(0)
+    b = json.load(open(bk, encoding='utf-8')); best = (0, None)
+    for f in os.listdir(part):
+        m = re.fullmatch(r'pay_(\d+)\.json', f)
+        if m and int(m.group(1)) > best[0]: best = (int(m.group(1)), f)
+    if best[1] is None: sys.exit(1)
+    pay = json.load(open(os.path.join(part, best[1]), encoding='utf-8')); k = str(b['machine'])
+    sys.exit(0 if ((b['kind'] == 'budget' and pay['budget_cap'][k] > b['n_tds']) or (b['kind'] != 'budget' and pay['crash_cap'][k] > b['crashes'])) else 1)
 def sha_stdin(): print(hashlib.sha256(sys.stdin.buffer.read()).hexdigest()[:16])
 def write_json(path, **kw): json.dump(kw, open(path, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
 def ozet(path, mk, branch, pinned, head, host, parts):
@@ -164,7 +175,7 @@ def norm_eq(a, b):
 cmd = sys.argv[1]; args = sys.argv[2:]
 {'jget': jget, 'sha': lambda p: print(sha(p)), 'lock-acquire': lambda *a: sys.exit(lock_acquire(*a)), 'lock-release': lock_release, 's6-verify': s6_verify, 'plan-get': plan_get,
  'snap-prune': snap_prune, 'part-info': part_info, 'v8': v8, 'maxpay': maxpay, 'write-json': lambda p, *kv: write_json(p, **dict(x.split('=', 1) for x in kv)), 'ozet': lambda *a: ozet(*a[:6], json.loads(a[6])),
- 'pass-true': pass_true, 'norm-eq': norm_eq, 'sha-stdin': sha_stdin}[cmd](*args)
+ 'pass-true': pass_true, 'norm-eq': norm_eq, 'sha-stdin': sha_stdin, 'pay-headroom': pay_headroom}[cmd](*args)
 PYEOF
 
 pyh() { "$PY" -c "$PYH" "$@"; }
@@ -172,9 +183,9 @@ pyh() { "$PY" -c "$PYH" "$@"; }
 descendants() { local c; for c in $(pgrep -P "$1" 2>/dev/null); do descendants "$c"; echo "$c"; done; }
 kill_step_tree() {   # B3: TDS alt sürecini (python + havuz işçileri) ÖLDÜR ve bekle; kilitler bundan SONRA bırakılır (yetim işçi, kilitsiz koşmasın)
     [[ -n "${STEP_PID:-}" ]] || return 0
-    local p="$STEP_PID" w d
+    local p="$STEP_PID" w d ds=""
     if (( WIN )); then w="$(cat "/proc/$p/winpid" 2>/dev/null || echo "$p")"; taskkill //PID "$w" //T //F >/dev/null 2>&1
-    else for d in $(descendants "$p"); do kill -KILL "$d" 2>/dev/null; done; fi
+    else ds="$(descendants "$p")"; kill -KILL "$p" 2>/dev/null; for d in $ds; do kill -KILL "$d" 2>/dev/null; done; fi      # Linux: önce ebeveyn (yeni işçi doğurmasın), sonra önceden alınan torunlar
     kill -KILL "$p" 2>/dev/null; wait "$p" 2>/dev/null; STEP_PID=""
 }
 release_locks() { (( HELD_CPU )) && { pyh lock-release "$MDIR/cpu.lock" "$MYPID"; HELD_CPU=0; }; (( HELD_SURUCU )) && { pyh lock-release "$MDIR/surucu.lock" "$MYPID"; HELD_SURUCU=0; }; return 0; }
@@ -345,14 +356,17 @@ wait_poll() {   # wait_poll <açıklama> <denetim işlevi>: POLL_S aralıkla fet
     done
 }
 
-watch_pay() {   # yalnız Mk1: BEKLIYOR işareti olan bir makine varken, diğer makinelerin işaret/phase_done durumu değiştikçe payları yeniden dağıt (boşta kalan payı serbest bırakır)
-    local j b run="" sig="" psig
+watch_pay() {   # yalnız Mk1: BEKLIYOR işareti olan bir makine (diğerleri YA DA Mk1'in kendisi) varken, herhangi bir makinenin işaret/phase_done/sync durumu değiştikçe payları yeniden dağıt
+    local j b run="" sig="" psig own osig
     for ((j = 2; j <= NM; j++)); do
         b="$(gw show "origin/uretim/ieee39-mk$j:BEKLIYOR.json" 2>/dev/null)" || continue
         run="$(printf '%s' "$b" | "$PY" -c "import sys,json; print(json.load(sys.stdin).get('run',''))" 2>/dev/null)"; sig+="b$j:$(printf '%s' "$b" | pyh sha-stdin);"
     done
+    own="$WT/runs/${RUN}_parca1"
+    [[ -z "$run" && -f "$own/BEKLIYOR.json" ]] && run="$RUN"
     [[ -n "$run" ]] || return 0
     for ((j = 2; j <= NM; j++)); do psig="$(gw ls-tree --name-only "origin/uretim/ieee39-mk$j" "runs/${run}_parca$j/" 2>/dev/null | grep -E 'phase_done_P[0-9]\.json$' | tr '\n' ' ')"; sig+="p$j:$psig;"; done
+    osig="$(cd "$WT/runs/${run}_parca1" 2>/dev/null && ls 2>/dev/null | grep -E '^(phase_done_P[0-9]|sync_Y[0-9]|BEKLIYOR)' | tr '\n' ' ')$(cat "$WT/runs/${run}_parca1/BEKLIYOR.json" 2>/dev/null | pyh sha-stdin)"; sig+="m1:$osig;"
     sig="$(printf '%s' "$sig" | pyh sha-stdin)"
     [[ -f "$MKD/state/handled_pay_$sig" ]] && return 0
     log "BEKLIYOR işareti / durum değişikliği: paylar yeniden dağıtılıyor ($run)"
@@ -403,8 +417,11 @@ run_step() {   # run_step <n>
             0) break;;
             75) log "BEKLIYOR (çıkış 75): $RUN P$n"
                 if [[ "$K" == "1" ]]; then
-                    (( ++tries > 20 )) && halt pay_loop "Mk1 payı 20 kez yeniden dağıtıldı"
-                    compute_pay "$RUN" || halt pay_fail "pay hesaplanamadı"; continue
+                    compute_pay "$RUN" || halt pay_fail "pay hesaplanamadı"
+                    # tavan kullanımın üstüne çıkmadıysa TDS'siz bekle (diğer makinelerin bütçeyi bırakması); sayaç yalnız GERÇEK artışları sayar
+                    pyh pay-headroom "$part" || wait_poll "Mk1 payı kullanımı aşmıyor: diğer makinelerin bütçeyi bırakması bekleniyor ($RUN P$n)" mk1_headroom
+                    (( ++tries > 20 )) && halt pay_loop "Mk1 payı 20 kez GERÇEKTEN artırılarak yeniden dağıtıldı"
+                    continue
                 fi
                 bekliyor_exit pay "makine $K $RUN P$n payı doldu";;
             *) if [[ -f "$part/stop.json" ]]; then halt stop_json "$(head -c 300 "$part/stop.json" | tr '\n' ' ')"; fi; halt step_failed "full39 P$n çıkış $rc";;
@@ -415,6 +432,7 @@ run_step() {   # run_step <n>
     commit_push "IEEE39 $RUN P$n mk$K: tamam" "runs/${RUN}_parca$K"
 }
 
+mk1_headroom() { pyh pay-headroom "$WT/runs/${RUN}_parca1"; }
 sync_ready() { others_ready "P$SYN_N"; }
 mk1_sync_ready() { rexists "origin/$MK1BR:runs/${RUN}_parca1/sync_Y$SYN_N.json"; }
 do_sync() {   # do_sync <n>

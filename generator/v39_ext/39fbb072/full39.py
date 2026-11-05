@@ -489,7 +489,7 @@ DATA_EXCL = ('phase_done_', 'BEKLIYOR', 'HALT', 'stop.json', 'audit.json', 'comp
 SYNC_NEEDS = {1: ['manifest.json', 's1.json', 's2_flat.jsonl', 's3_nbrs.json', 's3_flat.jsonl'],
               2: ['manifest.json', 's4_cct.jsonl', 'sync_Y1.json'],
               3: ['manifest.json', 's1.json', 's2_flat.jsonl', 's3_nbrs.json', 's3_flat.jsonl', 's4_cct.jsonl', 's5_refine.jsonl', 'sync_Y1.json', 'sync_Y2.json']}
-OPTIONAL_INPUTS = ('s5_refine.jsonl',)               # eşitleme girdisi olup küçük parçalarda hiç oluşmayabilen dosyalar
+OPTIONAL_INPUTS = ('s5_refine.jsonl', 's4_cct.jsonl')               # eşitleme girdisi olup küçük parçalarda hiç oluşmayabilen dosyalar
 MANIFEST_COMMON = ('generator_version', 'gen_core39_sha', 'freeze_sha', 'shard_plan_sha', 'split_sha', 'split_seed', 'python', 'andes', 'numpy', 'blas_threads', 'run_name', 'ext',
                    'mode', 'case_sha', 'feature_schema_sha', 'seed', 'run_keys', 'kappa', 's_star', 'run_budget', 'crash_limit', 'run_root', 'groups_subset')   # plan §5.3: dört parçada aynı olmalı
 V = g.code_version(['gen_core39.py', 'full39.py'])      # __main__ aynı değeri yeniden hesaplar
@@ -635,9 +635,9 @@ def h1_prepare():
     TDS_BUDGET, Ctx.crash_limit = cap_b, cap_c
     bk = P('BEKLIYOR.json')
     if os.path.exists(bk):
-        b = jload('BEKLIYOR.json'); ok = (b['kind'] == 'budget' and part_tds_total() <= TDS_BUDGET) or (b['kind'] == 'crash' and n_crash_tol() < Ctx.crash_limit)
+        b = jload('BEKLIYOR.json'); ok = (b['kind'] == 'budget' and part_tds_total() < TDS_BUDGET) or (b['kind'] == 'crash' and n_crash_tol() < Ctx.crash_limit)
         if PAY_SEQ <= int(b.get('pay_seq', 0)) or not ok:
-            print(f"BEKLIYOR sürüyor ({b['kind']}): Mk1'den daha yüksek payla yeni pay_<n>.json gerekli (--pay-file)", flush=True); sys.exit(EXIT_WAIT)
+            print(f"BEKLIYOR sürüyor ({b['kind']}): tavan kullanımın ÜSTÜNE çıkmadı (kullanım {part_tds_total()}, tavan {TDS_BUDGET}, çökme {n_crash_tol()}/{Ctx.crash_limit}); Mk1'den yeni pay_<n>.json gerekli (--pay-file); TDS koşulmadı", flush=True); sys.exit(EXIT_WAIT)
         os.replace(bk, P(f'BEKLIYOR_cozuldu_{PAY_SEQ}.json')); runlog('bekliyor_resolved', pay_seq=PAY_SEQ, budget_cap=TDS_BUDGET, crash_cap=Ctx.crash_limit)
 
 def is_data_file(name): return os.path.isfile(P(name)) and not name.startswith(DATA_EXCL)
@@ -770,10 +770,11 @@ def need_sync(n, prev):
     if s['run'] != RUN_NAME or s['shard_plan_sha'] != PLAN_SHA or s['generator_version'] != V: sys.exit(f'sync_Y{n}.json başka koşuya/plana/koda ait')
     for name in SYNC_NEEDS[n]:                                                          # B1: P3, Y2'nin girdisi s4_cct.jsonl'a EKLER; ilk kaydedilen baytın SHA'sı denetlenir (sürdürme)
         if name == 'manifest.json': continue
-        if name not in s['inputs'][str(SHARD_K)]:                                      # eşitleme anında dosya yoktu (isteğe bağlı girdi): şimdi de olmamalı
-            if os.path.exists(P(name)): sys.exit(f'sync_Y{n}.json girdisi değişmiş: {name} (eşitlemede yoktu)')
+        grow = (n == 2 and name == 's4_cct.jsonl')                                     # YALNIZ Y2→P3 geçişinde s4_cct.jsonl büyüyebilir; ötekiler tam eşit
+        if name not in s['inputs'][str(SHARD_K)]:                                      # eşitleme anında dosya yoktu (isteğe bağlı girdi): şimdi de olmamalı (P3'te oluşacak s4_cct hariç)
+            if os.path.exists(P(name)) and not grow: sys.exit(f'sync_Y{n}.json girdisi değişmiş: {name} (eşitlemede yoktu)')
             continue
-        if not prefix_ok(P(name), int(s['input_sizes'][str(SHARD_K)][name]), s['inputs'][str(SHARD_K)][name], name): sys.exit(f'sync_Y{n}.json girdisi değişmiş: {name}')
+        if not prefix_ok(P(name), int(s['input_sizes'][str(SHARD_K)][name]), s['inputs'][str(SHARD_K)][name], name, strict=not grow): sys.exit(f'sync_Y{n}.json girdisi değişmiş: {name}')
     if s.get('decision'): sys.exit(f"DURDU: sync_Y{n} kararı {s['decision']}")
     return s
 
@@ -950,29 +951,39 @@ def latest_pay():
         if m and int(m.group(1)) > best[0]: best = (int(m.group(1)), f)
     return read_pay(P(best[1])) if best[1] else None
 
-def compute_caps(usage, waiting, prev_b, prev_c, run_budget, crash_limit, shares):
-    """B2: yürürlükteki tavanlar ASLA toplamda bütçeyi aşmaz (bilinen kullanım tavanı aşmadıkça). Koşan makinenin tavanı DÜŞÜRÜLMEZ ve rezervasyonu max(verilmiş tavan, bilinen kullanım);
-    yalnız bekleyen/boşta makinelere (BEKLIYOR ya da eşitlemede) bütçe − rezervasyonlar paylaştırılır. usage/waiting/prev_*/shares: {makine: değer}."""
+def compute_caps(usage, waiting, recipients, prev_b, prev_c, run_budget, crash_limit, shares):
+    """B2: yürürlükteki tavanlar toplamda bütçeyi aşmaz (yalnız gerçek tek-iş aşmaları büyütebilir). Koşan makinenin tavanı DÜŞÜRÜLMEZ, rezervasyonu max(verilmiş tavan, bilinen kullanım).
+    Bekleyen/boşta makineler rezervasyonunu (kullanıma indirerek) bırakır; serbest bütçe (= bütçe − rezervasyonlar) YALNIZ `recipients` (BEKLIYOR işaretli ya da eşitlemedeki makineler) arasında,
+    kalan yuvarlama dahil TAMAMEN paylaşılır. Boşta olup alıcı olmayan makine yeni pay almaz (tavan = kullanım, çökme tavanı korunur). Hiç koşan makine yok ve serbest bütçe 0 ise (toplam = bütçe)
+    tek koşudaki 'aşılınca dur' anlamı için ilk alıcıya TEK bir iş payı (kullanım+1) verilir; o iş toplamı bütçenin üstüne taşır ve karar 'budget' olur. usage/waiting/prev_*/shares: {makine: değer}."""
     ks = sorted(usage); U = sum(usage[k]['n_tds'] for k in ks); T = sum(usage[k]['crashes'] for k in ks)
     dec = 'budget' if U > run_budget else ('crash_limit' if T >= crash_limit else None)            # tek koşu ve birleştirme '>' kullanır
     res = {k: (usage[k]['n_tds'] if waiting[k] else max(prev_b[k], usage[k]['n_tds'])) for k in ks}
-    free = max(0, run_budget - sum(res.values())); sw = sum(shares[k] for k in ks if waiting[k]); bcap, ccap = {}, {}
+    free = max(0, run_budget - sum(res.values())); R = [k for k in ks if k in recipients and waiting[k]]; alloc = {k: 0 for k in ks}
+    if R and not dec:
+        if free > 0:
+            sw = sum(shares[k] for k in R)
+            for k in R: alloc[k] = math.floor(free * shares[k] / sw)
+            first = sorted(R, key=lambda k: (-shares[k], k))[0]; alloc[first] += free - sum(alloc.values())      # yuvarlama kalıntısı kaybolmaz
+        elif not any(not waiting[k] for k in ks): alloc[R[0]] = 1
+    bcap, ccap = {}, {}
     for k in ks:
         if waiting[k]:
-            bcap[k] = usage[k]['n_tds'] + (0 if dec or not sw else math.floor(free * shares[k] / sw))
-            ccap[k] = usage[k]['crashes'] + (0 if dec else max(1, math.floor((crash_limit - T) * shares[k])))
+            bcap[k] = usage[k]['n_tds'] + alloc[k]
+            ccap[k] = usage[k]['crashes'] + (0 if dec else max(1, math.floor((crash_limit - T) * shares[k]))) if k in R else prev_c[k]
         else: bcap[k], ccap[k] = prev_b[k], prev_c[k]
     return bcap, ccap, dec, res, U, T
 
-def write_pay(usage, reason, crash_limit, run_budget, waiting=None):
+def write_pay(usage, reason, crash_limit, run_budget, waiting=None, recipients=None):
     n = PLAN_INFO['n_groups']; sh = {k: len(PLAN_INFO['by_machine'][k]) / n for k in usage}; pp = latest_pay()
     prev_b = {k: int(pp['budget_cap'][str(k)]) if pp else math.floor(run_budget * sh[k]) for k in usage}
     prev_c = {k: int(pp['crash_cap'][str(k)]) if pp else max(1, math.floor(crash_limit * sh[k])) for k in usage}
     waiting = waiting if waiting is not None else {k: True for k in usage}                          # eşitleme anında bütün makineler bariyerdedir
-    bcap, ccap, dec, res, U, T = compute_caps(usage, waiting, prev_b, prev_c, run_budget, crash_limit, sh)
+    recipients = recipients if recipients is not None else set(usage)                               # eşitlemede bütün makineler alıcıdır
+    bcap, ccap, dec, res, U, T = compute_caps(usage, waiting, recipients, prev_b, prev_c, run_budget, crash_limit, sh)
     seq = 1 + max([int(m.group(1)) for f in os.listdir(OUT) for m in [re.fullmatch(r'pay_(\d+)\.json', f)] if m] + [0])
     pay = dict(seq=seq, run=RUN_NAME, shard_plan_sha=PLAN_SHA, run_budget=run_budget, crash_limit=crash_limit, reason=reason, usage={str(k): v for k, v in usage.items()},
-               waiting={str(k): bool(v) for k, v in waiting.items()}, prev_budget_cap={str(k): v for k, v in prev_b.items()}, reserved={str(k): v for k, v in res.items()},
+               waiting={str(k): bool(v) for k, v in waiting.items()}, recipients=sorted(recipients), prev_budget_cap={str(k): v for k, v in prev_b.items()}, reserved={str(k): v for k, v in res.items()},
                total_tds=U, total_crashes=T, budget_cap={str(k): v for k, v in bcap.items()}, crash_cap={str(k): v for k, v in ccap.items()}, decision=dec, time=time.strftime('%Y-%m-%d %H:%M:%S'))
     pay['self_sha'] = pay_body_sha(pay); fn = P(f'pay_{seq}.json'); open(fn, 'w', encoding='utf-8').write(json.dumps(pay, indent=1, default=g._jdef))
     print(f'pay_{seq}.json yazıldı: toplam TDS {U}/{run_budget}, çökme {T}/{crash_limit}, karar {dec}', flush=True)    # run_log'a yazılmaz: Mk1'in çalışan parçasıyla eşzamanlı yazma olmasın
@@ -987,19 +998,19 @@ def part_usage(d):
     if os.path.samefile(d, OUT): u = dict(n_tds=max(u['n_tds'], part_tds_total()), crashes=max(u['crashes'], n_crash_tol()))
     return u
 
-def part_waiting(d, prev_b, prev_c):
-    """B2: makine bekliyor mu? BEKLIYOR.json varsa ve işaretteki tür için yürürlükteki tavan tükenmişse (bütçe: kullanım ≥ tavan; çökme: çökme ≥ tavan) → bekliyor. Yürürlükteki tavanda payı
-    kalmışsa (daha yeni pay zaten verilmiş, makine henüz yeniden başlamamış) → koşan sayılır: tavanı korunur. Bariyer: phase_done_P<n> var ve Mk1'in sync_Y<n>.json'u henüz yok (kimse geçemez)
-    ya da P4 (bitti) → boşta. Başlamamış/adım ortasındaki makine koşan sayılır."""
-    if not os.path.isdir(d): return False
+def part_state(d, prev_b, prev_c):
+    """B2: 'marked' = BEKLIYOR.json var ve işaretteki tür için yürürlükteki tavan tükenmiş (bütçe: kullanım ≥ tavan; çökme: çökme ≥ tavan) → bekliyor ve yeni pay ALICISI. Tavanda payı kalmışsa
+    (daha yeni pay verilmiş, makine henüz yeniden başlamamış) → 'running' (tavanı korunur). 'idle' = bariyerde (phase_done_P<n> var, Mk1'in sync_Y<n>.json'u henüz yok: kimse geçemez) ya da P4 bitti:
+    rezervasyonu bırakır ama pay almaz. Başlamamış/adım ortasındaki makine 'running'."""
+    if not os.path.isdir(d): return 'running'
     bk = os.path.join(d, 'BEKLIYOR.json')
     if os.path.exists(bk):
         b = jload_abs(bk)
-        return (b['kind'] == 'budget' and int(b['n_tds']) >= prev_b) or (b['kind'] == 'crash' and int(b['crashes']) >= prev_c)
+        return 'marked' if ((b['kind'] == 'budget' and int(b['n_tds']) >= prev_b) or (b['kind'] == 'crash' and int(b['crashes']) >= prev_c)) else 'running'
     steps = [int(m.group(1)) for f in os.listdir(d) for m in [re.fullmatch(r'phase_done_P(\d)\.json', f)] if m]
-    if not steps: return False
+    if not steps: return 'running'
     n = max(steps)
-    return n == 4 or not os.path.exists(P(f'sync_Y{n}.json'))
+    return 'idle' if (n == 4 or not os.path.exists(P(f'sync_Y{n}.json'))) else 'running'
 
 def pay_main():
     """BEKLIYOR işareti sonrası (eşitlemeden bağımsız): bilinen kullanıma göre payları yeniden dağıt (yalnız Mk1; TDS yok)."""
@@ -1021,8 +1032,8 @@ def pay_main():
     if run_budget != RUN_BUDGET: sys.exit(f'--budget ({RUN_BUDGET}) ≠ parça run_budget ({run_budget})')
     pp = latest_pay(); n_ = PLAN_INFO['n_groups']; sh_ = {kk: len(PLAN_INFO['by_machine'][kk]) / n_ for kk in dirs_by}
     pb_ = {kk: int(pp['budget_cap'][str(kk)]) if pp else math.floor(run_budget * sh_[kk]) for kk in dirs_by}; pc_ = {kk: int(pp['crash_cap'][str(kk)]) if pp else max(1, math.floor(crash_limit * sh_[kk])) for kk in dirs_by}
-    waiting = {kk: part_waiting(d_, pb_[kk], pc_[kk]) for kk, d_ in dirs_by.items()}
-    write_pay(usage, 'bekliyor', crash_limit, run_budget, waiting); sys.exit(0)
+    states = {kk: part_state(d_, pb_[kk], pc_[kk]) for kk, d_ in dirs_by.items()}
+    write_pay(usage, 'bekliyor', crash_limit, run_budget, {kk: v != 'running' for kk, v in states.items()}, {kk for kk, v in states.items() if v == 'marked'}); sys.exit(0)
 
 # ---------------------------------------------------------------- birleştirme
 def merge_jsonl(by, name):
@@ -1048,6 +1059,11 @@ def merge_assemble(man):
         if len({by[k]['pd']['files'][f'sync_Y{n}.json'] for k in by}) != 1: sys.exit(f'parçalardaki sync_Y{n}.json farklı')
         MERGE_SYNC[f'Y{n}'] = jload_abs(os.path.join(by[1]['dir'], f'sync_Y{n}.json'))
         if MERGE_SYNC[f'Y{n}'].get('decision'): sys.exit(f"sync_Y{n} koşunun durduğunu bildiriyor: {MERGE_SYNC[f'Y{n}']['decision']}")
+    for k in by:                                                                      # Y2'nin s4_cct öneki ve Y3 girdileri parçalarda aynen duruyor mu (P3 yalnız ekledi)
+        d_ = by[k]['dir']; y2, y3 = MERGE_SYNC['Y2'], MERGE_SYNC['Y3']; nm = 's4_cct.jsonl'
+        if nm in y2['inputs'][str(k)] and not prefix_ok(os.path.join(d_, nm), y2['input_sizes'][str(k)][nm], y2['inputs'][str(k)][nm], nm): sys.exit(f'makine {k}: {nm} Y2 önekiyle uyuşmuyor')
+        for nm3, sz in y3['input_sizes'][str(k)].items():
+            if not prefix_ok(os.path.join(d_, nm3), sz, y3['inputs'][str(k)][nm3], nm3, strict=True): sys.exit(f'makine {k}: {nm3} Y3 girdisiyle (boyut {sz}) uyuşmuyor')
     order = {G['group_id']: i for i, G in enumerate(groups)}
     s1 = []; nb = []; pfs = {}
     for k in sorted(by):
