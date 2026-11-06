@@ -12,6 +12,12 @@ t() { if eval "$2"; then ok "$1"; else bad "$1" "[$2]"; fi; }
 echo "===== yardımcılar (kaynak olarak yüklenir; ana akış çalışmaz)"
 source "$REAL/generator/ieee39_makine.sh" 1 >/dev/null 2>&1; PY="$PYX"
 t "bash -n" 'bash -n "$REAL/generator/ieee39_makine.sh"'
+# kimlik kuralı: tam eşleşme ya da "*" (herhangi bir kullanıcı); boş kullanıcı asla
+t "login_ok: aynı ad kabul" 'login_ok ali ali'
+t "login_ok: farklı ad red" '! login_ok ali veli'
+t "login_ok: * herhangi bir adı kabul" 'login_ok "*" veli'
+t "login_ok: * ile boş kullanıcı red" '! login_ok "*" ""'
+t "login_ok: plan boşsa red" '! login_ok "" veli'
 # kilit: aynı pid yeniden alınabilir; başka CANLI süreç tutuyorsa meşgul; ölü süreç bayat
 LK="$SC/x.lock"; ( sleep 60 ) & SPID=$!; if [[ -r /proc/$SPID/winpid ]]; then SW="$(cat /proc/$SPID/winpid)"; else SW=$SPID; fi
 t "lock: ilk alım" 'pyh lock-acquire "$LK" test 1 "$MYPID" cmd >/dev/null'

@@ -144,7 +144,7 @@ c) **Sürücü durumu** (her oturumda). Sabit commit kaydının (`%LOCALAPPDATA%
      - (ii) sabitlenecek commit değişecek: komuta `--repin` ekle;
      - (iii) `MAKINE_TAMAM (dinamik)` var ve `origin/main`'de S7 kartı ile statik kod SHA'ları var: listede statik adımları ve yüklenecek Release varlıklarını da göster.
    - **İlk başlatma** (sabit commit kaydı yok) ya da yeniden onay. Yalnız 3a'ya göre üretim açıksa:
-     - Talimat §0.3 ön koşullarını denetle. `gh api user --jq .login`, parça planında bu makineye yazılan kullanıcı adıyla aynı olmalı.
+     - Talimat §0.3 ön koşullarını denetle. `gh api user --jq .login`, parça planında bu makineye yazılan kullanıcı adıyla aynı olmalı; planda `"*"` yazılıysa yazma yetkili herhangi bir kullanıcı olur.
      - Talimat §1 tablosuyla bu makinenin sıradaki işini bul. Yapılacak iş yoksa ya da iş "bekle" ise onay isteme; durumu bildir ve dur.
      - Talimat §0.4'teki gibi bu makinenin buradan SONUNA KADAR yapacağı işleri tek mesajda göster:
        - sabitlenecek commit (ana ağacın HEAD'i = origin/main);

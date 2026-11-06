@@ -43,7 +43,7 @@
 #   `full39.py --sync` (deterministik) çalışır; Mk1 sync_Y<n>.json + pay_<n>.json'u kendi dalına gönderir, öteki makineler kendi sync dosyasını Mk1'inkiyle karşılaştırır (satır sonu normalleştirilerek); fark → HALT.
 #   Her adımın temiz bitişinden sonra manifestle (phase_done + commit gövdesinde SHA'lar) commit+push; kısmi push yok. 6 saatte bir HEARTBEAT. Pay/çökme payı dolunca full39 çıkış 75 → BEKLIYOR işareti push, temiz çıkış;
 #   Mk1 sürücüsü diğer makinelerin BEKLIYOR işaretlerini (ve adım sürerken kendi parçasınınkini) görür görmez `full39.py --pay` ile payları yeniden dağıtır (pay_<n>.json). Bekleme 48 saati aşarsa BEKLIYOR.
-#   Kimlik: gh api user --jq .login parça planındaki github[k] ile aynı; yazma yetkisi true. HALT nedenleri: sıfır olmayan çıkış, stop.json, denetim/karşılaştırma FAIL, SHA uyuşmazlığı, yazar/kimlik hatası, ikinci makine, disk, push hatası.
+#   Kimlik: gh api user --jq .login parça planındaki github[k] ile aynı; github[k] = "*" ise yazma yetkili herhangi bir GitHub kullanıcısı (kullanıcı kararı, 6 Kasım: Mk3/Mk4 sonradan eklenir); yazma yetkisi her durumda true. HALT nedenleri: sıfır olmayan çıkış, stop.json, denetim/karşılaştırma FAIL, SHA uyuşmazlığı, yazar/kimlik hatası, ikinci makine, disk, push hatası.
 # =====================================================================================================================================================
 set -u -o pipefail
 export PYTHONIOENCODING=utf-8 PYTHONUTF8=1       # başlatma yönteminden bağımsız: Windows'ta cp1252/cp1254 stdout Türkçe karakterlerde (verify_locks.py, full39 günlükleri) UnicodeEncodeError verir
@@ -260,11 +260,13 @@ bekliyor_exit() {   # bekliyor_exit <tür> <ayrıntı>: BEKLIYOR işareti (dal k
 }
 
 # ---- sabitleme, ağaç, kimlik (aşama 1)
+login_ok() { [[ -n "$2" ]] && { [[ "$1" == "*" ]] || [[ "$1" == "$2" ]]; }; }   # $1 plandaki değer, $2 gh kullanıcısı; "*" = herhangi bir kullanıcı
 check_identity() {
     command -v gh >/dev/null 2>&1 || die "gh yok"
     gh auth status >/dev/null 2>&1 || die "gh auth status geçmiyor (kullanıcı terminalde gh auth login yapmalı)"
     local login want push; login="$(gh api user --jq .login 2>/dev/null)"; want="$(pyh plan-get "$WT/$PLAN_REL" user "$K")"
-    [[ -n "$login" && "$login" == "$want" ]] || halt identity "gh kullanıcısı '$login' ≠ parça planındaki '$want'"
+    login_ok "$want" "$login" || halt identity "gh kullanıcısı '$login' ≠ parça planındaki '$want'"
+    [[ "$want" == "*" ]] && log "kimlik: parça planı bu makinede herhangi bir yazma yetkili kullanıcıya izin veriyor; gh kullanıcısı '$login'"
     push="$(gh api "repos/$REPO_SLUG" --jq .permissions.push 2>/dev/null)"; [[ "$push" == "true" ]] || halt identity "repoya yazma yetkisi yok (permissions.push=$push)"
 }
 
