@@ -1,0 +1,11 @@
+{
+ "makine": 1,
+ "toplama_zamani_utc": "2026-11-06T12:30:00Z",
+ "isletim_sistemi": {"ad": "Microsoft Windows 11 Home", "surum": "10.0.26300", "derleme": "26300", "mimari": "64-bit"},
+ "islemci": {"model": "AMD Ryzen 9 7940HS w/ Radeon 780M Graphics", "soket": 1, "fiziksel_cekirdek": 8, "mantiksal_cekirdek": 16},
+ "bellek_gb": {"fiziksel_ram": 15.2, "bos_ram": 1.8, "commit_siniri": 39.2, "bos_commit": 14.4},
+ "disk_gb": {"surucu": "E:", "bos": 910.6},
+ "yazilim": {"python_version_ciktisi": "Python 3.12.10 (.venv-andes)", "python_3_12_kurulu": true, "git": "2.52.0.windows.1", "gh": "2.103.2", "git_bash": true},
+ "github": {"login": "kemal-aygul", "push_yetkisi": true},
+ "s5_surec_sayisi": {"formul": "min(4, floor((bos_commit - 2 GB) / 1 GB), floor((RAM - 4 GB) / 1 GB))", "sonuc": 4, "not": "pilotta ölçülen işçi RSS 0,438 GB; RAM sınırı 1 GB/süreç varsayımıyla 11"}
+}
