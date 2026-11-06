@@ -1,0 +1,65 @@
+{
+ "generator_version": "297bb4564bba1c2d4f1821fd9052e38706d9fd6c5440c640482fbbe95a6a73bc",
+ "mode": "full",
+ "source_core_sha": "2dae164122cc640cf3e27962eae704a1818cbe0f555df1c3c29ac5d7de808829",
+ "case_sha": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+ "split_sha": "6c414cea1adae8c41b2e0360e9ed943441c25f4184d7c3b17808f1c2e9910c17",
+ "split_seed": 20261104,
+ "feature_schema_sha": "8d6c6ef51b99beb9a0abe5dee650c7fd29f97c06f42664479c4e54ecd3175051",
+ "seed": 20261105,
+ "run_keys": [
+  8,
+  9,
+  5,
+  6
+ ],
+ "q_limit_source": "ANDES ieee39 varyant\u0131 (ieee39_full.xlsx PV qmax/qmin)",
+ "xf": 0.001,
+ "theta": 0.25,
+ "theta_s": 0.2,
+ "label_unit": "cycle (60 Hz)",
+ "theta_cyc": 15.0,
+ "theta_s_cyc": 12.0,
+ "kappa": [
+  "Line_4@2",
+  "Line_11@6",
+  "Line_17@10"
+ ],
+ "s_star": [
+  "Line_17@10",
+  "Line_4@2"
+ ],
+ "s_star_status": "frozen",
+ "freeze_sha": "cbf194f4792a52107f891763e00a1a975b968a2104618b96ef553b5f5f61ca7f",
+ "crash_limit": 3,
+ "dry": false,
+ "python": "3.12.10",
+ "andes": "2.0.0",
+ "numpy": "2.3.5",
+ "platform": "Windows-11-10.0.26300-SP0",
+ "cpu": "AMD64 Family 25 Model 116 Stepping 1, AuthenticAMD",
+ "ram_gb": 15.2,
+ "blas_threads": {
+  "effective": {
+   "OPENBLAS_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1"
+  },
+  "preset_overridden": {},
+  "threadpoolctl": false
+ },
+ "run_name": "ieee39_f1b_b",
+ "ext": false,
+ "run_budget": 75000,
+ "run_root": "ieee39_f1b_b",
+ "groups_subset": [
+  4,
+  5
+ ],
+ "shard_plan_sha": "453b026c2f399e515f286b79230aa4d0c52b6a6a3b4d79759cf9686aa8fe083e",
+ "shard": 1,
+ "shard_groups": [
+  4
+ ],
+ "gen_core39_sha": "e6de3220c705a626bd43861a56f06fb2defe3f990d10031c8b0035746a988533"
+}

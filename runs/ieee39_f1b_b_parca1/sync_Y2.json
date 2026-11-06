@@ -1,0 +1,50 @@
+{
+ "sync": "Y2",
+ "run": "ieee39_f1b_b",
+ "ext": false,
+ "shard_plan_sha": "453b026c2f399e515f286b79230aa4d0c52b6a6a3b4d79759cf9686aa8fe083e",
+ "generator_version": "297bb4564bba1c2d4f1821fd9052e38706d9fd6c5440c640482fbbe95a6a73bc",
+ "kappa": [
+  "Line_4@2",
+  "Line_11@6",
+  "Line_17@10"
+ ],
+ "inputs": {
+  "1": {
+   "s4_cct.jsonl": "3d02b4b529143fab77912875bc81bf2a3fd8acfa33fb0516d3e94ad24e016112",
+   "sync_Y1.json": "1ac129291bb5a895a973a800d49dae08a1296b399e337a09d95c323df01521ae"
+  },
+  "2": {
+   "s4_cct.jsonl": "12f62d2bd823776e49840bdc19ee5c1ff04ddb77e1ffbdda1f353477edf34771",
+   "sync_Y1.json": "1ac129291bb5a895a973a800d49dae08a1296b399e337a09d95c323df01521ae"
+  }
+ },
+ "input_sizes": {
+  "1": {
+   "s4_cct.jsonl": 155501,
+   "sync_Y1.json": 18319
+  },
+  "2": {
+   "s4_cct.jsonl": 157278,
+   "sync_Y1.json": 18319
+  }
+ },
+ "per_kappa": {
+  "Line_4@2": {
+   "n": 50,
+   "fail_rate": 0.0,
+   "solver_fail": false
+  },
+  "Line_11@6": {
+   "n": 50,
+   "fail_rate": 0.0,
+   "solver_fail": false
+  },
+  "Line_17@10": {
+   "n": 50,
+   "fail_rate": 0.0,
+   "solver_fail": false
+  }
+ },
+ "decision": null
+}

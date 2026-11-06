@@ -1,0 +1,51 @@
+{
+ "step": "P3",
+ "run": "ieee39_f1b_b",
+ "ext": false,
+ "shard": 1,
+ "shard_plan_sha": "453b026c2f399e515f286b79230aa4d0c52b6a6a3b4d79759cf9686aa8fe083e",
+ "groups": [
+  4
+ ],
+ "generator_version": "297bb4564bba1c2d4f1821fd9052e38706d9fd6c5440c640482fbbe95a6a73bc",
+ "n_tds": 937,
+ "crashes": 0,
+ "budget_cap": 37500,
+ "crash_cap": 1,
+ "pay_seq": 0,
+ "max_worker_rss_gb": 0.276,
+ "max_worker_private_gb": 0.276,
+ "time": "2026-11-06 17:14:22",
+ "files": {
+  "a1_rows.jsonl": "712c8423118875a36670b3db329c5a9548d2305539d80d79429084c9dc625c87",
+  "env_pip_freeze.txt": "b1a059f720c3fceb92bf4910d5c03a6e8b479d0e09158daf5ef6d0d43d212954",
+  "manifest.json": "d18eda6e107a14790d2fd7469d441740b5744aa2da7c2bbe84561e9cb2b4df00",
+  "run_log.jsonl": "a5693a1f331d655554542be7f55671d6191512acde278927c6ae7736bc63e440",
+  "s1.json": "b71af8366eecb68f677bc50433e126b48f7c13aa3637733cf4cbccfae9f2caed",
+  "s1_pf.json": "6ab82cdb85874452b76e760589003ee6522542add8c82356e4f49c6e6d89c4ef",
+  "s2_flat.jsonl": "a381a697bbfc23c629b70aa1942cfcafdc15f7a809af3b10df8e0f98ef25b324",
+  "s3_flat.jsonl": "e0e93a67d801015be8dc9b783e8b2fac164398ffa09ceb1fdc58f9c077d5fb58",
+  "s3_nbrs.json": "7b964de6424c12e95115f08832287563abd30324afadd142532e31033d086be6",
+  "s4_cct.jsonl": "a7343d0928d1dfb42b1594a1e4be8312a2baf7c9fbbc4188b9746b0db846a42a",
+  "s6_settle.jsonl": "50e45c27c21d2f4e4cf54d8ebad8c00335443755c167a8c8291df6ed609c261f",
+  "split_assignment.json": "6c414cea1adae8c41b2e0360e9ed943441c25f4184d7c3b17808f1c2e9910c17",
+  "sync_Y1.json": "1ac129291bb5a895a973a800d49dae08a1296b399e337a09d95c323df01521ae",
+  "sync_Y2.json": "9521717fef26162285243895b415d8a4b19becff8a256c73dc94dd830a77c6ac"
+ },
+ "sizes": {
+  "a1_rows.jsonl": 13187,
+  "env_pip_freeze.txt": 1052,
+  "manifest.json": 1755,
+  "run_log.jsonl": 9085,
+  "s1.json": 29244,
+  "s1_pf.json": 114,
+  "s2_flat.jsonl": 1128,
+  "s3_flat.jsonl": 3730,
+  "s3_nbrs.json": 94296,
+  "s4_cct.jsonl": 184639,
+  "s6_settle.jsonl": 3203,
+  "split_assignment.json": 22379,
+  "sync_Y1.json": 18319,
+  "sync_Y2.json": 1160
+ }
+}

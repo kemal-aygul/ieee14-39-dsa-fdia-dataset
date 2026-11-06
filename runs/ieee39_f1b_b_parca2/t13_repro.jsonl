@@ -1,0 +1,1 @@
+{"part": "static_shard", "shard": 2, "points": [{"idx": 0, "point": {"op": "g5_d1", "th": true, "V": true, "h": true}}, {"idx": 1, "point": {"op": "g5_d3", "th": true, "V": true, "h": true}}, {"idx": 2, "point": {"op": "g5_d2", "th": true, "V": true, "h": true}}]}

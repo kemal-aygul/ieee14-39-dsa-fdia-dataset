@@ -1,0 +1,47 @@
+{
+ "seq": 1,
+ "run": "ieee39_f1b_b",
+ "shard_plan_sha": "453b026c2f399e515f286b79230aa4d0c52b6a6a3b4d79759cf9686aa8fe083e",
+ "run_budget": 75000,
+ "crash_limit": 3,
+ "reason": "sync_Y1",
+ "usage": {
+  "1": {
+   "n_tds": 33,
+   "crashes": 0
+  },
+  "2": {
+   "n_tds": 33,
+   "crashes": 0
+  }
+ },
+ "waiting": {
+  "1": true,
+  "2": true
+ },
+ "recipients": [
+  1,
+  2
+ ],
+ "prev_budget_cap": {
+  "1": 37500,
+  "2": 37500
+ },
+ "reserved": {
+  "1": 33,
+  "2": 33
+ },
+ "total_tds": 66,
+ "total_crashes": 0,
+ "budget_cap": {
+  "1": 37500,
+  "2": 37500
+ },
+ "crash_cap": {
+  "1": 1,
+  "2": 1
+ },
+ "decision": null,
+ "time": "2026-11-06 16:25:40",
+ "self_sha": "15e433845aba7ba86ec8398f7554415822c918e37cdd343c9ff9c7f7efd24123"
+}

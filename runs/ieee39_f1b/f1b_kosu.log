@@ -1,0 +1,34 @@
+2026-11-06 15:14:46 === F1b başladı; kod sürümü a221253694ad87a1
+2026-11-06 15:14:46 KOMUT --run-root ieee39_f1b_a --approved
+2026-11-06 16:20:55 ÇIKIŞ 0
+2026-11-06 16:20:55 KOMUT --run-root ieee39_f1b_b --shard 1 --shard-plan E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b\f1b_plan.json --step P1 --approved
+2026-11-06 16:23:22 ÇIKIŞ 0
+2026-11-06 16:23:22 KOMUT --run-root ieee39_f1b_b --shard 2 --shard-plan E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b\f1b_plan.json --step P1 --approved
+2026-11-06 16:25:36 ÇIKIŞ 0
+2026-11-06 16:25:36 KOMUT --run-root ieee39_f1b_b --sync Y1 --shard 1 --shard-plan E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b\f1b_plan.json --parts E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b_b_parca1 E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b_b_parca2
+2026-11-06 16:25:41 ÇIKIŞ 0
+2026-11-06 16:25:41 KOMUT --run-root ieee39_f1b_b --sync Y1 --shard 2 --shard-plan E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b\f1b_plan.json --parts E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b_b_parca1 E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b_b_parca2
+2026-11-06 16:25:46 ÇIKIŞ 0
+2026-11-06 16:25:46 KOMUT --run-root ieee39_f1b_b --shard 1 --shard-plan E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b\f1b_plan.json --step P2 --approved
+2026-11-06 16:49:04 ÇIKIŞ 0
+2026-11-06 16:49:04 KOMUT --run-root ieee39_f1b_b --shard 2 --shard-plan E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b\f1b_plan.json --step P2 --approved
+2026-11-06 17:09:33 ÇIKIŞ 0
+2026-11-06 17:09:33 KOMUT --run-root ieee39_f1b_b --sync Y2 --shard 1 --shard-plan E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b\f1b_plan.json --parts E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b_b_parca1 E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b_b_parca2
+2026-11-06 17:09:38 ÇIKIŞ 0
+2026-11-06 17:09:38 KOMUT --run-root ieee39_f1b_b --sync Y2 --shard 2 --shard-plan E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b\f1b_plan.json --parts E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b_b_parca1 E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b_b_parca2
+2026-11-06 17:09:42 ÇIKIŞ 0
+2026-11-06 17:09:42 KOMUT --run-root ieee39_f1b_b --shard 1 --shard-plan E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b\f1b_plan.json --step P3 --approved
+2026-11-06 17:14:25 ÇIKIŞ 0
+2026-11-06 17:14:25 KOMUT --run-root ieee39_f1b_b --shard 2 --shard-plan E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b\f1b_plan.json --step P3 --approved
+2026-11-06 17:19:30 ÇIKIŞ 0
+2026-11-06 17:19:30 KOMUT --run-root ieee39_f1b_b --sync Y3 --shard 1 --shard-plan E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b\f1b_plan.json --parts E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b_b_parca1 E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b_b_parca2
+2026-11-06 17:19:34 ÇIKIŞ 0
+2026-11-06 17:19:34 KOMUT --run-root ieee39_f1b_b --sync Y3 --shard 2 --shard-plan E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b\f1b_plan.json --parts E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b_b_parca1 E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b_b_parca2
+2026-11-06 17:19:38 ÇIKIŞ 0
+2026-11-06 17:19:38 KOMUT --run-root ieee39_f1b_b --shard 1 --shard-plan E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b\f1b_plan.json --step P4 --approved
+2026-11-06 17:25:31 ÇIKIŞ 0
+2026-11-06 17:25:31 KOMUT --run-root ieee39_f1b_b --shard 2 --shard-plan E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b\f1b_plan.json --step P4 --approved
+2026-11-06 17:29:32 ÇIKIŞ 0
+2026-11-06 17:29:32 KOMUT --run-root ieee39_f1b_b --merge --shard-plan E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b\f1b_plan.json --parts E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b_b_parca1 E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b_b_parca2
+2026-11-06 17:29:41 ÇIKIŞ 0
+2026-11-06 17:29:42 === F1b bitti; all_ok = True

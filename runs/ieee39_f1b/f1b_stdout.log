@@ -1,0 +1,70 @@
+2026-11-06 15:14:46 === F1b başladı; kod sürümü a221253694ad87a1
+2026-11-06 15:14:46 KOMUT --run-root ieee39_f1b_a --approved
+15:15:12 S1 aday 16
+15:15:33 S2 çapa 10 TDS 16
+15:16:24 S3 komşu 50 arızasız geçme (test dışı) 1.0 TDS 66
+15:17:42 A1 {"candidates": 16, "pf_calls_accepted_draws": 17, "pf_calls_failed_draws": 0, "failed_draws": 0, "pf_calls_total": 17, "pf_acceptance_rate": 0.9412, "pf_acceptance_rate_accepted_draws_only": 0.9412, "note": "ön süzgeç (doğrusal slack kestirimi) PF çağırmadan eler; bunlar sayılmaz. Red nedeni sample_ yük basamağı geçerli/152 ort. 138.5
+15:42:37 s4_cct.jsonl 100 / 179 bellek 1.1 GB
+16:07:05 S5 iyileştirilen 1 TDS 1882
+16:12:35 t15_runs.jsonl 100 / 268 bellek 1.08 GB
+16:18:02 t15_runs.jsonl 200 / 268 bellek 0.98 GB
+16:20:54 ÖZET TDS 2223 {"flat_rate": [1.0, true], "tests": true, "limiter": [0.0, true], "solver": {"Line_4@2": true, "Line_11@6": true, "Line_17@10": true}, "t15": {"Line_4@2": true, "Line_11@6": true, "Line_17@10": true}}
+2026-11-06 16:20:55 ÇIKIŞ 0
+2026-11-06 16:20:55 KOMUT --run-root ieee39_f1b_b --shard 1 --shard-plan E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b\f1b_plan.json --step P1 --approved
+16:21:14 S1 aday 8
+P1 tamam: TDS 33, çökme 0, dosya 10
+2026-11-06 16:23:22 ÇIKIŞ 0
+2026-11-06 16:23:22 KOMUT --run-root ieee39_f1b_b --shard 2 --shard-plan E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b\f1b_plan.json --step P1 --approved
+16:23:36 S1 aday 8
+P1 tamam: TDS 33, çökme 0, dosya 10
+2026-11-06 16:25:36 ÇIKIŞ 0
+2026-11-06 16:25:36 KOMUT --run-root ieee39_f1b_b --sync Y1 --shard 1 --shard-plan E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b\f1b_plan.json --parts E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b_b_parca1 E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b_b_parca2
+Y1 yazıldı: E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b_b_parca1\sync_Y1.json sha=1ac129291bb5a895a973a800d49dae08a1296b399e337a09d95c323df01521ae
+pay_1.json yazıldı: toplam TDS 66/75000, çökme 0/3, karar None
+2026-11-06 16:25:41 ÇIKIŞ 0
+2026-11-06 16:25:41 KOMUT --run-root ieee39_f1b_b --sync Y1 --shard 2 --shard-plan E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b\f1b_plan.json --parts E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b_b_parca1 E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b_b_parca2
+Y1 yazıldı: E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b_b_parca2\sync_Y1.json sha=1ac129291bb5a895a973a800d49dae08a1296b399e337a09d95c323df01521ae
+2026-11-06 16:25:46 ÇIKIŞ 0
+2026-11-06 16:25:46 KOMUT --run-root ieee39_f1b_b --shard 1 --shard-plan E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b\f1b_plan.json --step P2 --approved
+P2 tamam: TDS 788, çökme 0, dosya 12
+2026-11-06 16:49:04 ÇIKIŞ 0
+2026-11-06 16:49:04 KOMUT --run-root ieee39_f1b_b --shard 2 --shard-plan E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b\f1b_plan.json --step P2 --approved
+P2 tamam: TDS 798, çökme 0, dosya 12
+2026-11-06 17:09:33 ÇIKIŞ 0
+2026-11-06 17:09:33 KOMUT --run-root ieee39_f1b_b --sync Y2 --shard 1 --shard-plan E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b\f1b_plan.json --parts E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b_b_parca1 E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b_b_parca2
+Y2 yazıldı: E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b_b_parca1\sync_Y2.json sha=9521717fef26162285243895b415d8a4b19becff8a256c73dc94dd830a77c6ac
+pay_2.json yazıldı: toplam TDS 1586/75000, çökme 0/3, karar None
+2026-11-06 17:09:38 ÇIKIŞ 0
+2026-11-06 17:09:38 KOMUT --run-root ieee39_f1b_b --sync Y2 --shard 2 --shard-plan E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b\f1b_plan.json --parts E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b_b_parca1 E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b_b_parca2
+Y2 yazıldı: E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b_b_parca2\sync_Y2.json sha=9521717fef26162285243895b415d8a4b19becff8a256c73dc94dd830a77c6ac
+2026-11-06 17:09:42 ÇIKIŞ 0
+2026-11-06 17:09:42 KOMUT --run-root ieee39_f1b_b --shard 1 --shard-plan E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b\f1b_plan.json --step P3 --approved
+P3 tamam: TDS 937, çökme 0, dosya 14
+2026-11-06 17:14:25 ÇIKIŞ 0
+2026-11-06 17:14:25 KOMUT --run-root ieee39_f1b_b --shard 2 --shard-plan E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b\f1b_plan.json --step P3 --approved
+P3 tamam: TDS 960, çökme 0, dosya 15
+2026-11-06 17:19:30 ÇIKIŞ 0
+2026-11-06 17:19:30 KOMUT --run-root ieee39_f1b_b --sync Y3 --shard 1 --shard-plan E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b\f1b_plan.json --parts E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b_b_parca1 E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b_b_parca2
+Y3 yazıldı: E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b_b_parca1\sync_Y3.json sha=7ab4dabc0b9e425bed60d61c05ef0972050970aa7ce599c172b1abe2df6f5181
+pay_3.json yazıldı: toplam TDS 1897/75000, çökme 0/3, karar None
+2026-11-06 17:19:34 ÇIKIŞ 0
+2026-11-06 17:19:34 KOMUT --run-root ieee39_f1b_b --sync Y3 --shard 2 --shard-plan E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b\f1b_plan.json --parts E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b_b_parca1 E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b_b_parca2
+Y3 yazıldı: E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b_b_parca2\sync_Y3.json sha=7ab4dabc0b9e425bed60d61c05ef0972050970aa7ce599c172b1abe2df6f5181
+2026-11-06 17:19:38 ÇIKIŞ 0
+2026-11-06 17:19:38 KOMUT --run-root ieee39_f1b_b --shard 1 --shard-plan E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b\f1b_plan.json --step P4 --approved
+17:24:09 t15_runs.jsonl 100 / 144 bellek 1.09 GB
+P4 tamam: TDS 1126, çökme 0, dosya 19
+2026-11-06 17:25:31 ÇIKIŞ 0
+2026-11-06 17:25:31 KOMUT --run-root ieee39_f1b_b --shard 2 --shard-plan E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b\f1b_plan.json --step P4 --approved
+17:28:51 t15_runs.jsonl 100 / 124 bellek 1.11 GB
+P4 tamam: TDS 1097, çökme 0, dosya 19
+2026-11-06 17:29:32 ÇIKIŞ 0
+2026-11-06 17:29:32 KOMUT --run-root ieee39_f1b_b --merge --shard-plan E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b\f1b_plan.json --parts E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b_b_parca1 E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\ieee39_f1b_b_parca2
+17:29:38 S1 aday 16
+17:29:38 S2 çapa 10 TDS 16
+17:29:38 S3 komşu 50 arızasız geçme (test dışı) 1.0 TDS 66
+17:29:38 A1 {"candidates": 16, "pf_calls_accepted_draws": 17, "pf_calls_failed_draws": 0, "failed_draws": 0, "pf_calls_total": 17, "pf_acceptance_rate": 0.9412, "pf_acceptance_rate_accepted_draws_only": 0.9412, "note": "ön süzgeç (doğrusal slack kestirimi) PF çağırmadan eler; bunlar sayılmaz. Red nedeni sample_ yük basamağı geçerli/152 ort. 138.5
+17:29:38 S5 iyileştirilen 1 TDS 1882
+17:29:40 ÖZET TDS 2223 {"flat_rate": [1.0, true], "tests": true, "limiter": [0.0, true], "solver": {"Line_4@2": true, "Line_11@6": true, "Line_17@10": true}, "t15": {"Line_4@2": true, "Line_11@6": true, "Line_17@10": true}}
+2026-11-06 17:29:41 ÇIKIŞ 0
+2026-11-06 17:29:42 === F1b bitti; all_ok = True

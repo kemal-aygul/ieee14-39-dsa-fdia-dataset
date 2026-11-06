@@ -1,0 +1,1417 @@
+{
+ "manifest": {
+  "generator_version": "297bb4564bba1c2d4f1821fd9052e38706d9fd6c5440c640482fbbe95a6a73bc",
+  "mode": "full",
+  "source_core_sha": "2dae164122cc640cf3e27962eae704a1818cbe0f555df1c3c29ac5d7de808829",
+  "case_sha": "9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5",
+  "split_sha": "6c414cea1adae8c41b2e0360e9ed943441c25f4184d7c3b17808f1c2e9910c17",
+  "split_seed": 20261104,
+  "feature_schema_sha": "8d6c6ef51b99beb9a0abe5dee650c7fd29f97c06f42664479c4e54ecd3175051",
+  "seed": 20261105,
+  "run_keys": [
+   8,
+   9,
+   5,
+   6
+  ],
+  "q_limit_source": "ANDES ieee39 varyant\u0131 (ieee39_full.xlsx PV qmax/qmin)",
+  "xf": 0.001,
+  "theta": 0.25,
+  "theta_s": 0.2,
+  "label_unit": "cycle (60 Hz)",
+  "theta_cyc": 15.0,
+  "theta_s_cyc": 12.0,
+  "kappa": [
+   "Line_4@2",
+   "Line_11@6",
+   "Line_17@10"
+  ],
+  "s_star": [
+   "Line_17@10",
+   "Line_4@2"
+  ],
+  "s_star_status": "frozen",
+  "freeze_sha": "cbf194f4792a52107f891763e00a1a975b968a2104618b96ef553b5f5f61ca7f",
+  "crash_limit": 3,
+  "dry": false,
+  "python": "3.12.10",
+  "andes": "2.0.0",
+  "numpy": "2.3.5",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "AMD64 Family 25 Model 116 Stepping 1, AuthenticAMD",
+  "ram_gb": 15.2,
+  "blas_threads": {
+   "effective": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "preset_overridden": {},
+   "threadpoolctl": false
+  },
+  "run_name": "ieee39_f1b_a",
+  "ext": false,
+  "run_budget": 75000,
+  "run_root": "ieee39_f1b_a",
+  "groups_subset": [
+   4,
+   5
+  ],
+  "gen_core39_sha": "e6de3220c705a626bd43861a56f06fb2defe3f990d10031c8b0035746a988533"
+ },
+ "tests": {
+  "T1": {
+   "pass_": true,
+   "max": 7.962501280545098e-08
+  },
+  "T8": {
+   "pass_": true
+  },
+  "T10": {
+   "pass_": true
+  },
+  "T11": {
+   "pass_": true,
+   "flat_rate": 1.0,
+   "reasons": {
+    "ok": 66
+   }
+  },
+  "T12": {
+   "pass_": true
+  },
+  "T13": {
+   "pass_": true
+  },
+  "T15": {
+   "pass_": true,
+   "checks": 268,
+   "inconsistencies": 0,
+   "complete_searches": 59,
+   "unresolved_fail": 13,
+   "n_tds": 297,
+   "by_kappa": {
+    "Line_4@2": {
+     "checks": 80,
+     "inconsistencies": 0,
+     "complete_searches": 20,
+     "unresolved_fail": 0,
+     "n_tds": 81
+    },
+    "Line_11@6": {
+     "checks": 100,
+     "inconsistencies": 0,
+     "complete_searches": 17,
+     "unresolved_fail": 13,
+     "n_tds": 123
+    },
+    "Line_17@10": {
+     "checks": 88,
+     "inconsistencies": 0,
+     "complete_searches": 22,
+     "unresolved_fail": 0,
+     "n_tds": 93
+    },
+    "Line_30@25": {
+     "checks": 0,
+     "inconsistencies": 0,
+     "complete_searches": 0,
+     "unresolved_fail": 0,
+     "n_tds": 0
+    }
+   }
+  }
+ },
+ "per_kappa": {
+  "Line_4@2": {
+   "n_train": 50,
+   "solver_undet": 0.0,
+   "determined": 1.0,
+   "unsafe_share": 0.0,
+   "above_range": 0.0,
+   "crit_gen": {
+    "30": 122,
+    "32": 8,
+    "34": 14,
+    "37": 19,
+    "38": 28
+   },
+   "crit_gen_by_search": {
+    "count_unit": "per_search: crit_gen of the unstable trial that produced cct_hi (searches without an unstable trial are not counted)",
+    "n_searches": 50,
+    "n_counted": 50,
+    "n_no_unstable_trial": 0,
+    "counts": {
+     "37": 5,
+     "38": 11,
+     "34": 14,
+     "30": 16,
+     "32": 4
+    },
+    "by_alpha_band": {
+     "0": {
+      "37": 5,
+      "38": 11,
+      "34": 14,
+      "30": 16,
+      "32": 4
+     }
+    },
+    "majority_machine": 30,
+    "dominance_share": 0.32,
+    "dominance_ok": false
+   },
+   "t15_incons": 0,
+   "tds_per_search": 9.22,
+   "solver_ok": true,
+   "class_ok": false
+  },
+  "Line_11@6": {
+   "n_train": 50,
+   "solver_undet": 0.0,
+   "determined": 1.0,
+   "unsafe_share": 0.2,
+   "above_range": 0.0,
+   "crit_gen": {
+    "31": 99,
+    "32": 100
+   },
+   "crit_gen_by_search": {
+    "count_unit": "per_search: crit_gen of the unstable trial that produced cct_hi (searches without an unstable trial are not counted)",
+    "n_searches": 50,
+    "n_counted": 50,
+    "n_no_unstable_trial": 0,
+    "counts": {
+     "32": 34,
+     "31": 16
+    },
+    "by_alpha_band": {
+     "0": {
+      "32": 34,
+      "31": 16
+     }
+    },
+    "majority_machine": 32,
+    "dominance_share": 0.68,
+    "dominance_ok": true
+   },
+   "t15_incons": 0,
+   "tds_per_search": 11.66,
+   "solver_ok": true,
+   "class_ok": true
+  },
+  "Line_17@10": {
+   "n_train": 50,
+   "solver_undet": 0.0,
+   "determined": 1.0,
+   "unsafe_share": 0.2,
+   "above_range": 0.0,
+   "crit_gen": {
+    "31": 57,
+    "32": 156
+   },
+   "crit_gen_by_search": {
+    "count_unit": "per_search: crit_gen of the unstable trial that produced cct_hi (searches without an unstable trial are not counted)",
+    "n_searches": 50,
+    "n_counted": 50,
+    "n_no_unstable_trial": 0,
+    "counts": {
+     "32": 35,
+     "31": 15
+    },
+    "by_alpha_band": {
+     "0": {
+      "32": 35,
+      "31": 15
+     }
+    },
+    "majority_machine": 32,
+    "dominance_share": 0.7,
+    "dominance_ok": true
+   },
+   "t15_incons": 0,
+   "tds_per_search": 9.52,
+   "solver_ok": true,
+   "class_ok": true
+  }
+ },
+ "flat_rate": 1.0,
+ "flat_rate_all_splits_report_only": 1.0,
+ "limiter_rate": 0.0,
+ "n_tds": 2223,
+ "crashes": 0,
+ "wall_s_this_session": 3952.0,
+ "n_points": {
+  "candidates": 16,
+  "anchors": 10,
+  "nbrs": 50,
+  "g1": 50,
+  "n1_subset": 10,
+  "searches": 179
+ },
+ "a10": {
+  "n": 15,
+  "settled": 15,
+  "detail": [
+   {
+    "key": "g4_d3_loadstep1",
+    "event": {
+     "type": "loadstep",
+     "pq": 5,
+     "mw": -100
+    },
+    "settled": true,
+    "finished": true,
+    "effect_deg": 0.796077305574105,
+    "effect_w": 0.0003322456075744995,
+    "exit": 0,
+    "win_ddeg": 0.01210531083273736,
+    "win_dw": 1.918985534032913e-06,
+    "w_end": 1.000332024227852,
+    "max_rel_deg": 50.97933276174417,
+    "n_tds": 1,
+    "event_check": {
+     "pq": 5,
+     "v0": 1.0564214532778524,
+     "d_req": -0.8960362418852811,
+     "d_xeq": -0.4284173281514,
+     "t_apply": 1.0,
+     "req_before": 2.416527759487678,
+     "xeq_before": 1.155402335005046,
+     "req_after": 1.5204915176023968,
+     "xeq_after": 0.726985006853646,
+     "event_index_last_pre": 120,
+     "event_index_first_post": 121,
+     "t_first_post": 1.0001,
+     "min_dt": 9.999999999976694e-05,
+     "n_steps": 2404,
+     "req_changed": true,
+     "xeq_changed": true,
+     "event_on_grid": true
+    }
+   },
+   {
+    "key": "g5_d1_loadstep2",
+    "event": {
+     "type": "loadstep",
+     "pq": 1,
+     "mw": 100
+    },
+    "settled": true,
+    "finished": true,
+    "effect_deg": 1.2136269728835671,
+    "effect_w": 0.0003482091995371528,
+    "exit": 0,
+    "win_ddeg": 0.010445487609224813,
+    "win_dw": 2.1276132186054397e-06,
+    "w_end": 0.9996519884696744,
+    "max_rel_deg": 46.40257844309123,
+    "n_tds": 1,
+    "event_check": {
+     "pq": 1,
+     "v0": 1.0717261940881204,
+     "d_req": 0.8706273561968859,
+     "d_xeq": 0.3559898523116156,
+     "t_apply": 1.0,
+     "req_before": 3.266371249759347,
+     "xeq_before": 1.3355829110127106,
+     "req_after": 4.136998605956233,
+     "xeq_after": 1.6915727633243263,
+     "event_index_last_pre": 120,
+     "event_index_first_post": 121,
+     "t_first_post": 1.0001,
+     "min_dt": 9.999999999976694e-05,
+     "n_steps": 2404,
+     "req_changed": true,
+     "xeq_changed": true,
+     "event_on_grid": true
+    }
+   },
+   {
+    "key": "g5_d0_loadstep1",
+    "event": {
+     "type": "loadstep",
+     "pq": 2,
+     "mw": -100
+    },
+    "settled": true,
+    "finished": true,
+    "effect_deg": 1.017209235084831,
+    "effect_w": 0.00037381124258373255,
+    "exit": 0,
+    "win_ddeg": 0.017910958996779414,
+    "win_dw": 2.034748115775642e-06,
+    "w_end": 1.0003735457071121,
+    "max_rel_deg": 47.128454552691906,
+    "n_tds": 1,
+    "event_check": {
+     "pq": 2,
+     "v0": 1.0759620820023934,
+     "d_req": -0.8637858128646257,
+     "d_xeq": -0.3103422082148356,
+     "t_apply": 1.0,
+     "req_before": 1.661513088119877,
+     "xeq_before": 0.5969508101029497,
+     "req_after": 0.7977272752552512,
+     "xeq_after": 0.2866086018881141,
+     "event_index_last_pre": 120,
+     "event_index_first_post": 121,
+     "t_first_post": 1.0001,
+     "min_dt": 9.999999999976694e-05,
+     "n_steps": 2404,
+     "req_changed": true,
+     "xeq_changed": true,
+     "event_on_grid": true
+    }
+   },
+   {
+    "key": "g4_d2_loadstep3",
+    "event": {
+     "type": "loadstep",
+     "pq": 10,
+     "mw": 100
+    },
+    "settled": true,
+    "finished": true,
+    "effect_deg": 1.8318287626273246,
+    "effect_w": 0.000390746565333,
+    "exit": 0,
+    "win_ddeg": 0.011362463637475173,
+    "win_dw": 2.2113582043292723e-06,
+    "w_end": 0.9996093564224477,
+    "max_rel_deg": 47.738497393293464,
+    "n_tds": 1,
+    "event_check": {
+     "pq": 10,
+     "v0": 1.0624691613338728,
+     "d_req": 0.885864571820088,
+     "d_xeq": 0.3028046172766846,
+     "t_apply": 1.0,
+     "req_before": 1.8951331950757186,
+     "xeq_before": 0.6477909830440638,
+     "req_after": 2.7809977668958066,
+     "xeq_after": 0.9505956003207484,
+     "event_index_last_pre": 120,
+     "event_index_first_post": 121,
+     "t_first_post": 1.0001,
+     "min_dt": 9.999999999976694e-05,
+     "n_steps": 2404,
+     "req_changed": true,
+     "xeq_changed": true,
+     "event_on_grid": true
+    }
+   },
+   {
+    "key": "g5_d3_loadstep3",
+    "event": {
+     "type": "loadstep",
+     "pq": 16,
+     "mw": 100
+    },
+    "settled": true,
+    "finished": true,
+    "effect_deg": 2.484905447429824,
+    "effect_w": 0.0004116168274543863,
+    "exit": 0,
+    "win_ddeg": 0.012231286647928385,
+    "win_dw": 1.9534464296144805e-06,
+    "w_end": 0.9995884706353835,
+    "max_rel_deg": 37.784459651089044,
+    "n_tds": 1,
+    "event_check": {
+     "pq": 16,
+     "v0": 1.0647464741909742,
+     "d_req": 0.8820791949273721,
+     "d_xeq": 0.3948354491579666,
+     "t_apply": 1.0,
+     "req_before": 2.1056023114825013,
+     "xeq_before": 0.9425077013302626,
+     "req_after": 2.9876815064098734,
+     "xeq_after": 1.3373431504882292,
+     "event_index_last_pre": 120,
+     "event_index_first_post": 121,
+     "t_first_post": 1.0001,
+     "min_dt": 9.999999999976694e-05,
+     "n_steps": 2404,
+     "req_changed": true,
+     "xeq_changed": true,
+     "event_on_grid": true
+    }
+   },
+   {
+    "key": "g4_d1_n14",
+    "event": {
+     "type": "n1",
+     "branch": "Line_30"
+    },
+    "settled": true,
+    "finished": true,
+    "effect_deg": 6.142437410728542,
+    "effect_w": 5.355913151672276e-05,
+    "exit": 0,
+    "win_ddeg": 0.09211211733119029,
+    "win_dw": 1.711191582876026e-06,
+    "w_end": 1.0000529881044018,
+    "max_rel_deg": 53.780216243263254,
+    "n_tds": 1
+   },
+   {
+    "key": "g5_d2_n14",
+    "event": {
+     "type": "n1",
+     "branch": "Line_27"
+    },
+    "settled": true,
+    "finished": true,
+    "effect_deg": 10.060632890844111,
+    "effect_w": 0.00022121396096297374,
+    "exit": 0,
+    "win_ddeg": 0.012473316948753421,
+    "win_dw": 4.0387902311422863e-07,
+    "w_end": 1.0002209106243358,
+    "max_rel_deg": 43.099678440804304,
+    "n_tds": 1
+   },
+   {
+    "key": "g5_d0_n14",
+    "event": {
+     "type": "n1",
+     "branch": "Line_3"
+    },
+    "settled": true,
+    "finished": true,
+    "effect_deg": 8.9155236166368,
+    "effect_w": 0.00030969117178392125,
+    "exit": 0,
+    "win_ddeg": 0.09467078381064198,
+    "win_dw": 1.3995380641063093e-06,
+    "w_end": 1.0003088358353143,
+    "max_rel_deg": 51.48092702774868,
+    "n_tds": 1
+   },
+   {
+    "key": "g4_d2_n14",
+    "event": {
+     "type": "n1",
+     "branch": "Line_29"
+    },
+    "settled": true,
+    "finished": true,
+    "effect_deg": 3.357322547252103,
+    "effect_w": 8.477645948068435e-05,
+    "exit": 0,
+    "win_ddeg": 0.014817770668713592,
+    "win_dw": 1.9839606912874785e-07,
+    "w_end": 1.0000846074275445,
+    "max_rel_deg": 49.312311434372646,
+    "n_tds": 1
+   },
+   {
+    "key": "g5_d3_n14",
+    "event": {
+     "type": "n1",
+     "branch": "Line_10"
+    },
+    "settled": true,
+    "finished": true,
+    "effect_deg": 0.5128937567850897,
+    "effect_w": 5.088514870599248e-05,
+    "exit": 0,
+    "win_ddeg": 0.004112036032474009,
+    "win_dw": 3.581262988383571e-07,
+    "w_end": 1.0000508641233083,
+    "max_rel_deg": 38.196966067770276,
+    "n_tds": 1
+   },
+   {
+    "key": "g4_d4_n14",
+    "event": {
+     "type": "n1",
+     "branch": "Line_14"
+    },
+    "settled": true,
+    "finished": true,
+    "effect_deg": 7.385134763395495,
+    "effect_w": 9.253645531170918e-06,
+    "exit": 0,
+    "win_ddeg": 0.04011421784257152,
+    "win_dw": 5.568712460046754e-07,
+    "w_end": 1.0000088136530887,
+    "max_rel_deg": 35.6986121272344,
+    "n_tds": 1
+   },
+   {
+    "key": "g4_d0_n14",
+    "event": {
+     "type": "n1",
+     "branch": "Line_5"
+    },
+    "settled": true,
+    "finished": true,
+    "effect_deg": 0.9649408586924935,
+    "effect_w": 1.5695478152721876e-05,
+    "exit": 0,
+    "win_ddeg": 0.0258750288245011,
+    "win_dw": 2.3834461650995564e-06,
+    "w_end": 1.0000147881765502,
+    "max_rel_deg": 54.2589936785597,
+    "n_tds": 1
+   },
+   {
+    "key": "g5_d4_n14",
+    "event": {
+     "type": "n1",
+     "branch": "Line_28"
+    },
+    "settled": true,
+    "finished": true,
+    "effect_deg": 2.1239668775438787,
+    "effect_w": 2.479866027993438e-05,
+    "exit": 0,
+    "win_ddeg": 0.019062023042572207,
+    "win_dw": 7.885013404429486e-07,
+    "w_end": 1.000024464095866,
+    "max_rel_deg": 50.23366244706783,
+    "n_tds": 1
+   },
+   {
+    "key": "g4_d3_n14",
+    "event": {
+     "type": "n1",
+     "branch": "Line_19"
+    },
+    "settled": true,
+    "finished": true,
+    "effect_deg": 0.9227309099651322,
+    "effect_w": 9.741782537120436e-05,
+    "exit": 0,
+    "win_ddeg": 0.009743197385493119,
+    "win_dw": 1.3762435258080075e-06,
+    "w_end": 1.000097264022167,
+    "max_rel_deg": 53.43717169721928,
+    "n_tds": 1
+   },
+   {
+    "key": "g5_d1_n14",
+    "event": {
+     "type": "n1",
+     "branch": "Line_38"
+    },
+    "settled": true,
+    "finished": true,
+    "effect_deg": 0.06176762616812681,
+    "effect_w": 7.856263810168684e-06,
+    "exit": 0,
+    "win_ddeg": 0.0007280869626988817,
+    "win_dw": 3.997731701232965e-08,
+    "w_end": 1.000007844546562,
+    "max_rel_deg": 46.06123200484736,
+    "n_tds": 1
+   }
+  ]
+ },
+ "a10_subset_row": {
+  "loadstep": {
+   "n": 5,
+   "finished": 5,
+   "effect_pass": 5,
+   "settled": 5,
+   "pf_nonconv": 0,
+   "effect_measure": "effect_w",
+   "effect_threshold": 1e-05,
+   "effect_median": 0.00037381124258373255,
+   "effect_min": 0.0003322456075744995,
+   "event_on_grid": 5,
+   "req_changed": 5
+  },
+  "n1": {
+   "n": 10,
+   "finished": 10,
+   "effect_pass": 10,
+   "settled": 10,
+   "pf_nonconv": 0,
+   "effect_measure": "effect_deg",
+   "effect_threshold": 0.01,
+   "effect_median": 2.740644712397991,
+   "effect_min": 0.06176762616812681
+  },
+  "all_pass": true
+ },
+ "a1": {
+  "scope": "grup ba\u015f\u0131na ilk \u00e7apa (_d0)",
+  "pf_acceptance": {
+   "candidates": 16,
+   "pf_calls_accepted_draws": 17,
+   "pf_calls_failed_draws": 0,
+   "failed_draws": 0,
+   "pf_calls_total": 17,
+   "pf_acceptance_rate": 0.9412,
+   "pf_acceptance_rate_accepted_draws_only": 0.9412,
+   "note": "\u00f6n s\u00fczge\u00e7 (do\u011frusal slack kestirimi) PF \u00e7a\u011f\u0131rmadan eler; bunlar say\u0131lmaz. Red nedeni sample_dispatch i\u00e7inde tutulmaz (\u00e7ekirdek de\u011fi\u015fmez); olay ret nedenleri applicability.invalid_reasons i\u00e7indedir"
+  },
+  "applicability": {
+   "n_anchors": 2,
+   "n_loadstep_candidates": 152,
+   "n_n1_candidates": 35,
+   "loadstep_valid_of_152": {
+    "mean": 138.5,
+    "min": 131,
+    "median": 138.5,
+    "max": 146
+   },
+   "loadstep_rule_ok_of_152": {
+    "mean": 146.0,
+    "min": 146,
+    "median": 146.0,
+    "max": 146
+   },
+   "n1_valid_of_35": {
+    "mean": 35.0,
+    "min": 35,
+    "median": 35.0,
+    "max": 35
+   },
+   "n1_valid_kappa_compatible_all_of_35": {
+    "mean": 27.0,
+    "min": 27,
+    "median": 27.0,
+    "max": 27
+   },
+   "ge3_loadstep_mags": 2,
+   "ge1_n1": 2,
+   "invalid_reasons": {
+    "loadstep": {
+     "slack_p": 15,
+     "magnitude_rule": 12
+    },
+    "n1": {}
+   },
+   "by_band": {
+    "0": {
+     "n": 2,
+     "loadstep_valid_mean": 138.5,
+     "n1_valid_mean": 35.0
+    }
+   }
+  }
+ },
+ "solver_pattern": {
+  "Line_4@2": {
+   "attempts": {
+    "[0.02,0.1)": {
+     "n": 59,
+     "fail": 0,
+     "fail_rate": 0.0,
+     "fail_maxdev_gt150": 0
+    },
+    "[0.2,0.3)": {
+     "n": 61,
+     "fail": 0,
+     "fail_rate": 0.0,
+     "fail_maxdev_gt150": 0
+    },
+    "[0.3,0.4)": {
+     "n": 123,
+     "fail": 0,
+     "fail_rate": 0.0,
+     "fail_maxdev_gt150": 0
+    },
+    "[0.4,0.5)": {
+     "n": 229,
+     "fail": 0,
+     "fail_rate": 0.0,
+     "fail_maxdev_gt150": 0
+    },
+    "t_c=0.5": {
+     "n": 70,
+     "fail": 11,
+     "fail_rate": 0.15714285714285714,
+     "fail_maxdev_gt150": 9
+    },
+    "all": {
+     "n": 542,
+     "fail": 11,
+     "fail_maxdev_gt150": 9,
+     "fail_rate": 0.02029520295202952
+    }
+   },
+   "final_after_retries": {
+    "[0.02,0.1)": {
+     "n": 59,
+     "fail": 0,
+     "fail_rate": 0.0,
+     "fail_maxdev_gt150": 0
+    },
+    "[0.2,0.3)": {
+     "n": 61,
+     "fail": 0,
+     "fail_rate": 0.0,
+     "fail_maxdev_gt150": 0
+    },
+    "[0.3,0.4)": {
+     "n": 123,
+     "fail": 0,
+     "fail_rate": 0.0,
+     "fail_maxdev_gt150": 0
+    },
+    "[0.4,0.5)": {
+     "n": 229,
+     "fail": 0,
+     "fail_rate": 0.0,
+     "fail_maxdev_gt150": 0
+    },
+    "t_c=0.5": {
+     "n": 59,
+     "fail": 0,
+     "fail_rate": 0.0,
+     "fail_maxdev_gt150": 0
+    },
+    "all": {
+     "n": 531,
+     "fail": 0,
+     "fail_maxdev_gt150": 0,
+     "fail_rate": 0.0
+    }
+   }
+  },
+  "Line_11@6": {
+   "attempts": {
+    "[0.02,0.1)": {
+     "n": 60,
+     "fail": 0,
+     "fail_rate": 0.0,
+     "fail_maxdev_gt150": 0
+    },
+    "[0.1,0.2)": {
+     "n": 13,
+     "fail": 0,
+     "fail_rate": 0.0,
+     "fail_maxdev_gt150": 0
+    },
+    "[0.2,0.3)": {
+     "n": 194,
+     "fail": 0,
+     "fail_rate": 0.0,
+     "fail_maxdev_gt150": 0
+    },
+    "[0.3,0.4)": {
+     "n": 108,
+     "fail": 33,
+     "fail_rate": 0.3055555555555556,
+     "fail_maxdev_gt150": 0
+    },
+    "[0.4,0.5)": {
+     "n": 243,
+     "fail": 135,
+     "fail_rate": 0.5555555555555556,
+     "fail_maxdev_gt150": 0
+    },
+    "t_c=0.5": {
+     "n": 88,
+     "fail": 38,
+     "fail_rate": 0.4318181818181818,
+     "fail_maxdev_gt150": 0
+    },
+    "all": {
+     "n": 706,
+     "fail": 206,
+     "fail_maxdev_gt150": 0,
+     "fail_rate": 0.29178470254957506
+    }
+   },
+   "final_after_retries": {
+    "[0.02,0.1)": {
+     "n": 60,
+     "fail": 0,
+     "fail_rate": 0.0,
+     "fail_maxdev_gt150": 0
+    },
+    "[0.1,0.2)": {
+     "n": 13,
+     "fail": 0,
+     "fail_rate": 0.0,
+     "fail_maxdev_gt150": 0
+    },
+    "[0.2,0.3)": {
+     "n": 194,
+     "fail": 0,
+     "fail_rate": 0.0,
+     "fail_maxdev_gt150": 0
+    },
+    "[0.3,0.4)": {
+     "n": 84,
+     "fail": 9,
+     "fail_rate": 0.10714285714285714,
+     "fail_maxdev_gt150": 0
+    },
+    "[0.4,0.5)": {
+     "n": 130,
+     "fail": 22,
+     "fail_rate": 0.16923076923076924,
+     "fail_maxdev_gt150": 0
+    },
+    "t_c=0.5": {
+     "n": 60,
+     "fail": 10,
+     "fail_rate": 0.16666666666666666,
+     "fail_maxdev_gt150": 0
+    },
+    "all": {
+     "n": 541,
+     "fail": 41,
+     "fail_maxdev_gt150": 0,
+     "fail_rate": 0.07578558225508318
+    }
+   }
+  },
+  "Line_17@10": {
+   "attempts": {
+    "[0.02,0.1)": {
+     "n": 60,
+     "fail": 0,
+     "fail_rate": 0.0,
+     "fail_maxdev_gt150": 0
+    },
+    "[0.1,0.2)": {
+     "n": 40,
+     "fail": 0,
+     "fail_rate": 0.0,
+     "fail_maxdev_gt150": 0
+    },
+    "[0.2,0.3)": {
+     "n": 108,
+     "fail": 0,
+     "fail_rate": 0.0,
+     "fail_maxdev_gt150": 0
+    },
+    "[0.3,0.4)": {
+     "n": 242,
+     "fail": 10,
+     "fail_rate": 0.04132231404958678,
+     "fail_maxdev_gt150": 0
+    },
+    "[0.4,0.5)": {
+     "n": 40,
+     "fail": 0,
+     "fail_rate": 0.0,
+     "fail_maxdev_gt150": 0
+    },
+    "t_c=0.5": {
+     "n": 78,
+     "fail": 21,
+     "fail_rate": 0.2692307692307692,
+     "fail_maxdev_gt150": 21
+    },
+    "all": {
+     "n": 568,
+     "fail": 31,
+     "fail_maxdev_gt150": 21,
+     "fail_rate": 0.05457746478873239
+    }
+   },
+   "final_after_retries": {
+    "[0.02,0.1)": {
+     "n": 60,
+     "fail": 0,
+     "fail_rate": 0.0,
+     "fail_maxdev_gt150": 0
+    },
+    "[0.1,0.2)": {
+     "n": 40,
+     "fail": 0,
+     "fail_rate": 0.0,
+     "fail_maxdev_gt150": 0
+    },
+    "[0.2,0.3)": {
+     "n": 108,
+     "fail": 0,
+     "fail_rate": 0.0,
+     "fail_maxdev_gt150": 0
+    },
+    "[0.3,0.4)": {
+     "n": 232,
+     "fail": 0,
+     "fail_rate": 0.0,
+     "fail_maxdev_gt150": 0
+    },
+    "[0.4,0.5)": {
+     "n": 40,
+     "fail": 0,
+     "fail_rate": 0.0,
+     "fail_maxdev_gt150": 0
+    },
+    "t_c=0.5": {
+     "n": 60,
+     "fail": 3,
+     "fail_rate": 0.05,
+     "fail_maxdev_gt150": 3
+    },
+    "all": {
+     "n": 540,
+     "fail": 3,
+     "fail_maxdev_gt150": 3,
+     "fail_rate": 0.005555555555555556
+    }
+   }
+  }
+ },
+ "proc_plan": {
+  "nproc": 4,
+  "n_by_commit": 13,
+  "n_by_ram": 11,
+  "nproc_cli_cap": 6,
+  "rss_gb": 1.0,
+  "source": "GlobalMemoryStatusEx",
+  "free_commit_gb": 15.68,
+  "commit_limit_gb": 39.21,
+  "phys_gb": 15.21,
+  "avail_phys_gb": 1.77
+ },
+ "max_worker_rss_gb": 0.339,
+ "max_worker_private_gb": 0.34,
+ "worker_blas": [
+  {
+   "pid": 32320,
+   "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "api_threads": {
+    "libopenblas.dll": 1,
+    "libscipy_openblas-64eda39e79589aedb16f58e5547eb599.dll": 1,
+    "libscipy_openblas64_-9e3e5a4229c1ca39f10dc82bba9e2b2b.dll": 1
+   }
+  },
+  {
+   "pid": 32220,
+   "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "api_threads": {
+    "libopenblas.dll": 1,
+    "libscipy_openblas-64eda39e79589aedb16f58e5547eb599.dll": 1,
+    "libscipy_openblas64_-9e3e5a4229c1ca39f10dc82bba9e2b2b.dll": 1
+   }
+  },
+  {
+   "pid": 8680,
+   "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "api_threads": {
+    "libopenblas.dll": 1,
+    "libscipy_openblas-64eda39e79589aedb16f58e5547eb599.dll": 1,
+    "libscipy_openblas64_-9e3e5a4229c1ca39f10dc82bba9e2b2b.dll": 1
+   }
+  },
+  {
+   "pid": 36920,
+   "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "api_threads": {
+    "libopenblas.dll": 1,
+    "libscipy_openblas-64eda39e79589aedb16f58e5547eb599.dll": 1,
+    "libscipy_openblas64_-9e3e5a4229c1ca39f10dc82bba9e2b2b.dll": 1
+   }
+  },
+  {
+   "pid": 30100,
+   "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "api_threads": {
+    "libopenblas.dll": 1,
+    "libscipy_openblas-64eda39e79589aedb16f58e5547eb599.dll": 1,
+    "libscipy_openblas64_-9e3e5a4229c1ca39f10dc82bba9e2b2b.dll": 1
+   }
+  },
+  {
+   "pid": 29208,
+   "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "api_threads": {
+    "libopenblas.dll": 1,
+    "libscipy_openblas-64eda39e79589aedb16f58e5547eb599.dll": 1,
+    "libscipy_openblas64_-9e3e5a4229c1ca39f10dc82bba9e2b2b.dll": 1
+   }
+  },
+  {
+   "pid": 32536,
+   "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "api_threads": {
+    "libopenblas.dll": 1,
+    "libscipy_openblas-64eda39e79589aedb16f58e5547eb599.dll": 1,
+    "libscipy_openblas64_-9e3e5a4229c1ca39f10dc82bba9e2b2b.dll": 1
+   }
+  },
+  {
+   "pid": 37324,
+   "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "api_threads": {
+    "libopenblas.dll": 1,
+    "libscipy_openblas-64eda39e79589aedb16f58e5547eb599.dll": 1,
+    "libscipy_openblas64_-9e3e5a4229c1ca39f10dc82bba9e2b2b.dll": 1
+   }
+  },
+  {
+   "pid": 38900,
+   "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "api_threads": {
+    "libopenblas.dll": 1,
+    "libscipy_openblas-64eda39e79589aedb16f58e5547eb599.dll": 1,
+    "libscipy_openblas64_-9e3e5a4229c1ca39f10dc82bba9e2b2b.dll": 1
+   }
+  },
+  {
+   "pid": 5888,
+   "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "api_threads": {
+    "libopenblas.dll": 1,
+    "libscipy_openblas-64eda39e79589aedb16f58e5547eb599.dll": 1,
+    "libscipy_openblas64_-9e3e5a4229c1ca39f10dc82bba9e2b2b.dll": 1
+   }
+  },
+  {
+   "pid": 29032,
+   "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "api_threads": {
+    "libopenblas.dll": 1,
+    "libscipy_openblas-64eda39e79589aedb16f58e5547eb599.dll": 1,
+    "libscipy_openblas64_-9e3e5a4229c1ca39f10dc82bba9e2b2b.dll": 1
+   }
+  },
+  {
+   "pid": 10976,
+   "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "api_threads": {
+    "libopenblas.dll": 1,
+    "libscipy_openblas-64eda39e79589aedb16f58e5547eb599.dll": 1,
+    "libscipy_openblas64_-9e3e5a4229c1ca39f10dc82bba9e2b2b.dll": 1
+   }
+  },
+  {
+   "pid": 35520,
+   "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "api_threads": {
+    "libopenblas.dll": 1,
+    "libscipy_openblas-64eda39e79589aedb16f58e5547eb599.dll": 1,
+    "libscipy_openblas64_-9e3e5a4229c1ca39f10dc82bba9e2b2b.dll": 1
+   }
+  },
+  {
+   "pid": 35224,
+   "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "api_threads": {
+    "libopenblas.dll": 1,
+    "libscipy_openblas-64eda39e79589aedb16f58e5547eb599.dll": 1,
+    "libscipy_openblas64_-9e3e5a4229c1ca39f10dc82bba9e2b2b.dll": 1
+   }
+  },
+  {
+   "pid": 21168,
+   "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "api_threads": {
+    "libopenblas.dll": 1,
+    "libscipy_openblas-64eda39e79589aedb16f58e5547eb599.dll": 1,
+    "libscipy_openblas64_-9e3e5a4229c1ca39f10dc82bba9e2b2b.dll": 1
+   }
+  },
+  {
+   "pid": 19420,
+   "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "api_threads": {
+    "libopenblas.dll": 1,
+    "libscipy_openblas-64eda39e79589aedb16f58e5547eb599.dll": 1,
+    "libscipy_openblas64_-9e3e5a4229c1ca39f10dc82bba9e2b2b.dll": 1
+   }
+  },
+  {
+   "pid": 41112,
+   "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "api_threads": {
+    "libopenblas.dll": 1,
+    "libscipy_openblas-64eda39e79589aedb16f58e5547eb599.dll": 1,
+    "libscipy_openblas64_-9e3e5a4229c1ca39f10dc82bba9e2b2b.dll": 1
+   }
+  },
+  {
+   "pid": 41616,
+   "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "api_threads": {
+    "libopenblas.dll": 1,
+    "libscipy_openblas-64eda39e79589aedb16f58e5547eb599.dll": 1,
+    "libscipy_openblas64_-9e3e5a4229c1ca39f10dc82bba9e2b2b.dll": 1
+   }
+  },
+  {
+   "pid": 12048,
+   "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "api_threads": {
+    "libopenblas.dll": 1,
+    "libscipy_openblas-64eda39e79589aedb16f58e5547eb599.dll": 1,
+    "libscipy_openblas64_-9e3e5a4229c1ca39f10dc82bba9e2b2b.dll": 1
+   }
+  },
+  {
+   "pid": 34400,
+   "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "api_threads": {
+    "libopenblas.dll": 1,
+    "libscipy_openblas-64eda39e79589aedb16f58e5547eb599.dll": 1,
+    "libscipy_openblas64_-9e3e5a4229c1ca39f10dc82bba9e2b2b.dll": 1
+   }
+  },
+  {
+   "pid": 40092,
+   "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "api_threads": {
+    "libopenblas.dll": 1,
+    "libscipy_openblas-64eda39e79589aedb16f58e5547eb599.dll": 1,
+    "libscipy_openblas64_-9e3e5a4229c1ca39f10dc82bba9e2b2b.dll": 1
+   }
+  },
+  {
+   "pid": 37572,
+   "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "api_threads": {
+    "libopenblas.dll": 1,
+    "libscipy_openblas-64eda39e79589aedb16f58e5547eb599.dll": 1,
+    "libscipy_openblas64_-9e3e5a4229c1ca39f10dc82bba9e2b2b.dll": 1
+   }
+  },
+  {
+   "pid": 13224,
+   "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "api_threads": {
+    "libopenblas.dll": 1,
+    "libscipy_openblas-64eda39e79589aedb16f58e5547eb599.dll": 1,
+    "libscipy_openblas64_-9e3e5a4229c1ca39f10dc82bba9e2b2b.dll": 1
+   }
+  },
+  {
+   "pid": 33588,
+   "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "api_threads": {
+    "libopenblas.dll": 1,
+    "libscipy_openblas-64eda39e79589aedb16f58e5547eb599.dll": 1,
+    "libscipy_openblas64_-9e3e5a4229c1ca39f10dc82bba9e2b2b.dll": 1
+   }
+  },
+  {
+   "pid": 34588,
+   "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "api_threads": {
+    "libopenblas.dll": 1,
+    "libscipy_openblas-64eda39e79589aedb16f58e5547eb599.dll": 1,
+    "libscipy_openblas64_-9e3e5a4229c1ca39f10dc82bba9e2b2b.dll": 1
+   }
+  },
+  {
+   "pid": 39008,
+   "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "api_threads": {
+    "libopenblas.dll": 1,
+    "libscipy_openblas-64eda39e79589aedb16f58e5547eb599.dll": 1,
+    "libscipy_openblas64_-9e3e5a4229c1ca39f10dc82bba9e2b2b.dll": 1
+   }
+  },
+  {
+   "pid": 30904,
+   "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "api_threads": {
+    "libopenblas.dll": 1,
+    "libscipy_openblas-64eda39e79589aedb16f58e5547eb599.dll": 1,
+    "libscipy_openblas64_-9e3e5a4229c1ca39f10dc82bba9e2b2b.dll": 1
+   }
+  },
+  {
+   "pid": 40676,
+   "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "api_threads": {
+    "libopenblas.dll": 1,
+    "libscipy_openblas-64eda39e79589aedb16f58e5547eb599.dll": 1,
+    "libscipy_openblas64_-9e3e5a4229c1ca39f10dc82bba9e2b2b.dll": 1
+   }
+  },
+  {
+   "pid": 42612,
+   "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "api_threads": {
+    "libopenblas.dll": 1,
+    "libscipy_openblas-64eda39e79589aedb16f58e5547eb599.dll": 1,
+    "libscipy_openblas64_-9e3e5a4229c1ca39f10dc82bba9e2b2b.dll": 1
+   }
+  },
+  {
+   "pid": 27956,
+   "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "api_threads": {
+    "libopenblas.dll": 1,
+    "libscipy_openblas-64eda39e79589aedb16f58e5547eb599.dll": 1,
+    "libscipy_openblas64_-9e3e5a4229c1ca39f10dc82bba9e2b2b.dll": 1
+   }
+  },
+  {
+   "pid": 42648,
+   "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "api_threads": {
+    "libopenblas.dll": 1,
+    "libscipy_openblas-64eda39e79589aedb16f58e5547eb599.dll": 1,
+    "libscipy_openblas64_-9e3e5a4229c1ca39f10dc82bba9e2b2b.dll": 1
+   }
+  },
+  {
+   "pid": 41120,
+   "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+   },
+   "api_threads": {
+    "libopenblas.dll": 1,
+    "libscipy_openblas-64eda39e79589aedb16f58e5547eb599.dll": 1,
+    "libscipy_openblas64_-9e3e5a4229c1ca39f10dc82bba9e2b2b.dll": 1
+   }
+  }
+ ],
+ "criteria": {
+  "flat_rate": [
+   1.0,
+   true
+  ],
+  "tests": true,
+  "limiter": [
+   0.0,
+   true
+  ],
+  "solver": {
+   "Line_4@2": true,
+   "Line_11@6": true,
+   "Line_17@10": true
+  },
+  "t15": {
+   "Line_4@2": true,
+   "Line_11@6": true,
+   "Line_17@10": true
+  }
+ },
+ "primary_analysis": "yap\u0131labilir",
+ "secondary_kappa": [
+  "Line_4@2",
+  "Line_11@6",
+  "Line_17@10"
+ ]
+}
