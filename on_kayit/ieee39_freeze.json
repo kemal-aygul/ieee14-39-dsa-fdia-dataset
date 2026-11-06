@@ -1,0 +1,401 @@
+{
+ "status": "frozen",
+ "pilot_generator_version": "1173e93ad773a693ce9b0bd48e2b2ffddfb9c96a309744f7f3a45a2e19ca4c55",
+ "kappa_set": [
+  "Line_4@2",
+  "Line_11@6",
+  "Line_17@10"
+ ],
+ "excluded_kappa": [
+  "Line_30@25"
+ ],
+ "S_star": [
+  "Line_17@10",
+  "Line_4@2"
+ ],
+ "crash_threshold": 3,
+ "crash_threshold_basis": {
+  "crashes": 0,
+  "n_tds": 7045,
+  "rate": 0.0,
+  "full_budget": 75000,
+  "rule": "öneri (sözleşme yorumu: §10.4 eşiğin kuralını vermiyor): max(3, ⌈2 × oran × 75.000⌉); onaylayan --crash-threshold ile değiştirebilir"
+ },
+ "crit_gen_by_kappa": {
+  "Line_4@2": {
+   "count_unit": "per_search: crit_gen of the unstable trial that produced cct_hi (searches without an unstable trial are not counted)",
+   "n_searches": 150,
+   "n_counted": 150,
+   "n_no_unstable_trial": 0,
+   "counts": {
+    "32": 14,
+    "30": 108,
+    "37": 8,
+    "38": 15,
+    "34": 1,
+    "31": 4
+   },
+   "by_alpha_band": {
+    "0": {
+     "32": 8,
+     "30": 27,
+     "37": 5,
+     "38": 8,
+     "34": 1,
+     "31": 1
+    },
+    "1": {
+     "30": 45,
+     "38": 3,
+     "32": 1,
+     "37": 1
+    },
+    "2": {
+     "37": 2,
+     "30": 36,
+     "32": 5,
+     "38": 4,
+     "31": 3
+    }
+   },
+   "majority_machine": 30,
+   "dominance_share": 0.72,
+   "dominance_ok": true
+  },
+  "Line_11@6": {
+   "count_unit": "per_search: crit_gen of the unstable trial that produced cct_hi (searches without an unstable trial are not counted)",
+   "n_searches": 150,
+   "n_counted": 150,
+   "n_no_unstable_trial": 0,
+   "counts": {
+    "32": 94,
+    "31": 54,
+    "34": 2
+   },
+   "by_alpha_band": {
+    "0": {
+     "32": 34,
+     "31": 16
+    },
+    "1": {
+     "31": 14,
+     "32": 34,
+     "34": 2
+    },
+    "2": {
+     "31": 24,
+     "32": 26
+    }
+   },
+   "majority_machine": 32,
+   "dominance_share": 0.6266666666666667,
+   "dominance_ok": true
+  },
+  "Line_17@10": {
+   "count_unit": "per_search: crit_gen of the unstable trial that produced cct_hi (searches without an unstable trial are not counted)",
+   "n_searches": 150,
+   "n_counted": 150,
+   "n_no_unstable_trial": 0,
+   "counts": {
+    "32": 140,
+    "31": 10
+   },
+   "by_alpha_band": {
+    "0": {
+     "32": 45,
+     "31": 5
+    },
+    "1": {
+     "32": 50
+    },
+    "2": {
+     "32": 45,
+     "31": 5
+    }
+   },
+   "majority_machine": 32,
+   "dominance_share": 0.9333333333333333,
+   "dominance_ok": true
+  },
+  "Line_30@25": {
+   "count_unit": "per_search: crit_gen of the unstable trial that produced cct_hi (searches without an unstable trial are not counted)",
+   "n_searches": 150,
+   "n_counted": 145,
+   "n_no_unstable_trial": 5,
+   "counts": {
+    "37": 134,
+    "30": 11
+   },
+   "by_alpha_band": {
+    "0": {
+     "37": 50
+    },
+    "1": {
+     "37": 48,
+     "30": 2
+    },
+    "2": {
+     "37": 36,
+     "30": 9
+    }
+   },
+   "majority_machine": 37,
+   "dominance_share": 0.9241379310344827,
+   "dominance_ok": true
+  }
+ },
+ "crit_gen_count_unit": "per_search: crit_gen of the unstable trial that produced cct_hi (searches without an unstable trial are not counted)",
+ "p_crit_frozen": {
+  "Line_4@2": 30,
+  "Line_11@6": 32,
+  "Line_17@10": 32
+ },
+ "dominance_share": {
+  "Line_4@2": 0.72,
+  "Line_11@6": 0.6266666666666667,
+  "Line_17@10": 0.9333333333333333
+ },
+ "dominance_threshold": 0.6,
+ "majority_machine_by_kappa": {
+  "Line_4@2": 30,
+  "Line_11@6": 32,
+  "Line_17@10": 32
+ },
+ "fallback_variable_by_kappa": {
+  "Line_4@2": null,
+  "Line_11@6": null,
+  "Line_17@10": null
+ },
+ "fallback_candidates": [
+  "Phat30",
+  "Phat31",
+  "Phat32",
+  "Phat33",
+  "Phat34",
+  "Phat35",
+  "Phat36",
+  "Phat37",
+  "Phat38",
+  "Phat39",
+  "Qhat30",
+  "Qhat31",
+  "Qhat32",
+  "Qhat33",
+  "Qhat34",
+  "Qhat35",
+  "Qhat36",
+  "Qhat37",
+  "Qhat38",
+  "Qhat39",
+  "PG30",
+  "PG31",
+  "PG32",
+  "PG33",
+  "PG34",
+  "PG35",
+  "PG36",
+  "PG37",
+  "PG38",
+  "PG39",
+  "QG30",
+  "QG31",
+  "QG32",
+  "QG33",
+  "QG34",
+  "QG35",
+  "QG36",
+  "QG37",
+  "QG38",
+  "QG39"
+ ],
+ "fallback_variable_note": "sözleşme yorumu: yedek değişken (adı) dondurulur; eşiği ve yönü tam üretimin eğitim bölmesinde yeniden seçilir (v0.2 §5.4 1(b)). Yedek P̂/Q̂ pilot noktaları için tek deterministik gürültülü WLS örneğinden (rng_of(12, i)) gelir; pilot SSE kaydı üretmez.",
+ "pair_table": [
+  {
+   "pair": [
+    "Line_11@6",
+    "Line_17@10"
+   ],
+   "minority": 0.4866666666666667,
+   "undet": 0.0,
+   "best_var": "Pg32",
+   "best_disc": 0.9760718733321475,
+   "distinct_machines": false,
+   "machines": [
+    32,
+    32
+   ],
+   "feasible": false,
+   "bootstrap": {
+    "point": {
+     "unit": "point",
+     "B": 1000,
+     "minority": [
+      0.4066666666666667,
+      0.5
+     ],
+     "undet": [
+      0.0,
+      0.0
+     ],
+     "best_disc": [
+      0.9530345098449937,
+      0.9924692263230961
+     ],
+     "best_disc_se": 0.010175289712647948
+    },
+    "group": {
+     "unit": "group",
+     "B": 1000,
+     "minority": [
+      0.23333333333333328,
+      0.4933333333333333
+     ],
+     "undet": [
+      0.0,
+      0.0
+     ],
+     "best_disc": [
+      0.9514888922369592,
+      1.0
+     ],
+     "best_disc_se": 0.013399959723726025
+    }
+   }
+  },
+  {
+   "pair": [
+    "Line_11@6",
+    "Line_4@2"
+   ],
+   "minority": 0.3333333333333333,
+   "undet": 0.0,
+   "best_var": "Pg30",
+   "best_disc": 0.91,
+   "distinct_machines": true,
+   "machines": [
+    32,
+    30
+   ],
+   "feasible": true,
+   "bootstrap": {
+    "point": {
+     "unit": "point",
+     "B": 1000,
+     "minority": [
+      0.26,
+      0.41333333333333333
+     ],
+     "undet": [
+      0.0,
+      0.0
+     ],
+     "best_disc": [
+      0.8500325423424502,
+      0.961818384055831
+     ],
+     "best_disc_se": 0.02903221288430203
+    },
+    "group": {
+     "unit": "group",
+     "B": 1000,
+     "minority": [
+      0.16666666666666666,
+      0.5
+     ],
+     "undet": [
+      0.0,
+      0.0
+     ],
+     "best_disc": [
+      0.8518518518518519,
+      1.0
+     ],
+     "best_disc_se": 0.04165796451868005
+    }
+   }
+  },
+  {
+   "pair": [
+    "Line_17@10",
+    "Line_4@2"
+   ],
+   "minority": 0.44666666666666666,
+   "undet": 0.0,
+   "best_var": "Pg32",
+   "best_disc": 0.9092789066714618,
+   "distinct_machines": true,
+   "machines": [
+    32,
+    30
+   ],
+   "feasible": true,
+   "bootstrap": {
+    "point": {
+     "unit": "point",
+     "B": 1000,
+     "minority": [
+      0.36650000000000005,
+      0.4934999999999999
+     ],
+     "undet": [
+      0.0,
+      0.0
+     ],
+     "best_disc": [
+      0.8605675723726297,
+      0.9558813226763088
+     ],
+     "best_disc_se": 0.025431375527961153
+    },
+    "group": {
+     "unit": "group",
+     "B": 1000,
+     "minority": [
+      0.19333333333333336,
+      0.49333333333333335
+     ],
+     "undet": [
+      0.0,
+      0.0
+     ],
+     "best_disc": [
+      0.8364349571246122,
+      0.9927253557545529
+     ],
+     "best_disc_se": 0.042432029477964074
+    }
+   }
+  }
+ ],
+ "pair_candidates_kappa": [
+  "Line_4@2",
+  "Line_11@6",
+  "Line_17@10"
+ ],
+ "pair_bootstrap": {
+  "B": 1000,
+  "seed_key": [
+   11
+  ],
+  "interval": "%2,5–%97,5",
+  "units": [
+   "point",
+   "group"
+  ]
+ },
+ "crash_threshold_source": "aday önerisi, kullanıcı onayıyla (freeze39_karar.py --crash-threshold)",
+ "crash_threshold_approval": "kullanıcı, 6 Kasım 2026: \"Yes, both approved\" (çökme eşiği 3 ve dondurma)",
+ "candidate_sha256": "37ec781e99863512d25756ab5bb2480708217f32b7d5fe8de26964957ae31c2a",
+ "report_sha256": "9f71c3c7c97a1e531c402716ee5b02f0ebfdb65d7d26cae1a601e4400393991a",
+ "finalized": "2026-11-06 14:32:42",
+ "freeze_path": "user_decision_with_deviation_record",
+ "failed_criteria": [
+  "floor"
+ ],
+ "user_decision": "uygundur bu şekilde devam edelim (seçenek B); dondurma onayı: \"Yes, both approved\"",
+ "user_decision_date": "2026-11-06",
+ "deviation_record": "on_kayit/IEEE39_PILOT_SAPMA_KAYDI_P1.md",
+ "deviation_record_sha256": "87c5b7312a0c490387eae7b3d37820d62fe4b13fd14446c54c729af75a1fbb1b",
+ "freeze_writer": "generator/freeze39_karar.py",
+ "freeze_writer_sha256": "6a739ea7514aa18f52679b50c55b60d957e24d95de96bf5fc0aa8b82cf821ab1"
+}
