@@ -1,0 +1,98 @@
+{
+ "groups": [
+  4,
+  5
+ ],
+ "a": "runs\\ieee39_f1b_a",
+ "b": "runs\\ieee39_f1b_b",
+ "plan_sha": "453b026c2f399e515f286b79230aa4d0c52b6a6a3b4d79759cf9686aa8fe083e",
+ "full39_sha": "a221253694ad87a1f2b5edddcb48bcb1d0ed0cc95b798352be004d5e435b0571",
+ "gen_core39_sha": "e6de3220c705a626bd43861a56f06fb2defe3f990d10031c8b0035746a988533",
+ "freeze_sha": "cbf194f4792a52107f891763e00a1a975b968a2104618b96ef553b5f5f61ca7f",
+ "python": "E:\\1001 projesi 2026\\book chapter\\.venv-andes\\Scripts\\python.exe",
+ "env": "3.12.10 2.0.0 2.3.5 1.17.0 v1.3.3.3",
+ "results": {
+  "s1.json": {
+   "kind": "bayt",
+   "ok": true
+  },
+  "s1_pf.json": {
+   "kind": "bayt",
+   "ok": true
+  },
+  "s3_nbrs.json": {
+   "kind": "bayt",
+   "ok": true
+  },
+  "s4_plan.json": {
+   "kind": "bayt",
+   "ok": true
+  },
+  "split_assignment.json": {
+   "kind": "bayt",
+   "ok": true
+  },
+  "labels.json": {
+   "kind": "bayt",
+   "ok": true
+  },
+  "points.json": {
+   "kind": "bayt",
+   "ok": true
+  },
+  "s2_flat.jsonl": {
+   "kind": "anahtar",
+   "n": 16,
+   "ok": true
+  },
+  "s3_flat.jsonl": {
+   "kind": "anahtar",
+   "n": 50,
+   "ok": true
+  },
+  "a1_rows.jsonl": {
+   "kind": "anahtar",
+   "n": 2,
+   "ok": true
+  },
+  "s4_cct.jsonl": {
+   "kind": "anahtar",
+   "n": 179,
+   "ok": true
+  },
+  "s5_refine.jsonl": {
+   "kind": "anahtar",
+   "n": 1,
+   "ok": true
+  },
+  "s6_settle.jsonl": {
+   "kind": "anahtar",
+   "n": 15,
+   "ok": true
+  },
+  "t13_runs.jsonl": {
+   "kind": "anahtar",
+   "n": 3,
+   "ok": true
+  },
+  "t15_runs.jsonl": {
+   "kind": "anahtar",
+   "n": 268,
+   "ok": true
+  },
+  "t13_repro.jsonl": {
+   "kind": "sıralı",
+   "ok": true
+  },
+  "t15_probes.jsonl": {
+   "kind": "sıralı",
+   "ok": true
+  },
+  "report.json:tests": {
+   "kind": "bölüm",
+   "ok": true
+  }
+ },
+ "all_ok": true,
+ "t": "2026-11-06 17:29:42"
+}

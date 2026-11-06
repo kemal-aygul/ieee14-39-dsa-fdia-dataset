@@ -47,6 +47,12 @@ FROZEN = {
     'on_kayit/split_assignment_ieee39.json': '6c414cea1adae8c41b2e0360e9ed943441c25f4184d7c3b17808f1c2e9910c17',
     'on_kayit/split_assignment_ieee39_ext.json': '0b7340f830fb90285a99600fdbe821df99481bad66acf9624da4fcb0a2505f04',
     'on_kayit/split_assignment_ext.json': 'a3b6fd0d8ef3be812b24acef1f52929bdc61119159332073042572d763976dd5',
+    'on_kayit/IEEE39_PILOT_SAPMA_KAYDI_P1.md': '87c5b7312a0c490387eae7b3d37820d62fe4b13fd14446c54c729af75a1fbb1b',
+    'on_kayit/ieee39_freeze.json': 'cbf194f4792a52107f891763e00a1a975b968a2104618b96ef553b5f5f61ca7f',
+    'generator/freeze39_karar.py': '6a739ea7514aa18f52679b50c55b60d957e24d95de96bf5fc0aa8b82cf821ab1',
+    'on_kayit/ieee39_shard_plan.json': '36bb95f319344ce1d3294814648e3837e5248c5b58e9c1fefc5ebd898c6f57b4',
+    'generator/make_shard_plan39.py': '73f6daa19afccba1ddeccb6949c2f843e1142fbf4848a5103b06e430aaba32e7',
+    'runs/ieee39_f1b/f1b_compare.json': '501bc1416afba434f11f290561f5645162cd37897bfb1cd847f623346e9823c0',
     'runs/ieee39_codetest_v1/manifest.json': '04c0767b30be3edc', 'runs/ieee39_codetest_v1/report.json': '0e2b73495194c180',
     'runs/ieee39_ba3/ba3_compare.json': 'f2b6b06e', 'kaynaklar/case39/case39.m': '440833f9',
 }

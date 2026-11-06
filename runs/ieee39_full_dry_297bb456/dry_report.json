@@ -1,0 +1,127 @@
+{
+ "groups": 60,
+ "anchors": 300,
+ "groups_short": [],
+ "cands_by_band": {
+  "0": 160,
+  "1": 160,
+  "2": 160
+ },
+ "n_pf_mean": 1.0583333333333333,
+ "neighbours": {
+  "drift": 300,
+  "loadstep": 900,
+  "n1": 300
+ },
+ "g1_points": 1500,
+ "n1_kappa_incompatible": 55,
+ "n1_subset": {
+  "train": 30,
+  "val": 8,
+  "cal": 5,
+  "test": 7
+ },
+ "searches": 6185,
+ "slack_range": [
+  3.0231052922307677,
+  8.819242849184352
+ ],
+ "vrange": [
+  0.9998668321072124,
+  1.090462131003903
+ ],
+ "loadstep100": 231,
+ "tds_estimate": {
+  "flat": 1980,
+  "cct": 55665,
+  "t15": 1808,
+  "refine": 86,
+  "settle": 20,
+  "t13": 40,
+  "total": 59599
+ },
+ "a1": {
+  "scope": "_d0 \u00e7apalar\u0131 (kuru \u00e7al\u0131\u015ft\u0131rma)",
+  "pf_acceptance": {
+   "candidates": 480,
+   "pf_calls_accepted_draws": 508,
+   "pf_calls_failed_draws": 0,
+   "failed_draws": 0,
+   "pf_calls_total": 508,
+   "pf_acceptance_rate": 0.9449,
+   "pf_acceptance_rate_accepted_draws_only": 0.9449,
+   "note": "\u00f6n s\u00fczge\u00e7 (do\u011frusal slack kestirimi) PF \u00e7a\u011f\u0131rmadan eler; bunlar say\u0131lmaz. Red nedeni sample_dispatch i\u00e7inde tutulmaz (\u00e7ekirdek de\u011fi\u015fmez); olay ret nedenleri applicability.invalid_reasons i\u00e7indedir"
+  },
+  "applicability": {
+   "n_anchors": 60,
+   "n_loadstep_candidates": 152,
+   "n_n1_candidates": 35,
+   "loadstep_valid_of_152": {
+    "mean": 138.57,
+    "min": 75,
+    "median": 148.0,
+    "max": 150
+   },
+   "loadstep_rule_ok_of_152": {
+    "mean": 148.45,
+    "min": 146,
+    "median": 149.0,
+    "max": 150
+   },
+   "n1_valid_of_35": {
+    "mean": 34.85,
+    "min": 34,
+    "median": 35.0,
+    "max": 35
+   },
+   "n1_valid_kappa_compatible_all_of_35": {
+    "mean": 26.85,
+    "min": 26,
+    "median": 27.0,
+    "max": 27
+   },
+   "ge3_loadstep_mags": 60,
+   "ge1_n1": 60,
+   "invalid_reasons": {
+    "loadstep": {
+     "slack_p": 593,
+     "magnitude_rule": 213
+    },
+    "n1": {
+     "v_limit": 6,
+     "slack_p": 3
+    }
+   },
+   "by_band": {
+    "0": {
+     "n": 20,
+     "loadstep_valid_mean": 131.8,
+     "n1_valid_mean": 34.7
+    },
+    "1": {
+     "n": 20,
+     "loadstep_valid_mean": 140.0,
+     "n1_valid_mean": 35.0
+    },
+    "2": {
+     "n": 20,
+     "loadstep_valid_mean": 143.9,
+     "n1_valid_mean": 34.85
+    }
+   }
+  }
+ },
+ "proc_plan": {
+  "nproc": 4,
+  "n_by_commit": 7,
+  "n_by_ram": 11,
+  "nproc_cli_cap": 6,
+  "rss_gb": 1.0,
+  "source": "GlobalMemoryStatusEx",
+  "free_commit_gb": 9.73,
+  "commit_limit_gb": 31.94,
+  "phys_gb": 15.21,
+  "avail_phys_gb": 4.01
+ },
+ "wall_s": 1590.3
+}

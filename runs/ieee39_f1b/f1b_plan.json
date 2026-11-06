@@ -1,0 +1,23 @@
+{
+ "schema": "ieee39_shard_plan/1",
+ "n_machines": 2,
+ "github": {
+  "1": "kemal-aygul",
+  "2": "kemal-aygul"
+ },
+ "note": "F1b i\u00e7in \u00fcretim d\u0131\u015f\u0131 par\u00e7a plan\u0131 (ayn\u0131 makine, 2 par\u00e7a); on_kayit/ieee39_shard_plan.json DE\u011e\u0130L",
+ "runs": {
+  "main": {
+   "1": [
+    4
+   ],
+   "2": [
+    5
+   ]
+  },
+  "ext": {
+   "1": [],
+   "2": []
+  }
+ }
+}
