@@ -25,6 +25,7 @@ Bunların dışında ajan size yalnız şu durumlarda soru sorar: HALT, aynı nu
 - Kullanıcının isteği üzerine üretim açılmadan TDS'siz hazırlık serbest bırakıldı: kurulum, klon, `.venv-andes`, `verify_locks`. Bu kural AGENTS.md ve talimat başlığına işlendi.
 - Gate geçmişi: tur 1 Opus BLOCK (B1 onay zamanı, B2 ortam doğrulaması, B3 belgelerle çelişki, B4 gözetimsiz izleme, B5 PATH); tur 2 Opus PASS (prompt ve belge değişiklikleri); ardından iki ifade düzeltmesi (3.12.x yükseltme yerine dur; "3a'ya göre üretim açıksa"), yeniden incelenmedi.
 - Kapsam: talimat taslak v0.3.2 (`IEEE39_MAKINE_TALIMATI.md`) ve sürücü `generator/ieee39_makine.sh` (H1, sürüm8 `297bb456`).
+- **7 Kasım 2026 [K]: dağıtık üretim durduruldu; bütün üretim Mk1'de tek koşuyla yürür.** AGENTS.md'deki durum notu bu prompttan önce gelir: ekip makinelerinde sürücü başlatılmaz, TDS koşulmaz; ajan durumu bildirir ve durur.
 - Üretim, üç başlangıç dosyası `main`'e gelince açılır: `on_kayit/IEEE39_SOZLESME_DEGISIKLIK_S6.md`, `on_kayit/ieee39_shard_plan.json`, `on_kayit/ieee39_freeze.json`. O zamana kadar bu prompt kurulumu ve makine bilgisi adımını yapar, sonra durur.
 
 ```text

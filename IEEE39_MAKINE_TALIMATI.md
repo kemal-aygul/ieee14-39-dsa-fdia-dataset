@@ -1,5 +1,7 @@
 # IEEE39 dağıtık üretim: makine talimatı (Claude Code için) — taslak v0.3.2
 
+> **7 Kasım 2026 [K]: dağıtık üretim durduruldu.** Bütün üretim Mk1'de tek koşuyla yürür (`plan_taslak/IEEE39_TEK_MAKINE_KARAR_KAYDI.md`; AGENTS.md durum notu). Ekip makinelerinde sürücü başlatılmaz, TDS koşulmaz; ajan durumu bildirir ve durur.
+
 > **Taslak; uygulanmaz.** Üretim yalnız şu üç dosya repoda (`origin/main`) varken başlayabilir: yürütme protokolü `on_kayit/IEEE39_SOZLESME_DEGISIKLIK_S6.md`, parça planı `on_kayit/ieee39_shard_plan.json` ve pilot dondurma kaydı `on_kayit/ieee39_freeze.json`. Biri yoksa yalnız durumu bildir; kullanıcı onaylarsa TDS'siz hazırlığı yap ve dur: §0a'daki makine bilgisi adımı ve [K, 6 Kasım 2026] kurulum, klonlama, `.venv-andes`, `verify_locks` (ekip makinelerinde giriş noktası `IEEE39_AJAN_PROMPTU.md` v6). Sürücü ve komutlar faz H1'de yazıldı (`generator/ieee39_makine.sh`, `generator/full39.py`, sürüm8 `297bb456`; kod gate'inden geçti, S6 ile H2'de dondurulacak); bu belge o kodun GERÇEK davranışını anlatır (v0.3.2: v0.3.1'deki varsayımsal arayüz düzeltildi). Ayrıntı: `plan_taslak/IEEE39_DAGITIK_URETIM_PLANI.md`.
 
 Bu dosya, dört makinenin her birinde çalışan Claude Code oturumu içindir. Repo kuralları (`AGENTS.md`) her zaman geçerlidir; bu talimat yalnız dağıtık üretimin işleyişini ekler. Makineler: **Makine 1–4** (kısa Mk1–Mk4); Mk1 koordinatördür.
