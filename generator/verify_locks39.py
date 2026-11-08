@@ -9,7 +9,7 @@ Kullanım:  python verify_locks39.py [--root DIR] [--runs-root DIR] [--require m
 Yalnız standart kütüphane. Çıkış 0 = her şey eşleşti; 1 = en az bir uyuşmazlık/eksik dosya.
 Büyük veri dosyaları (DATA_MANIFEST.md) repoda olmayabilir: yoksa ve data_release_sha256.json'da listeliyse "arşivde" sayılır; varsa SHA'sı denetlenir.
 """
-import hashlib, json, os, sys
+import hashlib, json, os, re, sys
 
 def argval(name, default=None): return sys.argv[sys.argv.index(name) + 1] if name in sys.argv else default
 ROOT = os.path.abspath(argval('--root', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')))
@@ -43,7 +43,30 @@ def load(rel):
 LOCK = 'on_kayit/analiz_kumesi_kilidi_ieee39.json'
 SA = 'on_kayit/analiz_kumesi_kilidi_ieee39_ek_Sa39.json'
 SB = 'on_kayit/analiz_kumesi_kilidi_ieee39_ek_Sb39.json'
-N_GROUPS = 120
+
+# Açık kabul kümesi (S7 / §3(c) 60 grup yedeği): static39.py ile AYNI metin (code_test_static39 AST ile sınar). Kilit "ne diyorsa o" değildir.
+ACCEPT_SETS = {120: dict(fallback_c=False, split=dict(train=72, val=18, cal=12, test=18), band=dict(train=24, val=6, cal=4, test=6)),
+               60: dict(fallback_c=True, split=dict(train=36, val=9, cal=6, test=9), band=dict(train=12, val=3, cal=2, test=3))}
+def accept_set(a, ext_gv, archive_ok, fail):
+    """analysis_set kabul kümesine uyar mı (n_groups, bölme tablosu, fallback_c, koşu listesi)? Döner: dict(n_groups, split, band, fallback_c, run_names, run_ext, v8). ext_gv(v8) → ek koşu manifest generator_version (yoksa None); archive_ok(v8) → generator/v39_ext/<v8>/full39.py var mı."""
+    if not isinstance(a, dict): fail(f'analysis_set bir sözlük değil: {type(a).__name__}')
+    n = a.get('n_groups'); T = ACCEPT_SETS.get(n) if type(n) is int else None
+    if T is None: fail(f'analysis_set.n_groups {n!r} kabul kümesinde değil {sorted(ACCEPT_SETS)}')
+    if a.get('split_groups') != T['split']: fail(f"analysis_set.split_groups {a.get('split_groups')} ≠ {n} grup tablosu {T['split']}")
+    if a.get('fallback_c') is not T['fallback_c']: fail(f"analysis_set.fallback_c {a.get('fallback_c')!r} ≠ {T['fallback_c']} (n_groups {n} ile çelişir)")
+    runs = a.get('runs'); main = 'runs/ieee39_full_v1'; v8 = None; want = None
+    if n == 60: want = [main]
+    elif isinstance(runs, list) and len(runs) == 2 and isinstance(runs[1], str):
+        m = re.fullmatch(r'runs/ieee39_full_v1_ext_([0-9a-f]{8})', runs[1]); v8 = m.group(1) if m else None; want = [main, runs[1]] if m else None
+    if want is None or runs != want: fail(f'analysis_set.runs {runs!r} kabul edilen koşu listesi değil (60: [{main}]; 120: [{main}, runs/ieee39_full_v1_ext_<[0-9a-f]{{8}}>])')
+    if v8 is not None:
+        gv = ext_gv(v8)
+        if not (isinstance(gv, str) and gv[:8] == v8): fail(f'ek koşu manifest generator_version[:8] {str(gv)[:8]!r} ≠ klasör adındaki sürüm8 {v8}')
+        if not archive_ok(v8): fail(f'ek sürüm arşivi yok: generator/v39_ext/{v8}/full39.py')
+    return dict(n_groups=n, split=dict(T['split']), band=dict(T['band']), fallback_c=T['fallback_c'], run_names=[x[len('runs/'):] for x in want], run_ext=None if v8 is None else want[1][len('runs/'):], v8=v8)
+class _Fail(Exception): pass
+def _fail(m): raise _Fail(m)
+ACC = None; N_GROUPS = None
 
 # 1) ana kilit IEEE39
 if not os.path.exists(P(LOCK)):
@@ -54,8 +77,11 @@ else:
     if not isinstance(L.get('sha256'), dict) or not L['sha256']: bad.append('ana kilit: sha256 sözlüğü yok ya da boş')
     else:
         for rel, h in L['sha256'].items(): check(rel, h, 'ana kilit IEEE39')
-    a = L.get('analysis_set', {})
-    if a.get('n_groups') != N_GROUPS: bad.append(f"ana kilit: analysis_set.n_groups {a.get('n_groups')} ≠ {N_GROUPS} (§3(c) 60 grup yedeği kayıtlıysa bu doğrulayıcı güncellenir)")
+    def _ext_gv(v8):                                           # ek koşu manifest.json: generator_version[:8] = klasör adındaki sürüm8
+        mp = P(f'runs/ieee39_full_v1_ext_{v8}/manifest.json')
+        return json.load(open(mp, encoding='utf-8')).get('generator_version') if os.path.exists(mp) else None
+    try: ACC = accept_set(L.get('analysis_set', {}), _ext_gv, lambda v8: os.path.exists(os.path.join(ROOT, 'generator', 'v39_ext', v8, 'full39.py')), _fail); N_GROUPS = ACC['n_groups']
+    except _Fail as e: bad.append(f'ana kilit: {e}')
     if L.get('dsa_test_evaluation_before_lock') is not False: bad.append('ana kilit: dsa_test_evaluation_before_lock = false değil')
 
 def check_annex(rel, files_key, parent_rel, label, root_rel=None):
@@ -73,7 +99,7 @@ def check_annex(rel, files_key, parent_rel, label, root_rel=None):
     miss = sorted(need - set(files))
     if miss: bad.append(f'{label}: dosya listesinde eksik {miss}')
     n_rec = sum(1 for n in files if n.startswith('records_g') and n.endswith('.npz'))
-    if n_rec != N_GROUPS: bad.append(f'{label}: {N_GROUPS} kayıt dosyası beklenirken listede {n_rec}')
+    if N_GROUPS is not None and n_rec != N_GROUPS: bad.append(f'{label}: {N_GROUPS} kayıt dosyası beklenirken listede {n_rec}')
     for n, h in files.items(): check(rd + '/' + n, h, label)
     return A
 

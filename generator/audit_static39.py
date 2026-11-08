@@ -3,8 +3,10 @@
 # noktalar kilitli points.json dosyalarından okunur. h(x), Jacobian, WLS artıkları, C3 göreli kuralları, telemetri T1 kuralı ve jeneratör sınırları
 # burada bağımsız yazılmıştır: C3/telemetri sınırları SÖZLEŞME §6.3 TABLOSUNDAN bu dosyada elle yazılmıştır (constants.json'dan okunmaz) — kodun
 # vakadan türettiği sınırlar sözleşmeden sapıyorsa denetim kalır (IEEE14 gate B2 ve sözleşme §6.3 son paragraf).
-#   python audit_static39.py <run_dir> [--runs-root DIR]     → <run_dir>/audit.json; geçişte çıkış kodu 0.
-# --runs-root yoksa girdi koşuları <run_dir>'in üst klasöründe aranır (runs/ieee39_full_v1, runs/ieee39_full_v1_ext_297bb456).
+#   python audit_static39.py <run_dir> [--runs-root DIR] [--lock P]     → <run_dir>/audit.json; geçişte çıkış kodu 0.
+# --runs-root yoksa girdi koşuları <run_dir>'in üst klasöründe aranır. Koşu klasörleri ve grup tablosu kilitten (SHA'sı manifest lock_sha ile aynı olmalı; --lock yoksa
+# on_kayit/analiz_kumesi_kilidi_ieee39.json) AÇIK kabul kümesiyle (120: [ana, ana_ext_<sürüm8>] / 60: [ana]; S7) türetilir. S-a39 klasörü manifestte 'runs/<ad>' (göreli) yazılıdır.
+# T16 (S7): seçim, bozulmuş başlangıç çözümleri, sınıflama ve tavan report.json 'tests.T16'dan BAĞIMSIZ yeniden hesaplanır; uyuşmazlık denetimi düşürür. Yalnız test dışı grup dosyaları açılır.
 # Test bölmesi: yalnız biçim/yapı sınamaları (geçti/kaldı) ve sayımlar; istatistikler yalnız split != 'test'.
 import os
 for _v in ('OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS', 'MKL_NUM_THREADS'): os.environ[_v] = '1'
@@ -15,7 +17,7 @@ from scipy.stats import kstest, chi2, norm
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PROJ = os.path.normpath(os.path.join(ROOT, '..'))
-RUN_MAIN, RUN_EXT = 'ieee39_full_v1', 'ieee39_full_v1_ext_297bb456'
+ACC = None                                       # kilitten doğrulanan kabul kümesi (main() doldurur)
 STAT = ('train', 'val', 'cal')
 # Sözleşme §6.3 jeneratör sınırları (bara adı: P_lo, P_hi, QMIN, QMAX) — elle yazılmış; kodun vakadan türettiğiyle karşılaştırılır.
 CG = {30: (5.72, 10.4, -0.58084, 1.5318), 31: (3.575, 6.5, -1.22665, 4.29804), 32: (4.125, 7.5, -1.80218, 4.46722), 33: (3.751, 6.82, -2.1378, 5.48208),
@@ -27,6 +29,29 @@ PURE_GEN_LABELS = [30, 32, 33, 34, 35, 36, 37, 38]
 V_WIN = (0.90, 1.10); Q_MARGIN = 0.09; K2_TOL = 1e-8; ALPHA_MAX = 1.05; LJ = 0.05
 C2R_RANGE = (8, 11); D2_KS = (2, 4)
 FAMS_ = ['C1', 'C2-F', 'C2-R', 'C2-V', 'C2o', 'C3', 'D1', 'D2', 'D3']
+SEED = 20261105                                   # sözleşme tohumu (elle yazılı; manifest 'seed' ile karşılaştırılır)
+C_MAX_T16 = 0.01; TOL_J_REL = 1e-6                # S7 (kullanıcı kararı bekliyor): T16 tavanı ve ayrı-minimum toleransı; static39.py'dekiyle karşılaştırılır (rapor c_max)
+
+# ---- Açık kabul kümesi: static39.py ile AYNI metin (code_test_static39 AST ile sınar)
+ACCEPT_SETS = {120: dict(fallback_c=False, split=dict(train=72, val=18, cal=12, test=18), band=dict(train=24, val=6, cal=4, test=6)),
+               60: dict(fallback_c=True, split=dict(train=36, val=9, cal=6, test=9), band=dict(train=12, val=3, cal=2, test=3))}
+def accept_set(a, ext_gv, archive_ok, fail):
+    """analysis_set kabul kümesine uyar mı (n_groups, bölme tablosu, fallback_c, koşu listesi)? Döner: dict(n_groups, split, band, fallback_c, run_names, run_ext, v8). ext_gv(v8) → ek koşu manifest generator_version (yoksa None); archive_ok(v8) → generator/v39_ext/<v8>/full39.py var mı."""
+    if not isinstance(a, dict): fail(f'analysis_set bir sözlük değil: {type(a).__name__}')
+    n = a.get('n_groups'); T = ACCEPT_SETS.get(n) if type(n) is int else None
+    if T is None: fail(f'analysis_set.n_groups {n!r} kabul kümesinde değil {sorted(ACCEPT_SETS)}')
+    if a.get('split_groups') != T['split']: fail(f"analysis_set.split_groups {a.get('split_groups')} ≠ {n} grup tablosu {T['split']}")
+    if a.get('fallback_c') is not T['fallback_c']: fail(f"analysis_set.fallback_c {a.get('fallback_c')!r} ≠ {T['fallback_c']} (n_groups {n} ile çelişir)")
+    runs = a.get('runs'); main = 'runs/ieee39_full_v1'; v8 = None; want = None
+    if n == 60: want = [main]
+    elif isinstance(runs, list) and len(runs) == 2 and isinstance(runs[1], str):
+        m = re.fullmatch(r'runs/ieee39_full_v1_ext_([0-9a-f]{8})', runs[1]); v8 = m.group(1) if m else None; want = [main, runs[1]] if m else None
+    if want is None or runs != want: fail(f'analysis_set.runs {runs!r} kabul edilen koşu listesi değil (60: [{main}]; 120: [{main}, runs/ieee39_full_v1_ext_<[0-9a-f]{{8}}>])')
+    if v8 is not None:
+        gv = ext_gv(v8)
+        if not (isinstance(gv, str) and gv[:8] == v8): fail(f'ek koşu manifest generator_version[:8] {str(gv)[:8]!r} ≠ klasör adındaki sürüm8 {v8}')
+        if not archive_ok(v8): fail(f'ek sürüm arşivi yok: generator/v39_ext/{v8}/full39.py')
+    return dict(n_groups=n, split=dict(T['split']), band=dict(T['band']), fallback_c=T['fallback_c'], run_names=[x[len('runs/'):] for x in want], run_ext=None if v8 is None else want[1][len('runs/'):], v8=v8)
 
 def jload(p):
     with open(p, encoding='utf-8') as f: return json.load(f)
@@ -201,9 +226,16 @@ def load_npz(p):
     return n, rec, keys
 
 def load_points(runs):
-    pm = jload(os.path.join(runs, RUN_MAIN, 'points.json'))['points']
-    pe = jload(os.path.join(runs, RUN_EXT, 'points.json'))['points']
-    return {p['op_id']: p for p in pm + pe}
+    return {p['op_id']: p for rn in ACC['run_names'] for p in jload(os.path.join(runs, rn, 'points.json'))['points']}
+
+def sa_dir_of(man, runs):
+    """manifest static_a_dir 'runs/<ad>' (runs-root'a göreli) → disk yolu; mutlak ya da başka biçim kabul edilmez (ağaç C:→E: kopyalanabilsin)."""
+    parts = str(man.get('static_a_dir', '')).replace('\\', '/').split('/')
+    ok = len(parts) == 2 and parts[0] == 'runs' and re.fullmatch(r'ieee39_static_a_(smoke_)?[0-9a-f]{8}', parts[1]) is not None
+    if ok and man.get('static_a_generator_version'):              # ad, static39'un adlandırdığıyla (kip + S-a sürümü) aynı olmalı
+        ok = parts[1] == f"ieee39_static_a_{'smoke_' if man.get('smoke') else ''}{str(man['static_a_generator_version'])[:8]}"
+    if not ok: sys.exit(f"manifest static_a_dir 'runs/ieee39_static_a_[smoke_]<sürüm8>' biçiminde/adında değil: {man.get('static_a_dir')!r}")
+    return os.path.join(runs, parts[1])
 
 _AN = re.compile(r'^g(\d+)_d(\d+)$'); _NB = re.compile(r'^g(\d+)_d(\d+)_(?:drift|loadstep|n1)(\d+)$')
 def parse_op(op):
@@ -227,7 +259,7 @@ def npz_row_hash(cols, i, fields):
     return h_.hexdigest()
 
 def audit_t13b(run, runs, man, stage, present):
-    """t13b_repro.jsonl'ı ve t13b_repro_records.npz'yi kayıt dosyalarından yeniden hesaplar: çapa kümesi (10), kayıt sayısı, SHA'lar."""
+    """t13b_repro.jsonl'ı ve t13b_repro_records.npz'yi kayıt dosyalarından yeniden hesaplar: çapa kümesi (her koşuda 5 çapa: 120 grupta 10, 60 grupta 5), kayıt sayısı, SHA'lar."""
     p13 = os.path.join(run, 't13b_repro.jsonl'); pr = os.path.join(run, 't13b_repro_records.npz')
     if not (os.path.exists(p13) and os.path.exists(pr)): return False, dict(why='ham dosya yok')
     lines = [json.loads(l) for l in open(p13, encoding='utf-8')]; recl = [x for x in lines if not x.get('summary')]; summ = [x for x in lines if x.get('summary')]
@@ -236,7 +268,7 @@ def audit_t13b(run, runs, man, stage, present):
     exp_anchors = None
     if not man.get('smoke'):
         exp_anchors = []
-        for rn in (RUN_MAIN, RUN_EXT):
+        for rn in ACC['run_names']:
             for l in open(os.path.join(runs, rn, 't13_repro.jsonl'), encoding='utf-8'):
                 x = json.loads(l)
                 if x.get('part') == 'static': exp_anchors += [y['op'] for y in x['points']]
@@ -253,7 +285,7 @@ def audit_t13b(run, runs, man, stage, present):
         hs = npz_row_hash(sc_, rows[0], fields); hr = npz_row_hash(rc, ci, fields)
         if not (hs == x['stored_sha256'] == hr == x['repro_sha256'] and x['same']): bad += 1
     cnt_ok = all(sum(1 for x in recl if x['anchor'] == a) == per for a in anchors)
-    anch_ok = (len(anchors) == 10 and anchors == exp_anchors) if exp_anchors is not None else bool(anchors)
+    anch_ok = (len(anchors) == 5 * len(ACC['run_names']) and anchors == exp_anchors) if exp_anchors is not None else bool(anchors)
     ok = bool(recl and bad == 0 and cnt_ok and anch_ok and summ and all(x.get('pass_') for x in summ))
     return ok, dict(n_records=n, bad=bad, anchors=anchors, per_anchor_ok=cnt_ok, anchors_ok=anch_ok)
 
@@ -284,7 +316,7 @@ def resolve_logged(path, runs):
     return os.path.join(PROJ, path)
 
 def audit_access(run, runs, man, C, stage):
-    """access_log.jsonl: her girdi kayıtlı ve SHA'sı bugünkü dosyayla aynı; zorunlu girdiler (kilit, onay eki, iki points.json, iki bölme dosyası, şema, c3 kuralları,
+    """access_log.jsonl: her girdi kayıtlı ve SHA'sı bugünkü dosyayla aynı; zorunlu girdiler (kilit, onay eki, kabul tablosundaki koşuların points.json ve bölme dosyaları, şema, c3 kuralları,
     kod, S-a manifest/report/audit/kilit eki, t13_repro, dondurma kaydı) rol + SHA ile bulunur; test bölmesi kayıt dosyaları yalnız write/structural-check/count/export
     rolleriyle görünür; bölme alanı grup dosyasının bölmesiyle aynı; etiket dosyası yok."""
     fp = os.path.join(run, 'access_log.jsonl')
@@ -311,23 +343,27 @@ def audit_access(run, runs, man, C, stage):
         hits = [sh for r, shs in seen_roles.items() if r.startswith(role_prefix) for sh in shs if want_sha is None or sh == want_sha]
         return len(hits) >= n
     miss = []
-    need = [('kilit', man.get('lock_sha')), ('girdi: nokta verisi', man.get('points_sha_main')), ('girdi: nokta verisi', man.get('points_sha_ext')),
-            ('bölme otoritesi', man.get('split_sha_main')), ('bölme otoritesi', man.get('split_sha_ext')), ('özellik şeması', man.get('feature_schema_sha')),
+    need = [('kilit', man.get('lock_sha')), ('girdi: nokta verisi', man.get('points_sha_main')),
+            ('bölme otoritesi', man.get('split_sha_main')), ('özellik şeması', man.get('feature_schema_sha')),
             ('C3 kural dosyası', man.get('c3_rules_sha')), ('kod (SHA denetimi)', man.get('gen_core39_sha')), ('sözleşme', man.get('contract_sha'))]
-    if not man.get('smoke'): need += [('onay eki', man.get('annex_sha'))]
+    if ACC['run_ext']: need += [('girdi: nokta verisi', man.get('points_sha_ext')), ('bölme otoritesi', man.get('split_sha_ext'))]       # 60 grup yedeğinde ek koşu yok
+    if not man.get('smoke'): need += [('onay eki', man.get('annex_sha')), ('sözleşme değişikliği S7', man.get('s7_sha'))]
     if stage == 'b':
         need += [('S-a39 manifest', man.get('static_a_manifest_sha'))]
         if man.get('freeze_source') == 'ieee39_freeze.json': need += [('dondurma kaydı', man.get('freeze_sha'))]
         if not man.get('smoke'): need += [('S-a39 report', man.get('static_a_report_sha')), ('S-a39 audit', man.get('static_a_audit_sha')), ('kilit eki Sa39', man.get('static_a_lock_annex_sha'))]
     for role, want in need:
         if want is None or not has(role, want): miss.append(role)
-    if not man.get('smoke') and not has('T13a çapa listesi', None, 2): miss.append('T13a çapa listesi ×2')
+    if not man.get('smoke') and not has('T13a çapa listesi', None, len(ACC['run_names'])): miss.append(f"T13a çapa listesi ×{len(ACC['run_names'])}")
+    if ACC['run_ext']:                                                          # ek koşu manifest'i okunmuş ve günlükteki SHA bugünkü dosyayla aynı olmalı
+        emp = os.path.join(runs, ACC['run_ext'], 'manifest.json')
+        if not (os.path.exists(emp) and has('ek koşu manifest', sha(emp))): miss.append('ek koşu manifest')
     wrote = {os.path.basename(e['path']) for e in ents if e.get('role') == 'records:write' and e['path'].startswith('runs/') and os.path.dirname(e['path']).endswith(os.path.basename(run))}
     own_files = {os.path.basename(f) for f in group_files(run)}
     miss_own = sorted(own_files - wrote)
     parent_miss = []
     if stage == 'b':
-        sa = os.path.basename(os.path.abspath(man['static_a_dir']))
+        sa = os.path.basename(sa_dir_of(man, runs))
         parent_logged = {os.path.basename(e['path']) for e in ents if e.get('role') == 'records:write' and os.path.dirname(e['path']).endswith(sa)}
         parent_miss = sorted(own_files - parent_logged)
     ok = (not any(bad.values()) and not miss and not miss_own and not parent_miss and len(ents) > 0)
@@ -374,6 +410,8 @@ def audit_a(run, runs):
                 if abs(J - float(r['J'])) > 1e-8 * max(1.0, abs(J)): bad['J_mismatch'] += 1
                 if sp in STAT: Js.append(float(r['J'])); vres.append(float(np.max(np.abs(rr[ZI]))))
             codes[(sp not in STAT, r['se_code'])] = codes.get((sp not in STAT, r['se_code']), 0) + 1
+    gs_cnt = {}
+    for v_ in C['group_splits'].values(): gs_cnt[v_] = gs_cnt.get(v_, 0) + 1
     exp_pp = {gid: 4 * C['points_per_group'][gid] for gid in present}
     pts_bad = [op for op in byop if sorted(pts_seen.get(op, [])) != [0, 1, 2, 3]]
     cnt_ok = (cnt['n'] == 4 * len(byop) and len(cnt['per_group']) == (len(present) if man.get('smoke') else len(C['group_splits']))
@@ -387,12 +425,13 @@ def audit_a(run, runs):
     for (is_test, c), v in codes.items(): se.setdefault('nontest' if not is_test else 'test', {})[c] = v
     t13 = audit_t13b(run, runs, man, 'a', present)
     checks = dict(counts=dict(pass_=bool(cnt_ok and not pts_bad), n=cnt['n'], expected=4 * len(byop), groups=len(cnt['per_group']),
-                              points_without_4_samples=len(pts_bad), n_by_split=cnt['split']),
+                              points_without_4_samples=len(pts_bad), n_by_split=cnt['split'], nominal_n_records=4 * 30 * ACC['n_groups']),
                   format=dict(pass_=all(v == 0 for v in bad.values()), **bad),
                   noise_consistency=dict(pass_=zs_ok, **zstat, tol=float(tol), note='(z − h_true)/σ, 205 sensör kanalı, yalnız test dışı'),
                   T3=dict(pass_=bool(ks is not None and ks.pvalue > 0.01), p=float(ks.pvalue) if ks is not None else None,
                           n=len(Js), mean_J=float(np.mean(Js)) if Js else None, dof=M - C['N_ST']),
-                  T8=dict(pass_=bad['split_mismatch'] == 0, split_mismatch=bad['split_mismatch']),
+                  T8=dict(pass_=bool(bad['split_mismatch'] == 0 and gs_cnt == ACC['split'] and len(C['group_splits']) == ACC['n_groups']), split_mismatch=bad['split_mismatch'],
+                          n_groups_per_split=gs_cnt, expected=ACC['split']),
                   T13b=dict(pass_=t13[0], **t13[1]),
                   se_code=dict(pass_=True, counts=se),
                   virtual_residual=dict(pass_=True, **q(vres)),
@@ -404,7 +443,7 @@ def audit_b(run, runs):
     man = jload(os.path.join(run, 'manifest.json')); C = const(run); byop = load_points(runs)
     present = {gid_of(f) for f in group_files(run)}
     if man.get('smoke'): byop = {k: v for k, v in byop.items() if int(v['group_id']) in present}
-    sa = man['static_a_dir']; sa_man = jload(os.path.join(sa, 'manifest.json')); M, NB = C['M_WLS'], C['NB']; SIG = C['SIG']; ZI = C['ZI']
+    sa = sa_dir_of(man, runs); sa_man = jload(os.path.join(sa, 'manifest.json')); M, NB = C['M_WLS'], C['NB']; SIG = C['SIG']; ZI = C['ZI']
     bad = dict(parent=0, parent_files=0, zc=0, mask_nan=0, virt_nan=0, J=0, resid=0, stealth_flag=0, stealth_cal_flag=0, dof=0, unobs_flag=0, unobs_est=0,
                resid_nan=0, supp=0, zi_a=0, band=0, leak=0, a_recon=0, tel=0, c3=0, c3_mask_true=0, d2=0, d1=0, d3=0, c2r=0, seed=0, flags=0,
                ca_effective=0, c2v_v=0, xhat_eq_xtrue=0, fields=0)
@@ -512,13 +551,99 @@ def audit_b(run, runs):
                 if len(sensl) < 1 or any(a[x] != 0 for x in sensl) or float(r['dos_rate']) != 0.10: bad['d3'] += 1
     t13ok, t13info = audit_t13b(run, runs, man, 'b', {gid_of(f) for f in group_files(run)})
     exp_n = sum(4 * len(FAMS_) * C['points_per_group'][gid] for gid in present)
-    checks = dict(counts=dict(pass_=bool(n_all == exp_n and len(group_files(run)) == (len(present) if man.get('smoke') else len(C['group_splits']))), n=n_all, expected=exp_n,
-                              groups=len(group_files(run))),
+    checks = dict(counts=dict(pass_=bool(n_all == exp_n and len(group_files(run)) == (len(present) if man.get('smoke') else len(C['group_splits'])) and len(C['group_splits']) == ACC['n_groups']),
+                              n=n_all, expected=exp_n, groups=len(group_files(run)), nominal_n_records=4 * len(FAMS_) * 30 * ACC['n_groups']),
                   format=dict(pass_=all(v == 0 for v in bad.values()), **bad),
                   observability_sample=dict(pass_=bool(samp['obs_bad'] == 0 and samp['ncrit_bad'] == 0 and samp['rn_bad'] == 0), p_rand=p_rand, **samp),
                   T13b=dict(pass_=t13ok, **t13info),
                   by_family=by_family, feasible_reason=reasons, n_by_split=by_split)
     return checks
+
+# ---------------------------------------------------------------- T16 (S7) bağımsız yeniden hesap
+def rng_of(*key): return np.random.default_rng(np.random.SeedSequence(SEED, spawn_key=key))
+
+def wls_masked_a(z, u, mask, x0, C):
+    """Bağımsız maskeli Gauss-Newton (düz/bozulmuş başlangıç x0; maxit 20, tol 1e-6; işlem sırası kayıt üreticisiyle aynı). Yakınsamazsa/tekilse None."""
+    M = C['M_WLS']; av = np.asarray(mask[:M], bool); zw = np.asarray(z, float)[:M]; Wa = (1 / C['SIG'][:M]**2)[av]; xs = np.array(x0, float)
+    for it in range(20):
+        Hm = jac(xs, u, C)[av, :]; rr = (zw - hx(xs, u, C))[av]; Gm = Hm.T @ (Wa[:, None] * Hm)
+        try: dx = np.linalg.solve(Gm, Hm.T @ (Wa * rr))
+        except np.linalg.LinAlgError: return None
+        xs = xs + dx
+        if np.max(np.abs(dx)) < 1e-6: break
+    else: return None
+    try:
+        Hm = jac(xs, u, C)[av, :]; Gm = Hm.T @ (Wa[:, None] * Hm); np.linalg.solve(Gm, Hm.T)        # kayıt üreticisi burada tekilliği 'singular' sayar
+    except np.linalg.LinAlgError: return None
+    return xs
+
+def j_a(x, z, u, mask, C):
+    M = C['M_WLS']; av = np.asarray(mask[:M], bool)
+    return float(np.sum((1 / C['SIG'][:M]**2)[av] * (np.asarray(z, float)[:M] - hx(np.asarray(x, float), u, C)[:M])[av]**2))
+
+def t16_recompute(run, C, stage, byop):
+    """Seçim kuralı: S-a — test dışı bütün kayıtlar record_id sırasında, anahtar (406,), 200 kayıt (seçim sırası); S-b — test dışı feasible = 1 ∧ se_code = ok kayıtları grup/kayıt sırasında,
+    anahtar (408,), 200 kayıt (sıralı indeks). Her kayıtta 2 bozulmuş başlangıç. Test grubu dosyaları AÇILMAZ; yalnız split ∈ STAT kayıtlar okunur."""
+    files = [(gid_of(fp), fp) for fp in group_files(run) if C['group_splits'][gid_of(fp)] != 'test']
+    if stage == 'a':
+        pool = []
+        for gid, fp in files:
+            d = np.load(fp, allow_pickle=False); rid = d['record_id']; spl = d['split']
+            pool += [(str(rid[i]), gid, i) for i in range(len(rid)) if str(spl[i]) in STAT]
+        pool.sort(key=lambda t: t[0]); r16 = rng_of(406)
+        picks = [pool[int(i)] for i in r16.choice(len(pool), min(200, len(pool)), replace=False)] if pool else []
+        picks = [(gid, i) for _, gid, i in picks]
+    else:
+        pool = []
+        for gid, fp in files:
+            d = np.load(fp, allow_pickle=False)
+            pool += [(gid, i) for i in range(len(d['record_id'])) if str(d['split'][i]) in STAT and int(d['feasible'][i]) == 1 and str(d['se_code'][i]) == 'ok']
+        r16 = rng_of(408)
+        picks = [pool[i] for i in sorted(int(i) for i in (r16.choice(len(pool), min(200, len(pool)), replace=False) if pool else []))]
+    if not pool: return None
+    cache = {}; starts = []; skipped = 0; nonconv = 0; fp_of = dict(files)
+    for gid, i in picks:
+        if gid not in cache: cache = {gid: load_npz(fp_of[gid])}
+        n_, rec, _ = cache[gid]; r = rec(i); xh = np.asarray(r['x_hat'], float)
+        if not np.isfinite(xh).any(): skipped += 1; continue
+        u = np.array(byop[r['op_id']]['u'], float); mask = np.asarray(r['mask_avail'], bool); z = np.array(r['z'], float); jf = j_a(xh, z, u, mask, C)
+        for _ in range(2):
+            x0 = np.r_[r16.uniform(-0.1, 0.1, C['NB'] - 1), r16.uniform(0.95, 1.05, C['NB'])]
+            xs = wls_masked_a(z, u, mask, x0, C)
+            if xs is None: nonconv += 1; continue
+            starts.append((r['record_id'], j_a(xs, z, u, mask, C), jf, float(np.max(np.abs(xs - xh)))))
+    low = high = 0; mm = set(); same = []; rel = []
+    for rid, jp, jf, df in starts:
+        d = jp - jf
+        if abs(d) > TOL_J_REL * max(1.0, jf):
+            if d < 0: low += 1
+            else: high += 1
+            mm.add(rid)
+        else: same.append(df); rel.append(abs(d) / max(1.0, jf))
+    n_starts = 2 * (len(picks) - skipped); allowed = int(np.floor(C_MAX_T16 * n_starts + 1e-9)); rate = (low + high) / n_starts if n_starts else None   # n_starts = 2·(selected − skipped)
+    core = bool(same and max(same) < 1e-4); ceil = bool(low + high <= allowed)
+    return dict(pass_=bool(core and ceil), core_pass=core, ceiling_pass=ceil, max_diff=max(d_[3] for d_ in starts) if starts else None, n=len(starts), selected=len(picks), skipped=skipped,
+                nonconv_from_perturbed=nonconv, multimin_low=low, multimin_high=high, n_starts=n_starts, allowed=allowed, multimin_rate=rate, c_max=C_MAX_T16, multimin_records=sorted(mm),
+                n_same_basin=len(same), max_diff_same_basin=max(same) if same else None, max_rel_dJ_same_basin=max(rel) if rel else None)
+
+def audit_t16(run, man, C, stage, byop):
+    """T16'yı yeniden hesaplar ve report.json tests.T16 ile karşılaştırır; tek alan uyuşmazsa geçmez (sayımlar/kümeler tam; ondalıklar 1e-8)."""
+    rp = os.path.join(run, 'report.json')
+    if not os.path.exists(rp): return dict(pass_=False, why='report.json yok')
+    if int(man.get('seed', -1)) != SEED: return dict(pass_=False, why=f"manifest seed {man.get('seed')} ≠ {SEED}")
+    rep = jload(rp).get('tests', {}).get('T16')
+    mine = t16_recompute(run, C, stage, byop)
+    if rep is None or mine is None: return dict(pass_=False, why='rapor T16 yok ya da havuz boş', report_has=rep is not None, recomputed_has=mine is not None)
+    bad = []
+    for k in ('pass_', 'core_pass', 'ceiling_pass', 'n', 'selected', 'skipped', 'nonconv_from_perturbed', 'multimin_low', 'multimin_high', 'n_starts', 'allowed', 'n_same_basin'):
+        if rep.get(k) != mine[k]: bad.append((k, rep.get(k), mine[k]))
+    if sorted(rep.get('multimin_records', [None])) != mine['multimin_records']: bad.append(('multimin_records', rep.get('multimin_records'), mine['multimin_records']))
+    for k in ('multimin_rate', 'max_diff', 'max_diff_same_basin', 'max_rel_dJ_same_basin'):
+        a_, b_ = rep.get(k), mine[k]
+        if (a_ is None) != (b_ is None) or (a_ is not None and abs(float(a_) - float(b_)) > 1e-8): bad.append((k, a_, b_))
+    if rep.get('c_max') != C_MAX_T16: bad.append(('c_max', rep.get('c_max'), C_MAX_T16))
+    return dict(pass_=bool(not bad), mismatches=bad[:8], recomputed={k: v for k, v in mine.items() if k != 'multimin_records'}, n_multimin_records=len(mine['multimin_records']),
+                note='bağımsız seçim (anahtar 406/408) + çözüm + sınıflama; test grubu dosyaları açılmadı')
 
 RUNS_ROOT = [None]
 
@@ -528,6 +653,14 @@ def main():
     run = os.path.abspath(args[0]); man = jload(os.path.join(run, 'manifest.json'))
     rr = sys.argv[sys.argv.index('--runs-root') + 1] if '--runs-root' in sys.argv else os.path.dirname(run)
     RUNS_ROOT[0] = os.path.abspath(rr)
+    global ACC
+    lock_p = os.path.abspath(sys.argv[sys.argv.index('--lock') + 1]) if '--lock' in sys.argv else os.path.join(PROJ, 'on_kayit', 'analiz_kumesi_kilidi_ieee39.json')
+    if not os.path.exists(lock_p): sys.exit(f'kilit dosyası yok: {lock_p}')
+    if sha(lock_p) != man.get('lock_sha'): sys.exit('kilit SHA manifestteki lock_sha ile uyuşmuyor')
+    def _ext_gv(v8):
+        mp = os.path.join(RUNS_ROOT[0], f'ieee39_full_v1_ext_{v8}', 'manifest.json')
+        return jload(mp).get('generator_version') if os.path.exists(mp) else None
+    ACC = accept_set(jload(lock_p).get('analysis_set', {}), _ext_gv, lambda v8: os.path.exists(os.path.join(ROOT, 'v39_ext', v8, 'full39.py')), lambda m: sys.exit(f'DURDU (fail-closed): {m}'))
     prov = {}
     for rel, key in (('generator/gen_core39.py', 'gen_core39_sha'), ('generator/static_core39.py', 'static_core39_sha'), ('generator/static39.py', 'static39_sha'),
                      ('c3_rules39.json', 'c3_rules_sha')):
@@ -537,6 +670,9 @@ def main():
     fok = all(sha(os.path.join(run, k)) == v['sha256'] for k, v in man.get('files', {}).items() if os.path.exists(os.path.join(run, k)))
     checks = audit_a(run, RUNS_ROOT[0]) if man.get('stage') == 'a' else audit_b(run, RUNS_ROOT[0])
     checks['manifest_file_shas'] = dict(pass_=bool(fok and len(man.get('files', {})) == len(group_files(run))))
+    if man.get('analysis_acceptance') != ACC: checks['manifest_file_shas'] = dict(pass_=False, why='manifest analysis_acceptance kilitten türeyenle uyuşmuyor')
+    byop_all = load_points(RUNS_ROOT[0]); present_ = {gid_of(x) for x in group_files(run)}
+    checks['T16'] = audit_t16(run, man, const(run), man.get('stage'), byop_all if not man.get('smoke') else {k: v for k, v in byop_all.items() if int(v['group_id']) in present_})
     checks['c3_rules_vs_contract'] = audit_c3_rules(os.path.join(PROJ, 'c3_rules39.json'), const(run))
     checks['access_log'] = audit_access(run, RUNS_ROOT[0], man, const(run), man.get('stage'))
     ok = all(v['pass_'] for v in checks.values() if isinstance(v, dict) and 'pass_' in v) and all(v['ok'] for v in prov.values())

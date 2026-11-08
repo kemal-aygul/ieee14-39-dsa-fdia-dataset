@@ -5,15 +5,20 @@
 #   python code_test_static39.py [--runs-root DIR] [--pilot-dir DIR]   → runs/ieee39_static_codetest_<sürüm8>/report.json (all_pass)
 # Çıktı adı runs/ieee39_codetest_static_* ile karışmaz (ieee39_static_codetest_<sürüm8>). Rastgele çekilişlerde kendi öneki (998, …) kullanılır (§5.2).
 # Bellek: tek süreç (S-T7 yeniden üretim alt süreçleri sırayla); ağır sınama sırası kök ajan kararıdır (çok süreçli iş yok).
+#   --synth-only: pilot verisi gerektirmeyen sentetik sınamalar (S_ENV, S_C3_RULES, S_DECISIONS, S_T6, S_T16_RULE, S_AUDIT_T16, S_AUDIT_ACCESS, S_LOCK_ACCEPT, S_LOCK_CONSUMERS, S_SA_PATH, S_FAILCLOSED);
+#   çıktı report_synth_only.json (ONAY EKİNDE KULLANILAMAZ: report.json değildir, all_pass tam sınama anlamına gelmez). ANDES TDS çalıştırmaz (yalnız modül içe aktarımı).
 import os
 for _v in ('OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS', 'MKL_NUM_THREADS'): os.environ[_v] = '1'
 import sys
 if not __debug__: raise SystemExit('code_test_static39: -O ile çalıştırılamaz (§2.2 madde 12)')
-import json, time, platform, subprocess, itertools, traceback, types, shutil, numpy as np
+import json, ast, math, time, platform, subprocess, itertools, traceback, types, shutil, numpy as np
 from scipy.stats import kstest, chi2
 import gen_core39 as g
 import static_core39 as sc
 import static39 as st
+import audit_static39 as au
+import builtins
+from fractions import Fraction
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PROJ = os.path.normpath(os.path.join(ROOT, '..'))
@@ -531,7 +536,8 @@ def s_failclosed():
         json.dump(dict(all_pass=True, manifest=ctm), open(os.path.join(fake_ct, 'report.json'), 'w'))
         lock_sha = 'a' * 64
         card_rel = 'on_kayit/IEEE39_VERI_SOZLESMESI.md'                                   # sentetik koşu kartı (var olan bir on_kayit dosyası)
-        A = dict(stage='a', kod_sha256={r: st.file_sha(os.path.join(PROJ, r)) for r in st.REQUIRED_CODE}, sozlesme_sha256=st.file_sha(st.CFG.contract), lock_sha256=lock_sha,
+        s7_p = os.path.join(tmp, 'S7_sentetik.md'); open(s7_p, 'w', encoding='utf-8').write('sentetik S7'); st.CFG.s7 = s7_p           # gerçek S7 dosyası henüz yok; sentetik
+        A = dict(stage='a', kod_sha256={r: st.file_sha(os.path.join(PROJ, r)) for r in st.REQUIRED_CODE}, sozlesme_sha256=st.file_sha(st.CFG.contract), lock_sha256=lock_sha, s7_sha256=st.file_sha(s7_p),
                  kodtest_rapor_sha256=st.file_sha(os.path.join(fake_ct, 'report.json')), butce_s=3600, hiz_olcumu='sentetik', sorumlu='sınama', donanim='sınama',
                  kullanici_onay_tarihi='sınama', kosu_karti=dict(path=card_rel, sha256=st.file_sha(os.path.join(PROJ, card_rel))),
                  pip_freeze_sha256=st.pip_freeze_sha(st.pip_freeze_text()))
@@ -553,13 +559,18 @@ def s_failclosed():
         res['annex_card_missing'] = corrupt(lambda B: B.pop('kosu_karti'))
         res['annex_pip_freeze_sha_bad'] = corrupt(lambda B: B.__setitem__('pip_freeze_sha256', '0' * 64))
         res['annex_pip_freeze_missing'] = corrupt(lambda B: B.pop('pip_freeze_sha256'))
-        def stale_ct():
-            rp = os.path.join(fake_ct, 'report.json'); old = open(rp).read(); bad_m = dict(ctm, audit_sha='0' * 64); json.dump(dict(all_pass=True, manifest=bad_m), open(rp, 'w'))
+        def stale_ct(key='audit_sha'):
+            rp = os.path.join(fake_ct, 'report.json'); old = open(rp).read(); bad_m = dict(ctm, **{key: '0' * 64}); json.dump(dict(all_pass=True, manifest=bad_m), open(rp, 'w'))
             B = json.loads(json.dumps(A)); B['kodtest_rapor_sha256'] = st.file_sha(rp); json.dump(B, open(ap, 'w'))
             r = raises(lambda: st.verify_annex('a', lock_sha)); open(rp, 'w').write(old); json.dump(A, open(ap, 'w')); return r
         res['annex_codetest_report_stale_audit_sha'] = stale_ct()
+        res['annex_codetest_report_stale_combined_sha'] = stale_ct('combined_report39_sha'); res['annex_codetest_report_stale_verify_locks_sha'] = stale_ct('verify_locks39_sha')
+        res['ct_cross_has_combined_and_verify_locks'] = bool({'combined_report39_sha', 'verify_locks39_sha'} <= {k for k, _ in st.CT_CROSS} and 'combined_report39_sha' in ctm and 'verify_locks39_sha' in ctm)
         res['annex_bad_codetest_sha'] = corrupt(lambda B: B.__setitem__('kodtest_rapor_sha256', '0' * 64))
         res['annex_stage_b_rejected'] = raises(lambda: st.verify_annex('b', lock_sha))
+        res['annex_s7_sha_bad'] = corrupt(lambda B: B.__setitem__('s7_sha256', '0' * 64))
+        res['annex_s7_field_missing'] = corrupt(lambda B: B.pop('s7_sha256'))
+        st.CFG.s7 = os.path.join(tmp, 'S7_yok.md'); res['annex_s7_file_missing'] = raises(lambda: st.verify_annex('a', lock_sha)); st.CFG.s7 = s7_p
     finally:
         st.CFG, st.STAGE, st.OUT, st.SMOKE = old_cfg, old_stage, old_out, old_smoke
     # --approved yok ve kilit yok: alt süreçler (smoke dışı) sıfırdan farklı çıkış verir, çıktı klasörü oluşmaz
@@ -581,8 +592,10 @@ def s_env():
                 blas={v: os.environ.get(v) for v in sc.BLAS_VARS}, debug=bool(__debug__), python=platform.python_version(), numpy=np.__version__)
 
 def s_t16(clean):
-    """T16 (S-a biçimi): 2 bozulmuş başlangıç (V ~ U[0,95; 1,05], θ ~ U[−0,1; 0,1]); yakınsayanlarda en büyük fark < 1e-4. Kod sınaması anahtarı (998, 16)."""
+    """T16 (S-a biçimi, S7 kuralı: st.t16 → t16_decide): 2 bozulmuş başlangıç (V ~ U[0,95; 1,05], θ ~ U[−0,1; 0,1]); aynı havza başlangıçlarında (|J_pert − J_flat| ≤ tol_J) max|Δx̂| < 1e-4 ve aşamada en az
+    bir aynı havza başlangıcı; ayrı minimumlar tavanla (multimin ≤ floor(C_MAX_T16 · n_starts)) sınırlıdır. Kod sınaması anahtarı (998, 16); pass_ burada yalnız çekirdek sınamadır (tavan 400 başlangıçlık aşama boyutu içindir)."""
     rep = st.t16(clean, byop, (998, 16), 40)
+    rep['pass_stage_rule'] = rep.get('pass_'); rep['pass_'] = bool(rep.get('core_pass'))           # tavan (1/100) 400 başlangıçlık aşama boyutu içindir; 80 başlangıçta tek ayrı minimum tavanı aşar → burada çekirdek sınama
     rep['note'] = 'kondisyon ≈ 1e10 (σ=1e-4 sanal ölçümler): bozulmuş başlangıçlardan yakınsamama sayısı raporlanır (nonconv_from_perturbed)'
     return rep
 
@@ -638,25 +651,364 @@ def s_speed():
                      'ölçüm başka bir koşu sürerken yapıldıysa şişmiş olabilir (machine_load)')
 
 def s_t16_b():
-    """T16 S-b biçimi (yalnız RAPOR; ölçüt yok; kullanıcı kararı için kanıt — A-16): eğitim saldırılı + DoS kayıtlarında (feasible = 1, se_code = ok) 2 bozulmuş başlangıç;
-    max|Δx̂| dağılımı ve yerel en küçük vakaları (fark > 1e-4); bozulmuş başlangıç çözümünün J'si düz başlangıçtan düşükse ayrıca sayılır."""
+    """T16 S-b biçimi (yalnız RAPOR; ölçüt yok; kullanıcı kararı için kanıt — A-16): eğitim saldırılı + DoS kayıtlarında (feasible = 1, se_code = ok) 2 bozulmuş başlangıç; sınıflama üretimdeki
+    kuralla (st.t16_decide, S7): ayrı minimum |J_pert − J_flat| > tol_J (low/high), aynı havzada max|Δx̂| ve max_rel_dJ; tavan bilgi amaçlı (küçük örnekte aşama boyutu 400 değildir)."""
     recs = [r for r in CTX.get('deriv', []) if r['feasible'] == 1 and r['se_code'] == 'ok']
-    r16 = rk(998, 17); rows = []; nonconv = 0
+    r16 = rk(998, 17); rows = []; starts = []; nonconv = 0
     for r in recs:
-        u = upath(r['op_id']); mask = np.asarray(r['mask_avail'], bool); xh = np.asarray(r['x_hat'], float)
+        u = upath(r['op_id']); mask = np.asarray(r['mask_avail'], bool); xh = np.asarray(r['x_hat'], float); z = np.array(r['z'], float); jf = st.j_obj(xh, z, u, mask)
         for _ in range(2):
             x0 = np.r_[r16.uniform(-0.1, 0.1, sc.NB - 1), r16.uniform(0.95, 1.05, sc.NB)]
-            s_ = sc.wls_masked(np.array(r['z'], float), u, mask, x0=x0)
+            s_ = sc.wls_masked(z, u, mask, x0=x0)
             if s_['se_code'] != 'ok': nonconv += 1; continue
-            dx = np.abs(s_['x_hat'] - xh)
+            dx = np.abs(s_['x_hat'] - xh); jp = st.j_obj(s_['x_hat'], z, u, mask)
+            starts.append(dict(record_id=r['record_id'], J_pert=jp, J_flat=jf, diff=float(dx.max())))
             rows.append(dict(record_id=r['record_id'], family=r['attack_family'], m_avail=int(mask[:sc.M].sum()), max_diff=float(dx.max()), argmax=int(dx.argmax()),
-                             J_perturbed=float(s_['J']), J_flat=float(r['J']), lower_J=bool(s_['J'] < float(r['J']) - 1e-9)))
-    md = np.array([x['max_diff'] for x in rows]); loc = [x for x in rows if x['max_diff'] > 1e-4]
+                             J_perturbed=jp, J_flat=jf, distinct_minimum=bool(abs(jp - jf) > st.TOL_J_REL * max(1.0, jf)), lower_J=bool(jp < jf)))
+    dec = st.t16_decide(starts, len(recs), 0, nonconv)
+    md = np.array([x['max_diff'] for x in rows]); loc = [x for x in rows if x['distinct_minimum']]
     return dict(pass_=bool(len(rows) > 0), report_only=True, n_records=len(recs), n_trials=len(rows), nonconv_from_perturbed=nonconv,
+                core_pass=dec['core_pass'], multimin_low=dec['multimin_low'], multimin_high=dec['multimin_high'], n_starts=dec['n_starts'], allowed=dec['allowed'],
+                max_rel_dJ_same_basin=dec['max_rel_dJ_same_basin'], max_diff_same_basin=dec['max_diff_same_basin'], pass_stage_rule=dec['pass_'],
                 max_diff_quantiles={f'p{p_}': float(np.percentile(md, p_)) for p_ in (50, 90, 99, 100)} if md.size else {},
                 n_local_minimum_cases=len(loc), local_minimum_rate=(len(loc) / len(rows)) if rows else None, n_lower_J_cases=int(sum(x['lower_J'] for x in loc)),
                 by_family={f: sum(x['family'] == f for x in loc) for f in sorted({x['family'] for x in loc})}, cases=loc[:10],
-                criterion_note='ölçüt değiştirilmedi (sözleşme §5.2: yakınsayanlarda max|Δx̂| < 1e-4); bu bölüm yalnız kullanıcı kararı için kanıttır (A-16)')
+                criterion_note='karar kuralı sözleşme değişikliği S7 (t16_decide): ayrı minimum = |J_pert − J_flat| > 1e-6·max(1, J_flat); çekirdek: aynı havzada max|Δx̂| < 1e-4; tavan floor(0,01·n_starts); '
+                               'S7 kullanıcı kararı bekliyor; bu bölüm yalnız kullanıcı kararı için kanıttır (A-16)')
+
+# ---------------------------------------------------------------- S7 / yedek 60 grup / göreli yol sınamaları (sentetik; ANDES TDS yok)
+def _synth_t16(outcomes, n_rec=None, nan_recs=0):
+    """t16_run'ı sentetik kayıtlar ve taklit çözücüyle çalıştırır. outcomes: başlangıç başına ('same', dx) | ('low', dJ) | ('high', dJ) | ('nonconv',). J_flat = 100 (x_hat[0] taşır)."""
+    n_rec = n_rec if n_rec is not None else (len(outcomes) + 1) // 2
+    flat = np.ones(sc.NST); flat[0] = 100.0
+    recs = [dict(record_id=f'R{i:04d}', op_id='o', x_hat=flat.copy(), z=np.zeros(sc.M), mask_avail=np.ones(len(g.KIND), bool)) for i in range(n_rec)]
+    recs += [dict(record_id=f'N{i:04d}', op_id='o', x_hat=np.full(sc.NST, np.nan), z=np.zeros(sc.M), mask_avail=np.ones(len(g.KIND), bool)) for i in range(nan_recs)]
+    it = iter(outcomes); real_w, real_j = sc.wls_masked, st.j_obj
+    def fake_w(z, u, mask, x0=None, **kw):
+        o = next(it)
+        if o[0] == 'nonconv': return dict(se_code='nonconv')
+        x = flat.copy()
+        if o[0] == 'same': x[1] += o[1]                                      # J_pert = J_flat (aynı havza)
+        else: x[0] += o[1]; x[1] += abs(o[1])
+        return dict(se_code='ok', x_hat=x)
+    sc.wls_masked = fake_w; st.j_obj = lambda x, z, u, mask: float(x[0])
+    try: return st.t16_run(recs, dict(o=dict(u=[1.0])), sc.rng_of(998, 99))
+    finally: sc.wls_masked, st.j_obj = real_w, real_j
+
+def s_t16_rule():
+    """T16 kuralı (S7): aynı havza geçer; düşük/yüksek J'li alternatif minimum multimin_low/high sayılır, çekirdeği düşürmez; tavan aşımı düşer; aynı havza yoksa düşer;
+    yakınsamayanlar paydada; yeni rapor alanları. Aynı kural S-a (anahtar 406) ve S-b (anahtar 408) için t16_run üzerinden."""
+    res = {}; same = ('same', 1e-9)
+    a = _synth_t16([same] * 200, nan_recs=3)
+    res['same_basin_pass'] = bool(a['pass_'] and a['multimin_low'] == 0 and a['multimin_high'] == 0 and a['n_starts'] == 200 and a['skipped'] == 3 and a['selected'] == 103
+                                  and a['n_same_basin'] == 200 and a['multimin_records'] == [] and abs(a['max_diff_same_basin'] - 1e-9) < 1e-15 and a['n_starts'] == 2 * (a['selected'] - a['skipped']) and a['allowed'] == 2
+                                  and a['max_rel_dJ_same_basin'] == 0.0)
+    b = _synth_t16([same] * 199 + [('low', -5.0)])
+    res['low_J_counts_not_core_fail'] = bool(b['pass_'] and b['core_pass'] and b['multimin_low'] == 1 and b['multimin_high'] == 0 and b['multimin_records'] == ['R0099'] and b['n_same_basin'] == 199
+                                             and b['max_diff'] >= 5.0 and abs(b['max_diff_same_basin'] - 1e-9) < 1e-15 and abs(b['multimin_rate'] - 1 / 200) < 1e-15)
+    c = _synth_t16([same] * 199 + [('high', 7.0)])
+    res['high_J_counts_not_core_fail'] = bool(c['pass_'] and c['core_pass'] and c['multimin_high'] == 1 and c['multimin_low'] == 0 and c['multimin_records'] == ['R0099'])
+    d2 = _synth_t16([same] * 198 + [('low', -1.0), ('high', 1.0)])
+    d3 = _synth_t16([same] * 197 + [('low', -1.0), ('high', 1.0), ('low', -2.0)])
+    res['ceiling_at_boundary_passes'] = bool(d2['pass_'] and d2['multimin_rate'] == st.C_MAX_T16 == 0.01)           # 2/200 = 0,01 ≤ 0,01
+    res['ceiling_breach_fails'] = bool(not d3['pass_'] and d3['core_pass'] and not d3['ceiling_pass'] and d3['multimin_low'] == 2 and d3['multimin_high'] == 1)
+    e1 = _synth_t16([('low', -3.0)] * 4)
+    e2 = _synth_t16([('nonconv',)] * 6)
+    res['no_same_basin_all_distinct_fails'] = bool(not e1['pass_'] and not e1['core_pass'] and e1['n_same_basin'] == 0 and e1['max_diff_same_basin'] is None)
+    res['no_same_basin_all_nonconv_fails'] = bool(not e2['pass_'] and not e2['core_pass'] and e2['ceiling_pass'] and e2['n_starts'] == 6 and e2['n'] == 0 and e2['nonconv_from_perturbed'] == 6)
+    f_ = _synth_t16([same] * 5 + [('same', 2e-4)])
+    res['same_basin_diff_over_1e-4_fails'] = bool(not f_['pass_'] and not f_['core_pass'] and f_['n_same_basin'] == 6 and abs(f_['max_diff_same_basin'] - 2e-4) < 1e-12)
+    h_ = _synth_t16([('nonconv',)] * 150 + [same] * 147 + [('low', -1.0)] * 3, n_rec=150)
+    b400 = _synth_t16([same] * 396 + [('low', -1.0)] * 4)                                            # 200 kayıt, 400 başlangıç: izin verilen = floor(0,01 · 400) = 4
+    b398 = _synth_t16([same] * 394 + [('low', -1.0)] * 4, n_rec=199, nan_recs=1)                    # 200 seçili, 1 atlanan: n_starts = 2 · 199 = 398, izin verilen = floor(3,98) = 3
+    res['boundary_4_of_400_passes'] = bool(b400['pass_'] and b400['n_starts'] == 400 and b400['allowed'] == 4 and b400['multimin_low'] == 4)
+    res['boundary_4_of_398_fails'] = bool(not b398['pass_'] and b398['core_pass'] and not b398['ceiling_pass'] and b398['n_starts'] == 398 and b398['allowed'] == 3 and b398['skipped'] == 1
+                                          and b398['selected'] == 200 and b398['multimin_low'] == 4)
+    b3 = _synth_t16([same] * 395 + [('low', -1.0)] * 3, n_rec=199, nan_recs=1)
+    res['boundary_3_of_398_passes'] = bool(b3['pass_'] and b3['allowed'] == 3)
+    cf = Fraction(repr(st.C_MAX_T16)); res['allowed_floor_exact_for_c_max'] = bool(all(int(np.floor(st.C_MAX_T16 * n_ + 1e-9)) == math.floor(cf * n_) for n_ in range(0, 2001)))      # ondalık kesirle tam
+    res['nonconv_counts_in_denominator'] = bool(h_['pass_'] and h_['n_starts'] == 300 and h_['multimin_low'] == 3 and h_['nonconv_from_perturbed'] == 150 and h_['multimin_rate'] == 0.01)
+    res['report_fields'] = bool(all(k in a for k in ('multimin_low', 'multimin_high', 'n_starts', 'multimin_rate', 'c_max', 'tol_J_rule', 'multimin_records', 'max_diff_same_basin', 'allowed', 'max_rel_dJ_same_basin',
+                                                     'pass_', 'max_diff', 'n', 'selected', 'skipped', 'nonconv_from_perturbed')) and a['c_max'] == 0.01 and '1e-6' in a['tol_J_rule'])
+    flatJ = st.t16_decide([dict(record_id='x', J_pert=0.5 + 1.5e-6, J_flat=0.5, diff=1e-9)], 1, 0, 0)         # J_flat < 1: tol_J = 1e-6 (mutlak); 1,5e-6 ayrı minimum
+    res['tol_J_uses_max_1_J'] = bool(flatJ['multimin_high'] == 1)
+    def tolcases():                                                                                         # (J_flat, d) → (multimin_high, n_same_basin) beklenen
+        out = []
+        for jf, d_, exp in ((0.5, 8e-7, (0, 1)), (200.0, 1e-4, (0, 1)), (200.0, 3e-4, (1, 0))):
+            r_ = st.t16_decide([dict(record_id='x', J_pert=jf + d_, J_flat=jf, diff=1e-9)], 1, 0, 0); out.append(((r_['multimin_high'], r_['n_same_basin']), exp))
+        return out
+    res['tol_J_cases_real'] = all(g_ == e_ for g_, e_ in tolcases())
+    real_max = getattr(st, 'max', None)
+    def mutant(kind):                                                                                       # geçici bellek içi mutant: tol_J = 1e-6·J_flat (max(1, ·) yok) ya da 1e-6 mutlak
+        def mx(*a):
+            if len(a) == 2 and a[0] == 1.0: return a[1] if kind == 'no_max1' else 1.0
+            return builtins.max(*a)
+        st.max = mx
+        try: return [g_ == e_ for g_, e_ in tolcases()]
+        finally:
+            if real_max is None: del st.max
+            else: st.max = real_max
+    m1, m2 = mutant('no_max1'), mutant('absolute')
+    res['tol_J_mutant_J_flat_only_fails'] = bool(not all(m1)); res['tol_J_mutant_absolute_fails'] = bool(not all(m2))
+    res['tol_J_restored'] = bool(all(g_ == e_ for g_, e_ in tolcases()) and 'max' not in vars(st))
+    import inspect
+    sa, sb = inspect.getsource(st.run_a), inspect.getsource(st.run_b)
+    sel_b = inspect.getsource(st.t16_select_b)
+    res['same_function_both_stages'] = bool('t16(allr, byop, (406,), 200)' in sa and 'r16 = sc.rng_of(408)' in sel_b and 't16_select_b(groups)' in sb and 't16_run(sel, byop, r16)' in sb and 't16_run(sel, byop, r16)' in inspect.getsource(st.t16))
+    res['c_max_named_constant'] = bool(st.C_MAX_T16 == 0.01 and st.TOL_J_REL == 1e-6)
+    ok = all(res.values())
+    return dict(pass_=bool(ok), checks=res, note='C_MAX_T16 = 0,01 sözleşme değişikliği S7 ile sabitlenir; S7 kullanıcı kararı bekliyor (taslak değer)')
+
+def _ast_root(n):
+    while isinstance(n, (ast.Subscript, ast.Attribute)): n = n.value
+    return n.id if isinstance(n, ast.Name) else None
+
+def _ast_pieces(path=None, src=None):
+    """ACCEPT_SETS tablosu ve accept_set gövdesi (AST dökümü) + tabloyu değiştiren her yer: ACCEPT_SETS[...] = / += / del / .update() vb. ve ikinci bir ACCEPT_SETS = ataması."""
+    tree = ast.parse(src if src is not None else open(path, encoding='utf-8').read()); out = dict(mut=[], n_assign=0)
+    for n in tree.body:
+        if isinstance(n, ast.Assign) and any(getattr(t, 'id', None) == 'ACCEPT_SETS' for t in n.targets): out['table'] = ast.dump(n)
+        if isinstance(n, ast.FunctionDef) and n.name == 'accept_set': out['fn'] = ast.dump(n)
+    for n in ast.walk(tree):
+        if isinstance(n, (ast.Assign, ast.AugAssign, ast.AnnAssign, ast.Delete)):
+            for t in (n.targets if isinstance(n, (ast.Assign, ast.Delete)) else [n.target]):
+                if _ast_root(t) == 'ACCEPT_SETS':
+                    if isinstance(n, ast.Assign) and isinstance(t, ast.Name): out['n_assign'] += 1
+                    else: out['mut'].append(ast.dump(n))
+        if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and _ast_root(n.func.value) == 'ACCEPT_SETS' and n.func.attr in ('update', 'pop', 'popitem', 'setdefault', 'clear', '__setitem__', '__delitem__'):
+            out['mut'].append(ast.dump(n))
+    return out
+
+def s_lock_accept():
+    """Açık kabul kümesi (S7 / §3(c)): 120 ve 60 grup kilidi kabul; n_groups 90, fallback_c çelişkisi, yanlış sürüm8 deseni/manifest/arşiv, bölme tablosu ve koşu listesi hataları durdurur;
+    kayıt sayıları formülden; tablo ve doğrulayıcı dört dosyada AYNI (AST)."""
+    res = {}
+    def raises(fn):
+        try: fn(); return False
+        except SystemExit: return True
+    gv = lambda v8: v8 + 'f' * 56; arch = lambda v8: True
+    acc = lambda a, g_=gv, ar=arch: st.accept_set(a, g_, ar, st.die)
+    mk = lambda **kw: dict(dict(n_groups=120, fallback_c=False, split_groups=dict(train=72, val=18, cal=12, test=18), runs=['runs/ieee39_full_v1', 'runs/ieee39_full_v1_ext_297bb456']), **kw)
+    mk60 = lambda **kw: dict(dict(n_groups=60, fallback_c=True, split_groups=dict(train=36, val=9, cal=6, test=9), runs=['runs/ieee39_full_v1']), **kw)
+    a120 = acc(mk()); a60 = acc(mk60())
+    res['accept_120'] = bool(a120['n_groups'] == 120 and a120['run_names'] == ['ieee39_full_v1', 'ieee39_full_v1_ext_297bb456'] and a120['run_ext'] == 'ieee39_full_v1_ext_297bb456'
+                             and a120['v8'] == '297bb456' and a120['split'] == dict(train=72, val=18, cal=12, test=18) and a120['band'] == dict(train=24, val=6, cal=4, test=6) and a120['fallback_c'] is False)
+    res['accept_60'] = bool(a60['n_groups'] == 60 and a60['run_names'] == ['ieee39_full_v1'] and a60['run_ext'] is None and a60['v8'] is None and a60['fallback_c'] is True
+                            and a60['split'] == dict(train=36, val=9, cal=6, test=9) and a60['band'] == dict(train=12, val=3, cal=2, test=3))
+    for n_ in (90, 0, 121, 59, None, '120', 120.0, True): res[f'dies_n_groups_{n_!r}'] = raises(lambda n_=n_: acc(mk(n_groups=n_)))
+    res['dies_120_fallback_true'] = raises(lambda: acc(mk(fallback_c=True))); res['dies_60_fallback_false'] = raises(lambda: acc(mk60(fallback_c=False)))
+    res['dies_fallback_missing'] = raises(lambda: acc({k: v for k, v in mk().items() if k != 'fallback_c'})); res['dies_fallback_string'] = raises(lambda: acc(mk(fallback_c='false')))
+    res['dies_120_with_60_split'] = raises(lambda: acc(mk(split_groups=dict(train=36, val=9, cal=6, test=9)))); res['dies_60_with_120_split'] = raises(lambda: acc(mk60(split_groups=dict(train=72, val=18, cal=12, test=18))))
+    for bad_run in ('runs/ieee39_full_v1_ext_297BB456', 'runs/ieee39_full_v1_ext_297bb45', 'runs/ieee39_full_v1_ext_297bb4567', 'runs/ieee39_full_v1_ext_zzzzzzzz', 'runs/ieee39_full_v1_ext_',
+                    'runs/ieee39_full_v1_ext_297bb456/', 'ieee39_full_v1_ext_297bb456', 'runs/ieee39_full_v1_ext_dry_297bb456', 'runs/ieee39_full_v1_ext_1342feda_x'):
+        res[f'dies_run_pattern_{bad_run}'] = raises(lambda b=bad_run: acc(mk(runs=['runs/ieee39_full_v1', b])))
+    res['dies_run_order'] = raises(lambda: acc(mk(runs=['runs/ieee39_full_v1_ext_297bb456', 'runs/ieee39_full_v1'])))
+    res['dies_120_single_run'] = raises(lambda: acc(mk(runs=['runs/ieee39_full_v1']))); res['dies_120_three_runs'] = raises(lambda: acc(mk(runs=['runs/ieee39_full_v1', 'runs/ieee39_full_v1_ext_297bb456', 'runs/x'])))
+    res['dies_60_with_ext'] = raises(lambda: acc(mk60(runs=['runs/ieee39_full_v1', 'runs/ieee39_full_v1_ext_297bb456']))); res['dies_60_wrong_main'] = raises(lambda: acc(mk60(runs=['runs/ieee39_full_v1_ext_297bb456'])))
+    res['dies_runs_missing'] = raises(lambda: acc({k: v for k, v in mk().items() if k != 'runs'}))
+    res['dies_manifest_v8_mismatch'] = raises(lambda: acc(mk(), g_=lambda v8: '11111111' + 'f' * 56)); res['dies_manifest_missing'] = raises(lambda: acc(mk(), g_=lambda v8: None))
+    res['dies_manifest_short'] = raises(lambda: acc(mk(), g_=lambda v8: '297bb4')); res['dies_archive_missing'] = raises(lambda: acc(mk(), ar=lambda v8: False))
+    res['v39_ext_archive_convention_exists'] = bool(os.path.exists(os.path.join(ROOT, 'v39_ext', '297bb456', 'full39.py')))
+    cnt = {n_: dict(a=n_ * 30 * st.N_NOISE, b=n_ * 30 * st.N_NOISE * len(FAMS)) for n_ in st.ACCEPT_SETS}
+    res['record_counts_from_formula'] = bool(cnt[120] == dict(a=14400, b=129600) and cnt[60] == dict(a=7200, b=64800))
+    res['band_x3_equals_split'] = bool(all({k: 3 * v for k, v in T['band'].items()} == T['split'] for T in st.ACCEPT_SETS.values()))
+    res['split_sums_to_n'] = bool(all(sum(T['split'].values()) == n_ for n_, T in st.ACCEPT_SETS.items()))
+    pcs = {n_: _ast_pieces(os.path.join(ROOT, n_)) for n_ in ('static39.py', 'audit_static39.py', 'combined_report39.py', 'verify_locks39.py')}
+    res['table_and_validator_identical_in_4_files'] = bool(all('table' in p and 'fn' in p for p in pcs.values()) and len({p['table'] for p in pcs.values()}) == 1 and len({p['fn'] for p in pcs.values()}) == 1)
+    res['table_not_mutated_or_reassigned'] = bool(all(p['mut'] == [] and p['n_assign'] == 1 for p in pcs.values()))
+    base_src = open(os.path.join(ROOT, 'static39.py'), encoding='utf-8').read()
+    res['ast_detects_mutations'] = bool(all(_ast_pieces(src=base_src + extra)['mut'] for extra in ("\nACCEPT_SETS[60]['split']['train'] = 1\n", "\nACCEPT_SETS.update({})\n", "\nACCEPT_SETS[120] |= {}\n", "\ndel ACCEPT_SETS[60]\n"))
+                                         and _ast_pieces(src=base_src + "\nACCEPT_SETS = {}\n")['n_assign'] == 2 and _ast_pieces(src=base_src)['mut'] == [])
+    res['dies_analysis_set_not_dict'] = all(raises(lambda b=b: acc(b)) for b in (None, [], 'x', 120))
+    old = (st.ACC, st.N_GROUPS, st.RUN_EXT, st.CFG.ext_points)
+    try:
+        st.set_acceptance(a60); s60 = (st.N_GROUPS, st.RUN_EXT, st.CFG.ext_points, st.ACC is a60)
+        st.set_acceptance(a120); s120 = (st.N_GROUPS, st.RUN_EXT, os.path.basename(os.path.dirname(st.CFG.ext_points)))
+    finally: st.ACC, st.N_GROUPS, st.RUN_EXT, st.CFG.ext_points = old
+    res['set_acceptance_60_120'] = bool(s60 == (60, None, None, True) and s120 == (120, 'ieee39_full_v1_ext_297bb456', 'ieee39_full_v1_ext_297bb456') and st.N_GROUPS == 120)
+    return dict(pass_=bool(all(res.values())), checks=res, n_checks=len(res), failed=[k for k, v in res.items() if not v])
+
+def s_lock_consumers():
+    """combined_report39.py ve verify_locks39.py aynı kabul tablosunu kullanır (alt süreç; veri okunmadan önce ölümcül ya da kabul sonrası beklenen veri hatası)."""
+    tmp = P('lockcons'); runs = os.path.join(tmp, 'runs'); res = {}; py = [sys.executable, '-B', '-X', 'utf8']
+    os.makedirs(os.path.join(runs, 'ieee39_full_v1_ext_297bb456'), exist_ok=True)
+    json.dump(dict(generator_version='297bb456' + '0' * 56), open(os.path.join(runs, 'ieee39_full_v1_ext_297bb456', 'manifest.json'), 'w'))
+    runs_bad = os.path.join(tmp, 'runs_bad'); os.makedirs(os.path.join(runs_bad, 'ieee39_full_v1_ext_297bb456'), exist_ok=True)
+    json.dump(dict(generator_version='11111111' + '0' * 56), open(os.path.join(runs_bad, 'ieee39_full_v1_ext_297bb456', 'manifest.json'), 'w'))
+    def cr(rr, *a): return subprocess.run(py + [os.path.join(ROOT, 'combined_report39.py'), '--runs-root', rr] + list(a), capture_output=True, text=True, encoding='utf-8', errors='replace')
+    r = cr(runs, '--n-groups', '90'); res['combined_90_dies'] = bool(r.returncode != 0 and 'kabul kümesinde değil' in r.stderr)
+    r = cr(runs, '--n-groups', '120', '--ext-run', 'ieee39_full_v1_ext_ZZZZZZZZ'); res['combined_bad_v8_dies'] = bool(r.returncode != 0 and 'kabul edilen koşu listesi değil' in r.stderr)
+    r = cr(runs, '--n-groups', '60', '--ext-run', 'ieee39_full_v1_ext_297bb456'); res['combined_60_with_ext_dies'] = bool(r.returncode != 0 and 'birlikte verilemez' in r.stderr)
+    r = cr(runs_bad, '--n-groups', '120'); res['combined_manifest_mismatch_dies'] = bool(r.returncode != 0 and 'generator_version[:8]' in r.stderr)
+    r = cr(tmp + os.sep + 'bos', '--n-groups', '120'); res['combined_no_ext_folder_dies'] = bool(r.returncode != 0 and 'belirsiz' in r.stderr)
+    r = cr(runs, '--n-groups', '60'); res['combined_60_accepted_reaches_data'] = bool(r.returncode != 0 and 'FileNotFoundError' in r.stderr and 'DURDU' not in r.stderr)
+    r = cr(runs, '--n-groups', '120'); res['combined_120_accepted_reaches_data'] = bool(r.returncode != 0 and 'FileNotFoundError' in r.stderr and 'DURDU' not in r.stderr)
+    root = os.path.join(tmp, 'root'); os.makedirs(os.path.join(root, 'on_kayit'), exist_ok=True); os.makedirs(os.path.join(root, 'generator', 'v39_ext', '297bb456'), exist_ok=True)
+    open(os.path.join(root, 'generator', 'v39_ext', '297bb456', 'full39.py'), 'w').write('# sentetik arşiv')
+    def vl(lock):
+        json.dump(lock, open(os.path.join(root, 'on_kayit', 'analiz_kumesi_kilidi_ieee39.json'), 'w'))
+        return subprocess.run(py + [os.path.join(ROOT, 'verify_locks39.py'), '--root', root, '--runs-root', runs], capture_output=True, text=True, encoding='utf-8', errors='replace')
+    base = dict(sha256={'on_kayit/x.md': '0' * 64}, dsa_test_evaluation_before_lock=False)
+    r = vl(dict(base, analysis_set=dict(n_groups=60, fallback_c=True, split_groups=dict(train=36, val=9, cal=6, test=9), runs=['runs/ieee39_full_v1']))); res['verify_60_accepted'] = bool('analysis_set' not in r.stdout and 'eşleşen' in r.stdout and r.returncode in (0, 1) and 'Traceback' not in r.stderr)
+    r = vl(dict(base, analysis_set=dict(n_groups=120, fallback_c=False, split_groups=dict(train=72, val=18, cal=12, test=18), runs=['runs/ieee39_full_v1', 'runs/ieee39_full_v1_ext_297bb456']))); res['verify_120_accepted'] = bool('analysis_set' not in r.stdout and 'eşleşen' in r.stdout and r.returncode in (0, 1) and 'Traceback' not in r.stderr)
+    r = vl(dict(base, analysis_set=dict(n_groups=90, fallback_c=False, split_groups=dict(train=72, val=18, cal=12, test=18), runs=['runs/ieee39_full_v1']))); res['verify_90_rejected'] = bool('analysis_set.n_groups' in r.stdout and r.returncode == 1)
+    r = vl(dict(base, analysis_set=dict(n_groups=120, fallback_c=True, split_groups=dict(train=72, val=18, cal=12, test=18), runs=['runs/ieee39_full_v1', 'runs/ieee39_full_v1_ext_297bb456']))); res['verify_fallback_contradiction_rejected'] = bool('fallback_c' in r.stdout)
+    r = vl(dict(base, analysis_set=dict(n_groups=120, fallback_c=False, split_groups=dict(train=72, val=18, cal=12, test=18), runs=['runs/ieee39_full_v1', 'runs/ieee39_full_v1_ext_ABCDEF01']))); res['verify_bad_v8_rejected'] = bool('analysis_set.runs' in r.stdout)
+    return dict(pass_=bool(all(res.values())), checks=res, failed=[k for k, v in res.items() if not v])
+
+def s_sa_path():
+    """S-a39 klasörü manifestte 'runs/<ad>' (göreli) yazılır; kullanımda --runs-root'a göre çözülür: ağaç C: → E: kopyalansa da çalışır (static39.resolve ve audit sa_dir_of)."""
+    res = {}
+    def raises(fn):
+        try: fn(); return False
+        except SystemExit: return True
+    tmp = P('sapath'); root_c = os.path.join(tmp, 'C', 'runs'); root_e = os.path.join(tmp, 'E', 'runs'); name = f'ieee39_static_a_{V8}'
+    os.makedirs(os.path.join(root_c, name), exist_ok=True); json.dump(dict(generator_version=V), open(os.path.join(root_c, name, 'manifest.json'), 'w'))
+    old_cfg, old_stage, old_out, old_smoke = st.CFG, st.STAGE, st.OUT, st.SMOKE
+    try:
+        st.configure(['--stage', 'b', '--runs-root', root_c]); d = os.path.join(root_c, name); rel = st.sa_rel(d)
+        res['stored_relative'] = rel == 'runs/' + name and not os.path.isabs(rel) and ':' not in rel
+        res['resolves_under_C'] = os.path.normcase(st.sa_resolve(rel)) == os.path.normcase(os.path.join(root_c, name))
+        shutil.copytree(os.path.join(tmp, 'C'), os.path.join(tmp, 'E'))                    # ağacı başka köke kopyala (C: → E: benzetimi)
+        st.configure(['--stage', 'b', '--runs-root', root_e])
+        res['resolves_under_E'] = os.path.normcase(st.sa_resolve(rel)) == os.path.normcase(os.path.join(root_e, name)) and os.path.exists(os.path.join(st.sa_resolve(rel), 'manifest.json'))
+        man = dict(static_a_dir=rel, static_a_generator_version=V)
+        res['audit_resolves_under_E'] = os.path.normcase(au.sa_dir_of(man, root_e)) == os.path.normcase(os.path.join(root_e, name)) and os.path.exists(os.path.join(au.sa_dir_of(man, root_e), 'manifest.json'))
+        res['audit_resolves_under_C'] = os.path.normcase(au.sa_dir_of(man, root_c)) == os.path.normcase(os.path.join(root_c, name))
+        res['audit_rejects_absolute'] = raises(lambda: au.sa_dir_of(dict(static_a_dir='C:\\ieee39\\runs\\' + name), root_e)) and raises(lambda: au.sa_dir_of(dict(static_a_dir=os.path.join(root_c, name)), root_e))
+        res['audit_rejects_traversal'] = raises(lambda: au.sa_dir_of(dict(static_a_dir='runs/../x'), root_e)) and raises(lambda: au.sa_dir_of(dict(static_a_dir='runs/a/b'), root_e)) and raises(lambda: au.sa_dir_of({}, root_e))
+        res['audit_rejects_drive_colon'] = all(raises(lambda b=b: au.sa_dir_of(dict(static_a_dir=b), root_e)) for b in ('runs/C:x', 'runs/C:ieee39_static_a_deadbeef', 'runs/ieee39_static_a_deadbee:'))
+        res['audit_rejects_wrong_name'] = all(raises(lambda b=b: au.sa_dir_of(dict(static_a_dir=b), root_e)) for b in ('runs/ieee39_static_a_deadbeef_x', 'runs/ieee39_static_b_deadbeef', 'runs/ieee39_static_a_DEADBEEF'))
+        res['audit_rejects_other_version'] = raises(lambda: au.sa_dir_of(dict(static_a_dir='runs/ieee39_static_a_ffffffff', static_a_generator_version=V), root_e)) and raises(lambda: au.sa_dir_of(dict(static_a_dir=rel, static_a_generator_version=V, smoke=1), root_e))
+        res['static_rejects_bad_rel'] = all(raises(lambda b=b: st.sa_resolve(b)) for b in ('runs/C:x', 'runs/../x', 'runs/ieee39_static_a_ffffffff', 'ieee39_static_a_' + V8, 'runs/a/b', os.path.join(root_c, name)))
+        res['sa_rel_rejects_other_name'] = raises(lambda: st.sa_rel(os.path.join(root_c, 'ieee39_static_a_ffffffff'))) and raises(lambda: st.sa_rel(os.path.join(root_c, 'ieee39_static_b_' + V8)))
+        res['resolve_rejects_colon_and_dotdot'] = raises(lambda: st.resolve('runs/C:x/y')) and raises(lambda: st.resolve('runs/../y'))
+        st.CFG.sa_dir = os.path.join(tmp, 'baska', name); os.makedirs(st.CFG.sa_dir, exist_ok=True)
+        res['locate_sa_outside_runs_dies'] = raises(lambda: st.locate_sa('x' * 64))
+    finally: st.CFG, st.STAGE, st.OUT, st.SMOKE = old_cfg, old_stage, old_out, old_smoke
+    return dict(pass_=bool(all(res.values())), checks=res, failed=[k for k, v in res.items() if not v])
+
+def _flat_x():
+    x = np.ones(sc.NST); x[0] = 100.0; return x
+
+def _fake_outcome(x0):
+    """x0'dan belirlenen taklit çözüm: None = yakınsamadı; ΔJ x[0]'da taşınır (J_flat = 100). Aynı x0 → aynı sonuç (aşama içi ve denetçi ile bire bir)."""
+    k = int(round(abs(float(x0[-1])) * 1e6)) % 50
+    if k == 0: return None
+    x = _flat_x()
+    if k == 1: x[0] += -3.0; x[1] += 3.0
+    elif k == 2: x[0] += 4.0; x[1] += 4.0
+    elif k == 3: x[0] += 5e-5; x[1] += 2e-5                       # |ΔJ| = 5e-5 ≤ tol_J (1e-4): aynı havza
+    else: x[1] += 1e-9 * k
+    return x
+
+def s_audit_t16():
+    """Denetçinin bağımsız T16 yeniden hesabı (au.audit_t16) ile üretim kodu (st.t16 / st.t16_select_b + t16_run) aynı sentetik kayıtlarda ve aynı taklit çözücüde: iki seçim kuralı (S-a anahtar 406,
+    record_id sırası; S-b anahtar 408, sıralı indeks) her alanda uyuşur; rapordaki T16 bozulursa denetim düşer; test grubu dosyaları denetçide açılmaz (bozuk içerikli)."""
+    res = {}; tmp = P('audit_t16'); shutil.rmtree(tmp, ignore_errors=True); os.makedirs(tmp)
+    rng = np.random.default_rng(7); splits = {0: 'train', 1: 'train', 2: 'train', 3: 'train', 4: 'train', 5: 'val', 6: 'val', 7: 'cal', 8: 'test', 9: 'test'}
+    byop = dict(o=dict(u=[1.0])); n = 60
+    def make(rd, stage):
+        os.makedirs(rd, exist_ok=True); allr = []
+        for gid, sp in splits.items():
+            ids = np.array([f'r{int(rng.integers(0, 2**40)):012x}_{gid}_{i}' for i in range(n)])
+            ok = rng.random(n) < (0.9 if stage == 'a' else 0.8); feas = (rng.random(n) < 0.85).astype(int)
+            xh = np.tile(_flat_x(), (n, 1)); xh[~ok] = np.nan
+            cols = dict(record_id=ids, split=np.array([sp] * n), op_id=np.array(['o'] * n), se_code=np.where(ok, 'ok', 'nonconv'), feasible=feas, x_hat=xh,
+                        z=np.zeros((n, 229)), mask_avail=np.ones((n, 229), bool))
+            np.savez_compressed(os.path.join(rd, f'records_g{gid}.npz'), **cols)
+            if sp != 'test': allr += sc.load_records(os.path.join(rd, f'records_g{gid}.npz'))
+        return allr
+    real = (sc.wls_masked, st.j_obj, au.wls_masked_a, au.j_a)
+    old = (st.CFG, st.STAGE, st.OUT, st.SMOKE, dict(st.SPLIT_OF))
+    def fw(z, u, mask, x0=None, **kw):
+        x = _fake_outcome(x0); return dict(se_code='nonconv') if x is None else dict(se_code='ok', x_hat=x)
+    jf = lambda x, z, u, mask, C=None: float(x[0])
+    sc.wls_masked = fw; st.j_obj = jf; au.wls_masked_a = lambda z, u, mask, x0, C: _fake_outcome(x0); au.j_a = jf
+    try:
+        st.configure(['--stage', 'b', '--runs-root', os.path.join(tmp, 'runs')]); st.SPLIT_OF.clear(); st.SPLIT_OF.update(splits)
+        C = dict(group_splits=dict(splits), NB=sc.NB); man = dict(seed=sc.SEED)
+        res['seed_matches'] = bool(au.SEED == sc.SEED and au.C_MAX_T16 == st.C_MAX_T16 and au.TOL_J_REL == st.TOL_J_REL)
+        for stage in ('a', 'b'):
+            rd = os.path.join(tmp, 'run_' + stage); st.OUT = rd; st.STAGE = stage; allr = make(rd, stage)
+            if stage == 'a': T16 = st.t16(allr, byop, (406,), 200)
+            else:
+                sel, r16 = st.t16_select_b([dict(group_id=g_, split=s_) for g_, s_ in sorted(splits.items())]); T16 = st.t16_run(sel, byop, r16)
+            for g_, s_ in splits.items():                                     # test grupları: denetçi açarsa patlasın
+                if s_ == 'test': open(os.path.join(rd, f'records_g{g_}.npz'), 'wb').write(b'bozuk: test grubu dosyasi acilmamali')
+            rp = os.path.join(rd, 'report.json'); json.dump(dict(tests=dict(T16=T16)), open(rp, 'w'), default=g._jdef)
+            r = au.audit_t16(rd, man, C, stage, byop)
+            res[f'{stage}_audit_passes_and_all_fields_agree'] = bool(r['pass_'] and r['mismatches'] == [])
+            res[f'{stage}_nontrivial'] = bool(T16['selected'] == 200 and T16['multimin_low'] > 0 and T16['multimin_high'] > 0 and T16['nonconv_from_perturbed'] > 0 and T16['n_same_basin'] > 0
+                                              and T16['n_starts'] == 2 * (T16['selected'] - T16['skipped']) and (stage == 'b' or T16['skipped'] > 0))
+            res[f'{stage}_recomputed_equals_report'] = bool({k: v for k, v in r['recomputed'].items() if k not in ('max_diff', 'max_diff_same_basin', 'multimin_rate', 'max_rel_dJ_same_basin')}
+                                                              == {k: T16[k] for k in r['recomputed'] if k not in ('max_diff', 'max_diff_same_basin', 'multimin_rate', 'max_rel_dJ_same_basin')})
+            rep0 = json.load(open(rp, encoding='utf-8')); tam = {}
+            def tamper(name, mut):
+                j = json.loads(json.dumps(rep0)); mut(j['tests']['T16']); json.dump(j, open(rp, 'w')); tam[name] = not au.audit_t16(rd, man, C, stage, byop)['pass_']
+            tamper('low', lambda t: t.__setitem__('multimin_low', t['multimin_low'] + 1)); tamper('records', lambda t: t['multimin_records'].append('x'))
+            tamper('nstarts', lambda t: t.__setitem__('n_starts', t['n_starts'] - 1)); tamper('allowed', lambda t: t.__setitem__('allowed', t['allowed'] + 1))
+            tamper('pass', lambda t: t.__setitem__('pass_', not t['pass_'])); tamper('relj', lambda t: t.__setitem__('max_rel_dJ_same_basin', 0.5)); tamper('cmax', lambda t: t.__setitem__('c_max', 0.5))
+            tamper('skipped', lambda t: t.__setitem__('skipped', t['skipped'] + 1))
+            json.dump(rep0, open(rp, 'w')); json.dump(dict(tests=dict()), open(rp, 'w')); tam['missing'] = not au.audit_t16(rd, man, C, stage, byop)['pass_']
+            res[f'{stage}_tamper_fails_audit'] = bool(all(tam.values())); res[f'{stage}_tamper_detail'] = tam
+    finally:
+        sc.wls_masked, st.j_obj, au.wls_masked_a, au.j_a = real; st.CFG, st.STAGE, st.OUT, st.SMOKE = old[:4]; st.SPLIT_OF.clear(); st.SPLIT_OF.update(old[4])
+    res['mocks_restored'] = bool((sc.wls_masked, st.j_obj, au.wls_masked_a, au.j_a) == real)
+    flat = {k: v for k, v in res.items() if not isinstance(v, dict)}
+    return dict(pass_=bool(all(flat.values()) and all(all(v.values()) for v in res.values() if isinstance(v, dict))), checks=res, failed=[k for k, v in flat.items() if not v])
+
+def s_audit_access():
+    """audit_access: 60 grup yedeğinde yalnız ana koşu girdileri günlükte → geçer (points_sha_ext None zorunlu sayılmaz); 120 grupta ek koşu points.json girdisi eksikse → düşer."""
+    res = {}; tmp = P('audit_access'); shutil.rmtree(tmp, ignore_errors=True); runs = os.path.join(tmp, 'runs'); run = os.path.join(runs, 'ieee39_static_a_deadbeef'); os.makedirs(run)
+    ext = 'ieee39_full_v1_ext_297bb456'
+    for rel in ('ieee39_full_v1/points.json', f'{ext}/points.json', f'{ext}/manifest.json'):
+        os.makedirs(os.path.dirname(os.path.join(runs, rel)), exist_ok=True); open(os.path.join(runs, rel), 'w').write('sentetik ' + rel)
+    fs = dict(kilit='on_kayit/ieee39_freeze.json', main_pts='runs/ieee39_full_v1/points.json', ext_pts=f'runs/{ext}/points.json', ext_man=f'runs/{ext}/manifest.json',
+              main_split='on_kayit/split_assignment_ieee39.json', ext_split='on_kayit/split_assignment_ieee39_ext.json', schema='feature_schema_ieee39_1.3.0.json',
+              c3='c3_rules39.json', core='generator/gen_core39.py', contract='on_kayit/IEEE39_VERI_SOZLESMESI.md')
+    ph = lambda rel: os.path.join(runs, rel[len('runs/'):]) if rel.startswith('runs/') else os.path.join(PROJ, rel)
+    sh = {k: st.file_sha(ph(v)) for k, v in fs.items()}
+    roles = dict(kilit='kilit', main_pts='girdi: nokta verisi (sentetik)', ext_pts='girdi: nokta verisi (sentetik)', ext_man='ek koşu manifest (generator_version[:8] denetimi)',
+                 main_split='bölme otoritesi (sentetik)', ext_split='bölme otoritesi (sentetik)', schema='özellik şeması (sentetik)', c3='C3 kural dosyası', core='kod (SHA denetimi)', contract='sözleşme (SHA denetimi)')
+    def log(keys):
+        with open(os.path.join(run, 'access_log.jsonl'), 'w', encoding='utf-8') as fo:
+            for k in keys: fo.write(json.dumps(dict(path=fs[k], sha256=sh[k], role=roles[k])) + chr(10))
+    man = dict(lock_sha=sh['kilit'], points_sha_main=sh['main_pts'], points_sha_ext=None, split_sha_main=sh['main_split'], split_sha_ext=None, feature_schema_sha=sh['schema'],
+               c3_rules_sha=sh['c3'], gen_core39_sha=sh['core'], contract_sha=sh['contract'], smoke=1)
+    C = dict(group_splits={}); old = au.ACC; main_keys = ['kilit', 'main_pts', 'main_split', 'schema', 'c3', 'core', 'contract']
+    try:
+        au.ACC = dict(run_ext=None, run_names=['ieee39_full_v1'])
+        log(main_keys); r60 = au.audit_access(run, runs, man, C, 'a')
+        res['n60_main_only_passes'] = bool(r60['pass_'] and r60['missing_required'] == [])
+        man120 = dict(man, points_sha_ext=sh['ext_pts'], split_sha_ext=sh['ext_split']); au.ACC = dict(run_ext=ext, run_names=['ieee39_full_v1', ext])
+        log(main_keys + ['ext_pts', 'ext_split', 'ext_man']); r120 = au.audit_access(run, runs, man120, C, 'a')
+        res['n120_full_passes'] = bool(r120['pass_'] and r120['missing_required'] == [])
+        log(main_keys + ['ext_split', 'ext_man']); r_no_pts = au.audit_access(run, runs, man120, C, 'a')
+        res['n120_ext_points_missing_fails'] = bool(not r_no_pts['pass_'] and 'girdi: nokta verisi' in r_no_pts['missing_required'])
+        log(main_keys + ['ext_pts', 'ext_split']); r_no_man = au.audit_access(run, runs, man120, C, 'a')
+        res['n120_ext_manifest_missing_fails'] = bool(not r_no_man['pass_'] and 'ek koşu manifest' in r_no_man['missing_required'])
+        au.ACC = dict(run_ext=None, run_names=['ieee39_full_v1']); log(main_keys[1:]); r_nolock = au.audit_access(run, runs, man, C, 'a')
+        res['n60_missing_lock_fails'] = bool(not r_nolock['pass_'] and 'kilit' in r_nolock['missing_required'])
+    finally: au.ACC = old
+    return dict(pass_=bool(all(res.values())), checks=res, failed=[k for k, v in res.items() if not v])
+
+def main_synth(argv):
+    """--synth-only: pilot verisi gerektirmeyen sınamalar; çıktı report_synth_only.json."""
+    global OUT
+    OUT = os.path.join(st.CFG.runs, 'ieee39_static_codetest_synth_' + V8)
+    if os.path.exists(OUT) and os.listdir(OUT): sys.exit(f'çıktı klasörü dolu: {OUT}')
+    os.makedirs(OUT, exist_ok=True); T = {}; T0 = time.time()
+    for name, fn in (('S_ENV', s_env), ('S_C3_RULES', s_c3_rules), ('S_DECISIONS', s_a39_a39_decisions), ('S_T6', s_t6), ('S_T16_RULE', s_t16_rule), ('S_AUDIT_T16', s_audit_t16), ('S_AUDIT_ACCESS', s_audit_access), ('S_LOCK_ACCEPT', s_lock_accept),
+                     ('S_LOCK_CONSUMERS', s_lock_consumers), ('S_SA_PATH', s_sa_path), ('S_FAILCLOSED', s_failclosed)):
+        t = time.time()
+        try: T[name] = fn()
+        except Exception as e: T[name] = dict(pass_=False, error=repr(e), trace=traceback.format_exc()[-1500:])
+        log(name, T[name].get('pass_'), T[name].get('failed', ''), round(time.time() - t, 1), 's')
+    rep = dict(synth_only=True, version=V, tests=T, all_pass=bool(all(v.get('pass_') for v in T.values())), n_tests=len(T), wall_s=round(time.time() - T0, 1), tds=0,
+               note='yalnız sentetik alt küme; tam kod sınaması (report.json) DEĞİLDİR; onay ekinde kullanılamaz')
+    jdump(rep, 'report_synth_only.json'); log('ÖZET (synth-only)', {k: v.get('pass_') for k, v in T.items()}, 'all_pass', rep['all_pass'])
+    return 0 if rep['all_pass'] else 1
 
 def main():
     global OUT, PILOT_DIR
@@ -664,6 +1016,7 @@ def main():
     if '--repro-child' in argv:
         st.configure(argv); PILOT_DIR = st.argval(argv, '--pilot-dir'); repro_child(argv); return 0
     st.configure(argv)
+    if '--synth-only' in argv: return main_synth(argv)
     PILOT_DIR = st.argval(argv, '--pilot-dir')
     OUT = os.path.join(st.CFG.runs, 'ieee39_static_codetest_' + V8)
     if os.path.exists(OUT) and os.listdir(OUT): sys.exit(f'çıktı klasörü dolu: {OUT}')
@@ -681,7 +1034,8 @@ def main():
                    (os.path.join(ROOT, 'audit_static39.py'), 'kod (SHA denetimi)'), (os.path.abspath(__file__), 'kod (bu sınama)'), (sc.SCHEMA_PATH, 'özellik şeması 1.3.0-39'), (sc.C3_RULES_PATH, 'C3 kural dosyası')):
         logfile(_f, _r)
     man = dict(generator_version=V, gen_core39_sha=st.GEN_CORE_SHA, static_core39_sha=st.file_sha(os.path.join(ROOT, 'static_core39.py')), static39_sha=st.file_sha(os.path.join(ROOT, 'static39.py')),
-               code_test_sha=st.file_sha(os.path.abspath(__file__)), audit_sha=st.file_sha(os.path.join(ROOT, 'audit_static39.py')), c3_rules_sha=st.file_sha(sc.C3_RULES_PATH),
+               code_test_sha=st.file_sha(os.path.abspath(__file__)), audit_sha=st.file_sha(os.path.join(ROOT, 'audit_static39.py')),
+               combined_report39_sha=st.file_sha(os.path.join(ROOT, 'combined_report39.py')), verify_locks39_sha=st.file_sha(os.path.join(ROOT, 'verify_locks39.py')), c3_rules_sha=st.file_sha(sc.C3_RULES_PATH),
                feature_schema_sha=schema['sha'], pilot_dir=pd_, pilot_points_sha=st.file_sha(os.path.join(pd_, 'points.json')), seed=sc.SEED, code_test_key_prefix=998, tds=0,
                n_pilot_points=len(PTS), splits_seen=sorted({p['split'] for p in PTS}), runs_root=st.CFG.runs, blas_threads={v: os.environ[v] for v in sc.BLAS_VARS},
                pip_freeze_sha256=st.pip_freeze_sha(open(P('env_pip_freeze.txt'), encoding='utf-8').read()) if os.path.exists(P('env_pip_freeze.txt')) else None,
@@ -707,6 +1061,7 @@ def main():
     run('S_T8', s_t8); run('S_T9', lambda: s_t9(base)); run('S_T10', s_t10); run('S_T11', s_t11)
     run('S_T12', lambda: s_t12(base)); run('S_T13', lambda: s_t13(base)); run('S_T14', s_t14); run('S_T15_C3', s_t15_c3)
     run('S_T16', lambda: s_t16(CTX['clean200'])); run('S_FAILCLOSED', s_failclosed)
+    run('S_T16_RULE', s_t16_rule); run('S_AUDIT_T16', s_audit_t16); run('S_AUDIT_ACCESS', s_audit_access); run('S_LOCK_ACCEPT', s_lock_accept); run('S_LOCK_CONSUMERS', s_lock_consumers); run('S_SA_PATH', s_sa_path)
     # S-T7: iki ayrı süreçte tohum yeniden üretimi (2 eğitim çapası; temiz + 9 türev; 4 gürültü); süreçler sırayla
     try:
         anc = [p for p in train if p['event_type'] == 'none']; ops = [anc[0]['op_id'], anc[len(anc) // 2]['op_id']]

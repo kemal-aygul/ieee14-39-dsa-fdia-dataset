@@ -1,20 +1,59 @@
 # IEEE39 ana + ek + birleşik rapor (EK60 bağlayıcılık kartı §2 "Rapor": ana, ek ve birleşik; tek rapor gate'i üçünü birlikte kapsar; en yakın eğitim–test α
-# uzaklıkları; birleşik 120 grupta T8 ve bölme bazında sınıf sayıları). combined_report.py'nin (IEEE14) IEEE39 uyarlaması. TDS yok; koşu dosyalarını yalnız okar.
-#   python combined_report39.py [--runs-root DIR]   → <runs-root>/ieee39_combined_v1/report.json
+# uzaklıkları; birleşik 120 (yedekte 60) grupta T8 ve bölme bazında sınıf sayıları). combined_report.py'nin (IEEE14) IEEE39 uyarlaması. TDS yok; koşu dosyalarını yalnız okar.
+#   python combined_report39.py [--runs-root DIR] [--n-groups 120|60] [--ext-run ieee39_full_v1_ext_<sürüm8>]   → <runs-root>/ieee39_combined_v1/report.json
+# Rapor kilitten ÖNCE üretilir (kilit rapordan sonra yazılır); bu yüzden analiz kümesi komut satırından AÇIKÇA verilir ve kilit/statik kodla AYNI kabul tablosundan geçer:
+# --n-groups 120 (varsayılan) ⇒ koşular [ana, ek]; ek klasör --ext-run ile ya da <runs-root> altındaki tek ieee39_full_v1_ext_<[0-9a-f]{8}> klasöründen alınır (birden çok/yok ⇒ durur);
+# ek koşunun manifest.json generator_version[:8] değeri ve generator/v39_ext/<sürüm8>/full39.py arşivi doğrulanır. --n-groups 60 (§3(c) yedeği) ⇒ yalnız ana koşu.
 # Bölme bazında sınıf sayıları rapor kartının gereğidir; θ ve kurallar bu sayılara bakılarak değiştirilmez. Test bölmesinde yalnız SAYIM (n, güvensiz, belirsiz);
 # AUC, azınlık payı, belirsizlik oranı gibi istatistikler yalnız eğitim ya da test dışı (test hariç) kayıtlarla.
-import os, sys, json, hashlib
+import os, sys, json, hashlib, re, glob
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJ = os.path.normpath(os.path.join(HERE, '..'))
 def argval(name, default=None): return sys.argv[sys.argv.index(name) + 1] if name in sys.argv else default
 ROOT = os.path.abspath(argval('--runs-root', os.path.join(PROJ, 'runs')))
-RUNS = dict(main='ieee39_full_v1', ext='ieee39_full_v1_ext_297bb456')
+def die(m): sys.exit(f'DURDU (fail-closed): {m}')
+ACCEPT_SETS = {120: dict(fallback_c=False, split=dict(train=72, val=18, cal=12, test=18), band=dict(train=24, val=6, cal=4, test=6)),
+               60: dict(fallback_c=True, split=dict(train=36, val=9, cal=6, test=9), band=dict(train=12, val=3, cal=2, test=3))}
+def accept_set(a, ext_gv, archive_ok, fail):
+    """analysis_set kabul kümesine uyar mı (n_groups, bölme tablosu, fallback_c, koşu listesi)? Döner: dict(n_groups, split, band, fallback_c, run_names, run_ext, v8). ext_gv(v8) → ek koşu manifest generator_version (yoksa None); archive_ok(v8) → generator/v39_ext/<v8>/full39.py var mı."""
+    if not isinstance(a, dict): fail(f'analysis_set bir sözlük değil: {type(a).__name__}')
+    n = a.get('n_groups'); T = ACCEPT_SETS.get(n) if type(n) is int else None
+    if T is None: fail(f'analysis_set.n_groups {n!r} kabul kümesinde değil {sorted(ACCEPT_SETS)}')
+    if a.get('split_groups') != T['split']: fail(f"analysis_set.split_groups {a.get('split_groups')} ≠ {n} grup tablosu {T['split']}")
+    if a.get('fallback_c') is not T['fallback_c']: fail(f"analysis_set.fallback_c {a.get('fallback_c')!r} ≠ {T['fallback_c']} (n_groups {n} ile çelişir)")
+    runs = a.get('runs'); main = 'runs/ieee39_full_v1'; v8 = None; want = None
+    if n == 60: want = [main]
+    elif isinstance(runs, list) and len(runs) == 2 and isinstance(runs[1], str):
+        m = re.fullmatch(r'runs/ieee39_full_v1_ext_([0-9a-f]{8})', runs[1]); v8 = m.group(1) if m else None; want = [main, runs[1]] if m else None
+    if want is None or runs != want: fail(f'analysis_set.runs {runs!r} kabul edilen koşu listesi değil (60: [{main}]; 120: [{main}, runs/ieee39_full_v1_ext_<[0-9a-f]{{8}}>])')
+    if v8 is not None:
+        gv = ext_gv(v8)
+        if not (isinstance(gv, str) and gv[:8] == v8): fail(f'ek koşu manifest generator_version[:8] {str(gv)[:8]!r} ≠ klasör adındaki sürüm8 {v8}')
+        if not archive_ok(v8): fail(f'ek sürüm arşivi yok: generator/v39_ext/{v8}/full39.py')
+    return dict(n_groups=n, split=dict(T['split']), band=dict(T['band']), fallback_c=T['fallback_c'], run_names=[x[len('runs/'):] for x in want], run_ext=None if v8 is None else want[1][len('runs/'):], v8=v8)
+
+_n = argval('--n-groups', '120')
+if not _n.isdigit(): die(f'--n-groups tam sayı olmalı: {_n!r}')
+_nr = int(_n)
+_ext = argval('--ext-run')
+if _nr == 60 and _ext is not None: die('--n-groups 60 (yalnız ana koşu) ile --ext-run birlikte verilemez')
+if _nr == 120 and _ext is None:
+    _c = sorted(os.path.basename(x) for x in glob.glob(os.path.join(ROOT, 'ieee39_full_v1_ext_*')) if re.fullmatch(r'ieee39_full_v1_ext_[0-9a-f]{8}', os.path.basename(x)) and os.path.isdir(x))
+    if len(_c) != 1: die(f'ek koşu klasörü belirsiz ({_c}); --ext-run verin')
+    _ext = _c[0]
+def _ext_gv(v8):
+    mp = os.path.join(ROOT, f'ieee39_full_v1_ext_{v8}', 'manifest.json')
+    return json.load(open(mp, encoding='utf-8')).get('generator_version') if os.path.exists(mp) else None
+ACC = accept_set(dict(n_groups=_nr, split_groups=(ACCEPT_SETS.get(_nr) or {}).get('split'), fallback_c=(_nr == 60),
+                      runs=['runs/ieee39_full_v1'] + ([] if _nr == 60 else [f'runs/{_ext}'])), _ext_gv,
+                 lambda v8: os.path.exists(os.path.join(HERE, 'v39_ext', v8, 'full39.py')), die)       # bölme sayıları aşağıda veriden (t8) kabul tablosuyla karşılaştırılır
+RUNS = dict(main=ACC['run_names'][0], **({'ext': ACC['run_ext']} if ACC['run_ext'] else {}))
 OUT = os.path.join(ROOT, 'ieee39_combined_v1')
 SPLITS = ('train', 'val', 'cal', 'test')
 STAT = ('train', 'val', 'cal')
-BAND_EXPECT = dict(train=24, val=6, cal=4, test=6)               # EK60 §2: bant başına 24 / 6 / 4 / 6 (toplam 72 / 18 / 12 / 18)
+BAND_EXPECT = ACC['band']                                        # EK60 §2: 120 grupta bant başına 24 / 6 / 4 / 6 (toplam 72 / 18 / 12 / 18); 60 grupta 12 / 3 / 2 / 3 (36 / 9 / 6 / 9)
 MAIN_SPLIT_SHA = '6c414cea1adae8c41b2e0360e9ed943441c25f4184d7c3b17808f1c2e9910c17'
 EXT_SPLIT_SHA = '0b7340f830fb90285a99600fdbe821df99481bad66acf9624da4fcb0a2505f04'
 
@@ -86,13 +125,16 @@ for k, run in RUNS.items():
                                     labels=sha(os.path.join(ROOT, run, 'labels.json')), points=sha(os.path.join(ROOT, run, 'points.json'))))
 
 # birleşik
-m, e = R['main']['manifest'], R['ext']['manifest']
-same = {f: m.get(f) == e.get(f) for f in ('gen_core39_sha', 'source_core_sha', 'case_sha', 'seed', 'feature_schema_sha', 'q_limit_source', 'freeze_sha', 'kappa', 's_star', 'theta', 'theta_s', 'xf')
-        if f in m or f in e}
-env_same = open(os.path.join(ROOT, RUNS['main'], 'env_pip_freeze.txt'), 'rb').read() == open(os.path.join(ROOT, RUNS['ext'], 'env_pip_freeze.txt'), 'rb').read()
-allg = Gs['main'] + Gs['ext']; ids = [G['group_id'] for G in allg]
-ops_overlap = sorted(set(L['main']) & set(L['ext']))
-lab_c = list(L['main'].values()) + list(L['ext'].values()); pts_c = {**P['main'], **P['ext']}
+m = R['main']['manifest']; HAS_EXT = 'ext' in RUNS
+if HAS_EXT:
+    e = R['ext']['manifest']
+    same = {f: m.get(f) == e.get(f) for f in ('gen_core39_sha', 'source_core_sha', 'case_sha', 'seed', 'feature_schema_sha', 'q_limit_source', 'freeze_sha', 'kappa', 's_star', 'theta', 'theta_s', 'xf')
+            if f in m or f in e}
+    env_same = open(os.path.join(ROOT, RUNS['main'], 'env_pip_freeze.txt'), 'rb').read() == open(os.path.join(ROOT, RUNS['ext'], 'env_pip_freeze.txt'), 'rb').read()
+else: same = None; env_same = None                                       # 60 grup yedeği: ek koşu yok
+allg = [G for k in RUNS for G in Gs[k]]; ids = [G['group_id'] for G in allg]
+ops_overlap = sorted(set(L['main']) & set(L['ext'])) if HAS_EXT else []
+lab_c = [l for k in RUNS for l in L[k].values()]; pts_c = {op: p for k in RUNS for op, p in P[k].items()}
 kids = m['kappa']; tabs_c = label_tables(lab_c, kids); trp = tabs_c['primary']['train']
 det_tr = trp['n'] - trp['undet']
 minority_train = min(trp['unsafe'], trp['safe']) / max(det_tr, 1)
@@ -100,13 +142,13 @@ nt = [l for l in lab_c if l['split'] in STAT]
 undet_primary = sum(l['y_star_prim'] is None for l in nt) / max(len(nt), 1)
 by_band = {b: {s: sum(G['band'] == b and G['split'] == s for G in allg) for s in SPLITS} for b in sorted({G['band'] for G in allg})}
 split_totals = {s: sum(G['split'] == s for G in allg) for s in SPLITS}
-t8_ok = bool(len(set(ids)) == len(ids) == 120 and split_totals == dict(train=72, val=18, cal=12, test=18) and all(v == BAND_EXPECT for v in by_band.values()))
+t8_ok = bool(len(set(ids)) == len(ids) == ACC['n_groups'] and split_totals == ACC['split'] and all(v == BAND_EXPECT for v in by_band.values()))
 combined = dict(
     provenance_same=same, env_pip_freeze_same=env_same,
     t8=dict(pass_=t8_ok, n_groups=len(ids), disjoint=len(set(ids)) == len(ids), split_totals=split_totals, by_band=by_band, expected_per_band=BAND_EXPECT,
-            ext_report_t8=R['ext']['tests']['T8'], main_report_t8=R['main']['tests']['T8']),
+            ext_report_t8=R['ext']['tests']['T8'] if HAS_EXT else None, main_report_t8=R['main']['tests']['T8']),
     op_id_overlap=len(ops_overlap), n_g1=len(lab_c), label_tables=tabs_c, minority_train_primary=minority_train, undet_rate_primary_nontest=undet_primary,
-    auc_slackP_primary_train_descriptive=auc_slack({**L['main'], **L['ext']}, pts_c), alpha_gaps=alpha_gaps(allg), n_tds=R['main']['n_tds'] + R['ext']['n_tds'],
+    auc_slackP_primary_train_descriptive=auc_slack({op: l for k in RUNS for op, l in L[k].items()}, pts_c), alpha_gaps=alpha_gaps(allg), n_tds=sum(R[k]['n_tds'] for k in RUNS),
     s_star=m.get('s_star'), kappa_set=kids, layout=layout(pts_c),
     crit_gen_counts_by_kappa={kid: {c: int(sum((R[k]['per_kappa'][kid].get('crit_gen_by_search') or {}).get('counts', {}).get(c, 0) for k in RUNS))
                                     for c in sorted({c for k in RUNS for c in ((R[k]['per_kappa'][kid].get('crit_gen_by_search') or {}).get('counts', {}))})} for kid in kids},
@@ -115,11 +157,11 @@ combined = dict(
 defs = {}
 for rel in ('IEEE39_VERI_SOZLESMESI.md', 'VERI_URETIMI_TANIMLARI_IEEE39_v0.2.md', 'IEEE39_EK60_BAGLAYICILIK_KARTI.md', 'ieee39_freeze.json'):
     p = os.path.join(PROJ, 'on_kayit', rel); defs[rel] = sha(p) if os.path.exists(p) else None
-out = dict(note='EK60 kartı §2 Rapor: ana, ek, birleşik. Birincil analiz kümesi (dal a) birleşik 120 grup; kilit ortak gate PASS sonrası (sözleşme §8). Test bölmesinde yalnız sayım.',
+out = dict(note='EK60 kartı §2 Rapor: ana, ek, birleşik. Birincil analiz kümesi (dal a) ' + ('birleşik 120 grup' if HAS_EXT else 'ana koşu 60 grup (§3(c) yedeği; ek koşu yok)') + '; kilit ortak gate PASS sonrası (sözleşme §8). Test bölmesinde yalnız sayım.',
            frozen_definitions={k: dict(path=f'on_kayit/{k}', sha=v) for k, v in defs.items()}, runs_root=ROOT,
-           script_sha=sha(os.path.abspath(__file__)), main=per_run['main'], ext=per_run['ext'], combined=combined)
+           script_sha=sha(os.path.abspath(__file__)), analysis_acceptance=ACC, main=per_run['main'], ext=per_run.get('ext'), combined=combined)
 os.makedirs(OUT, exist_ok=True)
 json.dump(out, open(os.path.join(OUT, 'report.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False, default=lambda o: o.tolist() if isinstance(o, np.ndarray) else (int(o) if isinstance(o, np.integer) else float(o) if isinstance(o, np.floating) else str(o)))
-print(json.dumps(dict(main_primary=per_run['main']['primary_analysis'], ext_primary=per_run['ext']['primary_analysis'],
-                      audits=(per_run['main']['audit_raw_pass'], per_run['ext']['audit_raw_pass']), combined_t8=combined['t8']['pass_'], overlap=combined['op_id_overlap'],
+print(json.dumps(dict(main_primary=per_run['main']['primary_analysis'], ext_primary=per_run['ext']['primary_analysis'] if HAS_EXT else None,
+                      audits=tuple(per_run[k]['audit_raw_pass'] for k in RUNS), combined_t8=combined['t8']['pass_'], overlap=combined['op_id_overlap'],
                       same=same, env=env_same, minority_train_primary=round(minority_train, 4), undet_primary=undet_primary, gaps_median=combined['alpha_gaps']['median']), ensure_ascii=False))

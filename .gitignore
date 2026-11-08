@@ -12,6 +12,11 @@ runs/static_b_0411896d/records_g*.npz
 runs/static_b_0411896d/features_primary.npz
 runs/static_b_0411896d/t13b_repro_records.npz
 runs/static_b_0411896d/attack_log*.jsonl
+# IEEE39 statik büyük çıktılar (plan v4 §3: E: yedeği izlenmeyen kalır; zincir sonunda yalnız küçük dosyalar commit edilir)
+runs/ieee39_static_*/records_g*.npz
+runs/ieee39_static_*/features_primary.npz
+runs/ieee39_static_*/t13b_repro_records.npz
+runs/ieee39_static_*/attack_log*.jsonl
 data_release/
 
 # İşletim sistemi / eşitleme artıkları

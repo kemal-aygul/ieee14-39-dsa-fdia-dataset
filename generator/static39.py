@@ -7,14 +7,15 @@
 #   --lock P / --annex P   kilit ve onay eki yolunu değiştirir (varsayılan on_kayit/…)
 # Fail-closed (sözleşme §10, IEEE14 kod gate dersleri): kilit yok/uyuşmuyor, onay eki (on_kayit/IEEE39_STATIK_KOSU_ONAYI_<a|b>.json) yok/uyuşmuyor,
 # --approved yok (smoke dışında), kod sınaması raporu yok/geçmemiş → sıfırdan farklı çıkış. -O ile çalıştırılmaz (§2.2 madde 12).
-# Test hijyeni (AGENTS kural 1): test bölmesinde yalnız sayım; bütün karar/durdurma/rapor istatistikleri STAT_SPLITS (test dışı) ile; kalibrasyon
-# bölmesi için ayrıntılı bölme istatistiği yazılmaz (yalnız sayım); T3/durdurma/büyüklük havuzu sözleşme §8 gereği test dışıdır (bkz. tasarım notu, açık madde).
+# Test hijyeni (AGENTS kural 1): test bölmesinde yalnız sayım; bütün karar/durdurma/rapor istatistikleri STAT_SPLITS (test dışı) ile; ayrıntılı bölme
+# istatistikleri DESC_SPLITS = train/val/cal için hesaplanır (kalibrasyon dahil; test için yalnız sayım); T3/durdurma/büyüklük havuzu sözleşme §8 gereği test dışıdır (bkz. tasarım notu, açık madde).
+# Kilit kabul kümesi (S7 / §3(c)): analysis_set.n_groups ∈ {120, 60} AÇIK tablo (ACCEPT_SETS); kilit "ne diyorsa o" değildir. 60 ⇒ yalnız ana koşu (fallback_c = true).
 import os
 BLAS_VARS = ('OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS', 'MKL_NUM_THREADS')
 for _v in BLAS_VARS: os.environ[_v] = '1'
 import sys
 if not __debug__: raise SystemExit('static39: -O ile çalıştırılamaz (sözleşme §2.2 madde 12)')
-import json, time, platform, subprocess, hashlib, glob, uuid, types, numpy as np
+import json, re, time, platform, subprocess, hashlib, glob, uuid, types, numpy as np
 from scipy.stats import kstest, chi2
 import gen_core39 as g
 import static_core39 as sc
@@ -24,12 +25,13 @@ PROJ = os.path.normpath(os.path.join(ROOT, '..'))
 GEN_CORE_SHA = 'e6de3220c705a626bd43861a56f06fb2defe3f990d10031c8b0035746a988533'      # gen_core39.py (pilot manifesti, verify_locks FROZEN)
 MAIN_SPLIT_SHA = '6c414cea1adae8c41b2e0360e9ed943441c25f4184d7c3b17808f1c2e9910c17'    # on_kayit/split_assignment_ieee39.json (= ana koşu split_assignment.json)
 EXT_SPLIT_SHA = '0b7340f830fb90285a99600fdbe821df99481bad66acf9624da4fcb0a2505f04'     # on_kayit/split_assignment_ieee39_ext.json
-RUN_MAIN, RUN_EXT, RUN_COMBINED = 'ieee39_full_v1', 'ieee39_full_v1_ext_297bb456', 'ieee39_combined_v1'
+RUN_MAIN, RUN_COMBINED = 'ieee39_full_v1', 'ieee39_combined_v1'
+RUN_EXT = None                                           # ek koşu klasör adı kilitten (accept_set → set_acceptance) türetilir; 60 grup yedeğinde yok
 LOCK_NAME = 'analiz_kumesi_kilidi_ieee39.json'
 SA_LOCK_NAME = 'analiz_kumesi_kilidi_ieee39_ek_Sa39.json'
 SB_LOCK_NAME = 'analiz_kumesi_kilidi_ieee39_ek_Sb39.json'
 SEED = sc.SEED
-N_GROUPS, N_NOISE = 120, 4
+N_GROUPS, N_NOISE = 120, 4                                # N_GROUPS kilitten (set_acceptance) güncellenir: 120 ya da 60
 SPLITS = ('train', 'val', 'cal', 'test')
 STAT_SPLITS = ('train', 'val', 'cal')                    # "test dışı" (sözleşme §8); test bölmesinde yalnız sayım
 DESC_SPLITS = STAT_SPLITS                                # bölme-bazlı betimleyici tablolar test dışı bölmelerin hepsi için (Ek S §8:192–201; kapı N4); test için yalnız sayım
@@ -39,10 +41,42 @@ SIGMA_SOURCE = ('Ek S §3 (A6) aynen (sözleşme §2): V %1, P %2, Q %3, Pf %2, 
 BUDGET_CAP = dict(a=4 * 3600.0, b=36 * 3600.0)           # §9 geçici üst sınırlar: gerçek koşuda onay ekindeki butce_s bunları AŞAMAZ (fail-closed; kapı N1)
 SMOKE_BUDGET = dict(a=3600.0, b=2 * 3600.0)              # smoke varsayılan bütçesi: 1 sa (a) / 2 sa (b)
 CODETEST_TAG = 'ieee39_static_codetest_'
+C_MAX_T16 = 0.01          # T16 tavanı: multimin_low + multimin_high ≤ floor(C_MAX_T16 · n_starts); n_starts = 2 · (selected − skipped). Değer sözleşme değişikliği S7 ile sabitlenir; S7 kullanıcı kararı BEKLİYOR (taslak değer)
+TOL_J_REL = 1e-6          # ayrı minimum: |J_pert − J_flat| > TOL_J_REL · max(1, J_flat) (S7)
+T16_TOL_J_RULE = 'tol_J = 1e-6 * max(1, J_flat); distinct minimum iff |J_pert - J_flat| > tol_J (contract amendment S7)'
 REQUIRED_CODE = ('generator/static39.py', 'generator/static_core39.py', 'generator/audit_static39.py', 'generator/code_test_static39.py',
                  'generator/gen_core39.py', 'c3_rules39.json', 'feature_schema_ieee39_1.3.0.json')
 V = g.code_version(['gen_core39.py', 'static_core39.py', 'static39.py']); V8 = V[:8]
 ACCESS_BUF = []; SPLIT_OF = {}
+ACC = None                                               # kabul edilen analiz kümesi (accept_set sonucu; check_inputs doldurur)
+
+# ---- Açık kabul kümesi (S7 / §3(c) 60 grup yedeği). ACCEPT_SETS ve accept_set gövdesi static39 / audit_static39 / combined_report39 / verify_locks39'da AYNI metindir;
+# code_test_static39 AST ile eşitliği sınar. 120 ⇔ fallback_c false; 60 ⇔ true. Kayıt sayıları: n_grup × 30 nokta × 4 gürültü (× 9 aile S-b) = 14.400 / 129.600 (120) ve 7.200 / 64.800 (60).
+ACCEPT_SETS = {120: dict(fallback_c=False, split=dict(train=72, val=18, cal=12, test=18), band=dict(train=24, val=6, cal=4, test=6)),
+               60: dict(fallback_c=True, split=dict(train=36, val=9, cal=6, test=9), band=dict(train=12, val=3, cal=2, test=3))}
+def accept_set(a, ext_gv, archive_ok, fail):
+    """analysis_set kabul kümesine uyar mı (n_groups, bölme tablosu, fallback_c, koşu listesi)? Döner: dict(n_groups, split, band, fallback_c, run_names, run_ext, v8). ext_gv(v8) → ek koşu manifest generator_version (yoksa None); archive_ok(v8) → generator/v39_ext/<v8>/full39.py var mı."""
+    if not isinstance(a, dict): fail(f'analysis_set bir sözlük değil: {type(a).__name__}')
+    n = a.get('n_groups'); T = ACCEPT_SETS.get(n) if type(n) is int else None
+    if T is None: fail(f'analysis_set.n_groups {n!r} kabul kümesinde değil {sorted(ACCEPT_SETS)}')
+    if a.get('split_groups') != T['split']: fail(f"analysis_set.split_groups {a.get('split_groups')} ≠ {n} grup tablosu {T['split']}")
+    if a.get('fallback_c') is not T['fallback_c']: fail(f"analysis_set.fallback_c {a.get('fallback_c')!r} ≠ {T['fallback_c']} (n_groups {n} ile çelişir)")
+    runs = a.get('runs'); main = 'runs/ieee39_full_v1'; v8 = None; want = None
+    if n == 60: want = [main]
+    elif isinstance(runs, list) and len(runs) == 2 and isinstance(runs[1], str):
+        m = re.fullmatch(r'runs/ieee39_full_v1_ext_([0-9a-f]{8})', runs[1]); v8 = m.group(1) if m else None; want = [main, runs[1]] if m else None
+    if want is None or runs != want: fail(f'analysis_set.runs {runs!r} kabul edilen koşu listesi değil (60: [{main}]; 120: [{main}, runs/ieee39_full_v1_ext_<[0-9a-f]{{8}}>])')
+    if v8 is not None:
+        gv = ext_gv(v8)
+        if not (isinstance(gv, str) and gv[:8] == v8): fail(f'ek koşu manifest generator_version[:8] {str(gv)[:8]!r} ≠ klasör adındaki sürüm8 {v8}')
+        if not archive_ok(v8): fail(f'ek sürüm arşivi yok: generator/v39_ext/{v8}/full39.py')
+    return dict(n_groups=n, split=dict(T['split']), band=dict(T['band']), fallback_c=T['fallback_c'], run_names=[x[len('runs/'):] for x in want], run_ext=None if v8 is None else want[1][len('runs/'):], v8=v8)
+
+def set_acceptance(acc):
+    """Doğrulanmış kabul kümesini modül durumuna yazar (N_GROUPS, RUN_EXT, ek koşu yolları)."""
+    global ACC, N_GROUPS, RUN_EXT
+    ACC = acc; N_GROUPS = acc['n_groups']; RUN_EXT = acc['run_ext']
+    CFG.ext_points = os.path.join(CFG.runs, RUN_EXT, 'points.json') if RUN_EXT else None
 CFG = None; STAGE = 'a'; SMOKE = 0; OUT = ''; SESSION = uuid.uuid4().hex[:8]; T_SESSION = time.time()
 
 def argval(argv, name, default=None):
@@ -63,10 +97,10 @@ def configure(argv):
         sa_lock=os.path.join(onk, SA_LOCK_NAME), sb_lock=os.path.join(onk, SB_LOCK_NAME),
         annex=os.path.abspath(argval(argv, '--annex', os.path.join(onk, f'IEEE39_STATIK_KOSU_ONAYI_{STAGE}.json'))),
         sa_dir=argval(argv, '--sa-dir'), freeze=os.path.join(onk, 'ieee39_freeze.json'),
-        main_points=os.path.join(runs, RUN_MAIN, 'points.json'), ext_points=os.path.join(runs, RUN_EXT, 'points.json'),
+        main_points=os.path.join(runs, RUN_MAIN, 'points.json'), ext_points=None,       # ext_points kilit doğrulanınca set_acceptance ile yazılır (60 grupta yok)
         main_split=os.path.join(runs, RUN_MAIN, 'split_assignment.json'), ext_split=os.path.join(onk, 'split_assignment_ieee39_ext.json'),
         ek_s=os.path.join(onk, 'EK_S_STATIK_TEMIZ.md'), ek_sb=os.path.join(onk, 'EK_Sb_SIBER_TUREVLER.md'),
-        contract=os.path.join(onk, 'IEEE39_VERI_SOZLESMESI.md'), schema=sc.SCHEMA_PATH, c3_rules=sc.C3_RULES_PATH)
+        contract=os.path.join(onk, 'IEEE39_VERI_SOZLESMESI.md'), s7=os.path.join(onk, 'IEEE39_SOZLESME_DEGISIKLIK_S7.md'), schema=sc.SCHEMA_PATH, c3_rules=sc.C3_RULES_PATH)
     OUT = os.path.join(runs, 'ieee39_static_' + STAGE + '_' + ('smoke_' if SMOKE else '') + V8)
     return CFG
 
@@ -136,9 +170,27 @@ def total_wall():
         best[r.get('session', r.get('pid'))] = max(best.get(r.get('session', r.get('pid')), 0.0), float(r.get('elapsed_s', 0.0)))
     return float(sum(best.values()))
 
+SA_NAME_RE = r'ieee39_static_a_(smoke_)?[0-9a-f]{8}'
+def sa_name_ok(name):
+    """S-a39 klasör adı: static39'un adlandırdığı biçim (ieee39_static_a_[smoke_]<sürüm8>) ve bu koşunun kipi/sürümüyle aynı (S-a aynı kod sürümüyle üretilmiş olmalıdır)."""
+    return bool(re.fullmatch(SA_NAME_RE, name)) and name == f"ieee39_static_a_{'smoke_' if SMOKE else ''}{V8}"
+
+def sa_rel(d):
+    """S-a39 klasörünün manifestte saklanan göreli yolu: 'runs/<klasör adı>' (runs-root'a göre; ağaç başka sürücüye kopyalansa da çözülür → sa_resolve())."""
+    name = os.path.basename(os.path.abspath(d))
+    if not sa_name_ok(name): die(f'S-a39 klasör adı beklenen biçimde değil: {name}')
+    return 'runs/' + name
+
+def sa_resolve(rel):
+    """Manifestteki 'runs/<ad>' → disk yolu (CFG.runs altında); başka biçim (mutlak yol, '..', ':', alt klasör) reddedilir."""
+    parts = str(rel).replace('\\', '/').split('/')
+    if not (len(parts) == 2 and parts[0] == 'runs' and sa_name_ok(parts[1])): die(f'static_a_dir runs/<ieee39_static_a_…> biçiminde değil: {rel!r}')
+    return resolve(rel)
+
 def resolve(rel):
     """Kilit/ek göreli yolu → disk yolu (runs/ öneki --runs-root'a eşlenir)."""
     rel = rel.replace('\\', '/')
+    if rel.startswith('runs/') and (':' in rel or '..' in rel.split('/')): die(f'göreli yol geçersiz (":" ya da ".."): {rel!r}')
     return os.path.join(CFG.runs, rel[len('runs/'):]) if rel.startswith('runs/') else os.path.join(PROJ, rel)
 
 # ---------------------------------------------------------------- girdi, kilit ve onay eki denetimleri (fail-closed)
@@ -164,6 +216,7 @@ def pip_freeze_text():
 def pip_freeze_sha(fr): return hashlib.sha256(fr.encode('utf-8')).hexdigest()
 
 CT_CROSS = (('code_test_sha', 'generator/code_test_static39.py'), ('audit_sha', 'generator/audit_static39.py'), ('c3_rules_sha', 'c3_rules39.json'),
+            ('combined_report39_sha', 'generator/combined_report39.py'), ('verify_locks39_sha', 'generator/verify_locks39.py'),
             ('feature_schema_sha', 'feature_schema_ieee39_1.3.0.json'), ('static_core39_sha', 'generator/static_core39.py'), ('static39_sha', 'generator/static39.py'),
             ('gen_core39_sha', 'generator/gen_core39.py'))
 
@@ -174,7 +227,7 @@ def verify_annex(stage, lock_sha):
     if not os.path.exists(p): die(f'onay eki yok: {p}')
     logfile(p, 'onay eki')
     A = json.load(open(p, encoding='utf-8')); bad = []
-    for k in ('stage', 'kod_sha256', 'sozlesme_sha256', 'lock_sha256', 'kodtest_rapor_sha256', 'kosu_karti', 'pip_freeze_sha256', 'butce_s', 'hiz_olcumu', 'sorumlu', 'donanim', 'kullanici_onay_tarihi'):
+    for k in ('stage', 'kod_sha256', 'sozlesme_sha256', 'lock_sha256', 's7_sha256', 'kodtest_rapor_sha256', 'kosu_karti', 'pip_freeze_sha256', 'butce_s', 'hiz_olcumu', 'sorumlu', 'donanim', 'kullanici_onay_tarihi'):
         if k not in A or A[k] in (None, '', {}, []): bad.append(f'alan eksik: {k}')
     if stage == 'b' and not A.get('sa_kilit_eki_sha256'): bad.append('alan eksik: sa_kilit_eki_sha256')
     if bad: die(f'onay eki eksik: {bad}')
@@ -188,6 +241,8 @@ def verify_annex(stage, lock_sha):
     if mism: die(f'onay eki kod SHA uyuşmuyor: {mism}')
     if A['lock_sha256'] != lock_sha: die('onay eki lock_sha256 kilit dosyasıyla uyuşmuyor')
     if logfile(CFG.contract, 'sözleşme (SHA denetimi)') != A['sozlesme_sha256']: die('onay eki sozlesme_sha256 uyuşmuyor')
+    if not os.path.exists(CFG.s7): die(f'sözleşme değişikliği S7 dosyası yok: {CFG.s7}')                       # S7 (T16 kuralı, 60 grup yedeği): gerçek koşuda zorunlu
+    if logfile(CFG.s7, 'sözleşme değişikliği S7 (SHA denetimi)') != A['s7_sha256']: die('onay eki s7_sha256 uyuşmuyor')
     kk = A['kosu_karti']                                  # koşu kartı: on_kayit altında yol + SHA (N2)
     kp = str(kk.get('path', '')) if isinstance(kk, dict) else ''
     if not (kp.startswith('on_kayit/') and '..' not in kp.split('/') and os.path.exists(os.path.join(PROJ, kp))): die(f'onay eki kosu_karti.path on_kayit altında mevcut dosya değil: {kp}')
@@ -209,14 +264,19 @@ def check_inputs(need_annex=None):
     mm = sc.contract_mismatches()
     if mm: die(f'vaka sabitleri sözleşme §6.3 tablosundan farklı (sözleşme geçerlidir; kod düzeltilir): {mm[:5]}')
     lock = verify_lock_file(CFG.lock)
-    a = lock.get('analysis_set', {})
-    if a.get('n_groups') != N_GROUPS or a.get('split_groups') != dict(train=72, val=18, cal=12, test=18): die(f'kilit analiz kümesi 120 grup / 72-18-12-18 değil: {a.get("n_groups")} (60 grup yedeği §3(c) bu kodda yok)')
-    if a.get('runs') != [f'runs/{RUN_MAIN}', f'runs/{RUN_EXT}']: die(f'kilit analysis_set.runs beklenen koşu klasörleri değil: {a.get("runs")}')
+    def ext_gv(v8):                                       # ek koşu manifest.json okunur (erişim günlüğü rolüyle): generator_version[:8] klasör adındaki sürüm8 ile aynı olmalı
+        mp = os.path.join(CFG.runs, f'ieee39_full_v1_ext_{v8}', 'manifest.json')
+        if not os.path.exists(mp): return None
+        logfile(mp, 'ek koşu manifest (generator_version[:8] denetimi)'); return json.load(open(mp, encoding='utf-8')).get('generator_version')
+    # v39_ext arşiv kuralı kartta (EK60 §2 Kod) tanımlı ve depoda var (generator/v39_ext/297bb456/full39.py): arşiv varlığı da denetlenir
+    acc = accept_set(lock.get('analysis_set', {}), ext_gv, lambda v8: os.path.exists(os.path.join(ROOT, 'v39_ext', v8, 'full39.py')), die); set_acceptance(acc)
     if lock.get('dsa_test_evaluation_before_lock') is not False: die('kilitte dsa_test_evaluation_before_lock = false yok')
-    for rel in (f'runs/{RUN_MAIN}/points.json', f'runs/{RUN_EXT}/points.json', f'runs/{RUN_MAIN}/split_assignment.json',
-                'on_kayit/split_assignment_ieee39_ext.json', 'generator/gen_core39.py'):
+    need = [f'runs/{RUN_MAIN}/points.json', f'runs/{RUN_MAIN}/split_assignment.json', 'generator/gen_core39.py']
+    if RUN_EXT: need += [f'runs/{RUN_EXT}/points.json', 'on_kayit/split_assignment_ieee39_ext.json']
+    for rel in need:
         if rel not in lock['sha256']: die(f'kilit bu girdiyi listelemiyor: {rel}')
-    if logfile(CFG.main_split, 'bölme otoritesi (group_id/band/alpha/split)') != MAIN_SPLIT_SHA or logfile(CFG.ext_split, 'bölme otoritesi (group_id/band/alpha/split)') != EXT_SPLIT_SHA: die('bölme dosyası SHA uyuşmuyor')
+    if logfile(CFG.main_split, 'bölme otoritesi (group_id/band/alpha/split)') != MAIN_SPLIT_SHA: die('bölme dosyası SHA uyuşmuyor')
+    if RUN_EXT and logfile(CFG.ext_split, 'bölme otoritesi (group_id/band/alpha/split)') != EXT_SPLIT_SHA: die('bölme dosyası SHA uyuşmuyor')
     if lock['sha256']['generator/gen_core39.py'] != GEN_CORE_SHA: die('kilitteki gen_core39 SHA beklenenden farklı')
     logfile(CFG.schema, 'özellik şeması 1.3.0-39 (izin/yasak listesi)'); logfile(CFG.c3_rules, 'C3 kural dosyası'); logfile(CFG.ek_s, 'Ek S (SHA denetimi)'); logfile(CFG.ek_sb, 'Ek S-b (SHA denetimi)'); logfile(CFG.contract, 'sözleşme (SHA denetimi)')
     schema = sc.load_schema_39(CFG.schema)
@@ -228,12 +288,14 @@ def check_inputs(need_annex=None):
 def load_points():
     """Ana + ek koşu noktaları. Düzen: her grupta 5 çapa (d0–d4); op_id tekil; her çapanın pidx kümesi {0} ∪ ⊆ {1..5} (nokta sayısı '≈ 3.600' —
     sözleşme §1: eksik komşu varsa sayılar gerçek nokta sayısından türetilir ve raporda yazılır)."""
-    logfile(CFG.main_points, 'girdi: nokta verisi (test noktaları yalnız yapı denetimi)'); logfile(CFG.ext_points, 'girdi: nokta verisi (test noktaları yalnız yapı denetimi)')
+    logfile(CFG.main_points, 'girdi: nokta verisi (test noktaları yalnız yapı denetimi)')
     pm = json.load(open(CFG.main_points, encoding='utf-8'))['points']
-    pe = json.load(open(CFG.ext_points, encoding='utf-8'))['points']
     gm = {int(G['group_id']): G for G in json.load(open(CFG.main_split, encoding='utf-8'))}
-    ge = {int(G['group_id']): G for G in json.load(open(CFG.ext_split, encoding='utf-8'))}
-    if set(gm) != set(range(0, 60)) or set(ge) != set(range(60, 120)): die('bölme dosyalarındaki grup kimlikleri 0–59 / 60–119 değil')
+    pe = []; ge = {}
+    if RUN_EXT:                                           # 60 grup yedeğinde (fallback_c) ek koşu yok
+        logfile(CFG.ext_points, 'girdi: nokta verisi (test noktaları yalnız yapı denetimi)')
+        pe = json.load(open(CFG.ext_points, encoding='utf-8'))['points']; ge = {int(G['group_id']): G for G in json.load(open(CFG.ext_split, encoding='utf-8'))}
+    if set(gm) != set(range(0, 60)) or set(ge) != (set(range(60, 120)) if RUN_EXT else set()): die('bölme dosyalarındaki grup kimlikleri 0–59 (+ 60–119 yalnız 120 grupta) değil')
     pts = []
     for run, pp in (('main', pm), ('ext', pe)):
         for p in pp:
@@ -246,7 +308,7 @@ def load_points():
     if len({p['op_id'] for p in pts}) != len(pts): die('op_id tekil değil')
     gp = {}
     for p in pts: gp.setdefault(int(p['group_id']), []).append(p)
-    if set(gp) != set(range(N_GROUPS)): die('points.json dosyalarında 120 grubun hepsi yok')
+    if set(gp) != set(range(N_GROUPS)): die(f'points.json dosyalarında {N_GROUPS} grubun hepsi yok')
     for gid, ps in gp.items():
         by = {}
         for p in ps: by.setdefault(int(p['dispatch_id']), []).append(sc.pidx_of(p['op_id']))
@@ -255,7 +317,7 @@ def load_points():
             if 0 not in pl or len(pl) != len(set(pl)) or not set(pl) <= set(range(6)): die(f'grup {gid} d{did}: pidx düzeni {sorted(pl)}')
     groups = sorted(gm.values(), key=lambda x: int(x['group_id'])) + sorted(ge.values(), key=lambda x: int(x['group_id']))
     splits = {int(G['group_id']): G['split'] for G in groups}
-    if len(splits) != N_GROUPS or len(set(splits.values())) != 4: die('bölme sayısı 120 grup / 4 bölme değil')
+    if len(splits) != N_GROUPS or len(set(splits.values())) != 4 or cat_counts(splits.values()) != ACC['split']: die(f"bölme tablosu {N_GROUPS} grup / {ACC['split']} değil")
     byop = {p['op_id']: p for p in pts}
     SPLIT_OF.update(splits)
     return pts, byop, groups, splits
@@ -339,10 +401,11 @@ def smoke_groups(groups):
 def base_manifest(stage, lock, schema, annex, budget):
     return dict(stage=stage, generator_version=V, gen_core39_sha=GEN_CORE_SHA, static_core39_sha=file_sha(os.path.join(ROOT, 'static_core39.py')),
                 static39_sha=file_sha(os.path.join(ROOT, 'static39.py')), c3_rules_sha=file_sha(CFG.c3_rules), case_sha=g.CASE_SHA, seed=SEED,
-                split_sha_main=MAIN_SPLIT_SHA, split_sha_ext=EXT_SPLIT_SHA, feature_schema_sha=schema['sha'], feature_schema_version=schema['version'],
+                split_sha_main=MAIN_SPLIT_SHA, split_sha_ext=EXT_SPLIT_SHA if RUN_EXT else None, feature_schema_sha=schema['sha'], feature_schema_version=schema['version'],
                 lock_sha=file_sha(CFG.lock), annex_sha=file_sha(CFG.annex) if annex else None, annex=None if annex is None else dict(
                     kullanici_onay_tarihi=annex['kullanici_onay_tarihi'], hiz_olcumu=annex['hiz_olcumu'], sorumlu=annex['sorumlu']),
-                points_sha_main=file_sha(CFG.main_points), points_sha_ext=file_sha(CFG.ext_points), runs_root=CFG.runs,
+                points_sha_main=file_sha(CFG.main_points), points_sha_ext=file_sha(CFG.ext_points) if RUN_EXT else None, runs_root=CFG.runs, analysis_acceptance=ACC,
+                s7_sha=file_sha(CFG.s7) if annex else None,
                 sigma_source=SIGMA_SOURCE, q_limit_source=g.Q_LIMIT_SOURCE, ek_s_sha=file_sha(CFG.ek_s), ek_sb_sha=file_sha(CFG.ek_sb),
                 contract_sha=file_sha(CFG.contract), n_groups=N_GROUPS, noise_per_point=N_NOISE, files={}, n_records=0, budget_s=budget, smoke=SMOKE,
                 approved=bool(annex), pip_freeze_sha256=pip_freeze_sha(pip_freeze_text()), blas_threads={v: os.environ[v] for v in BLAS_VARS}, python=platform.python_version(),
@@ -360,12 +423,12 @@ def t7_all(cols, schema, stored_fields, recs):
                 positive=pos, negative_column=neg1, negative_schema=neg2, negative_kappa_label=neg3, negative_completeness=neg4, content=cont, columns=cols)
 
 def t8_report(groups_all, splits, recs):
-    """T8: hiçbir group_id birden fazla bölmede yok; kayıtların bölmesi points.json/bölme dosyalarındaki ile aynı; birleşik 72/18/12/18."""
+    """T8: hiçbir group_id birden fazla bölmede yok; kayıtların bölmesi points.json/bölme dosyalarındaki ile aynı; grup sayıları kabul tablosuyla (120: 72/18/12/18; 60: 36/9/6/9) aynı."""
     by = {}
     for r in recs: by.setdefault(int(r['group_id']), set()).add(r['split'])
     bad = [gid for gid, v in by.items() if len(v) != 1 or next(iter(v)) != splits[gid]]
     gsplit = cat_counts([G['split'] for G in groups_all])
-    ok = not bad and gsplit == dict(train=72, val=18, cal=12, test=18) and len(splits) == N_GROUPS
+    ok = not bad and gsplit == ACC['split'] and len(splits) == N_GROUPS
     return dict(pass_=bool(ok), bad_groups=bad[:10], n_groups_per_split=gsplit, n_groups_in_records=len(by))
 
 def t2_all(pts):
@@ -392,30 +455,56 @@ def t16(recs, byop, rng_key, n=200):
     sel = [pool[int(i)] for i in r16.choice(len(pool), min(n, len(pool)), replace=False)]
     return t16_run(sel, byop, r16)
 
+def j_obj(x, z, u, mask):
+    """WLS amaç fonksiyonu J = Σ (r/σ)² yalnız mask[:M] açık kanallarda (wls_masked'in J'siyle aynı tanım; g.W = 1/σ²)."""
+    av = np.asarray(mask[:sc.M], bool); rr = (np.asarray(z, float)[:sc.M] - g.hx(np.asarray(x, float), u)[:sc.M])[av]
+    return float(np.sum(g.W[av] * rr**2))
+
+def t16_decide(starts, selected, skipped, nonconv):
+    """T16 karar kuralı (S7; S-a ve S-b için aynı). starts: yakınsayan bozulmuş başlangıçlar [dict(record_id, J_pert, J_flat, diff)]; nonconv yalnız sayılır.
+    Ayrı minimum: |J_pert − J_flat| > tol_J (tol_J = 1e-6·max(1, J_flat)); J_pert < J_flat → multimin_low, > → multimin_high. Aynı havza (≤ tol_J):
+    çekirdek sınama (aşama düzeyinde, kayıt başına değil) = aşamada en az bir aynı havza başlangıcı var ∧ hepsinde max|Δx̂| < 1e-4.
+    Tavan: low + high ≤ allowed = floor(C_MAX_T16 · n_starts); n_starts = 2 · (selected − skipped) (skipped = x̂'ı sonlu olmayan seçili kayıt; yakınsamayanlar n_starts'ta).
+    max_rel_dJ_same_basin yalnız rapor (tol_J payını gösterir; ölçüt değil)."""
+    low = high = 0; mm = set(); same = []; rel = []
+    for s_ in starts:
+        d = s_['J_pert'] - s_['J_flat']; sc_ = max(1.0, s_['J_flat'])
+        if abs(d) > TOL_J_REL * sc_:
+            if d < 0: low += 1
+            else: high += 1
+            mm.add(s_['record_id'])
+        else: same.append(float(s_['diff'])); rel.append(abs(d) / sc_)
+    n_starts = 2 * (selected - skipped); allowed = int(np.floor(C_MAX_T16 * n_starts + 1e-9)); rate = (low + high) / n_starts if n_starts else None
+    core = bool(same and max(same) < 1e-4); ceil = bool(low + high <= allowed); alld = [float(s_['diff']) for s_ in starts]
+    return dict(pass_=bool(core and ceil), core_pass=core, ceiling_pass=ceil, max_diff=max(alld) if alld else None, n=len(starts), selected=selected, skipped=skipped,
+                nonconv_from_perturbed=nonconv, multimin_low=low, multimin_high=high, n_starts=n_starts, allowed=allowed, multimin_rate=rate, c_max=C_MAX_T16, tol_J_rule=T16_TOL_J_RULE,
+                multimin_records=sorted(mm), n_same_basin=len(same), max_diff_same_basin=max(same) if same else None, max_rel_dJ_same_basin=max(rel) if rel else None)
+
 def t16_run(sel, byop, r16):
-    """Seçilen kayıtlarda 2 bozulmuş başlangıç (V ~ U[0,95; 1,05], θ ~ U[-0,1; 0,1]); yakınsayanlarda max|Δx̂| < 1e-4 (sözleşme §5.2)."""
-    diffs = []; skipped = 0; nonconv = 0
+    """Seçilen kayıtlarda 2 bozulmuş başlangıç (V ~ U[0,95; 1,05], θ ~ U[-0,1; 0,1]); karar kuralı t16_decide (sözleşme §5.2 + S7: maskeli WLS çoklu yerel minimum payı).
+    multimin yalnız RAPOR düzeyinde sayımdır (kayıt alanı/şema değişikliği yok); depolanan x̂ düz başlangıç çözümüdür."""
+    starts = []; skipped = 0; nonconv = 0
     for r in sel:
-        if not np.isfinite(np.asarray(r['x_hat'], float)).any(): skipped += 1; continue
-        u = point_u(byop[r['op_id']]); mask = np.asarray(r['mask_avail'], bool)
+        xh = np.asarray(r['x_hat'], float)
+        if not np.isfinite(xh).any(): skipped += 1; continue
+        u = point_u(byop[r['op_id']]); mask = np.asarray(r['mask_avail'], bool); z = np.array(r['z'], float); jf = j_obj(xh, z, u, mask)
         for _ in range(2):
             x0 = np.r_[r16.uniform(-0.1, 0.1, sc.NB - 1), r16.uniform(0.95, 1.05, sc.NB)]
-            s = sc.wls_masked(np.array(r['z'], float), u, mask, x0=x0)
-            if s['se_code'] == 'ok': diffs.append(float(np.max(np.abs(s['x_hat'] - np.asarray(r['x_hat'], float)))))
+            s = sc.wls_masked(z, u, mask, x0=x0)
+            if s['se_code'] == 'ok': starts.append(dict(record_id=r['record_id'], J_pert=j_obj(s['x_hat'], z, u, mask), J_flat=jf, diff=float(np.max(np.abs(s['x_hat'] - xh)))))
             else: nonconv += 1
-    return dict(pass_=bool(diffs and max(diffs) < 1e-4), max_diff=float(max(diffs)) if diffs else None,
-                n=len(diffs), selected=len(sel), skipped=skipped, nonconv_from_perturbed=nonconv)
+    return t16_decide(starts, len(sel), skipped, nonconv)
 
 # ---------------------------------------------------------------- T13b alt süreç
 def t13b_anchors():
-    """Her koşunun t13_repro.jsonl'ındaki T13a statik çapaları (ana 5 + ek 5 = 10)."""
+    """Her koşunun t13_repro.jsonl'ındaki T13a statik çapaları (ana 5 + ek 5 = 10; 60 grup yedeğinde yalnız ana 5)."""
     ops = []
-    for run in (RUN_MAIN, RUN_EXT):
+    for run in ACC['run_names']:
         p = os.path.join(CFG.runs, run, 't13_repro.jsonl'); logfile(p, 'T13a çapa listesi (t13_repro.jsonl; yalnız part=static okunur)')
         for line in open(p, encoding='utf-8'):
             r = json.loads(line)
             if r.get('part') == 'static': ops += [x['op'] for x in r['points']]
-    if not (len(ops) == 10 and len(set(ops)) == 10): die('T13a çapaları 10 değil')
+    if not (len(ops) == 5 * len(ACC['run_names']) and len(set(ops)) == len(ops)): die(f"T13a çapaları {5 * len(ACC['run_names'])} değil")
     return ops
 
 def t13b_child(argv):
@@ -438,7 +527,7 @@ def t13b_child(argv):
     print(json.dumps(dict(stage=stage, n=len(sel), out=out)))
 
 def run_t13b(stage, ops=None):
-    """T13b: 10 çapanın temiz (S-a) ya da bütün türev (S-b) kayıtları ayrı süreçte yeniden üretilir; bit düzeyinde karşılaştırılır.
+    """T13b: çapa kümesinin (her koşuda 5 çapa: 120 grupta 10, 60 grupta 5) temiz (S-a) ya da bütün türev (S-b) kayıtları ayrı süreçte yeniden üretilir; bit düzeyinde karşılaştırılır.
     t13b_repro.jsonl ham dosyası: kayıt başına depolanan ve yeniden üretilen satır SHA-256'ları (npz_row_hash); yeniden üretilen kayıtlar
     t13b_repro_records.npz'de kalır. Denetçi iki özeti de dosyalardan bağımsız yeniden hesaplar."""
     ops = ops or t13b_anchors(); tmp = P('t13b_repro_records.npz'); fields = sc.A_FIELDS if stage == 'a' else sc.B_FIELDS
@@ -521,7 +610,7 @@ def run_a():
     T0a = sc.s_t0_check(allr, byop, 50)
     T16a = t16(allr, byop, (406,), 200)                                    # koşu düzeyi anahtar 406 (§5.2)
     T13 = run_t13b('a', None if not SMOKE else [f"g{int(G['group_id'])}_d0" for G in groups[:2]])
-    # T3 ve bölme istatistikleri: ayrıntı yalnız train/val; cal ve test için yalnız sayım (T3 havuzu test dışı: sözleşme §8)
+    # T3 ve bölme istatistikleri: ayrıntı train/val/cal (DESC_SPLITS; test dışı); test için yalnız sayım (T3 havuzu test dışı: sözleşme §8)
     by = {}
     for s in SPLITS:
         rs = [r for r in allr if r['split'] == s]
@@ -576,6 +665,7 @@ def locate_sa(lock_sha):
         if len(cands) != 1: sys.exit(f'S-a39 klasörü belirsiz ({len(cands)}); --sa-dir verin')
         d = cands[0]
     d = os.path.abspath(d)
+    if os.path.normcase(os.path.dirname(d)) != os.path.normcase(os.path.abspath(CFG.runs)): sys.exit(f'S-a39 klasörü runs-root ({CFG.runs}) doğrudan altında olmalı (manifest göreli yol yazar): {d}')
     logfile(os.path.join(d, 'manifest.json'), 'S-a39 manifest'); man = json.load(open(os.path.join(d, 'manifest.json'), encoding='utf-8'))
     if man.get('generator_version') != V: sys.exit('S-a39 farklı kod sürümüyle üretilmiş')
     rep_p = os.path.join(d, 'report.json'); aud_p = os.path.join(d, 'audit.json'); annex = None
@@ -677,6 +767,23 @@ def b_scan(groups, sa_dir, byop, crit):
                     fa = st['false_alarm'].setdefault(key, [0, 0, 0]); fa[0] += 1; fa[1] += int(r['stealth_pass'] == 0); fa[2] += int(r['stealth_pass_cal'] == 0)
     return st
 
+def t16_select_b(groups):
+    """S-b T16 seçimi: saldırılı/DoS kayıtlarından (feasible = 1, se_code = ok) test dışı 200'lük alt küme; koşu düzeyi anahtar 408 (havuz: grup sırası, kayıt sırası; seçilen indeksler sıralı).
+    Test grupları açılmaz; test dışı dosyalar 'stat' rolüyle günlüğe yazılır. Döner (seçilen kayıtlar, rng)."""
+    pool = []
+    for G in groups:
+        fn = P(f"records_g{int(G['group_id'])}.npz")
+        if G['split'] not in STAT_SPLITS or not os.path.exists(fn): continue
+        rec_log(fn, 'stat'); d = np.load(fn, allow_pickle=False)
+        pool += [(int(G['group_id']), i) for i in range(len(d['record_id']))
+                 if str(d['split'][i]) in STAT_SPLITS and int(d['feasible'][i]) == 1 and str(d['se_code'][i]) == 'ok']
+    r16 = sc.rng_of(408); sel = []; cache = {}
+    for i in sorted(int(i) for i in (r16.choice(len(pool), min(200, len(pool)), replace=False) if pool else [])):
+        gid, k = pool[i]
+        if gid not in cache: cache = {gid: rec_load(P(f'records_g{gid}.npz'), 'stat')}
+        sel.append(cache[gid][k])
+    return sel, r16
+
 def run_b():
     lock, schema, annex = check_inputs()
     pts, byop, groups_all, splits = load_points(); gp = group_points(pts); lay = layout_info(pts)      # SPLIT_OF dolsun (kayıt erişim günlüğü bölmeleri)
@@ -687,7 +794,7 @@ def run_b():
     frz = load_freeze(); crit = crit_channels(frz)
     budget = float(annex['butce_s']) if annex else SMOKE_BUDGET['b']
     man = base_manifest('b', lock, schema, annex, budget)
-    man.update(families=FAMS, max_records=len(pts) * N_NOISE * len(FAMS), magnitude_pool_n=int(len(mags)), static_a_dir=sa_dir,
+    man.update(families=FAMS, max_records=len(pts) * N_NOISE * len(FAMS), magnitude_pool_n=int(len(mags)), static_a_dir=sa_rel(sa_dir),      # göreli (runs-root'a); kullanımda resolve() ile çözülür
                static_a_manifest_sha=file_sha(os.path.join(sa_dir, 'manifest.json')), static_a_generator_version=sa_man['generator_version'],
                static_a_report_sha=file_sha(sa_rep) if os.path.exists(sa_rep) else None, static_a_audit_sha=file_sha(sa_aud) if os.path.exists(sa_aud) else None,
                static_a_lock_annex_sha=file_sha(CFG.sa_lock) if os.path.exists(CFG.sa_lock) else None, layout=lay,
@@ -793,20 +900,7 @@ def run_b():
     ops13 = None if not SMOKE else [f"g{int(G['group_id'])}_d0" for G in groups[:2]]
     g0 = int(groups[0]['group_id']); T0b = sc.s_t0_check(rec_load(os.path.join(sa_dir, f'records_g{g0}.npz'), 'structural-check'), byop, 50)
     T13 = run_t13b('b', ops13)
-    # T16: saldırılı/DoS kayıtlarından (feasible = 1, se_code = ok) test dışı 200'lük alt küme; koşu düzeyi anahtar 408
-    pool = []
-    for G in groups:
-        fn = P(f"records_g{int(G['group_id'])}.npz")
-        if G['split'] not in STAT_SPLITS or not os.path.exists(fn): continue
-        rec_log(fn, 'stat'); d = np.load(fn, allow_pickle=False)
-        pool += [(int(G['group_id']), i) for i in range(len(d['record_id']))
-                 if str(d['split'][i]) in STAT_SPLITS and int(d['feasible'][i]) == 1 and str(d['se_code'][i]) == 'ok']
-    r16 = sc.rng_of(408); sel = []; cache = {}
-    for i in sorted(int(i) for i in (r16.choice(len(pool), min(200, len(pool)), replace=False) if pool else [])):
-        gid, k = pool[i]
-        if gid not in cache: cache = {gid: rec_load(P(f'records_g{gid}.npz'), 'stat')}
-        sel.append(cache[gid][k])
-    T16 = t16_run(sel, byop, r16)
+    sel, r16 = t16_select_b(groups); T16 = t16_run(sel, byop, r16)
     tests = dict(T4=T4, T5=T5, T6=T6, T7=T7, T8=T8, T13b_b=T13, T16=T16, S_T0=T0b)
     crit_ = dict(tests=bool(all(v['pass_'] for v in tests.values() if 'pass_' in v)) and not SMOKE, no_stop=stop_reason is None,
                  complete=bool(len(idx) == len(groups) and all(x['n'] == N_NOISE * len(gp[x['group_id']]) * len(FAMS) for x in idx)))
