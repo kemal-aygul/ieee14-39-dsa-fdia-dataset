@@ -41,7 +41,7 @@ SIGMA_SOURCE = ('Ek S §3 (A6) aynen (sözleşme §2): V %1, P %2, Q %3, Pf %2, 
 BUDGET_CAP = dict(a=4 * 3600.0, b=36 * 3600.0)           # §9 geçici üst sınırlar: gerçek koşuda onay ekindeki butce_s bunları AŞAMAZ (fail-closed; kapı N1)
 SMOKE_BUDGET = dict(a=3600.0, b=2 * 3600.0)              # smoke varsayılan bütçesi: 1 sa (a) / 2 sa (b)
 CODETEST_TAG = 'ieee39_static_codetest_'
-C_MAX_T16 = 0.01          # T16 tavanı: multimin_low + multimin_high ≤ floor(C_MAX_T16 · n_starts); n_starts = 2 · (selected − skipped). Değer sözleşme değişikliği S7 ile sabitlenir; S7 kullanıcı kararı BEKLİYOR (taslak değer)
+C_MAX_T16 = 0.01          # T16 tavanı: multimin_low + multimin_high ≤ floor(C_MAX_T16 · n_starts); n_starts = 2 · (selected − skipped). Değer sözleşme değişikliği S7 ile sabitlenir; S7 kullanıcı kararı: %1 (8 Kasım 2026; on_kayit/IEEE39_SOZLESME_DEGISIKLIK_S7.md)
 TOL_J_REL = 1e-6          # ayrı minimum: |J_pert − J_flat| > TOL_J_REL · max(1, J_flat) (S7)
 T16_TOL_J_RULE = 'tol_J = 1e-6 * max(1, J_flat); distinct minimum iff |J_pert - J_flat| > tol_J (contract amendment S7)'
 REQUIRED_CODE = ('generator/static39.py', 'generator/static_core39.py', 'generator/audit_static39.py', 'generator/code_test_static39.py',

@@ -1,7 +1,13 @@
 # IEEE39 sözleşmesi değişikliği S7: maskeli WLS'de çoklu yerel en küçük ve T16 (taslak)
 
-**Durum:** TASLAK, 8 Kasım 2026, kök ajan. Gate tur 1 BLOCK; bulgu 5 (yürütme) bu sürümde düzeltildi. Bulgu 4 (payda ve kapsam; ölçüt/tanım) için önerilen metin §2'de, kullanıcı teyidini bekliyor.
-- Dondurulmak için iki koşul var: gate PASS ve kullanıcının c_max kararı (§4, [A]).
+**Durum:** TASLAK, 8 Kasım 2026, kök ajan. Gate tur 1 BLOCK verdi:
+- Bulgu 5 (yürütme) düzeltildi.
+- Bulgu 4 (payda ve kapsam) ile c_max kararını kullanıcı verdi [K, 8 Kasım 2026, "Kararlar için öneriler Seçenekler uygundur"]:
+  - payda: §2 madde 5 (n_starts = 2 × (seçilen − skipped));
+  - tavan: ⌊c_max · n_starts⌋;
+  - c_max: **%1**.
+- Gate tur 2: PASS (8 Kasım 2026).
+- Dondurulmak için gate PASS gerekir; kullanıcının c_max kararı verildi (§4, [K]: %1).
 - Dondurulunca `on_kayit/IEEE39_SOZLESME_DEGISIKLIK_S7.md` adını alır. S-a39 ve S-b39 onay ekleri SHA'sını `s7_sha256` alanında taşır (`static39.py` `verify_annex`).
 - Kaynak: `plan_taslak/SONRAKI_ADIMLAR_FABLE_INCELEMESI.md` #1 (master Fable tur 2 PASS) ve tur 2 notu E2. Ayrıca `plan_taslak/IEEE39_STATIK_KOD_NOTU.md` [A-16].
 
@@ -43,7 +49,7 @@ Maskeli WLS'nin (`wls_masked`) amaç fonksiyonu dışbükey değildir. Bozulmuş
    
    Yakınsamayan başlangıçların sınırsız olması oranı seyreltir (eski bir durum); bu ayrıca raporlanır. c_max §4'te sabitlenir.
 6. **Geçme.** T16 geçer ⇔ çekirdek ölçüt ∧ tavan. Tavan aşılırsa `success = false` olur ve kullanıcıya gidilir. Eşik sonradan değişmez.
-7. **Kayıt düzeyi alan yok (tur 2 notu E2'nin çözümü).** `multimin` yalnız **rapor düzeyinde** tutulur: `report.json` `tests.T16` altında `multimin_low`, `multimin_high`, `n_starts`, `multimin_rate`, `c_max`, `tol_J_rule`, `max_diff_same_basin` ve `multimin_records`.
+7. **Kayıt düzeyi alan yok (tur 2 notu E2'nin çözümü).** `multimin` yalnız **rapor düzeyinde** tutulur: `report.json` `tests.T16` altında `multimin_low`, `multimin_high`, `n_starts`, `skipped`, `allowed`, `multimin_rate`, `c_max`, `tol_J_rule`, `max_diff_same_basin`, `max_rel_dJ_same_basin` ve `multimin_records`.
    - `multimin_records`, ayrı en küçüğe inen kayıtların `record_id` listesidir. Havuz test dışıdır.
    - Kayıt şeması (1.3.0-39) ve özellik dışa aktarımı değişmez. Bu yüzden yasak listeye ekleme gerekmez.
 8. **x̂ değişmez.** Saklanan x̂ düz başlangıç çözümü olarak kalır (sözleşme `:161`). Veri kartına şu not yazılır: "maskeli WLS'de başka yerel en küçük bulunabilir; T16 raporundaki `multimin_records` örneklemdeki vakaları listeler; x̂ düz başlangıç çözümüdür."
@@ -57,7 +63,7 @@ Kural şu dosyalara işlenir: `generator/static39.py` (`t16_run`, `C_MAX_T16`), 
 
 Kod değişikliği C1′ olarak kod gate'inden geçer ve C2'den önce tamamlanır (plan v4 §5). `gen_core39.py`, `static_core39.wls_masked` ve `full39.py` değişmez.
 
-## 4. Kullanıcı kararı: c_max [A]
+## 4. Kullanıcı kararı: c_max [K, 8 Kasım 2026: %1]
 
 c_max, S-a39 ya da S-b39 sonucu görülmeden ve C2'nin `s_t16_b` sonucu okunmadan önce **sabitlenir** (D2). Aşağıdaki tavan aşılma olasılıkları kesin binom hesabıdır, n = 400 [S, scipy]:
 
@@ -73,7 +79,7 @@ Seçenekler:
 
 | Seçenek | c_max | Anlamı |
 |---|---|---|
-| **(a) önerilen** | %1 (4/400) | Ölçülen oranın (≈ %0,13) yaklaşık 8 katı. Nokta tahmininde tavanı aşma olasılığı ≈ %0,02'dir. Güven aralığının üst ucunda bu olasılık ≈ %16'ya çıkar (tabloya bakınız). Aşılırsa bu, maskeli WLS'nin kayıtların kayda değer bir payında güvenilmez olduğuna işaret eder ve kullanıcıya gitmek doğru davranıştır |
+| **(a) önerilen — SEÇİLDİ [K]** | %1 (4/400) | Ölçülen oranın (≈ %0,13) yaklaşık 8 katı. Nokta tahmininde tavanı aşma olasılığı ≈ %0,02'dir. Güven aralığının üst ucunda bu olasılık ≈ %16'ya çıkar (tabloya bakınız). Aşılırsa bu, maskeli WLS'nin kayıtların kayda değer bir payında güvenilmez olduğuna işaret eder ve kullanıcıya gitmek doğru davranıştır |
 | (b) | %2 (8/400) | Daha az durma riski; daha gevşek bir garanti |
 | (c) | 0 | Bugünkü kuralın sıfır toleranslı karşılığı. Yine de iki yönlü sınıflandırmayı ve denetimi getirir; durma riski ≈ %40 kalır |
 

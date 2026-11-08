@@ -1,11 +1,11 @@
 # IEEE39: ana koşudan sonraki adımların otonom yürütme planı (K1 eki)
 
-**Durum:** v4 taslağı, 8 Kasım 2026, kök ajan. Gate tur 1 BLOCK verdi; bulgular 2, 3 ve 5 bu sürümde düzeltildi, 1 ve 4 kullanıcı kararını bekliyor. v4'teki değişikliklerin kaynağı `plan_taslak/SONRAKI_ADIMLAR_FABLE_INCELEMESI.md`'dir (master Fable tur 2 PASS). Değişiklikler iki gruptadır:
+**Durum:** v4 taslağı, 8 Kasım 2026, kök ajan. Gate tur 1 BLOCK verdi; bulgular 2, 3 ve 5 bu sürümde düzeltildi. 1 ve 4 kullanıcı kararıyla kapandı (8 Kasım). Gate tur 2 PASS (8 Kasım 2026); v4 yürürlükte. v4'teki değişikliklerin kaynağı `plan_taslak/SONRAKI_ADIMLAR_FABLE_INCELEMESI.md`'dir (master Fable tur 2 PASS). Değişiklikler iki gruptadır:
 - **Kullanıcının 8 Kasım "Evet başla" onayının kapsamındakiler (D1–D3):**
   - §3: Windows Update hedefi 20 Kasım'a çekildi (#14). Biten her klasör için E: yedeği eklendi (#14, E4).
   - §5 C1′: S7 ile kod düzeltmeleri #1, #11 ve #12. Kod gate'i C2'den önce.
   - §4.1: EK60 §3(c) notu (#12).
-- **Taslak olarak eklenenler (D5–D7).** Bunlar v4'ün yürürlüğe girmesinden önce kullanıcının açık teyidini ister:
+- **Taslak olarak eklenenler (D5–D7).** Kullanıcı teyit etti [K, 8 Kasım 2026, "Kararlar için öneriler Seçenekler uygundur"]. L-val'in TDS onayı ayrıca alınacak (§2):
   - §4 A3/A9: fiziksel akıl sağlığı denetimleri yalnız raporlanır (R5).
   - §4: A9 ile B2 arasına L-val (#2) eklendi. Bu adım TDS ister ve ayrıca kullanıcı onayı gerekir. L-val'in reddedilmesi durumundaki dal da ekli.
   - §5 C4: kilit yazıcısı (#13), B2'den önce.
@@ -61,7 +61,7 @@ M1-a39 dışarıda kalır. Sözleşme Sb39 kilidini (§3) ve ayrı bir M-39 söz
   - İkinci bir BLOCK ya da herhangi bir "ölçüt/tanım" bulgusu kullanıcıya gider; zincir bekler.
 - **Uyanık tutma ve Windows Update:**
   - Makine fişte ve uyanık tutulur: uygulama isteği ve `C:\ieee39\uyanik_tut.ps1`.
-  - Windows Update en az 13 Kasım'a kadar duraklatılmalıdır (K1:38). Bunu kullanıcı yapar.
+  - (v3) Windows Update en az 13 Kasım'a kadar duraklatılmalıdır (K1:38); v4'te 20 Kasım (aşağıda). Bunu kullanıcı yapar.
     - 7 Kasım'da duraklatılmamıştı [S, kayıt defteri; etkin saatler 8–1, yani 01:00–08:00 yeniden başlatma penceresi]. Kullanıcıya 7 Kasım'da hemen bildirildi.
     - Zorunlu bir yeniden başlatma koşuyu öldürür ve bir çökme sayılır (sınır 3).
   - **v4:** Hedef en az **20 Kasım**. Veri katmanının bitişi ≈ 11–13 Kasım; S-b39'un 36 saatlik tavanı bunu 14–15 Kasım'a uzatabilir. 13 Kasım'da pay kalmıyor (#14).
@@ -69,7 +69,7 @@ M1-a39 dışarıda kalır. Sözleşme Sb39 kilidini (§3) ve ayrı bir M-39 söz
   - Saatlik denetim duraklatma olmadığını görürse kullanıcıya bildirir. Kısa adımlar (A2–A7, B1–B3a, B4a) sürer. A8 ve B4, duraklatma ya da yazılı risk kabulü gelene kadar başlamaz.
 - **Veri yolu (seçenek a):**
   - Zincir sürerken `main` üzerinden yalnız kod, kartlar, planlar ve DURUM geçer; bunları E: ağacı commit edip push eder.
-  - Koşu çıktıları (`runs/ieee39_*`) ve IEEE39 kilit dosyaları zincir boyunca yalnız C: klonunda kalır, `main`'e girmez. Kilit dosyası C:'de yazılır; SHA'sı DURUM'a geçer.
+  - Koşu çıktıları (`runs/ieee39_*`) ve IEEE39 kilit dosyaları zincir boyunca `main`'e girmez (asıl kopya C: klonunda; v4: E: yedeği aşağıda). Kilit dosyası C:'de yazılır; SHA'sı DURUM'a geçer.
   - Zincirin sonunda (B4 sonrası ya da zincir daha erken bir noktada kalıcı olarak durursa, örneğin "evet" gelmediği için B2'de) çıktılar bir kez E:'ye taşınır. Kopya bayt düzeyinde birebir olmalı ve `phase_done_*` ile kilit dosyalarının SHA listelerine göre denetlenmelidir. Sonra E:'den commit edilir; büyük statik dosyalar `.gitignore`'a alınır.
   - **E: yedeği (v4, #14):** biten her klasör için. Tek kopya C:'de durmasın diye zincir boyunca alınır; yukarıdaki iki kural (commit yasağı, zincir sonunda taşıma) değişmez.
     - (i) **Ne zaman:** her `phase_done_*.json` (A4, A7, A9), B1 (`runs/ieee39_combined_v1/`), L-val (`runs/ieee39_labelval_v1/`), her kilit ve her ek (B2, B3, B4) yazıldıktan sonra. Kilit ya da ek `sha256` listesindeki **her dosya** kopyalanır. `audit.json` ve `phase_done` dosyasının kendisi `files` listesinde yoktur; bu ikisi doğrudan SHA ile denetlenir. Yedek denetimi düşerse zincir durmaz, ama kullanıcıya bildirilir ve kopya yinelenir. E:'de yanlışlıkla commit olmasın diye bu yollar `.git/info/exclude`'a eklenir.
@@ -97,7 +97,7 @@ M1-a39 dışarıda kalır. Sözleşme Sb39 kilidini (§3) ve ayrı bir M-39 söz
 | A9 | Ek denetim, gate, `--mark-done ext` | A8 | `audit_raw39.py runs/ieee39_full_v1_ext_297bb456` → gate → `--full --ext --mark-done ext` | PASS |
 | L-val | Etiket doğrulaması (v4, #2) | A9 + kullanıcı onayı (TDS) + `labelval39.py` kod gate'i + kart gate'i | gate'li `generator/labelval39.py`: eğitim bölmesinden ≥ 100 güvenli etiketli arama, S* öncelikli; `cct_lo` denemesi **iki ayrı koşuyla** yeniden koşulur: (1) TPOST = 15 s, (2) h = 1/480. 100 aramada bu ≈ 660, 150 aramada ≈ 1.000 üretim-TDS eşdeğeridir. Güvensiz→güvenli yönü sınanmaz; bu tek yönlülük iddia sınırına yazılır, ya da θ yakınında küçük bir güvensiz alt örnekte `cct_hi` de h = 1/480 ile koşulur (inceleme E1; kullanıcı kararı). `labelval39.py`'yi C4 ile aynı paketteki claude-worker yazar ve kod gate'inden geçer; çıktı `runs/ieee39_labelval_v1/`; `gen_core39.py` değişmez | θ = 250 ms'de 0 çevrilme → gate PASS. Çevrilme varsa EK60 (v)/(vi): kullanıcı kararı ve sözleşme değişikliği; o zamana kadar B2 bekler |
 | B1 | Birleşik rapor | A9 | `combined_report39.py` → `runs/ieee39_combined_v1/report.json` | gate PASS |
-| B2 | Analiz kümesi kilidi | B1 + L-val PASS + C4 | `on_kayit/analiz_kumesi_kilidi_ieee39.json`, gate'li kilit yazıcısıyla (C4) + yeni gate'li kilit denetimi (bkz. not) | gate PASS |
+| B2 | Analiz kümesi kilidi | B1 + L-val PASS (ya da §2'deki kullanıcı kararıyla L-val'siz) + C4 | `on_kayit/analiz_kumesi_kilidi_ieee39.json`, gate'li kilit yazıcısıyla (C4) + yeni gate'li kilit denetimi (bkz. not) | gate PASS |
 | B3a | S-a39 duman | B2 + C1 kod gate PASS + C1′ (S7 dondurulmuş + kod gate PASS) + C2 sonuç gate PASS + C3 + §4.1 "evet" | `static39.py --stage a --smoke N` | gate PASS |
 | B3 | S-a39 | B3a | `static39.py --stage a --approved` | rapor + `audit_static39.py` + gate → `_ek_Sa39` |
 | B4a | S-b39 duman | B3 | `static39.py --stage b --smoke N` | C3 kabulü ve denetim örneklemi sayılır (sözleşme §2.2 madde 7, 10); gate PASS |
