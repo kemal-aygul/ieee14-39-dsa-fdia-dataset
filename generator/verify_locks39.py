@@ -127,6 +127,7 @@ FROZEN = {
     'on_kayit/IEEE39_PILOT_SAPMA_KAYDI_P1.md': '87c5b7312a0c490387eae7b3d37820d62fe4b13fd14446c54c729af75a1fbb1b',
     'on_kayit/ieee39_freeze.json': 'cbf194f4792a52107f891763e00a1a975b968a2104618b96ef553b5f5f61ca7f',
     'on_kayit/IEEE39_SOZLESME_DEGISIKLIK_S6.md': '18866b7af44a53dc8e773dc5c7451b5e46ee119430db8ccba921ed53e2aa75b5',
+    'on_kayit/IEEE39_SOZLESME_DEGISIKLIK_S7.md': '6ca1bb35dcb2b1f2d2d7f4fa9986ba4aa46e34adb3501b2fcc17e36ccfe980f4',
     'on_kayit/IEEE39_TEK_MAKINE_KARAR_KAYDI_K1.md': '379d8a682c4d450f92c6328a0994ab96e93907b0dd87dbea2bf771372e85e92c',
     'on_kayit/ieee39_shard_plan.json': '36bb95f319344ce1d3294814648e3837e5248c5b58e9c1fefc5ebd898c6f57b4',
     'on_kayit/EK_S_STATIK_TEMIZ.md': '567d7546', 'on_kayit/EK_Sb_SIBER_TUREVLER.md': 'cec5d55b',

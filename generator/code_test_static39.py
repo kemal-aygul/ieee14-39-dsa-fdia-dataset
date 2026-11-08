@@ -5,7 +5,7 @@
 #   python code_test_static39.py [--runs-root DIR] [--pilot-dir DIR]   → runs/ieee39_static_codetest_<sürüm8>/report.json (all_pass)
 # Çıktı adı runs/ieee39_codetest_static_* ile karışmaz (ieee39_static_codetest_<sürüm8>). Rastgele çekilişlerde kendi öneki (998, …) kullanılır (§5.2).
 # Bellek: tek süreç (S-T7 yeniden üretim alt süreçleri sırayla); ağır sınama sırası kök ajan kararıdır (çok süreçli iş yok).
-#   --synth-only: pilot verisi gerektirmeyen sentetik sınamalar (S_ENV, S_C3_RULES, S_DECISIONS, S_T6, S_T16_RULE, S_AUDIT_T16, S_AUDIT_ACCESS, S_LOCK_ACCEPT, S_LOCK_CONSUMERS, S_SA_PATH, S_FAILCLOSED);
+#   --synth-only: pilot verisi gerektirmeyen sentetik sınamalar (S_ENV, S_C3_RULES, S_DECISIONS, S_T6, S_T16_RULE, S_AUDIT_T16, S_AUDIT_ACCESS, S_LOCK_ACCEPT, S_LOCK_CONSUMERS, S_SA_PATH, S_FAILCLOSED, S_WRITE_LOCK, S_LABELVAL);
 #   çıktı report_synth_only.json (ONAY EKİNDE KULLANILAMAZ: report.json değildir, all_pass tam sınama anlamına gelmez). ANDES TDS çalıştırmaz (yalnız modül içe aktarımı).
 import os
 for _v in ('OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS', 'MKL_NUM_THREADS'): os.environ[_v] = '1'
@@ -674,7 +674,7 @@ def s_t16_b():
                 n_local_minimum_cases=len(loc), local_minimum_rate=(len(loc) / len(rows)) if rows else None, n_lower_J_cases=int(sum(x['lower_J'] for x in loc)),
                 by_family={f: sum(x['family'] == f for x in loc) for f in sorted({x['family'] for x in loc})}, cases=loc[:10],
                 criterion_note='karar kuralı sözleşme değişikliği S7 (t16_decide): ayrı minimum = |J_pert − J_flat| > 1e-6·max(1, J_flat); çekirdek: aynı havzada max|Δx̂| < 1e-4; tavan floor(0,01·n_starts); '
-                               'S7 kullanıcı kararı bekliyor; bu bölüm yalnız kullanıcı kararı için kanıttır (A-16)')
+                               'S7 dondurulmuş (c_max %1; on_kayit/IEEE39_SOZLESME_DEGISIKLIK_S7.md); bu bölüm yalnız rapordur (A-16)')
 
 # ---------------------------------------------------------------- S7 / yedek 60 grup / göreli yol sınamaları (sentetik; ANDES TDS yok)
 def _synth_t16(outcomes, n_rec=None, nan_recs=0):
@@ -781,7 +781,7 @@ def _ast_pieces(path=None, src=None):
 
 def s_lock_accept():
     """Açık kabul kümesi (S7 / §3(c)): 120 ve 60 grup kilidi kabul; n_groups 90, fallback_c çelişkisi, yanlış sürüm8 deseni/manifest/arşiv, bölme tablosu ve koşu listesi hataları durdurur;
-    kayıt sayıları formülden; tablo ve doğrulayıcı dört dosyada AYNI (AST)."""
+    kayıt sayıları formülden; tablo ve doğrulayıcı beş dosyada AYNI (AST; write_lock39.py dahil)."""
     res = {}
     def raises(fn):
         try: fn(); return False
@@ -813,8 +813,8 @@ def s_lock_accept():
     res['record_counts_from_formula'] = bool(cnt[120] == dict(a=14400, b=129600) and cnt[60] == dict(a=7200, b=64800))
     res['band_x3_equals_split'] = bool(all({k: 3 * v for k, v in T['band'].items()} == T['split'] for T in st.ACCEPT_SETS.values()))
     res['split_sums_to_n'] = bool(all(sum(T['split'].values()) == n_ for n_, T in st.ACCEPT_SETS.items()))
-    pcs = {n_: _ast_pieces(os.path.join(ROOT, n_)) for n_ in ('static39.py', 'audit_static39.py', 'combined_report39.py', 'verify_locks39.py')}
-    res['table_and_validator_identical_in_4_files'] = bool(all('table' in p and 'fn' in p for p in pcs.values()) and len({p['table'] for p in pcs.values()}) == 1 and len({p['fn'] for p in pcs.values()}) == 1)
+    pcs = {n_: _ast_pieces(os.path.join(ROOT, n_)) for n_ in ('static39.py', 'audit_static39.py', 'combined_report39.py', 'verify_locks39.py', 'write_lock39.py')}
+    res['table_and_validator_identical_in_5_files'] = bool(all('table' in p and 'fn' in p for p in pcs.values()) and len({p['table'] for p in pcs.values()}) == 1 and len({p['fn'] for p in pcs.values()}) == 1)
     res['table_not_mutated_or_reassigned'] = bool(all(p['mut'] == [] and p['n_assign'] == 1 for p in pcs.values()))
     base_src = open(os.path.join(ROOT, 'static39.py'), encoding='utf-8').read()
     res['ast_detects_mutations'] = bool(all(_ast_pieces(src=base_src + extra)['mut'] for extra in ("\nACCEPT_SETS[60]['split']['train'] = 1\n", "\nACCEPT_SETS.update({})\n", "\nACCEPT_SETS[120] |= {}\n", "\ndel ACCEPT_SETS[60]\n"))
@@ -993,6 +993,156 @@ def s_audit_access():
     finally: au.ACC = old
     return dict(pass_=bool(all(res.values())), checks=res, failed=[k for k, v in res.items() if not v])
 
+# ---------------------------------------------------------------- write_lock39 ve labelval39 sınamaları (sentetik; ANDES TDS yok)
+def _quiet(fn):
+    """fn() çağrısını stdout/stderr bastırarak çalıştırır. Döner: (SystemExit mi, çıkış kodu/mesajı)."""
+    import contextlib, io
+    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+        try: r = fn(); return False, r
+        except SystemExit as e: return True, e.code
+
+def _wl_frozen():
+    for n in ast.parse(open(os.path.join(ROOT, 'verify_locks39.py'), encoding='utf-8').read()).body:
+        if isinstance(n, ast.Assign) and getattr(n.targets[0], 'id', None) == 'FROZEN': return ast.literal_eval(n.value)
+
+def _wl_root(tmp, n):
+    """Sentetik depo: dondurulmuş/kod dosyaları gerçek depodan kopya (SHA'lar gerçek), koşu klasörleri sahte ve küçük."""
+    import write_lock39 as wl
+    root = os.path.join(tmp, f'root{n}'); runs = os.path.join(root, 'runs')
+    def cp(rel):
+        d = os.path.join(root, rel); os.makedirs(os.path.dirname(d), exist_ok=True); shutil.copyfile(os.path.join(PROJ, rel), d)
+    sums = open(os.path.join(PROJ, 'kaynaklar', 'sigma', 'SHA256SUMS'), encoding='utf-8').read().split(chr(10))
+    for rel in set(_wl_frozen()) | set(wl.REQUIRED_CODE) | {f'on_kayit/{x}' for x in wl.DEFS} | {'generator/combined_report39.py', 'generator/verify_locks39.py', 'generator/v39_ext/297bb456/full39.py', 'on_kayit/split_assignment_ieee39_ext.json',
+                                                                                              'on_kayit/EK_S_STATIK_TEMIZ.md', 'on_kayit/EK_Sb_SIBER_TUREVLER.md', 'kaynaklar/sigma/SHA256SUMS'} | {'kaynaklar/sigma/' + l.split(maxsplit=1)[1].strip().lstrip('*') for l in sums if l.strip()}: cp(rel)
+    ctx = wl.Ctx(root, runs); J = lambda p, o: (os.makedirs(os.path.dirname(p), exist_ok=True), json.dump(o, open(p, 'w', encoding='utf-8')))
+    for k, rn, split_rel, gv in (('main', 'ieee39_full_v1', 'on_kayit/split_assignment_ieee39.json', 'a' * 64), ('ext', 'ieee39_full_v1_ext_297bb456', 'on_kayit/split_assignment_ieee39_ext.json', '297bb456' + '0' * 56)):
+        if k == 'ext' and n == 60: continue
+        d = os.path.join(runs, rn)
+        os.makedirs(d, exist_ok=True)
+        for f in ('labels.json', 'points.json', 'report.json', 's4_cct.jsonl', 's5_refine.jsonl', 'env_pip_freeze.txt'): open(os.path.join(d, f), 'w').write(f'sentetik {k} {f}')
+        shutil.copyfile(os.path.join(PROJ, split_rel), os.path.join(d, 'split_assignment.json'))
+        J(os.path.join(d, 'audit.json'), dict(pass_=True)); J(os.path.join(d, 'manifest.json'), dict(generator_version=gv, split_sha=wl.MAIN_SPLIT_SHA if k == 'main' else wl.EXT_SPLIT_SHA))
+        J(os.path.join(d, f'phase_done_{k}.json'), dict(success=True, audit_sha=wl.sha(os.path.join(d, 'audit.json'))))
+    acc = wl.accept_set(dict(runs=['runs/ieee39_full_v1'] + (['runs/ieee39_full_v1_ext_297bb456'] if n == 120 else []), n_groups=n, split_groups=dict(wl.ACCEPT_SETS[n]['split']), fallback_c=wl.ACCEPT_SETS[n]['fallback_c']),
+                        wl.ext_gv_of(ctx), wl.archive_ok_of(ctx), wl.die)
+    J(os.path.join(runs, 'ieee39_combined_v1', 'report.json'), dict(analysis_acceptance=acc, combined=dict(t8=dict(pass_=True), all_audits_pass=True, all_phase_done_success=True)))
+    lv = os.path.join(runs, 'ieee39_labelval_v1'); os.makedirs(lv, exist_ok=True)
+    J(os.path.join(lv, 'report.json'), dict(criterion=dict(pass_=True, flips=0), rule_of_three=dict(n=100, upper_95_pct_bound=0.03))); open(os.path.join(lv, 'manifest.json'), 'w').write('{}'); open(os.path.join(lv, 'trials.jsonl'), 'w').write('')
+    return ctx
+
+def _wl_run(ctx, stage, n, lock_sha, sa_sha=None):
+    """Sentetik bitmiş statik koşu klasörü (manifest/report/audit + n kayıt dosyası)."""
+    import write_lock39 as wl
+    V = ctx.version(); name = f'ieee39_static_{stage}_{V[:8]}'; d = os.path.join(ctx.runs, name); os.makedirs(d, exist_ok=True)
+    man = dict(stage=stage, smoke=False, generator_version=V, lock_sha=lock_sha, feature_schema_sha=ctx.sha(wl.SCHEMA_REL), ek_s_sha=ctx.sha('on_kayit/EK_S_STATIK_TEMIZ.md'), ek_sb_sha=ctx.sha('on_kayit/EK_Sb_SIBER_TUREVLER.md'))
+    if sa_sha: man['static_a_lock_annex_sha'] = sa_sha
+    json.dump(man, open(os.path.join(d, 'manifest.json'), 'w')); json.dump(dict(success=True, smoke=False), open(os.path.join(d, 'report.json'), 'w')); json.dump(dict(pass_=True), open(os.path.join(d, 'audit.json'), 'w'))
+    for i in range(n): open(os.path.join(d, f'records_g{i}.npz'), 'wb').write(f'g{i}'.encode())
+    open(os.path.join(d, 'records_index.jsonl'), 'w').write('{}')
+    return 'runs/' + name
+
+def _wl_mut(path, fn):
+    """JSON dosyasını geçici değiştirir; döner: eski bayt (geri yazmak için)."""
+    old = open(path, 'rb').read(); d = json.loads(old); fn(d); open(path, 'w', encoding='utf-8').write(json.dumps(d)); return old
+
+def s_write_lock():
+    """write_lock39: ana kilit 120/60 gidiş-dönüş (verify_locks39 + static39.check_inputs), Sa39/Sb39, onay eki (static39.verify_annex), ret yolları, on_kayit üzerine yazmama, göreli run_dir."""
+    import write_lock39 as wl
+    res = {}; tmp = P('writelock'); os.makedirs(tmp, exist_ok=True); py = [sys.executable, '-B', '-X', 'utf8', os.path.join(ROOT, 'verify_locks39.py')]
+    def vl(ctx, req): r = subprocess.run(py + ['--root', ctx.root, '--runs-root', ctx.runs, '--require', req], capture_output=True, text=True, encoding='utf-8', errors='replace'); return r.returncode, r.stdout
+    # sabit/eşitlik: static39 ile aynı sabitler, verify_annex alanları, S7 kaydı
+    res['consts_match_static39'] = bool(wl.GEN_CORE_SHA == st.GEN_CORE_SHA and wl.MAIN_SPLIT_SHA == st.MAIN_SPLIT_SHA and wl.EXT_SPLIT_SHA == st.EXT_SPLIT_SHA and wl.BUDGET_CAP == st.BUDGET_CAP
+                                        and tuple(wl.REQUIRED_CODE) == tuple(st.REQUIRED_CODE) and tuple(wl.CT_CROSS) == tuple(st.CT_CROSS) and wl.CODETEST_TAG == st.CODETEST_TAG)
+    import inspect
+    res['annex_fields_in_verify_annex'] = bool(len(wl.ANNEX_FIELDS) >= 12 and all(f"'{k}'" in inspect.getsource(st.verify_annex) for k in wl.ANNEX_FIELDS))
+    res['s7_frozen_in_verify_locks'] = bool(_wl_frozen().get('on_kayit/IEEE39_SOZLESME_DEGISIKLIK_S7.md') == wl.S7_SHA == st.file_sha(os.path.join(PROJ, wl.S7_REL)))
+    res['lock_names_match'] = bool(os.path.basename(wl.LOCK_REL) == st.LOCK_NAME and os.path.basename(wl.SA_REL) == st.SA_LOCK_NAME and os.path.basename(wl.SB_REL) == st.SB_LOCK_NAME)
+    for n in (120, 60):
+        ctx = _wl_root(tmp, n); base = ['--root', ctx.root, '--runs-root', ctx.runs]; lockp = ctx.P(wl.LOCK_REL); M = ['main'] + base + ['--attest-no-dsa-test-eval', '--labelval', 'ieee39_labelval_v1', '--n-groups', str(n), '--gate', 'sentetik']
+        raises = lambda argv: _quiet(lambda: wl.main(argv))[0]
+        res[f'{n}_main_needs_attest'] = raises([x for x in M if x != '--attest-no-dsa-test-eval'])
+        res[f'{n}_main_needs_labelval_choice'] = raises(['main'] + base + ['--attest-no-dsa-test-eval', '--n-groups', str(n)]) and raises(M + ['--labelval-waived', 'x'])
+        res[f'{n}_main_wrong_n_groups_refused'] = raises(M[:-4] + ['--n-groups', str(180 - n)])             # birleşik rapor farklı kabul kümesiyle üretilmiş
+        rp = os.path.join(ctx.runs, 'ieee39_labelval_v1', 'report.json'); old = _wl_mut(rp, lambda d: d['criterion'].__setitem__('pass_', False))
+        res[f'{n}_main_refuses_failed_labelval'] = raises(M); open(rp, 'wb').write(old)
+        ap = os.path.join(ctx.runs, 'ieee39_full_v1', 'audit.json'); old = _wl_mut(ap, lambda d: d.__setitem__('pass_', False)); res[f'{n}_main_refuses_failed_audit'] = raises(M); open(ap, 'wb').write(old)
+        cp_ = os.path.join(ctx.runs, 'ieee39_combined_v1', 'report.json'); old = _wl_mut(cp_, lambda d: d['combined']['t8'].__setitem__('pass_', False)); res[f'{n}_main_refuses_failed_combined'] = raises(M); open(cp_, 'wb').write(old)
+        ok_dry, _ = _quiet(lambda: wl.main(M + ['--dry'])); res[f'{n}_dry_writes_nothing'] = bool(not ok_dry and not os.path.exists(lockp))
+        ex, _ = _quiet(lambda: wl.main(M)); res[f'{n}_main_written'] = bool(not ex and os.path.exists(lockp))
+        L = json.load(open(lockp, encoding='utf-8')); A_ = L['analysis_set']
+        res[f'{n}_main_fields'] = bool(A_['n_groups'] == n and A_['fallback_c'] is (n == 60) and A_['split_groups'] == st.ACCEPT_SETS[n]['split'] and len(A_['runs']) == (2 if n == 120 else 1) and L['dsa_test_evaluation_before_lock'] is False
+                                       and f'runs/ieee39_combined_v1/report.json' in L['sha256'] and 'generator/gen_core39.py' in L['sha256'] and L['sha256']['generator/gen_core39.py'] == st.GEN_CORE_SHA
+                                       and 'runs/ieee39_full_v1/points.json' in L['sha256'] and 'runs/ieee39_full_v1/split_assignment.json' in L['sha256'] and ('on_kayit/split_assignment_ieee39_ext.json' in L['sha256']) == (n == 120)
+                                       and L['label_validation']['pass_'] is True)
+        rc, out = vl(ctx, 'main'); res[f'{n}_main_verify_locks39_rc0'] = bool(rc == 0)
+        old_ = (st.CFG, st.STAGE, st.OUT, st.SMOKE, st.ACC, st.N_GROUPS, st.RUN_EXT)
+        try:
+            st.configure(['--stage', 'a', '--smoke', '1', '--runs-root', ctx.runs, '--lock', lockp]); ex, r = _quiet(lambda: st.check_inputs())
+            res[f'{n}_main_static39_check_inputs'] = bool(not ex and st.N_GROUPS == n and (st.RUN_EXT is None) == (n == 60))
+        finally: st.CFG, st.STAGE, st.OUT, st.SMOKE, st.ACC, st.N_GROUPS, st.RUN_EXT = old_; st.ACCESS_BUF.clear()
+        h0 = st.file_sha(lockp); res[f'{n}_main_overwrite_refused'] = bool(raises(M) and raises(M + ['--overwrite']) and st.file_sha(lockp) == h0)
+        # ---- Sa39
+        lsha = st.file_sha(lockp); ra = _wl_run(ctx, 'a', n, lsha); SA = ['sa'] + base + ['--run', ra, '--gate', 'sentetik', '--open-item', 'N1']; da = ctx.P(ra)
+        for nm, mut, fn in (('report_success_false', 'report.json', lambda d: d.__setitem__('success', False)), ('audit_fail', 'audit.json', lambda d: d.__setitem__('pass_', False)),
+                            ('audit_verdict_missing', 'audit.json', lambda d: (d.pop('pass_'), d.__setitem__('audit_verdict', True))), ('audit_pass_null', 'audit.json', lambda d: d.__setitem__('pass_', None)),
+                            ('report_success_missing', 'report.json', lambda d: d.pop('success')), ('manifest_lock_sha_bad', 'manifest.json', lambda d: d.__setitem__('lock_sha', '0' * 64)),
+                            ('manifest_version_bad', 'manifest.json', lambda d: d.__setitem__('generator_version', 'f' * 64)), ('smoke_manifest', 'manifest.json', lambda d: d.__setitem__('smoke', True))):
+            old = _wl_mut(os.path.join(da, mut), fn); res[f'{n}_sa_refuses_{nm}'] = raises(SA); open(os.path.join(da, mut), 'wb').write(old)
+        open(os.path.join(da, 'stop.json'), 'w').write('{}'); res[f'{n}_sa_refuses_stop_json'] = raises(SA); os.remove(os.path.join(da, 'stop.json'))
+        os.remove(os.path.join(da, 'records_g0.npz')); res[f'{n}_sa_refuses_missing_record'] = raises(SA); open(os.path.join(da, 'records_g0.npz'), 'wb').write(b'g0')
+        for bad_run in (os.path.abspath(da), da.replace('\\', '/'), 'runs/../x', ra.replace('runs/', ''), 'runs/ieee39_static_a_smoke_' + ra[-8:], ra + '/', 'C:' + ra, ra.replace('static_a', 'static_b')):
+            res[f'{n}_sa_run_dir_relative_enforced[{bad_run[-30:]}]'] = raises(['sa'] + base + ['--run', bad_run])
+        ex, _ = _quiet(lambda: wl.main(SA)); sap = ctx.P(wl.SA_REL); res[f'{n}_sa_written'] = bool(not ex and os.path.exists(sap))
+        S_ = json.load(open(sap, encoding='utf-8'))
+        res[f'{n}_sa_fields'] = bool(S_['run_dir'] == ra and not os.path.isabs(S_['run_dir']) and S_['parent_lock_sha'] == lsha and S_['parent_files_unchanged'] is True and S_['parent_files_checked'] == len(L['sha256'])
+                                     and S_['report_success'] is True and S_['audit_verdict'] is True and S_['generator_version'] == ctx.version() and S_['dsa_test_evaluation_before_lock'] is False
+                                     and sum(k.startswith('records_g') for k in S_['static_a_files']) == n and {'manifest.json', 'report.json', 'audit.json'} <= set(S_['static_a_files']))
+        res[f'{n}_sa_verify_locks39_rc0'] = bool(vl(ctx, 'sa')[0] == 0); res[f'{n}_sa_overwrite_refused'] = raises(SA)
+        # ---- Sb39
+        sasha = st.file_sha(sap); rb = _wl_run(ctx, 'b', n, lsha, sasha); SB = ['sb'] + base + ['--run', rb]; db = ctx.P(rb)
+        old = _wl_mut(os.path.join(db, 'manifest.json'), lambda d: d.__setitem__('static_a_lock_annex_sha', '0' * 64)); res[f'{n}_sb_refuses_wrong_sa_sha'] = raises(SB); open(os.path.join(db, 'manifest.json'), 'wb').write(old)
+        old = _wl_mut(os.path.join(db, 'audit.json'), lambda d: d.pop('pass_')); res[f'{n}_sb_refuses_audit_verdict_missing'] = raises(SB); open(os.path.join(db, 'audit.json'), 'wb').write(old)
+        ex, _ = _quiet(lambda: wl.main(SB)); sbp = ctx.P(wl.SB_REL); res[f'{n}_sb_written'] = bool(not ex and os.path.exists(sbp))
+        B_ = json.load(open(sbp, encoding='utf-8'))
+        res[f'{n}_sb_fields'] = bool(B_['root_lock_sha'] == lsha and B_['parent_lock_sha'] == sasha and B_['run_dir'] == rb and B_['audit_verdict'] is True and B_['report_success'] is True
+                                     and B_['parent_files_checked'] == len(L['sha256']) + len(S_['static_a_files']) and 'static_b_files' in B_)
+        res[f'{n}_sb_verify_locks39_rc0'] = bool(vl(ctx, 'sb')[0] == 0)
+        # ---- onay eki (yalnız 120 bağlamında; static39.verify_annex gerçek)
+        if n != 120: continue
+        V = ctx.version(); ct_dir = os.path.join(ctx.runs, st.CODETEST_TAG + V[:8]); os.makedirs(ct_dir, exist_ok=True)
+        ctm = dict(generator_version=V, **{k: ctx.sha(rel) for k, rel in wl.CT_CROSS}); json.dump(dict(all_pass=True, manifest=ctm), open(os.path.join(ct_dir, 'report.json'), 'w'))
+        out_a = os.path.join(tmp, 'cikti', 'onay_a.json'); out_b = os.path.join(tmp, 'cikti', 'onay_b.json')
+        AN = lambda stage, out, **kw: ['annex', '--stage', stage, '--out', out, '--card', kw.get('card', 'on_kayit/IEEE39_VERI_SOZLESMESI.md'), '--budget-s', str(kw.get('b', 3600)), '--speed', 'sentetik', '--responsible', 'sınama', '--hardware', 'sınama',
+                                       '--approval-date', kw.get('d', '2026-11-08')] + base + ['--lock', lockp]
+        res['annex_dry_writes_nothing'] = bool(not _quiet(lambda: wl.main(AN('a', out_a) + ['--dry']))[0] and not os.path.exists(out_a))
+        res['annex_budget_above_cap_refused'] = raises(AN('a', out_a, b=st.BUDGET_CAP['a'] + 1)) and raises(AN('b', out_b, b=st.BUDGET_CAP['b'] + 1)) and raises(AN('a', out_a, b=0))
+        res['annex_bad_or_future_date_refused'] = raises(AN('a', out_a, d='2026-13-45')) and raises(AN('a', out_a, d='yarın')) and raises(AN('a', out_a, d='2099-01-01'))
+        res['annex_missing_user_args_refused'] = raises([x for x in AN('a', out_a) if x not in ('--approval-date', '2026-11-08')]) and raises([x for x in AN('a', out_a) if x not in ('--budget-s', '3600')])
+        res['annex_card_outside_on_kayit_refused'] = raises(AN('a', out_a, card='generator/static39.py')) and raises(AN('a', out_a, card='on_kayit/../generator/static39.py')) and not os.path.exists(out_a)
+        os.rename(os.path.join(ct_dir, 'report.json'), os.path.join(ct_dir, 'r.bak')); res['annex_missing_codetest_report_refused'] = raises(AN('a', out_a)); os.rename(os.path.join(ct_dir, 'r.bak'), os.path.join(ct_dir, 'report.json'))
+        old = open(os.path.join(ct_dir, 'report.json'), 'rb').read(); json.dump(dict(all_pass=False, manifest=ctm), open(os.path.join(ct_dir, 'report.json'), 'w')); res['annex_failed_codetest_refused'] = raises(AN('a', out_a)); open(os.path.join(ct_dir, 'report.json'), 'wb').write(old)
+        ex, _ = _quiet(lambda: wl.main(AN('a', out_a))); ex2, _ = _quiet(lambda: wl.main(AN('b', out_b)))
+        res['annex_written'] = bool(not ex and not ex2 and os.path.exists(out_a) and os.path.exists(out_b))
+        AA = json.load(open(out_a, encoding='utf-8'))
+        res['annex_fields_complete'] = bool(all(k in AA and AA[k] not in (None, '', {}, []) for k in wl.ANNEX_FIELDS) and AA['butce_s'] <= st.BUDGET_CAP['a'] and AA['s7_sha256'] == wl.S7_SHA and AA['kullanici_onay_tarihi'] == '2026-11-08'
+                                            and set(AA['kosu_karti']) == {'path', 'sha256'} and 'sa_kilit_eki_sha256' in json.load(open(out_b, encoding='utf-8')))
+        old_ = (st.CFG, st.STAGE, st.OUT, st.SMOKE, st.ACC, st.N_GROUPS, st.RUN_EXT)
+        try:
+            for stage, outp in (('a', out_a), ('b', out_b)):
+                st.configure(['--stage', stage, '--runs-root', ctx.runs, '--lock', lockp, '--annex', outp]); ex, _r = _quiet(lambda: st.verify_annex(stage, lsha))
+                res[f'annex_{stage}_accepted_by_static39_verify_annex'] = bool(not ex)
+        finally: st.CFG, st.STAGE, st.OUT, st.SMOKE, st.ACC, st.N_GROUPS, st.RUN_EXT = old_; st.ACCESS_BUF.clear()
+        res['annex_overwrite_refused'] = bool(raises(AN('a', out_a)) and not raises(AN('a', out_a) + ['--overwrite']))
+        onk_f = os.path.join(ctx.root, 'on_kayit', 'IEEE39_STATIK_KOSU_ONAYI_a.json'); open(onk_f, 'w').write('{}')
+        res['annex_on_kayit_existing_never_overwritten'] = bool(raises(AN('a', onk_f)) and raises(AN('a', onk_f) + ['--overwrite']) and open(onk_f).read() == '{}')
+        res['annex_on_kayit_new_file_allowed_dry'] = bool(not raises(AN('a', os.path.join(ctx.root, 'on_kayit', 'yeni_onay.json')) + ['--dry']))
+    return dict(pass_=bool(all(res.values())), checks=res, n_checks=len(res), failed=[k for k, v in res.items() if not v])
+
+def s_labelval():
+    """labelval39.py --selftest (sentetik arama satırları, taklit probe): eğitim-yalnız örnek, S* önceliği, tabakalama, test satırı ayrıştırılmaz, çevrilme tespiti, çıkış koruması."""
+    import labelval39 as lv
+    r = lv.selftest(); return dict(pass_=bool(r['pass_']), checks=r['checks'], n_checks=len(r['checks']), failed=r['failed'])
+
 def main_synth(argv):
     """--synth-only: pilot verisi gerektirmeyen sınamalar; çıktı report_synth_only.json."""
     global OUT
@@ -1000,7 +1150,7 @@ def main_synth(argv):
     if os.path.exists(OUT) and os.listdir(OUT): sys.exit(f'çıktı klasörü dolu: {OUT}')
     os.makedirs(OUT, exist_ok=True); T = {}; T0 = time.time()
     for name, fn in (('S_ENV', s_env), ('S_C3_RULES', s_c3_rules), ('S_DECISIONS', s_a39_a39_decisions), ('S_T6', s_t6), ('S_T16_RULE', s_t16_rule), ('S_AUDIT_T16', s_audit_t16), ('S_AUDIT_ACCESS', s_audit_access), ('S_LOCK_ACCEPT', s_lock_accept),
-                     ('S_LOCK_CONSUMERS', s_lock_consumers), ('S_SA_PATH', s_sa_path), ('S_FAILCLOSED', s_failclosed)):
+                     ('S_LOCK_CONSUMERS', s_lock_consumers), ('S_SA_PATH', s_sa_path), ('S_FAILCLOSED', s_failclosed), ('S_WRITE_LOCK', s_write_lock), ('S_LABELVAL', s_labelval)):
         t = time.time()
         try: T[name] = fn()
         except Exception as e: T[name] = dict(pass_=False, error=repr(e), trace=traceback.format_exc()[-1500:])
@@ -1061,7 +1211,7 @@ def main():
     run('S_T8', s_t8); run('S_T9', lambda: s_t9(base)); run('S_T10', s_t10); run('S_T11', s_t11)
     run('S_T12', lambda: s_t12(base)); run('S_T13', lambda: s_t13(base)); run('S_T14', s_t14); run('S_T15_C3', s_t15_c3)
     run('S_T16', lambda: s_t16(CTX['clean200'])); run('S_FAILCLOSED', s_failclosed)
-    run('S_T16_RULE', s_t16_rule); run('S_AUDIT_T16', s_audit_t16); run('S_AUDIT_ACCESS', s_audit_access); run('S_LOCK_ACCEPT', s_lock_accept); run('S_LOCK_CONSUMERS', s_lock_consumers); run('S_SA_PATH', s_sa_path)
+    run('S_T16_RULE', s_t16_rule); run('S_AUDIT_T16', s_audit_t16); run('S_AUDIT_ACCESS', s_audit_access); run('S_LOCK_ACCEPT', s_lock_accept); run('S_LOCK_CONSUMERS', s_lock_consumers); run('S_SA_PATH', s_sa_path); run('S_WRITE_LOCK', s_write_lock); run('S_LABELVAL', s_labelval)
     # S-T7: iki ayrı süreçte tohum yeniden üretimi (2 eğitim çapası; temiz + 9 türev; 4 gürültü); süreçler sırayla
     try:
         anc = [p for p in train if p['event_type'] == 'none']; ops = [anc[0]['op_id'], anc[len(anc) // 2]['op_id']]
