@@ -1022,12 +1022,23 @@ def _wl_root(tmp, n):
         for f in ('labels.json', 'points.json', 'report.json', 's4_cct.jsonl', 's5_refine.jsonl', 'env_pip_freeze.txt'): open(os.path.join(d, f), 'w').write(f'sentetik {k} {f}')
         shutil.copyfile(os.path.join(PROJ, split_rel), os.path.join(d, 'split_assignment.json'))
         J(os.path.join(d, 'audit.json'), dict(pass_=True)); J(os.path.join(d, 'manifest.json'), dict(generator_version=gv, split_sha=wl.MAIN_SPLIT_SHA if k == 'main' else wl.EXT_SPLIT_SHA))
-        J(os.path.join(d, f'phase_done_{k}.json'), dict(success=True, audit_sha=wl.sha(os.path.join(d, 'audit.json'))))
+        J(os.path.join(d, f'phase_done_{k}.json'), dict(success=True, audit_sha=wl.sha(os.path.join(d, 'audit.json')), files={f: wl.sha(os.path.join(d, f)) for f in wl.RUN_FILES}))
     acc = wl.accept_set(dict(runs=['runs/ieee39_full_v1'] + (['runs/ieee39_full_v1_ext_297bb456'] if n == 120 else []), n_groups=n, split_groups=dict(wl.ACCEPT_SETS[n]['split']), fallback_c=wl.ACCEPT_SETS[n]['fallback_c']),
                         wl.ext_gv_of(ctx), wl.archive_ok_of(ctx), wl.die)
-    J(os.path.join(runs, 'ieee39_combined_v1', 'report.json'), dict(analysis_acceptance=acc, combined=dict(t8=dict(pass_=True), all_audits_pass=True, all_phase_done_success=True)))
+    fsha = lambda rn: {x: wl.sha(os.path.join(runs, rn, x + '.json')) for x in ('report', 'audit', 'labels', 'points')}
+    J(os.path.join(runs, 'ieee39_combined_v1', 'report.json'), dict(analysis_acceptance=acc, combined=dict(t8=dict(pass_=True), all_audits_pass=True, all_phase_done_success=True),
+                                                                    main=dict(file_sha=fsha('ieee39_full_v1')), ext=dict(file_sha=fsha('ieee39_full_v1_ext_297bb456')) if n == 120 else None))
     lv = os.path.join(runs, 'ieee39_labelval_v1'); os.makedirs(lv, exist_ok=True)
-    J(os.path.join(lv, 'report.json'), dict(criterion=dict(pass_=True, flips=0), rule_of_three=dict(n=100, upper_95_pct_bound=0.03))); open(os.path.join(lv, 'manifest.json'), 'w').write('{}'); open(os.path.join(lv, 'trials.jsonl'), 'w').write('')
+    import labelval39 as lvm
+    rn_ = acc['run_names']; pdk = lambda r: 'phase_done_main.json' if r == 'ieee39_full_v1' else 'phase_done_ext.json'
+    lman = dict(script='generator/labelval39.py', script_sha='0' * 64, gen_core39_sha=wl.GEN_CORE_SHA, freeze_sha=wl.sha(os.path.join(root, 'on_kayit', 'ieee39_freeze.json')), consts=dict(THETA=0.25, THETA_S=0.2, TF=1.0, TPOST=5.0, H0=1 / 120),
+                rng=dict(seed=20261105, spawn_key_safe=[3901, 1], spawn_key_unsafe=[3901, 2]), n=100, unsafe_subsample=0, runs=rn_, inputs={f'{r}/{f}': wl.sha(os.path.join(runs, r, f)) for r in rn_ for f in wl.LV_INPUTS},
+                phase_done_sha={r: wl.sha(os.path.join(runs, r, pdk(r))) for r in rn_}, split_sha=dict(main=wl.MAIN_SPLIT_SHA, ext=wl.EXT_SPLIT_SHA), sample_keys=[], unsafe_keys=[], estimate=dict(n_runs=200, tds_equivalent=660.0))
+    lman['manifest_id'] = lvm.manifest_id(lman); lman.update(created='2026-11-08 00:00:00', python='3', numpy='x', platform='sentetik')
+    J(os.path.join(lv, 'manifest.json'), lman)
+    J(os.path.join(lv, 'report.json'), dict(manifest_id=lman['manifest_id'], n_safe_sampled=100, n_unsafe_sampled=0, inconclusive=dict(count=0, list=[]), flips_at_theta=dict(count=0, list=[]),
+                                            criterion=dict(pass_=True, flips=0, inconclusive=0), rule_of_three=dict(n=100, upper_95_pct_bound=0.03)))
+    open(os.path.join(lv, 'trials.jsonl'), 'w').write('')
     return ctx
 
 def _wl_run(ctx, stage, n, lock_sha, sa_sha=None):
@@ -1067,6 +1078,32 @@ def s_write_lock():
         res[f'{n}_main_refuses_failed_labelval'] = raises(M); open(rp, 'wb').write(old)
         ap = os.path.join(ctx.runs, 'ieee39_full_v1', 'audit.json'); old = _wl_mut(ap, lambda d: d.__setitem__('pass_', False)); res[f'{n}_main_refuses_failed_audit'] = raises(M); open(ap, 'wb').write(old)
         cp_ = os.path.join(ctx.runs, 'ieee39_combined_v1', 'report.json'); old = _wl_mut(cp_, lambda d: d['combined']['t8'].__setitem__('pass_', False)); res[f'{n}_main_refuses_failed_combined'] = raises(M); open(cp_, 'wb').write(old)
+        lvd = os.path.join(ctx.runs, 'ieee39_labelval_v1'); lvm_, lvr_ = os.path.join(lvd, 'manifest.json'), os.path.join(lvd, 'report.json')
+        def lv_edit(fn, fix_id=True):
+            om, orr = open(lvm_, 'rb').read(), open(lvr_, 'rb').read(); m_, r_ = json.loads(om), json.loads(orr); fn(m_, r_)
+            if fix_id: m_['manifest_id'] = lvm.manifest_id(m_); r_['manifest_id'] = m_['manifest_id']
+            json.dump(m_, open(lvm_, 'w')); json.dump(r_, open(lvr_, 'w')); return om, orr
+        def lv_refused(key, fn, frag, fix_id=True):
+            om, orr = lv_edit(fn, fix_id); ex_, msg = _quiet(lambda: wl.main(M)); open(lvm_, 'wb').write(om); open(lvr_, 'wb').write(orr); res[f'{n}_lval_{key}'] = bool(ex_ and frag in str(msg))
+        import labelval39 as lvm
+        first_in = lambda m_: sorted(m_['inputs'])[0]
+        lv_refused('runs_mismatch', lambda m_, r_: m_.__setitem__('runs', m_['runs'] + ['ieee39_full_v1_ext_deadbeef']), 'manifest.runs')
+        lv_refused('input_sha_changed', lambda m_, r_: m_['inputs'].__setitem__(first_in(m_), '0' * 64), 'girdi SHA')
+        lv_refused('manifest_id_report_mismatch', lambda m_, r_: r_.__setitem__('manifest_id', '0' * 64), 'manifest_id', fix_id=False)
+        lv_refused('manifest_edited_after_id', lambda m_, r_: m_.__setitem__('n', 101), 'manifest_id', fix_id=False)
+        lv_refused('gen_core_sha_mismatch', lambda m_, r_: m_.__setitem__('gen_core39_sha', '0' * 64), 'gen_core39_sha')
+        lv_refused('n_safe_below_100', lambda m_, r_: r_.__setitem__('n_safe_sampled', 99), 'n_safe_sampled')
+        lv_refused('inconclusive_nonzero', lambda m_, r_: r_['inconclusive'].__setitem__('count', 1), 'inconclusive')
+        ex_, msg = _quiet(lambda: wl.main(['main'] + base + ['--attest-no-dsa-test-eval', '--labelval-waived', 'kullanıcı kararı', '--n-groups', str(n)])); res[f'{n}_waiver_with_lval_folder_refused'] = bool(ex_ and 'waiver' in str(msg))
+        os.rename(lvd, lvd + '_bak')
+        import contextlib, io
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf): wl.main(['main'] + base + ['--attest-no-dsa-test-eval', '--labelval-waived', 'kullanıcı kararı', '--n-groups', str(n), '--dry'])
+        res[f'{n}_waiver_writes_claim_limit'] = bool(wl.LV_WAIVER_CLAIM in buf.getvalue() and 'IEEE39 CCT etiketleri 5 s pencereyle, bağımsız doğrulamasız; yanlış-güvenli yönde yanlılık dışlanmadı' in buf.getvalue() and not os.path.exists(lockp))
+        os.rename(lvd + '_bak', lvd)
+        pdp_ = os.path.join(ctx.runs, 'ieee39_full_v1', 'phase_done_main.json'); old = _wl_mut(pdp_, lambda d: d['files'].__setitem__('s4_cct.jsonl', '0' * 64))
+        ex_, msg = _quiet(lambda: wl.main(M)); open(pdp_, 'wb').write(old); res[f'{n}_main_refuses_stale_phase_done_files'] = bool(ex_ and 'phase_done.files' in str(msg))
+        old = _wl_mut(cp_, lambda d: d['main']['file_sha'].__setitem__('report', '0' * 64)); ex_, msg = _quiet(lambda: wl.main(M)); open(cp_, 'wb').write(old); res[f'{n}_main_refuses_stale_combined_file_sha'] = bool(ex_ and 'file_sha' in str(msg))
         ok_dry, _ = _quiet(lambda: wl.main(M + ['--dry'])); res[f'{n}_dry_writes_nothing'] = bool(not ok_dry and not os.path.exists(lockp))
         ex, _ = _quiet(lambda: wl.main(M)); res[f'{n}_main_written'] = bool(not ex and os.path.exists(lockp))
         L = json.load(open(lockp, encoding='utf-8')); A_ = L['analysis_set']
