@@ -463,6 +463,14 @@ Bu dosya, `E:\1001 projesi 2026\docs\PROJECT_STATE.md` içindeki bu faaliyete ai
   - L-val kartı: P5 (d) tetikleyicisi devreye girdi; iki koşulu sayılarla yeniden kart gate'ine gitti ve PASS aldı.
     - Dondurulan dosya: `on_kayit/IEEE39_KOSU_KARTI_LVAL.md`, SHA `09fda9f1bd253c1bd603e4ddfa4d2ec21c09509e85f03786cbb977a2464f3411`. Gate'ten geçen taslak `b1e3d21a…`; aradaki tek fark durum satırı.
     - Kuru çıktılar: `runs/labelval39_dry_K0.json` (`d2bc4dd6…`) ve `runs/labelval39_dry_K20.json` (`6728029a…`), C: ve E:.
+  - B1 yeniden sunuşu ve `t14_report39.py` kod gate'i (Opus, tek inceleme): **PASS**.
+    - Betik: `generator/t14_report39.py`, SHA `81bbd7a96cb5cc051c184917e2e9046ac4e45a18c701e37c8bb8fa180dd0704f`.
+    - C:'de üretilen çıktı: `runs/ieee39_combined_v1/t14.json`, SHA `1f6bed0792062563e33fd0800ca96a5c23e13243452c69d87445542277e9a8d0`. Gate'in bağımsız yeniden üretimiyle bayt düzeyinde aynı. E: yedeği alındı.
+    - G=1 ve birincil etikette: belirsiz 0, crit_fail 0.
+    - `retry_bounds` toplam 299, hepsi Line_11@6. `retry_bound_labels` dar okumayla 1, geniş (IEEE14) okumayla 263.
+    - G=0 N-1 alt kümesi (yalnız rapor): 1 crit_fail, 1 belirsiz.
+    - Veri kartı notu: IEEE14'ün `retry_bound_labels` alanı, IEEE39'daki `retry_any_label_ieee14_def` alanına karşılık gelir. Ad aynı, anlam farklı.
+    - B2'de `t14.json` SHA'sı ve betik SHA'sı `write_lock39 main --note` ile kilide yazılır. Yazıcı değişmez.
   - **L-val TDS onayı kullanıcıdan bekleniyor** (kart §9).
 
 - 9 Kasım 2026 [K]: kullanıcının isteğiyle graf (GNN) veri eki planı taslağı yazıldı (`plan_taslak/GRAF_VERI_EKI_PLANI.md` v0.1, commit `efc2453`).
