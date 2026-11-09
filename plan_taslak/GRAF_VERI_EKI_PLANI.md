@@ -114,7 +114,7 @@ Sistem ve aşama başına yeni bir sürüm klasörü: `runs/<sistem>_graph_v1/`.
 | G3 | IEEE39 graf üretimi → denetim → gate → `_ek_G` | **B4 (S-b39 kilidi) sonrasında**, kullanıcının isteğine uygun olarak | < 1 sa koşu |
 | G4 | Veri kartı ve manifest güncellemesi; isteğe bağlı GNN ön kayıt kolu | G3 sonrası, yayın kontrol listesiyle birlikte | — |
 
-**Not.** Kullanıcı "39 bitince" dedi. G0–G2 TDS'siz ve IEEE39 zincirinden bağımsızdır; erkene alınması kullanıcı kararıdır. Varsayılan olarak bütün G adımları B4'ten sonra başlar.
+**Not.** Kullanıcı "39 bitince" dedi. G0–G2 TDS'siz ve IEEE39 zincirinden bağımsızdır; erkene alınması kullanıcı kararıdır. Varsayılan olarak bütün G adımları B4'ten sonra başlar. **Kullanıcı kararı [K, 9 Kasım 2026]: "S-b39'dan sonra".** G0–G4 B4 sonrasına bırakıldı.
 
 ## 7. Kanıt sınırı
 
