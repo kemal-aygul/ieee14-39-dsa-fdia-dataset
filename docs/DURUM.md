@@ -454,6 +454,17 @@ Bu dosya, `E:\1001 projesi 2026\docs\PROJECT_STATE.md` içindeki bu faaliyete ai
     - G: 98/2. κ: Line_4@2 57, Line_17@10 43, Line_11@6 0.
     - Kart P5 tetikleyicisi (d) devrede: G=0 payı 4/100'den 2/100'e değişti. L-val kartı yeni sayılarla yeniden kart gate'ine gider.
 
+- 9 Kasım 2026 [S]: B1 birleşik rapor ve L-val kartı.
+  - B1 birleşik rapor üretildi: `runs/ieee39_combined_v1/report.json`, SHA `ff94b85a…`. İki koşunun birincil analizi "yapılabilir"; T8 geçti; örtüşme 0; `same` karşılaştırmalarının hepsi tutuyor.
+    - B1 gate'i (Opus): BLOCK, tek bulgu, yalnız yürütme. Ön kayıtlı T14 raporu eksik: κ × bölme başına çözücü başarısızlıkları, yeniden denemeyle elde edilen sınırlar ve bu sınırlardan çıkan etiketler.
+    - Düzeltme (b) yolundan: ayrı, salt okuyan `generator/t14_report39.py` → `runs/ieee39_combined_v1/t14.json`. Bu yol `combined_report39.py`'ye ve C2'ye dokunmaz.
+    - Sıra: kod gate'i, ardından B1 gate'ine bir kez yeniden sunuş.
+    - Gate notu: `write_lock39 main --dry` bu raporla geçti (kopya üzerinde).
+  - L-val kartı: P5 (d) tetikleyicisi devreye girdi; iki koşulu sayılarla yeniden kart gate'ine gitti ve PASS aldı.
+    - Dondurulan dosya: `on_kayit/IEEE39_KOSU_KARTI_LVAL.md`, SHA `09fda9f1bd253c1bd603e4ddfa4d2ec21c09509e85f03786cbb977a2464f3411`. Gate'ten geçen taslak `b1e3d21a…`; aradaki tek fark durum satırı.
+    - Kuru çıktılar: `runs/labelval39_dry_K0.json` (`d2bc4dd6…`) ve `runs/labelval39_dry_K20.json` (`6728029a…`), C: ve E:.
+  - **L-val TDS onayı kullanıcıdan bekleniyor** (kart §9).
+
 - 9 Kasım 2026 [K]: kullanıcının isteğiyle graf (GNN) veri eki planı taslağı yazıldı (`plan_taslak/GRAF_VERI_EKI_PLANI.md` v0.1, commit `efc2453`).
   - Süreç notu [S]: bu satır `3f1e264`'te dosya yolu ve commit kimliği eksik yazılmıştı.
     - Neden: kök ajan Python kodunu bash'te çift tırnak içinde verdi; ters tırnaklı yollar komut olarak çalıştı.
