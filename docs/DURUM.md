@@ -471,7 +471,10 @@ Bu dosya, `E:\1001 projesi 2026\docs\PROJECT_STATE.md` içindeki bu faaliyete ai
     - G=0 N-1 alt kümesi (yalnız rapor): 1 crit_fail, 1 belirsiz.
     - Veri kartı notu: IEEE14'ün `retry_bound_labels` alanı, IEEE39'daki `retry_any_label_ieee14_def` alanına karşılık gelir. Ad aynı, anlam farklı.
     - B2'de `t14.json` SHA'sı ve betik SHA'sı `write_lock39 main --note` ile kilide yazılır. Yazıcı değişmez.
-  - **L-val TDS onayı kullanıcıdan bekleniyor** (kart §9).
+  - **L-val TDS onayı [K, 10 Kasım 2026]: kullanıcı "(a) n=100, K=20"**.
+    - Onay, kart §9 seçenek (a)'ya verildi: 220 koşu, ≈ 738,6 eşdeğer, tek süreç, ≈ 1,4 sa [Ö].
+    - Kart: `on_kayit/IEEE39_KOSU_KARTI_LVAL.md` `09fda9f1…`.
+    - Koşu §4.3'teki `--lock-run` başlatıcısıyla yapılır; çıktı `runs/ieee39_labelval_v1/`.
 
 - 9 Kasım 2026 [K]: kullanıcının isteğiyle graf (GNN) veri eki planı taslağı yazıldı (`plan_taslak/GRAF_VERI_EKI_PLANI.md` v0.1, commit `efc2453`).
   - Süreç notu [S]: bu satır `3f1e264`'te dosya yolu ve commit kimliği eksik yazılmıştı.
