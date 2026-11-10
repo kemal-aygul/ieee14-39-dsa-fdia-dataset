@@ -506,6 +506,23 @@ Bu dosya, `E:\1001 projesi 2026\docs\PROJECT_STATE.md` içindeki bu faaliyete ai
     - `--attest-no-dsa-test-eval` beyanının dayanağı [S]: IEEE39 için hiçbir DSA kodu, DSA koşusu ya da M-39 sözleşmesi yoktur. Test bölmesi yalnız sayımda kullanıldı: birleşik rapor ve `t14.json`.
     - Kilitte yalnız `operator_note` ile anılan, `sha256` sözlüğünde olmayan dosyalar: `t14.json` (`1f6bed07…`) ve `t14_report39.py` (`81bbd7a9…`). Her E: kopyasında ayrıca SHA denetimi yapılır. `phase_done` üzerinden kilitlenen dosyalar için de plan §3(iii) `phase_done` denetimi her kopyada yinelenir.
   - B3a: S-a39 duman (`--smoke 20`) 10 Kasım'da başlatıldı. Öncesinde bellek ölçüldü: boş commit 9,0 GB, boş fiziksel 2,8 GB. Kod SHA'ları C2 ile aynı.
+    - Koşu 10:04–10:07, `CIKIS 2` (duman için beklenen). Çıktı: `runs/ieee39_static_a_smoke_1e2ab319/`; 2.400 kayıt.
+    - Testler: T2, T3 (p = 0,243), T7, T8, T13b_a, T16, S-T0 hepsi geçti. Audit çıkış 0, 13/13 denetim geçti.
+    - T16 S7 kuralıyla: n_starts 400, allowed 4, multimin 0/0, core_pass.
+    - Erişim günlüğü: val, cal ve test kayıt dosyası açılmadı; etiket dosyaları yalnız SHA denetimiyle göründü.
+    - Dumanda manifest `s7_sha` null; bu beklenen davranış, çünkü dumanda onay eki yok. B3 gate'inde manifest `s7_sha` = `6ca1bb35` olmalı.
+    - `--lock-run` statik komutla ilk kez denendi ve doğru çalıştı: kilit alındı ve bırakıldı, çıkış kodu aktarıldı.
+  - **B3a gate'i (Opus): PASS.**
+  - Başlamama kuralı (kart §3):
+    - Girdiler: W = `wall_s_total` = 193,0 s.
+    - P = 41 + (W − 41) · 6 = 953,0 s.
+    - Bant ortalamaları: bant 0 = 7,60 s, bant 1 = 8,10 s, d̄ = 7,81 → P_yavaş = 987,7 s.
+    - Sınır: L = min(0,6 · 3.600, 4 sa) = 2.160 s. P ve P_yavaş L'nin altında → **başlar**.
+    - Duyarlılık (gate F2): `wall_s_total`, döngü sonrası ≈ 45 s'yi içermiyor. `done` anındaki W = 237,8 s alınınca P = 1.221,8 s ve P_yavaş = 1.256,5 s olur; karar değişmez. Aynı konu B4a'da yeniden ele alınacak.
+  - Onay eki: `on_kayit/IEEE39_STATIK_KOSU_ONAYI_a.json`, SHA `cd5e64790f404a4d992a45c3bba832760f66928381bda5e76b64e9e416c333aa`.
+    - `write_lock39 annex --stage a` ile yazıldı. `--dry` geçti; gate kopya üzerinde `verify_annex` ile de doğruladı.
+    - `butce_s` 3.600; onay tarihi 2026-11-08.
+    - E: yedeği alındı. Duman klasörü de E:'ye yedeklendi (31 dosya).
 
 - 9 Kasım 2026 [K]: kullanıcının isteğiyle graf (GNN) veri eki planı taslağı yazıldı (`plan_taslak/GRAF_VERI_EKI_PLANI.md` v0.1, commit `efc2453`).
   - Süreç notu [S]: bu satır `3f1e264`'te dosya yolu ve commit kimliği eksik yazılmıştı.
