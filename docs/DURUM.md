@@ -475,6 +475,30 @@ Bu dosya, `E:\1001 projesi 2026\docs\PROJECT_STATE.md` içindeki bu faaliyete ai
     - Onay, kart §9 seçenek (a)'ya verildi: 220 koşu, ≈ 738,6 eşdeğer, tek süreç, ≈ 1,4 sa [Ö].
     - Kart: `on_kayit/IEEE39_KOSU_KARTI_LVAL.md` `09fda9f1…`.
     - Koşu §4.3'teki `--lock-run` başlatıcısıyla yapılır; çıktı `runs/ieee39_labelval_v1/`.
+  - **L-val koşusu [S]:** 10 Kasım 08:58–09:45, `CIKIS 0`, tek süreç. Çıktı `runs/ieee39_labelval_v1/`; E: yedeği alındı.
+    - SHA'lar: manifest `065a2132…`, report `7628ff3e…`, trials `cd22fec3…`.
+    - `manifest_id` `da355b28…`; `script_sha` `3efb6814…`.
+    - Girdi SHA'ları `phase_done` dosyalarıyla eşit (`001c42df…`, `a583ba89…`).
+    - Ölçüt: 0 çevrilme, 0 sonuçsuz, `pass_` true. 100 güvenli arama (ana 56 / ek 44) + 20 güvensiz arama (E1).
+    - Sınır ihlali: 2, ikisi de h = 1/480 koşusunda, G = 1:
+      - `g20_d4_loadstep1|Line_17@10` (marj 2,5 ms);
+      - `g77_d0|Line_4@2` (marj 13,75 ms).
+    - Maliyet: 222 çağrı, ≈ 746,6 eşdeğer.
+    - Bant tablosu: tpost15 0–3 bantlarında her biri 25 doğrulandı; h480 bant 0 ve 1'de 24 + 1 ihlal, bant 2 ve 3'te 25.
+    - P6 kanıtı: C2 raporu `0983fee7…` `S_LABELVAL` PASS. Bellek, başlatmadan önce ölçüldü: boş commit 10,7 GB, fiziksel 1,4 GB.
+    - Yalnız eğitim okunduğunun kanıtı: kuru K20 `read_stats` (val, cal ve test ayrıştırılmadı).
+  - **L-val sonuç gate'i (Opus): PASS.** `trials.jsonl`'dan bağımsız yeniden sayım 47/47 tuttu. Örnek anahtarları kuru K20 ile aynı. TPOST override'ı Backend denetimiyle doğrulandı; wall_s oranı 0,65.
+  - **İddia sınırları (veri kartı / M-39):**
+    - **CCT değeri:** "CCT değeri ve marj iddiası (`cct_lo`, `cct_hi`, cct − θ) 5 s penceresi ve h = 1/120 ile elde edildi; L-val'de 2 birimde sınır yeniden üretilemedi." θ = 250 ms'deki y* etiketi örnek kapsamında doğrulandı; `cct_lo` ve marj regresyon hedefleri doğrulanmadı.
+    - **Kapsam:** yalnız eğitim bölmesindeki güvenli S* etiketleri (Line_4@2 = 57, Line_17@10 = 43); örnekte 98 G = 1 + 2 G = 0.
+    - **Line_11@6:** doğrulanmadı (kart §6 cümlesi).
+    - **Üçler kuralı:** %3,0 (kesin %2,95). Bu, tabakalı ve yalnız S* örnek tasarımı için geçerli bir sınırdır, popülasyon için değil.
+    - **Yön:** güvenli→güvensiz yönü sınandı. Ters yön yalnız E1'de, h = 1/480 ile sınandı: K = 20, 0 çevrilme, üst sınır %15. Bu zayıf kanıttır; h = 1/480, maxdev'i sistematik olarak artırıyor.
+    - **tf:** `tf_tpost15` değeri formülden türetildi, ölçülmedi.
+  - **B2 kilidi [S]:** `on_kayit/analiz_kumesi_kilidi_ieee39.json`, SHA `84c31cbf870459cbbd98fd46fc63b1bc1a2d08f28837e1a92cc6fad361896b37`.
+    - C: klonunda `write_lock39 main --labelval ieee39_labelval_v1` ile yazıldı; `--note` içinde t14 ve betik SHA'ları var.
+    - `verify_locks39 --require main`: 55 eşleşme, 0 sorun (C: ve E:). E: yedeği git dışında (`.git/info/exclude`).
+    - B2 gate'i çalışıyor.
 
 - 9 Kasım 2026 [K]: kullanıcının isteğiyle graf (GNN) veri eki planı taslağı yazıldı (`plan_taslak/GRAF_VERI_EKI_PLANI.md` v0.1, commit `efc2453`).
   - Süreç notu [S]: bu satır `3f1e264`'te dosya yolu ve commit kimliği eksik yazılmıştı.
