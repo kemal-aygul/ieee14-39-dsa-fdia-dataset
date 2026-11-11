@@ -566,6 +566,14 @@ Bu dosya, `E:\1001 projesi 2026\docs\PROJECT_STATE.md` içindeki bu faaliyete ai
       - **Kullanıcı teyidi [K, 11 Kasım 2026]: "Hepsi öneriyle uygun".** Bu, S8 §6 madde 1–4'e verilen yanıttır: işaret simetrisi; çekirdek ve tavanın anlamı; (3a) ham x̂ + M-39'da kanonikleştirme; (4a) `_<v8>` adları.
       - **S8 donduruldu:** `on_kayit/IEEE39_SOZLESME_DEGISIKLIK_S8.md`, SHA `70169642e82fa79d7ce2d04938ba6ed4946e8daaf92821cf201699fe0940ceee` (taslak `11ac9581…`).
       - Sırada kod değişikliği (worker) ve kod gate'i var. Geçersiz kılınan Sa39 kilit eki `626fb6f1…` ve onay eki a `cd5e6479…` kanıt olarak kalır.
+      - **S8 kod gate'i (Opus) [S]:** tur 1 BLOCK (B1: audit `j_barrier` toleransı; yalnız yürütme), düzeltildi; tur 2 PASS. Kod commit `c0d7e5e`, yeni sürüm8 `88d748d4`, `audit_static39.py` SHA `b319a639…`.
+      - C: klonu `c0d7e5e`'ye çekildi (ff-only). C2 tam kod sınaması pilot veriyle yeniden başlatıldı (TDS yok): çıktı `runs/ieee39_static_codetest_88d748d4/`.
+      - **C2 (S8 kodu) [S]:** 10:20–10:28, 33/33 test `all_pass`, `CIKIS 0`, TDS 0, 514 s. `report.json` SHA `262d7342f542c2acbe3a4273bf94aa1fc204b09e39ba17d3097046609eba9f64`; E: yedeği 553 dosya bayt eşit.
+        - Koşu öncesi bellek ölçümü (plan §5 `mem_state`): commit 10,97 GB, boş fiziksel 2,33 GB. DURUM'daki "C2 yeniden koşulduğunda alınacak" notu bununla kapanır; ölçüm koşu sırasında değil, başlatmadan hemen önce alındı.
+        - **C2 sonuç gate'i (Opus): PASS.** CT_CROSS SHA'ları HEAD `c0d7e5e`'den yeniden hesaplandı ve eşleşti (audit `b319a639…`, static39 `35955a46…`, V8 `88d748d4…`). `S_T16_S8_REAL` 8/8; cep kaydı `alt_equal` × 2, `j_barrier` 108,31. Test hijyeni: kaynak 20 dosyanın hepsi yalnız `train`.
+        - S8'den etkilenmemesi gereken bölümler önceki C2 (`0983fee7…`) ile aynı; veri çıktıları bayt eşit.
+        - Engellemeyen notlar: `S_T16_B` S8 §2.8 alanlarının bir kısmını raporlamıyor (yalnız rapor tanısı); wrap kaydı n = 3 ile sınırda geçiyor (deterministik); duman `report.json` SHA'sı yalnız erişim günlüğünde.
+      - Paralel: Sa39/Sb39 `_v2` kart taslakları ve plan v5 notu hazırlanıyor (`plan_taslak/`). Yeniden koşular için yeni §4.1 "evet" kart gate'inden sonra istenecek.
 
 - 9 Kasım 2026 [K]: kullanıcının isteğiyle graf (GNN) veri eki planı taslağı yazıldı (`plan_taslak/GRAF_VERI_EKI_PLANI.md` v0.1, commit `efc2453`).
   - Süreç notu [S]: bu satır `3f1e264`'te dosya yolu ve commit kimliği eksik yazılmıştı.
