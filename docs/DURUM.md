@@ -562,6 +562,10 @@ Bu dosya, `E:\1001 projesi 2026\docs\PROJECT_STATE.md` içindeki bu faaliyete ai
     - **Kullanıcı kararı [K, 11 Kasım 2026]: "(i) S8 değişikliği".**
       - S8 taslağı: `plan_taslak/IEEE39_SOZLESME_DEGISIKLIK_S8_taslak.md`. Gate'e gidiyor.
       - Sıra: S8 gate'i, ardından kod değişikliği ve kod gate'i, C2'nin yeniden koşusu, yeni sürüm8 ile S-a39 duman ve üretim, yeni Sa39 eki, S-b39 duman, B4.
+      - S8 gate'i (Opus): tur 1 BLOCK (F1 işaret alias'ı ve F2 kapsam: ölçüt/tanım; F3–F5: yürütme), tur 2 BLOCK (N1, N2: yürütme; ikisi de aynen düzeltildi).
+      - **Kullanıcı teyidi [K, 11 Kasım 2026]: "Hepsi öneriyle uygun".** Bu, S8 §6 madde 1–4'e verilen yanıttır: işaret simetrisi; çekirdek ve tavanın anlamı; (3a) ham x̂ + M-39'da kanonikleştirme; (4a) `_<v8>` adları.
+      - **S8 donduruldu:** `on_kayit/IEEE39_SOZLESME_DEGISIKLIK_S8.md`, SHA `70169642e82fa79d7ce2d04938ba6ed4946e8daaf92821cf201699fe0940ceee` (taslak `11ac9581…`).
+      - Sırada kod değişikliği (worker) ve kod gate'i var. Geçersiz kılınan Sa39 kilit eki `626fb6f1…` ve onay eki a `cd5e6479…` kanıt olarak kalır.
 
 - 9 Kasım 2026 [K]: kullanıcının isteğiyle graf (GNN) veri eki planı taslağı yazıldı (`plan_taslak/GRAF_VERI_EKI_PLANI.md` v0.1, commit `efc2453`).
   - Süreç notu [S]: bu satır `3f1e264`'te dosya yolu ve commit kimliği eksik yazılmıştı.
