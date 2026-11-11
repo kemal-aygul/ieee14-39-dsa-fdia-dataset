@@ -598,7 +598,14 @@ Bu dosya, `E:\1001 projesi 2026\docs\PROJECT_STATE.md` içindeki bu faaliyete ai
         - Eski koşu (`…_1e2ab319`) eski Sa39 ekindeki 131 sabit SHA ile hâlâ eşleşiyor (P12).
         - **B3 gate'i (Opus): PASS.**
       - **Sa39 kilit eki (yeni):** `on_kayit/analiz_kumesi_kilidi_ieee39_ek_Sa39_88d748d4.json`, SHA `a4c1f48324b36f3f63266fbc9dfd045c78ca0da3b61479f966ca28e4172468b3` (C: ve E: aynı). `verify_locks39 --require sa`: 321 eşleşme, 0 sorun.
-      - B4a (yeniden): S-b39 duman başlatılıyor; `--sa-dir runs/ieee39_static_a_smoke_88d748d4`, günlük `runs/sb39_smoke_88d748d4_konsol.log`.
+      - **B4a (yeniden), sürüm8 `88d748d4` [S]:** 12:07:40–13:13:43, `CIKIS 2` (duman için beklenen), 21.600 türev. Günlük adı kart §4.2'den bilerek sapar (`runs/sb39_smoke_88d748d4_konsol.log`); denetim başlatıcı dışında ayrıca koşuldu (çıkış 0, 8/8).
+        - T4, T6, T7, T8, T13b_b, T16, S-T0 geçti; T5 rapor. **T16 (S8):** n_starts 400, izin 4, alt_low/high/equal 0/0/2, wrap_only 0, sign_only 0, n_same_solution 398, max_diff_same_solution 4,29e-9; iki alternatif de cep kaydı `b:g5_d3_loadstep3:2:D1` (j_barrier 108,31). Kart [E] beklentisiyle ve S8 §1 ile aynı; denetimin bağımsız hesabı eşleşti.
+        - Durdurma ölçütleri: C3 ilk 500 test dışı kayıt %91,8 (eşik %50); C3 aile %93,25; C2-R %24,5 (eşiksiz); D1 p = 0,30 gözlemlenemez 28/587 = %4,77 (eşik %10); D2 k = 4 32/793 = %4,04 (eşik %15).
+        - SHA: report `395577fb5244…`, audit `464e1b1f5a79…`, manifest `1c172ac80ed5…`, features_primary `cb0e769697b5…` (eski dumanla bayt eşit). E: yedeği 52 dosya bayt eşit. Veri eski dumanla özdeş (1.041/1.041 dizi; bilgi amaçlı).
+        - Başlamama hesabı (kart §3): W = 3.875,3 s → P = 22.701,8 s; bant 0 = 175,84 s, bant 1 = 220,69 s, d̄ = 194,72 → P_yavaş = 25.817,8 s; W_done = 3.958,2 → P(W_done) = 23.199,2 s; 6 × W_done = 23.749,2 s. L = 38.880 s → **başlar** (L/P_yavaş = 1,51).
+        - **B4a gate'i (Opus): PASS.** Engellemeyen notlar: yavaş bant yük gürültüsüyle bant 0'dan 1'e geçti, bant 2 ölçülmedi (en kötü grup süresiyle bile ≈ 28,9k s < L); kart `--hardware` metnindeki "commit sınırı 32 GB" bugün ≈ 39,2 GB (dondurulmuş metin değiştirilmedi).
+      - **Onay eki b (yeni):** `on_kayit/IEEE39_STATIK_KOSU_ONAYI_b_88d748d4.json`, SHA `dbccded976e2ceda43e9ab3dc0fa5789dc9a39f517b23d9aea57d25c52c37ada` (önce `--dry`; butce_s 64.800; sa_kilit_eki `a4c1f483…`; C: ve E: aynı, git dışı).
+      - B4 öncesi: boş commit 10,74 GB, boş fiziksel 2,11 GB; C: boş 39 GB; Windows Update 2026-11-22T17:28:25Z'ye kadar duraklatılmış; `runs/ieee39_static_b_88d748d4` yok. **B4 (S-b39 üretim) başlatılıyor;** günlük `runs/sb39_88d748d4_konsol.log`.
 
 - 9 Kasım 2026 [K]: kullanıcının isteğiyle graf (GNN) veri eki planı taslağı yazıldı (`plan_taslak/GRAF_VERI_EKI_PLANI.md` v0.1, commit `efc2453`).
   - Süreç notu [S]: bu satır `3f1e264`'te dosya yolu ve commit kimliği eksik yazılmıştı.
