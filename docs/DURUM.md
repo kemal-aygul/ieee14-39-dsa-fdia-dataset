@@ -579,7 +579,15 @@ Bu dosya, `E:\1001 projesi 2026\docs\PROJECT_STATE.md` içindeki bu faaliyete ai
       - **Kart gate'i tur 2 (Opus): PASS** (üç dosya).
       - **Dondurulan kartlar [S]:** `on_kayit/IEEE39_KOSU_KARTI_Sa39_v2.md` SHA `ed870feb8aa666c4eec40153d174e2ee0ab9cbc637d9f5bf00d41056357e8774` (taslak `605e1fbd…`); `on_kayit/IEEE39_KOSU_KARTI_Sb39_v2.md` SHA `189f4daa64f9d41a617f594cb4b6ff69f9204c73ec966e541e8482ff4d0a3bca` (taslak `97ea3472…`). Plan v5 notu `plan_taslak/IEEE39_OTONOM_YURUTME_PLANI_v5_notu.md` SHA `e7f367a4…` (gate PASS).
       - **Kullanıcı onayı [K, 11 Kasım 2026]: "Evet"** — Sa39 v2 §9 dört satırlı metne (S-a39 duman, S-a39, S-b39 duman, S-b39; sürüm8 `88d748d4`). Onay ekleri a/b bu tarihi taşır. Başlamama kuralı ve gate'ler kartlardaki gibi uygulanır.
-      - B3a (yeniden): S-a39 duman başlatılıyor; başlatıcı `C:\ieee39\baslat_sa39_smoke_88d748d4.sh`, günlük `runs/sa39_smoke_88d748d4_konsol.log`.
+      - **B3a (yeniden), sürüm8 `88d748d4` [S]:** 11:28:10–11:31:47, `CIKIS 2` (duman için beklenen), 2.400 kayıt (20 eğitim grubu). Önce bellek ölçümü: boş commit 10,93 GB, boş fiziksel 1,32 GB.
+        - Günlük adı kart §4.2'den bilerek sapar: `runs/sa39_smoke_88d748d4_konsol.log` (eski günlük değişmesin diye; yalnız yürütme). İlk başlatma denemesi WSL bash'ını seçti ve hiçbir şey yazmadan düştü; Git bash ile yeniden başlatıldı.
+        - T2 1,662e-8; T3 p = 0,243; T7, T8, T13b_a (2 çapa, 0 fark), S-T0 (50/50) geçti. T16 (S8): n_starts 400, izin 4, alt_low/high/equal 0/0/0, wrap_only 0, sign_only 0, n_same_solution 400, max_diff_same_solution 2,95e-9.
+        - Denetim çıkış 0, 13/13, access_log geçti. clean_false_alarm: eski %37,2, cal %1,63 (n = 2.400). Manifest: v8 `88d748d4…`, static39 `35955a46…`, s7_sha/s8_sha null (dumanda onay eki yok; beklenen).
+        - SHA: report `23ec585e19d2…`, audit `a5b442cc9f30…`, manifest `1aa2f23d907e…`, features_primary `e5125ef7e541…`. E: yedeği 31 dosya bayt eşit. Veri eski dumanla (`…_1e2ab319`) bayt eşit: 540/540 dizi, features_primary aynı (bilgi amaçlı).
+        - Başlamama hesabı (kart §3): W = 166,6 s → P = 794,6 s; bant 0 = 6,01 s, bant 1 = 5,89 s, d̄ = 5,96 → P_yavaş = 800,7 s; W_done = 202,1 s → P(W_done) = 1.007,6 s; 6 × W_done = 1.212,6 s. L = 2.160 s. P ve P_yavaş L'nin altında → **başlar**.
+        - **B3a gate'i (Opus): PASS.** Engellemeyen not: kart §6'daki "labels.json erişim günlüğünde olmamalı" ifadesi denetimden katıdır (denetim yalnız SHA doğrulama rolüne izin verir); sonraki kart sürümünde düzeltilecek.
+      - **Onay eki a (yeni):** `on_kayit/IEEE39_STATIK_KOSU_ONAYI_a_88d748d4.json`, SHA `28472bc6d6227b6971f7680e7faa29ca1252ab54646797d1744e6bb1dbe57351` (onay tarihi 2026-11-11; önce `--dry`, başlatıcı ortamında; pip freeze `7ff49d0b…`).
+      - B3 öncesi: boş commit 12,19 GB, boş fiziksel 3,13 GB; C: boş 39 GB; `runs/ieee39_static_a_88d748d4` yok. B3 (S-a39 üretim) başlatılıyor; günlük `runs/sa39_88d748d4_konsol.log`.
 
 - 9 Kasım 2026 [K]: kullanıcının isteğiyle graf (GNN) veri eki planı taslağı yazıldı (`plan_taslak/GRAF_VERI_EKI_PLANI.md` v0.1, commit `efc2453`).
   - Süreç notu [S]: bu satır `3f1e264`'te dosya yolu ve commit kimliği eksik yazılmıştı.
