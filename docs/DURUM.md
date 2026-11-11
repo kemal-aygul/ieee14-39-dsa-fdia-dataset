@@ -559,7 +559,9 @@ Bu dosya, `E:\1001 projesi 2026\docs\PROJECT_STATE.md` içindeki bu faaliyete ai
       - Bu, kod değişikliği, kod gate'i, C2 yeniden koşusu ve yeni sürüm8 gerektirir; S-a39 duman ve üretim ile S-b39 duman yeniden koşulur. TDS yok; ≈ 2 sa hesap, ≈ 1 gün.
       - Alternatifler: (i-b) sürüm8'i değiştirmeden denetçi ve yazıcıda uygulamak; (ii) bu kayıtları gözlemlenemez saymak; (iii) yalnız raporlamak; (iv) yazılı kabul edip B4'ü başlatmak (≈ %18 olasılıkla B4 sonunda T16 düşer).
     - Açık soru: sözleşme :258'deki "en çok bir kez" yolunun S7 ile kullanılıp kullanılmadığı.
-    - **Kullanıcı kararı bekleniyor.**
+    - **Kullanıcı kararı [K, 11 Kasım 2026]: "(i) S8 değişikliği".**
+      - S8 taslağı: `plan_taslak/IEEE39_SOZLESME_DEGISIKLIK_S8_taslak.md`. Gate'e gidiyor.
+      - Sıra: S8 gate'i, ardından kod değişikliği ve kod gate'i, C2'nin yeniden koşusu, yeni sürüm8 ile S-a39 duman ve üretim, yeni Sa39 eki, S-b39 duman, B4.
 
 - 9 Kasım 2026 [K]: kullanıcının isteğiyle graf (GNN) veri eki planı taslağı yazıldı (`plan_taslak/GRAF_VERI_EKI_PLANI.md` v0.1, commit `efc2453`).
   - Süreç notu [S]: bu satır `3f1e264`'te dosya yolu ve commit kimliği eksik yazılmıştı.
