@@ -22,3 +22,7 @@ data_release/
 # İşletim sistemi / eşitleme artıkları
 desktop.ini
 Thumbs.db
+
+# Graf eki (GRAF_VERI_EKI_PLANI §5): büyük npz çıktılar izlenmez; SHA'lar _ek_G kilitlerinde
+runs/*_graph_v1*/graph_records_*.npz
+runs/graph_codetest_*/
