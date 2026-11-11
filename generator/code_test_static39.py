@@ -6,6 +6,7 @@
 # Çıktı adı runs/ieee39_codetest_static_* ile karışmaz (ieee39_static_codetest_<sürüm8>). Rastgele çekilişlerde kendi öneki (998, …) kullanılır (§5.2).
 # Bellek: tek süreç (S-T7 yeniden üretim alt süreçleri sırayla); ağır sınama sırası kök ajan kararıdır (çok süreçli iş yok).
 #   --synth-only: pilot verisi gerektirmeyen sentetik sınamalar (S_ENV, S_C3_RULES, S_DECISIONS, S_T6, S_T16_RULE, S_AUDIT_T16, S_AUDIT_ACCESS, S_LOCK_ACCEPT, S_LOCK_CONSUMERS, S_SA_PATH, S_FAILCLOSED, S_WRITE_LOCK, S_LABELVAL);
+#   S_T16_S8_REAL (yalnız tam kod sınaması; S8 gerçek veri regresyonu): runs/ieee39_static_b_smoke_1e2ab319 (yalnız eğitim) + runs/ieee39_full_v1/points.json gerekir; synth-only'de ÇALIŞMAZ.
 #   çıktı report_synth_only.json (ONAY EKİNDE KULLANILAMAZ: report.json değildir, all_pass tam sınama anlamına gelmez). ANDES TDS çalıştırmaz (yalnız modül içe aktarımı).
 import os
 for _v in ('OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS', 'MKL_NUM_THREADS'): os.environ[_v] = '1'
@@ -517,6 +518,7 @@ def s_a39_a39_decisions():
 
 def s_failclosed():
     """Fail-closed (sözleşme §10; IEEE14 gate dersleri): kilit/onay eki yok ya da bozuk → SystemExit; --approved yok → sıfırdan farklı çıkış; sentetik pozitif eki geçer, bir alan bozulunca durur."""
+    import inspect
     tmp = P('failclosed'); os.makedirs(tmp, exist_ok=True); res = {}
     def raises(fn):
         try: fn(); return False
@@ -537,7 +539,11 @@ def s_failclosed():
         lock_sha = 'a' * 64
         card_rel = 'on_kayit/IEEE39_VERI_SOZLESMESI.md'                                   # sentetik koşu kartı (var olan bir on_kayit dosyası)
         s7_p = os.path.join(tmp, 'S7_sentetik.md'); open(s7_p, 'w', encoding='utf-8').write('sentetik S7'); st.CFG.s7 = s7_p           # gerçek S7 dosyası henüz yok; sentetik
-        A = dict(stage='a', kod_sha256={r: st.file_sha(os.path.join(PROJ, r)) for r in st.REQUIRED_CODE}, sozlesme_sha256=st.file_sha(st.CFG.contract), lock_sha256=lock_sha, s7_sha256=st.file_sha(s7_p),
+        s8_p = os.path.join(tmp, 'S8_sentetik.md'); open(s8_p, 'w', encoding='utf-8').write('sentetik S8'); st.CFG.s8 = s8_p           # S8 (T16 kanonik sınıflama + sürüm son ekli adlar); sentetik
+        res['annex_default_name_versioned'] = bool(os.path.basename(st.configure(['--stage', 'a']).annex) == f'IEEE39_STATIK_KOSU_ONAYI_a_{V8}.json' and os.path.basename(st.CFG.sa_lock) == f'analiz_kumesi_kilidi_ieee39_ek_Sa39_{V8}.json'
+                                                    and os.path.basename(st.CFG.sb_lock) == f'analiz_kumesi_kilidi_ieee39_ek_Sb39_{V8}.json' and st.CFG.s8.endswith('IEEE39_SOZLESME_DEGISIKLIK_S8.md'))
+        st.configure(['--stage', 'a', '--runs-root', os.path.join(tmp, 'runs'), '--lock', os.path.join(tmp, 'yok_kilit.json'), '--annex', os.path.join(tmp, 'yok_ek.json')]); st.CFG.s7 = s7_p; st.CFG.s8 = s8_p
+        A = dict(stage='a', kod_sha256={r: st.file_sha(os.path.join(PROJ, r)) for r in st.REQUIRED_CODE}, sozlesme_sha256=st.file_sha(st.CFG.contract), lock_sha256=lock_sha, s7_sha256=st.file_sha(s7_p), s8_sha256=st.file_sha(s8_p),
                  kodtest_rapor_sha256=st.file_sha(os.path.join(fake_ct, 'report.json')), butce_s=3600, hiz_olcumu='sentetik', sorumlu='sınama', donanim='sınama',
                  kullanici_onay_tarihi='sınama', kosu_karti=dict(path=card_rel, sha256=st.file_sha(os.path.join(PROJ, card_rel))),
                  pip_freeze_sha256=st.pip_freeze_sha(st.pip_freeze_text()))
@@ -571,6 +577,10 @@ def s_failclosed():
         res['annex_s7_sha_bad'] = corrupt(lambda B: B.__setitem__('s7_sha256', '0' * 64))
         res['annex_s7_field_missing'] = corrupt(lambda B: B.pop('s7_sha256'))
         st.CFG.s7 = os.path.join(tmp, 'S7_yok.md'); res['annex_s7_file_missing'] = raises(lambda: st.verify_annex('a', lock_sha)); st.CFG.s7 = s7_p
+        res['annex_s8_sha_bad'] = corrupt(lambda B: B.__setitem__('s8_sha256', '0' * 64))
+        res['annex_s8_field_missing'] = corrupt(lambda B: B.pop('s8_sha256'))
+        st.CFG.s8 = os.path.join(tmp, 'S8_yok.md'); res['annex_s8_file_missing'] = raises(lambda: st.verify_annex('a', lock_sha)); st.CFG.s8 = s8_p
+        res['annex_s8_is_required_field'] = bool("'s8_sha256'" in inspect.getsource(st.verify_annex) and 's8_sha=' in inspect.getsource(st.base_manifest))
     finally:
         st.CFG, st.STAGE, st.OUT, st.SMOKE = old_cfg, old_stage, old_out, old_smoke
     # --approved yok ve kilit yok: alt süreçler (smoke dışı) sıfırdan farklı çıkış verir, çıktı klasörü oluşmaz
@@ -652,7 +662,7 @@ def s_speed():
 
 def s_t16_b():
     """T16 S-b biçimi (yalnız RAPOR; ölçüt yok; kullanıcı kararı için kanıt — A-16): eğitim saldırılı + DoS kayıtlarında (feasible = 1, se_code = ok) 2 bozulmuş başlangıç; sınıflama üretimdeki
-    kuralla (st.t16_decide, S7): ayrı minimum |J_pert − J_flat| > tol_J (low/high), aynı havzada max|Δx̂| ve max_rel_dJ; tavan bilgi amaçlı (küçük örnekte aşama boyutu 400 değildir)."""
+    kuralla (st.t16_decide, S8): kanonik durum uzaklığı + |ΔJ| ≤ tol_J ⇒ aynı çözüm; aksi hâlde alt_low/alt_high/alt_equal; wrap_only/sign_only alias sayımı; tavan bilgi amaçlı (küçük örnekte aşama boyutu 400 değildir)."""
     recs = [r for r in CTX.get('deriv', []) if r['feasible'] == 1 and r['se_code'] == 'ok']
     r16 = rk(998, 17); rows = []; starts = []; nonconv = 0
     for r in recs:
@@ -661,53 +671,75 @@ def s_t16_b():
             x0 = np.r_[r16.uniform(-0.1, 0.1, sc.NB - 1), r16.uniform(0.95, 1.05, sc.NB)]
             s_ = sc.wls_masked(z, u, mask, x0=x0)
             if s_['se_code'] != 'ok': nonconv += 1; continue
-            dx = np.abs(s_['x_hat'] - xh); jp = st.j_obj(s_['x_hat'], z, u, mask)
-            starts.append(dict(record_id=r['record_id'], J_pert=jp, J_flat=jf, diff=float(dx.max())))
-            rows.append(dict(record_id=r['record_id'], family=r['attack_family'], m_avail=int(mask[:sc.M].sum()), max_diff=float(dx.max()), argmax=int(dx.argmax()),
-                             J_perturbed=jp, J_flat=jf, distinct_minimum=bool(abs(jp - jf) > st.TOL_J_REL * max(1.0, jf)), lower_J=bool(jp < jf)))
+            dx = np.abs(s_['x_hat'] - xh); jp = st.j_obj(s_['x_hat'], z, u, mask); dc, _raw, _sg = st.t16_dist(xh, s_['x_hat'])
+            starts.append(dict(record_id=r['record_id'], J_pert=jp, J_flat=jf, x_hat=xh, x_start=s_['x_hat']))
+            rows.append(dict(record_id=r['record_id'], family=r['attack_family'], m_avail=int(mask[:sc.M].sum()), max_diff=dc, argmax=int(dx.argmax()),
+                             J_perturbed=jp, J_flat=jf, distinct_minimum=bool(not (dc < st.D_SAME and abs(jp - jf) <= st.TOL_J_REL * max(1.0, jf))), lower_J=bool(jp < jf)))
     dec = st.t16_decide(starts, len(recs), 0, nonconv)
     md = np.array([x['max_diff'] for x in rows]); loc = [x for x in rows if x['distinct_minimum']]
     return dict(pass_=bool(len(rows) > 0), report_only=True, n_records=len(recs), n_trials=len(rows), nonconv_from_perturbed=nonconv,
-                core_pass=dec['core_pass'], multimin_low=dec['multimin_low'], multimin_high=dec['multimin_high'], n_starts=dec['n_starts'], allowed=dec['allowed'],
-                max_rel_dJ_same_basin=dec['max_rel_dJ_same_basin'], max_diff_same_basin=dec['max_diff_same_basin'], pass_stage_rule=dec['pass_'],
+                core_pass=dec['core_pass'], alt_low=dec['alt_low'], alt_high=dec['alt_high'], alt_equal=dec['alt_equal'], wrap_only=dec['wrap_only'], sign_only=dec['sign_only'],
+                multimin_low=dec['multimin_low'], multimin_high=dec['multimin_high'], n_starts=dec['n_starts'], allowed=dec['allowed'],
+                max_rel_dJ_same_solution=dec['max_rel_dJ_same_solution'], max_diff_same_solution=dec['max_diff_same_solution'], pass_stage_rule=dec['pass_'],
                 max_diff_quantiles={f'p{p_}': float(np.percentile(md, p_)) for p_ in (50, 90, 99, 100)} if md.size else {},
                 n_local_minimum_cases=len(loc), local_minimum_rate=(len(loc) / len(rows)) if rows else None, n_lower_J_cases=int(sum(x['lower_J'] for x in loc)),
                 by_family={f: sum(x['family'] == f for x in loc) for f in sorted({x['family'] for x in loc})}, cases=loc[:10],
-                criterion_note='karar kuralı sözleşme değişikliği S7 (t16_decide): ayrı minimum = |J_pert − J_flat| > 1e-6·max(1, J_flat); çekirdek: aynı havzada max|Δx̂| < 1e-4; tavan floor(0,01·n_starts); '
-                               'S7 dondurulmuş (c_max %1; on_kayit/IEEE39_SOZLESME_DEGISIKLIK_S7.md); bu bölüm yalnız rapordur (A-16)')
+                criterion_note='karar kuralı sözleşme değişikliği S8 (t16_decide): aynı çözüm = kanonik d < 1e-4 ∧ |ΔJ| ≤ 1e-6·max(1, J_flat); alt_low/alt_high/alt_equal; çekirdek: ≥ 1 aynı çözüm; tavan floor(0,01·n_starts) '
+                               '(alt_equal dâhil); S8 dondurulmuş (on_kayit/IEEE39_SOZLESME_DEGISIKLIK_S8.md); bu bölüm yalnız rapordur (A-16)')
 
 # ---------------------------------------------------------------- S7 / yedek 60 grup / göreli yol sınamaları (sentetik; ANDES TDS yok)
-def _synth_t16(outcomes, n_rec=None, nan_recs=0):
-    """t16_run'ı sentetik kayıtlar ve taklit çözücüyle çalıştırır. outcomes: başlangıç başına ('same', dx) | ('low', dJ) | ('high', dJ) | ('nonconv',). J_flat = 100 (x_hat[0] taşır)."""
+def _s8_flat():
+    """S8 sentetik durum: θ (NB−1, ref çıkarılmış) küçük ve farklı, V = 1; x̂ ve kanonik biçim aynı."""
+    return np.r_[0.01 * np.arange(1, sc.NB), np.ones(sc.NB)]
+def _ti(k): return k if k < sc.REF else k - 1                 # bara dizini (ref dışı) → θ durum dizini
+def _vi(k): return sc.NB - 1 + k                               # bara dizini → V durum dizini
+def _s8_ops(*ops):
+    """Durum değiştirici (fonksiyon): ('th', k, dθ) θ_k += dθ; ('v', k, dv) V_k += dv; ('neg', k) (V_k, θ_k) → (−V_k, θ_k + π); ('negref',) V_ref → −V_ref ve ref dışı her θ + π (fazör −1 ile çarpılır)."""
+    def f(x):
+        x = np.array(x, float)
+        for o in ops:
+            if o[0] == 'th': x[_ti(o[1])] += o[2]
+            elif o[0] == 'v': x[_vi(o[1])] += o[2]
+            elif o[0] == 'neg': x[_vi(o[1])] = -x[_vi(o[1])]; x[_ti(o[1])] += np.pi
+            elif o[0] == 'negref': x[_vi(sc.REF)] = -x[_vi(sc.REF)]; x[:sc.NB - 1] += np.pi
+        return x
+    return f
+
+def _synth_t16(outcomes, n_rec=None, nan_recs=0, xh=None):
+    """t16_run'ı sentetik kayıtlar ve taklit çözücüyle çalıştırır. outcomes: başlangıç başına ('same', dx) (θ_1 += dx; aynı çözüm) | ('low', dJ) | ('high', dJ) (V_1 += |dJ|; J değişir) |
+    ('state', fn, dJ) (x_s = fn(x̂ kopyası); J_pert = J_flat + dJ) | ('nonconv',). J_flat = 100 (taklit j_obj; j_barrier da taklit j_obj ile 100)."""
     n_rec = n_rec if n_rec is not None else (len(outcomes) + 1) // 2
-    flat = np.ones(sc.NST); flat[0] = 100.0
+    flat = _s8_flat() if xh is None else np.array(xh, float)
     recs = [dict(record_id=f'R{i:04d}', op_id='o', x_hat=flat.copy(), z=np.zeros(sc.M), mask_avail=np.ones(len(g.KIND), bool)) for i in range(n_rec)]
     recs += [dict(record_id=f'N{i:04d}', op_id='o', x_hat=np.full(sc.NST, np.nan), z=np.zeros(sc.M), mask_avail=np.ones(len(g.KIND), bool)) for i in range(nan_recs)]
-    it = iter(outcomes); real_w, real_j = sc.wls_masked, st.j_obj
+    it = iter(outcomes); real_w, real_j = sc.wls_masked, st.j_obj; jmap = {}; keep = []
     def fake_w(z, u, mask, x0=None, **kw):
         o = next(it)
         if o[0] == 'nonconv': return dict(se_code='nonconv')
-        x = flat.copy()
-        if o[0] == 'same': x[1] += o[1]                                      # J_pert = J_flat (aynı havza)
-        else: x[0] += o[1]; x[1] += abs(o[1])
+        x = flat.copy(); dj = 0.0
+        if o[0] == 'same': x[1] += o[1]                                      # aynı çözüm (J_pert = J_flat)
+        elif o[0] == 'state': x = np.array(o[1](flat), float); dj = o[2]
+        else: x[sc.NB] += abs(o[1]); dj = o[1]                                # V_1 kayar, J değişir
+        jmap[id(x)] = 100.0 + dj; keep.append(x)
         return dict(se_code='ok', x_hat=x)
-    sc.wls_masked = fake_w; st.j_obj = lambda x, z, u, mask: float(x[0])
+    sc.wls_masked = fake_w; st.j_obj = lambda x, z, u, mask: jmap.get(id(x), 100.0)
     try: return st.t16_run(recs, dict(o=dict(u=[1.0])), sc.rng_of(998, 99))
     finally: sc.wls_masked, st.j_obj = real_w, real_j
 
 def s_t16_rule():
-    """T16 kuralı (S7): aynı havza geçer; düşük/yüksek J'li alternatif minimum multimin_low/high sayılır, çekirdeği düşürmez; tavan aşımı düşer; aynı havza yoksa düşer;
-    yakınsamayanlar paydada; yeni rapor alanları. Aynı kural S-a (anahtar 406) ve S-b (anahtar 408) için t16_run üzerinden."""
-    res = {}; same = ('same', 1e-9)
+    """T16 kuralı (S8): aynı çözüm = kanonik d < 1e-4 ∧ |ΔJ| ≤ tol_J; alt_low/alt_high/alt_equal; wrap_only/sign_only alias; eşit-J alternatif tavana sayılır; ± π ve |ΔJ| > tol_J alternatiftir;
+    küresel V_ref işareti; aynı çözüm yoksa düşer; yakınsamayanlar paydada; rapor alanları (S7 adları S8 anlamıyla). Aynı kural S-a (anahtar 406) ve S-b (anahtar 408) için t16_run üzerinden."""
+    res = {}; same = ('same', 1e-9); st_ = lambda *ops, dj=0.0: ('state', _s8_ops(*ops), dj)
     a = _synth_t16([same] * 200, nan_recs=3)
-    res['same_basin_pass'] = bool(a['pass_'] and a['multimin_low'] == 0 and a['multimin_high'] == 0 and a['n_starts'] == 200 and a['skipped'] == 3 and a['selected'] == 103
+    res['same_basin_pass'] = bool(a['pass_'] and a['multimin_low'] == 0 and a['multimin_high'] == 0 and a['alt_equal'] == 0 and a['n_starts'] == 200 and a['skipped'] == 3 and a['selected'] == 103
                                   and a['n_same_basin'] == 200 and a['multimin_records'] == [] and abs(a['max_diff_same_basin'] - 1e-9) < 1e-15 and a['n_starts'] == 2 * (a['selected'] - a['skipped']) and a['allowed'] == 2
-                                  and a['max_rel_dJ_same_basin'] == 0.0)
+                                  and a['max_rel_dJ_same_basin'] == 0.0 and a['n_same_solution'] == 200 and a['alt_records'] == [] and a['wrap_only'] == 0 and a['sign_only'] == 0)
     b = _synth_t16([same] * 199 + [('low', -5.0)])
     res['low_J_counts_not_core_fail'] = bool(b['pass_'] and b['core_pass'] and b['multimin_low'] == 1 and b['multimin_high'] == 0 and b['multimin_records'] == ['R0099'] and b['n_same_basin'] == 199
-                                             and b['max_diff'] >= 5.0 and abs(b['max_diff_same_basin'] - 1e-9) < 1e-15 and abs(b['multimin_rate'] - 1 / 200) < 1e-15)
+                                             and b['max_diff'] >= 5.0 and abs(b['max_diff_same_basin'] - 1e-9) < 1e-15 and abs(b['multimin_rate'] - 1 / 200) < 1e-15
+                                             and b['alt_low'] == 1 and b['alt_records'] == [dict(record_id='R0099', label='alt_low')])
     c = _synth_t16([same] * 199 + [('high', 7.0)])
-    res['high_J_counts_not_core_fail'] = bool(c['pass_'] and c['core_pass'] and c['multimin_high'] == 1 and c['multimin_low'] == 0 and c['multimin_records'] == ['R0099'])
+    res['high_J_counts_not_core_fail'] = bool(c['pass_'] and c['core_pass'] and c['multimin_high'] == 1 and c['multimin_low'] == 0 and c['multimin_records'] == ['R0099'] and c['alt_high'] == 1)
     d2 = _synth_t16([same] * 198 + [('low', -1.0), ('high', 1.0)])
     d3 = _synth_t16([same] * 197 + [('low', -1.0), ('high', 1.0), ('low', -2.0)])
     res['ceiling_at_boundary_passes'] = bool(d2['pass_'] and d2['multimin_rate'] == st.C_MAX_T16 == 0.01)           # 2/200 = 0,01 ≤ 0,01
@@ -716,8 +748,54 @@ def s_t16_rule():
     e2 = _synth_t16([('nonconv',)] * 6)
     res['no_same_basin_all_distinct_fails'] = bool(not e1['pass_'] and not e1['core_pass'] and e1['n_same_basin'] == 0 and e1['max_diff_same_basin'] is None)
     res['no_same_basin_all_nonconv_fails'] = bool(not e2['pass_'] and not e2['core_pass'] and e2['ceiling_pass'] and e2['n_starts'] == 6 and e2['n'] == 0 and e2['nonconv_from_perturbed'] == 6)
-    f_ = _synth_t16([same] * 5 + [('same', 2e-4)])
-    res['same_basin_diff_over_1e-4_fails'] = bool(not f_['pass_'] and not f_['core_pass'] and f_['n_same_basin'] == 6 and abs(f_['max_diff_same_basin'] - 2e-4) < 1e-12)
+    # ---- S8: eşit-J alternatif (tavan içinde geçer / aşarsa düşer); S7'deki `same_basin_diff_over_1e-4_fails` anlam değiştirir: aynı J, d > 1e-4 → alt_equal
+    ae = _synth_t16([same] * 199 + [st_(('th', 3, 0.3))])
+    res['alt_equal_within_ceiling_passes'] = bool(ae['pass_'] and ae['core_pass'] and ae['ceiling_pass'] and ae['alt_equal'] == 1 and ae['alt_low'] == 0 and ae['alt_high'] == 0 and ae['n_same_solution'] == 199 and ae['allowed'] == 2
+                                                  and ae['alt_records'] == [dict(record_id='R0099', label='alt_equal', j_barrier=100.0)] and ae['multimin_records'] == ['R0099'] and abs(ae['multimin_rate'] - 1 / 200) < 1e-15)
+    ae2 = _synth_t16([same] * 198 + [st_(('th', 3, 0.3)), st_(('v', 3, 0.3))]); ae3 = _synth_t16([same] * 197 + [st_(('th', 3, 0.3)), st_(('v', 3, 0.3)), st_(('th', 5, -0.2))])
+    res['alt_equal_boundary_2_of_200_passes'] = bool(ae2['pass_'] and ae2['alt_equal'] == 2 and ae2['allowed'] == 2)
+    res['alt_equal_exceeding_ceiling_fails'] = bool(not ae3['pass_'] and ae3['core_pass'] and not ae3['ceiling_pass'] and ae3['alt_equal'] == 3 and ae3['alt_low'] == 0 and ae3['alt_high'] == 0 and len(ae3['alt_records']) == 3)
+    res['alt_all_kinds_add_to_one_ceiling'] = bool(not _synth_t16([same] * 197 + [('low', -1.0), ('high', 1.0), st_(('th', 3, 0.3))])['ceiling_pass'])
+    f_ = _synth_t16([same] * 5 + [('same', 2e-4)]); f2 = _synth_t16([same] * 199 + [('same', 2e-4)])
+    res['same_J_diff_over_1e-4_is_alt_equal'] = bool(f_['core_pass'] and not f_['ceiling_pass'] and not f_['pass_'] and f_['alt_equal'] == 1 and f_['n_same_solution'] == 5 and f_['max_diff_same_solution'] < 1e-8 and abs(f_['max_diff'] - 2e-4) < 1e-12
+                                                      and f2['pass_'] and f2['alt_equal'] == 1 and f2['n_same_solution'] == 199)
+    ae0 = _synth_t16([st_(('th', 3, 0.3))] * 4)
+    res['no_same_solution_all_alt_equal_fails'] = bool(not ae0['pass_'] and not ae0['core_pass'] and ae0['n_same_solution'] == 0 and ae0['alt_equal'] == 4 and ae0['max_diff_same_solution'] is None and ae0['wrap_only'] == 0)
+    # ---- S8: alias sayımı (kanonik eşit; ham fark > 1e-4)
+    wr = _synth_t16([same] * 199 + [st_(('th', 3, 2 * np.pi))]); wr2 = _synth_t16([same] * 198 + [st_(('th', 3, -4 * np.pi)), st_(('th', 5, 2 * np.pi), ('th', 7, -2 * np.pi))])
+    res['wrap_only_counted'] = bool(wr['pass_'] and wr['wrap_only'] == 1 and wr['sign_only'] == 0 and wr['n_same_solution'] == 200 and wr['alt_equal'] == 0 and wr['max_diff_same_solution'] < 1e-8 and wr['max_diff'] < 1e-8)
+    res['wrap_only_multiples_of_2pi'] = bool(wr2['pass_'] and wr2['wrap_only'] == 2 and wr2['sign_only'] == 0 and wr2['n_same_solution'] == 200)
+    sg = _synth_t16([same] * 199 + [st_(('neg', 3))]); sg2 = _synth_t16([same] * 199 + [st_(('neg', 3), ('th', 3, 2 * np.pi), ('th', 9, -2 * np.pi))])
+    res['sign_only_counted'] = bool(sg['pass_'] and sg['sign_only'] == 1 and sg['wrap_only'] == 0 and sg['n_same_solution'] == 200 and sg['alt_equal'] == 0 and sg['max_diff_same_solution'] < 1e-8)
+    res['sign_plus_2pi_counted_as_sign_only'] = bool(sg2['pass_'] and sg2['sign_only'] == 1 and sg2['wrap_only'] == 0 and sg2['n_same_solution'] == 200)
+    ng = _synth_t16([same] * 199 + [st_(('negref',))])
+    res['global_V_ref_negation_in_start_solution'] = bool(ng['pass_'] and ng['sign_only'] == 1 and ng['wrap_only'] == 0 and ng['n_same_solution'] == 200 and ng['alt_equal'] == 0 and ng['max_diff_same_solution'] < 1e-8)
+    xneg = _s8_ops(('negref',))(_s8_flat())                                                              # saklanan x̂ V_ref < 0 (ham, kanonik değil); başlangıç kanonik çözüme iner
+    ng2 = _synth_t16([('state', lambda x, f0=_s8_flat(): f0.copy(), 0.0)] * 200, xh=xneg)
+    res['global_V_ref_negation_in_stored_xhat'] = bool(ng2['pass_'] and ng2['sign_only'] == 200 and ng2['n_same_solution'] == 200 and ng2['alt_equal'] == 0 and xneg[_vi(sc.REF)] < 0)
+    xn3 = _s8_ops(('neg', 3), ('neg', 7))(_s8_flat())                                                     # saklanan x̂'te iki bara V < 0 (S-b duman örneği gibi); başlangıçlar pozitif çözüme iner
+    ng3 = _synth_t16([('state', lambda x, f0=_s8_flat(): f0.copy(), 0.0)] * 200, xh=xn3)
+    res['per_bus_negation_in_stored_xhat'] = bool(ng3['pass_'] and ng3['sign_only'] == 200 and ng3['n_same_solution'] == 200 and ng3['alt_equal'] == 0)
+    ng4 = _synth_t16([('state', lambda x, xx=xn3: xx.copy(), 0.0)] * 200, xh=xn3)                        # her ikisi de aynı işaret deseni: ham fark 0 → alias değil
+    res['same_negated_representation_not_alias'] = bool(ng4['pass_'] and ng4['sign_only'] == 0 and ng4['wrap_only'] == 0 and ng4['n_same_solution'] == 200)
+    # ---- S8: kanonik eşit ama |ΔJ| > tol_J alternatiftir; d < 1e-4 olsa bile
+    wh = _synth_t16([same] * 199 + [st_(('th', 3, 2 * np.pi), dj=5.0)]); wl_ = _synth_t16([same] * 199 + [st_(('neg', 3), dj=-5.0)])
+    res['canonical_equal_but_dJ_over_tol_is_alt_high'] = bool(wh['alt_high'] == 1 and wh['alt_low'] == 0 and wh['wrap_only'] == 0 and wh['n_same_solution'] == 199 and wh['pass_'] and wh['alt_records'] == [dict(record_id='R0099', label='alt_high')])
+    res['canonical_equal_but_dJ_over_tol_is_alt_low'] = bool(wl_['alt_low'] == 1 and wl_['alt_high'] == 0 and wl_['sign_only'] == 0 and wl_['n_same_solution'] == 199)
+    tiny = _synth_t16([same] * 199 + [('state', _s8_ops(('th', 3, 1e-9)), 5.0)])
+    res['tiny_d_but_dJ_over_tol_is_alt'] = bool(tiny['alt_high'] == 1 and tiny['n_same_solution'] == 199 and tiny['max_diff_same_solution'] < 1e-8)
+    # ---- S8: Δθ = ± π (sarmada π kalır) alternatiftir; 2π + küçük kayma aynı çözümdür
+    fl = _s8_flat()
+    d_pi = [st.t16_dist(fl, _s8_ops(('th', 3, dt))(fl))[0] for dt in (np.pi, -np.pi, 3 * np.pi, -3 * np.pi)]
+    d_near = [st.t16_dist(fl, _s8_ops(('th', 3, 2 * np.pi + 5e-5))(fl))[0], st.t16_dist(fl, _s8_ops(('th', 3, 2 * np.pi + 2e-4))(fl))[0]]
+    res['delta_theta_pm_pi_distance_is_pi'] = bool(all(abs(x - np.pi) < 1e-9 for x in d_pi) and abs(d_near[0] - 5e-5) < 1e-9 and abs(d_near[1] - 2e-4) < 1e-9)
+    pp = _synth_t16([same] * 198 + [st_(('th', 3, np.pi)), st_(('th', 4, -np.pi))])
+    res['delta_theta_pm_pi_is_alt_equal'] = bool(pp['alt_equal'] == 2 and pp['n_same_solution'] == 198 and pp['wrap_only'] == 0 and pp['sign_only'] == 0 and abs(pp['max_diff'] - np.pi) < 1e-9)
+    # ---- kanonik biçim ve uzaklık birim sınamaları
+    cn, flp = st.t16_canon(_s8_ops(('negref',), ('neg', 5))(fl)); cn0, fl0 = st.t16_canon(fl)
+    res['canon_idempotent_and_flags'] = bool(np.allclose(st.t16_canon(cn)[0], cn) and not fl0.any() and flp[sc.REF] and flp[3] and not flp[5])   # küresel çevirme + bara 5 negatif → bara 5'te ikisi birbirini götürür (XOR)
+    res['canon_V_nonnegative'] = bool(all((st.t16_canon(x)[0][sc.NB - 1:] >= 0).all() for x in (_s8_ops(('negref',))(fl), _s8_ops(('neg', 2), ('neg', 11), ('neg', 30))(fl), fl)))
+    res['dist_symmetric_zero_on_equal'] = bool(st.t16_dist(fl, fl)[0] == 0.0 and abs(st.t16_dist(fl, _s8_ops(('v', 4, 0.2))(fl))[0] - 0.2) < 1e-12 and abs(st.t16_dist(_s8_ops(('v', 4, 0.2))(fl), fl)[0] - 0.2) < 1e-12)
     h_ = _synth_t16([('nonconv',)] * 150 + [same] * 147 + [('low', -1.0)] * 3, n_rec=150)
     b400 = _synth_t16([same] * 396 + [('low', -1.0)] * 4)                                            # 200 kayıt, 400 başlangıç: izin verilen = floor(0,01 · 400) = 4
     b398 = _synth_t16([same] * 394 + [('low', -1.0)] * 4, n_rec=199, nan_recs=1)                    # 200 seçili, 1 atlanan: n_starts = 2 · 199 = 398, izin verilen = floor(3,98) = 3
@@ -729,13 +807,18 @@ def s_t16_rule():
     cf = Fraction(repr(st.C_MAX_T16)); res['allowed_floor_exact_for_c_max'] = bool(all(int(np.floor(st.C_MAX_T16 * n_ + 1e-9)) == math.floor(cf * n_) for n_ in range(0, 2001)))      # ondalık kesirle tam
     res['nonconv_counts_in_denominator'] = bool(h_['pass_'] and h_['n_starts'] == 300 and h_['multimin_low'] == 3 and h_['nonconv_from_perturbed'] == 150 and h_['multimin_rate'] == 0.01)
     res['report_fields'] = bool(all(k in a for k in ('multimin_low', 'multimin_high', 'n_starts', 'multimin_rate', 'c_max', 'tol_J_rule', 'multimin_records', 'max_diff_same_basin', 'allowed', 'max_rel_dJ_same_basin',
-                                                     'pass_', 'max_diff', 'n', 'selected', 'skipped', 'nonconv_from_perturbed')) and a['c_max'] == 0.01 and '1e-6' in a['tol_J_rule'])
-    flatJ = st.t16_decide([dict(record_id='x', J_pert=0.5 + 1.5e-6, J_flat=0.5, diff=1e-9)], 1, 0, 0)         # J_flat < 1: tol_J = 1e-6 (mutlak); 1,5e-6 ayrı minimum
+                                                     'pass_', 'max_diff', 'n', 'selected', 'skipped', 'nonconv_from_perturbed', 'alt_low', 'alt_high', 'alt_equal', 'wrap_only', 'sign_only', 'n_same_solution',
+                                                     'max_diff_same_solution', 'max_rel_dJ_same_solution', 'alt_records', 'core_pass', 'ceiling_pass')) and a['c_max'] == 0.01 and '1e-6' in a['tol_J_rule'] and 'S8' in a['tol_J_rule'])
+    res['s7_field_meaning_map'] = bool(ae['multimin_low'] == ae['alt_low'] and ae['multimin_high'] == ae['alt_high'] and ae['n_same_basin'] == ae['n_same_solution'] and ae['max_diff_same_basin'] == ae['max_diff_same_solution']
+                                       and ae['max_rel_dJ_same_basin'] == ae['max_rel_dJ_same_solution'] and ae['multimin_rate'] == (ae['alt_low'] + ae['alt_high'] + ae['alt_equal']) / ae['n_starts']
+                                       and ae['multimin_records'] == sorted({x['record_id'] for x in ae['alt_records']}) and ae['max_diff'] >= ae['max_diff_same_solution'])
+    vf = _s8_flat(); fx = lambda dj=0.0: dict(record_id='x', J_pert=jf_ + dj, J_flat=jf_, x_hat=vf, x_start=vf + 1e-9)
+    jf_ = 0.5; flatJ = st.t16_decide([fx(1.5e-6)], 1, 0, 0)         # J_flat < 1: tol_J = 1e-6 (mutlak); 1,5e-6 alternatif
     res['tol_J_uses_max_1_J'] = bool(flatJ['multimin_high'] == 1)
     def tolcases():                                                                                         # (J_flat, d) → (multimin_high, n_same_basin) beklenen
         out = []
         for jf, d_, exp in ((0.5, 8e-7, (0, 1)), (200.0, 1e-4, (0, 1)), (200.0, 3e-4, (1, 0))):
-            r_ = st.t16_decide([dict(record_id='x', J_pert=jf + d_, J_flat=jf, diff=1e-9)], 1, 0, 0); out.append(((r_['multimin_high'], r_['n_same_basin']), exp))
+            r_ = st.t16_decide([dict(record_id='x', J_pert=jf + d_, J_flat=jf, x_hat=vf, x_start=vf + 1e-9)], 1, 0, 0); out.append(((r_['multimin_high'], r_['n_same_basin']), exp))
         return out
     res['tol_J_cases_real'] = all(g_ == e_ for g_, e_ in tolcases())
     real_max = getattr(st, 'max', None)
@@ -755,9 +838,101 @@ def s_t16_rule():
     sa, sb = inspect.getsource(st.run_a), inspect.getsource(st.run_b)
     sel_b = inspect.getsource(st.t16_select_b)
     res['same_function_both_stages'] = bool('t16(allr, byop, (406,), 200)' in sa and 'r16 = sc.rng_of(408)' in sel_b and 't16_select_b(groups)' in sb and 't16_run(sel, byop, r16)' in sb and 't16_run(sel, byop, r16)' in inspect.getsource(st.t16))
-    res['c_max_named_constant'] = bool(st.C_MAX_T16 == 0.01 and st.TOL_J_REL == 1e-6)
+    res['c_max_named_constant'] = bool(st.C_MAX_T16 == 0.01 and st.TOL_J_REL == 1e-6 and st.D_SAME == 1e-4)
+    # ---- N3: tam sınırlar. d tam 1e-4 (V: 0 → 1e-4) aynı çözüm DEĞİL (d < 1e-4 kesin); |ΔJ| tam tol_J (J_flat = 0 ⇒ tol_J = 1e-6) aynı çözüm (≤)
+    xb0 = _s8_flat(); xb0[_vi(1)] = 0.0; xbe = xb0.copy(); xbe[_vi(1)] = 1e-4; xbu = xb0.copy(); xbu[_vi(1)] = np.nextafter(1e-4, 0.0)
+    def bnd(xs, jp=0.0): return st.t16_decide([dict(record_id='x', J_pert=jp, J_flat=0.0, x_hat=xb0, x_start=xs)], 1, 0, 0)
+    def bnd_cases():
+        e1, u1 = bnd(xbe), bnd(xbu); j0, j1 = bnd(xb0, 1e-6), bnd(xb0, float(np.nextafter(1e-6, 1.0))); k0, k1 = bnd(xb0, -1e-6), bnd(xb0, float(np.nextafter(-1e-6, -1.0)))
+        return [e1['n_same_solution'] == 0 and e1['alt_equal'] == 1, u1['n_same_solution'] == 1 and u1['alt_equal'] == 0, j0['n_same_solution'] == 1 and j0['alt_high'] == 0, j1['alt_high'] == 1 and j1['n_same_solution'] == 0,
+                k0['n_same_solution'] == 1 and k0['alt_low'] == 0, k1['alt_low'] == 1 and k1['n_same_solution'] == 0]
+    res['boundary_d_exactly_1e-4_is_alt_and_just_below_is_same'] = bool(st.t16_dist(xb0, xbe)[0] == 1e-4 and st.t16_dist(xb0, xbu)[0] < 1e-4 and bnd_cases()[0] and bnd_cases()[1])
+    res['boundary_dJ_exactly_tol_is_same_and_just_over_is_alt'] = bool(all(bnd_cases()[2:]))
+    import inspect, textwrap
+    def st_mutant(old, new):                                                                                                            # bellek içi mutant: st.t16_decide kaynağı değiştirilip geçici olarak yerine konur
+        src = textwrap.dedent(inspect.getsource(st.t16_decide)); assert src.count(old) == 1, old; ns = dict(vars(st)); exec(compile(src.replace(old, new), '<mutant t16_decide>', 'exec'), ns)
+        real = st.t16_decide; st.t16_decide = ns['t16_decide']
+        try: return bnd_cases()
+        finally: st.t16_decide = real
+    m_le = st_mutant('if d < D_SAME and abs(dj) <= tol:', 'if d <= D_SAME and abs(dj) <= tol:'); m_lt = st_mutant('if d < D_SAME and abs(dj) <= tol:', 'if d < D_SAME and abs(dj) < tol:')
+    res['boundary_mutant_d_le_fails'] = bool(not all(m_le)); res['boundary_mutant_dJ_strict_fails'] = bool(not all(m_lt)); res['boundary_decide_restored'] = bool(all(bnd_cases()))
+    # ---- N3: statik taraf j_barrier: Δθ = 2π + 0,3 (sarma gerekli) ve V_2 yolu (tepe t = 0,3); beklenen değer elle kurulmuş yolla (t16_wrap kullanılmadan) hesaplanır
+    fb = _s8_flat(); xsb = _s8_ops(('th', 1, 2 * np.pi + 0.3), ('v', 2, 0.3))(fb)
+    def path_max(dth1):
+        return max(_jmock(np.r_[fb[:sc.NB - 1] + t * np.eye(sc.NB - 1)[1] * dth1, fb[sc.NB - 1:] + t * np.eye(sc.NB)[2] * 0.3]) for t in (k / 10 for k in range(11)))
+    real_j = st.j_obj; st.j_obj = lambda x, z, u, mask: _jmock(x); real_wrap = st.t16_wrap
+    try:
+        bar = st.t16_barrier(fb, xsb, None, None, None); st.t16_wrap = lambda d: d; bar_nowrap = st.t16_barrier(fb, xsb, None, None, None)
+    finally: st.j_obj = real_j; st.t16_wrap = real_wrap
+    res['barrier_static_needs_wrap'] = bool(abs(bar - path_max(0.3)) < 1e-9 and path_max(0.3) > 101.6 and abs(path_max(2 * np.pi + 0.3) - path_max(0.3)) > 1.0 and abs(bar_nowrap - path_max(2 * np.pi + 0.3)) < 1e-9 and abs(bar_nowrap - bar) > 1.0
+                                            and st.t16_wrap is real_wrap)
+    res['audit_constants_equal'] = bool(au.C_MAX_T16 == st.C_MAX_T16 and au.TOL_J_REL == st.TOL_J_REL and au.D_SAME == st.D_SAME)
     ok = all(res.values())
-    return dict(pass_=bool(ok), checks=res, note='C_MAX_T16 = 0,01 sözleşme değişikliği S7 ile sabitlenir; S7 kullanıcı kararı bekliyor (taslak değer)')
+    return dict(pass_=bool(ok), checks=res, n_checks=len(res), failed=[k for k, v in res.items() if not v], note='C_MAX_T16 = 0,01 (S7); T16 sınıflaması S8 (kanonik durum uzaklığı; on_kayit/IEEE39_SOZLESME_DEGISIKLIK_S8.md)')
+
+# ---------------------------------------------------------------- S8 gerçek veri regresyonu (yalnız tam kod sınaması; yalnız EĞİTİM duman kayıtları)
+S8_SMOKE_RUN = 'ieee39_static_b_smoke_1e2ab319'
+S8_POCKET = 'b:g5_d3_loadstep3:2:D1'             # radyal bara 34: eşit J'li iki gerçek kök → T16 başlangıçlarında alt_equal × 2
+S8_SIGN = 'b:g0_d3_n14:3:D1'                    # saklanan x̂'te V28 < 0, θ28 ≈ π → sign_only
+S8_WRAP = 'b:g10_d4_loadstep1:1:D1'             # saklanan x̂'te radyal bara açısı 2π kaymış → wrap_only (|θ̂| > π taramasıyla bulunan 13 eğitim kaydından biri)
+
+def s_t16_s8_real():
+    """S8 gerçek veri regresyonu: (i) runs/ieee39_static_b_smoke_1e2ab319 T16 seçimi (anahtar 408) bire bir yeniden üretilir (S7 raporundaki sayılarla aynı) ve S8 sınıflamasıyla `b:g5_d3_loadstep3:2:D1`
+    alt_equal × 2 verir (j_barrier > J_flat: kökler arasında J yükselir), başka alternatif yok, T16 geçer; (ii) `b:g0_d3_n14:3:D1` bozulmuş başlangıçlarla sign_only; (iii) bir 2π kaydı wrap_only.
+    Yalnız eğitim kayıtları (her kullanılan grup dosyasında split == train doğrulanır); kayıt dosyalarının SHA'ları rapora yazılır; erişim günlüğüne rolüyle girer. Salt okunur: duman klasörüne yazılmaz."""
+    import glob
+    res = {}; smoke = os.path.join(st.CFG.runs, S8_SMOKE_RUN); pp = os.path.join(st.CFG.runs, 'ieee39_full_v1', 'points.json')
+    if not (os.path.isdir(smoke) and os.path.exists(pp)): return dict(pass_=False, error=f'gerekli girdi yok (yalnız eğitim duman koşusu + ana points.json): {smoke} / {pp}')
+    files = sorted(glob.glob(os.path.join(smoke, 'records_g*.npz')), key=lambda f: int(os.path.basename(f)[9:-4])); gids = [int(os.path.basename(f)[9:-4]) for f in files]
+    src = {}; train_only = True
+    for f in files:
+        src[os.path.basename(f)] = logfile(f, 'S8 gerçek veri regresyonu: eğitim duman kayıtları (yalnız eğitim; salt okunur)')
+        train_only = train_only and set(np.load(f, allow_pickle=False)['split'].tolist()) == {'train'}
+    res['source_split_train_only'] = bool(train_only and len(files) > 0 and {5, 0, 10} <= set(gids))
+    if not res['source_split_train_only']:                                                                                              # eğitim-yalnız değilse T16'ya ve 2π taramasına HİÇ geçilmez (kayıt içeriği okunmaz)
+        return dict(pass_=False, checks=res, failed=['source_split_train_only'], error='duman koşusu kayıt dosyalarında split != train (ya da gerekli grup yok): regresyon çalıştırılmadı', source_sha256=src)
+    pts_sha = logfile(pp, 'S8 gerçek veri regresyonu: girdi noktaları (yalnız eğitim noktalarının u alanı)')
+    byop_f = {q['op_id']: dict(u=q['u']) for q in json.load(open(pp, encoding='utf-8'))['points'] if q['split'] == 'train'}
+    # (i) T16 seçimini duman koşusundaki gibi yeniden üret (S-b, anahtar 408): kayıtlar salt okunur; erişim günlüğüne duman klasörü yazılmasın diye rec_log geçici no-op
+    old = (st.OUT, st.rec_log, dict(st.SPLIT_OF)); acc_n = len(st.ACCESS_BUF)
+    try:
+        st.OUT = smoke; st.rec_log = lambda path, kind: None; st.SPLIT_OF.clear(); st.SPLIT_OF.update({g_: 'train' for g_ in gids})
+        sel, r16 = st.t16_select_b([dict(group_id=g_, split='train') for g_ in gids]); dec = st.t16_run(sel, byop_f, r16)
+    finally: st.OUT, st.rec_log = old[0], old[1]; st.SPLIT_OF.clear(); st.SPLIT_OF.update(old[2]); del st.ACCESS_BUF[acc_n:]
+    rpt = os.path.join(smoke, 'report.json'); s7 = json.load(open(logfile(rpt, 'S8 regresyonu: S7 duman T16 raporu (sayı karşılaştırması)') and rpt, encoding='utf-8'))['tests']['T16']
+    res['t16_selection_reproduces_smoke_report'] = bool(all(dec[k] == s7[k] for k in ('selected', 'skipped', 'n', 'nonconv_from_perturbed', 'n_starts', 'allowed')) and dec['selected'] == 200 and dec['n_starts'] == 400)
+    pk = [x for x in dec['alt_records'] if x['record_id'] == S8_POCKET]
+    rec5 = [r for r in sc.load_records(os.path.join(smoke, 'records_g5.npz')) if r['record_id'] == S8_POCKET][0]
+    jf5 = st.j_obj(np.asarray(rec5['x_hat'], float), np.array(rec5['z'], float), np.array(byop_f[rec5['op_id']]['u'], float), np.asarray(rec5['mask_avail'], bool))
+    res['pocket_record_alt_equal_x2'] = bool(len(pk) == 2 and all(x['label'] == 'alt_equal' for x in pk) and rec5['split'] == 'train')
+    res['pocket_j_barrier_above_j_flat'] = bool(len(pk) == 2 and all(x['j_barrier'] > 1.2 * jf5 for x in pk))                              # [E]: J_flat 67,3; kökler arası ≈ 108,3
+    res['no_other_alt_and_stage_passes'] = bool(dec['alt_equal'] == 2 and dec['alt_low'] == 0 and dec['alt_high'] == 0 and len(dec['alt_records']) == 2 and dec['core_pass'] and dec['ceiling_pass'] and dec['pass_']
+                                                 and dec['n_same_solution'] == 398 and dec['max_diff_same_solution'] < 1e-4)
+    # (ii) ve (iii): gerçek kaydın bozulmuş başlangıçları (T16'yla aynı dağılım; kod sınaması anahtarı 998)
+    def starts_of(fn, rid, key, n=4):
+        r = [x for x in sc.load_records(os.path.join(smoke, fn)) if x['record_id'] == rid][0]; assert r['split'] == 'train'
+        xh = np.asarray(r['x_hat'], float); u = np.array(byop_f[r['op_id']]['u'], float); mask = np.asarray(r['mask_avail'], bool); z = np.array(r['z'], float); jf = st.j_obj(xh, z, u, mask); rr = rk(*key); out = []; nonc = 0
+        for _ in range(n):
+            x0 = np.r_[rr.uniform(-0.1, 0.1, sc.NB - 1), rr.uniform(0.95, 1.05, sc.NB)]; s_ = sc.wls_masked(z, u, mask, x0=x0)
+            if s_['se_code'] != 'ok': nonc += 1; continue
+            xs = s_['x_hat']; out.append(dict(record_id=rid, J_pert=st.j_obj(xs, z, u, mask), J_flat=jf, x_hat=xh, x_start=xs, barrier=lambda xh=xh, xs=xs, z=z, u=u, mask=mask: st.t16_barrier(xh, xs, z, u, mask)))
+        return xh, st.t16_decide(out, 1, 0, nonc)
+    xh_s, ds = starts_of('records_g0.npz', S8_SIGN, (8, 1))
+    res['sign_record_is_sign_only'] = bool(ds['sign_only'] == ds['n_same_solution'] == ds['n'] >= 3 and ds['wrap_only'] == 0 and ds['alt_equal'] + ds['alt_low'] + ds['alt_high'] == 0 and ds['pass_']
+                                           and xh_s[sc.NB - 1:].min() < 0 and ds['max_diff_same_solution'] < 1e-4)                      # saklanan ham x̂'te V < 0
+    xh_w, dw = starts_of('records_g10.npz', S8_WRAP, (8, 2))
+    cands = []                                                                                                                          # 2π taraması: eğitim duman kayıtlarında sonlu x̂ ve |θ̂| > π
+    for f in files:
+        d_ = np.load(f, allow_pickle=False); xh_ = d_['x_hat']; ok_ = np.isfinite(xh_).all(axis=1)
+        cands += [str(d_['record_id'][i]) for i in np.where(ok_ & (np.abs(xh_[:, :sc.NB - 1]).max(axis=1) > np.pi))[0]]
+    res['wrap_record_is_wrap_only'] = bool(dw['wrap_only'] == dw['n_same_solution'] == dw['n'] >= 3 and dw['sign_only'] == 0 and dw['alt_equal'] + dw['alt_low'] + dw['alt_high'] == 0 and dw['pass_']
+                                           and np.abs(xh_w[:sc.NB - 1]).max() > np.pi and xh_w[sc.NB - 1:].min() > 0 and S8_WRAP in cands and dw['max_diff_same_solution'] < 1e-4)
+    res['wrap_sign_canonical_d_below_threshold'] = bool(dw['max_diff'] < 1e-4 and ds['max_diff'] < 1e-4)                                     # kanonik d küçük; ham fark 2π / π idi (S7 çekirdeği düşerdi)
+    return dict(pass_=bool(all(res.values())), checks=res, failed=[k for k, v in res.items() if not v], source_sha256=src, points_sha256=pts_sha, smoke_run=S8_SMOKE_RUN,
+                t16_replica={k: dec[k] for k in ('selected', 'skipped', 'n', 'nonconv_from_perturbed', 'n_starts', 'allowed', 'alt_low', 'alt_high', 'alt_equal', 'wrap_only', 'sign_only', 'n_same_solution', 'max_diff', 'max_diff_same_solution', 'pass_')},
+                t16_replica_alt_records=dec['alt_records'], pocket_J_flat=jf5, sign_record=dict(id=S8_SIGN, **{k: ds[k] for k in ('n', 'sign_only', 'wrap_only', 'n_same_solution', 'max_diff_same_solution')}),
+                wrap_record=dict(id=S8_WRAP, **{k: dw[k] for k in ('n', 'sign_only', 'wrap_only', 'n_same_solution', 'max_diff_same_solution')}), two_pi_candidates=dict(n=len(cands), ids=cands),
+                note='yalnız eğitim duman kayıtları [E→S: kod sınaması]; kayıt dosyası SHA\'ları source_sha256; salt okunur')
 
 def _ast_root(n):
     while isinstance(n, (ast.Subscript, ast.Attribute)): n = n.value
@@ -845,15 +1020,31 @@ def s_lock_consumers():
     r = cr(runs, '--n-groups', '120'); res['combined_120_accepted_reaches_data'] = bool(r.returncode != 0 and 'FileNotFoundError' in r.stderr and 'DURDU' not in r.stderr)
     root = os.path.join(tmp, 'root'); os.makedirs(os.path.join(root, 'on_kayit'), exist_ok=True); os.makedirs(os.path.join(root, 'generator', 'v39_ext', '297bb456'), exist_ok=True)
     open(os.path.join(root, 'generator', 'v39_ext', '297bb456', 'full39.py'), 'w').write('# sentetik arşiv')
-    def vl(lock):
+    for f_ in ('gen_core39.py', 'static_core39.py', 'static39.py'): shutil.copyfile(os.path.join(ROOT, f_), os.path.join(root, 'generator', f_))          # sürüm8 kökteki üç dosyadan (S8)
+    old_sa_rel = 'analiz_kumesi_kilidi_ieee39_ek_Sa39.json'; old_sa_p = os.path.join(root, 'on_kayit', old_sa_rel)
+    shutil.copyfile(os.path.join(PROJ, 'on_kayit', old_sa_rel), old_sa_p)                                                                  # eski son eksiz Sa39: geçersiz kılınmış kanıt (SHA sabit)
+    def vl(lock, *extra):
         json.dump(lock, open(os.path.join(root, 'on_kayit', 'analiz_kumesi_kilidi_ieee39.json'), 'w'))
-        return subprocess.run(py + [os.path.join(ROOT, 'verify_locks39.py'), '--root', root, '--runs-root', runs], capture_output=True, text=True, encoding='utf-8', errors='replace')
+        return subprocess.run(py + [os.path.join(ROOT, 'verify_locks39.py'), '--root', root, '--runs-root', runs] + list(extra), capture_output=True, text=True, encoding='utf-8', errors='replace')
     base = dict(sha256={'on_kayit/x.md': '0' * 64}, dsa_test_evaluation_before_lock=False)
     r = vl(dict(base, analysis_set=dict(n_groups=60, fallback_c=True, split_groups=dict(train=36, val=9, cal=6, test=9), runs=['runs/ieee39_full_v1']))); res['verify_60_accepted'] = bool('analysis_set' not in r.stdout and 'eşleşen' in r.stdout and r.returncode in (0, 1) and 'Traceback' not in r.stderr)
     r = vl(dict(base, analysis_set=dict(n_groups=120, fallback_c=False, split_groups=dict(train=72, val=18, cal=12, test=18), runs=['runs/ieee39_full_v1', 'runs/ieee39_full_v1_ext_297bb456']))); res['verify_120_accepted'] = bool('analysis_set' not in r.stdout and 'eşleşen' in r.stdout and r.returncode in (0, 1) and 'Traceback' not in r.stderr)
     r = vl(dict(base, analysis_set=dict(n_groups=90, fallback_c=False, split_groups=dict(train=72, val=18, cal=12, test=18), runs=['runs/ieee39_full_v1']))); res['verify_90_rejected'] = bool('analysis_set.n_groups' in r.stdout and r.returncode == 1)
     r = vl(dict(base, analysis_set=dict(n_groups=120, fallback_c=True, split_groups=dict(train=72, val=18, cal=12, test=18), runs=['runs/ieee39_full_v1', 'runs/ieee39_full_v1_ext_297bb456']))); res['verify_fallback_contradiction_rejected'] = bool('fallback_c' in r.stdout)
     r = vl(dict(base, analysis_set=dict(n_groups=120, fallback_c=False, split_groups=dict(train=72, val=18, cal=12, test=18), runs=['runs/ieee39_full_v1', 'runs/ieee39_full_v1_ext_ABCDEF01']))); res['verify_bad_v8_rejected'] = bool('analysis_set.runs' in r.stdout)
+    a60 = dict(base, analysis_set=dict(n_groups=60, fallback_c=True, split_groups=dict(train=36, val=9, cal=6, test=9), runs=['runs/ieee39_full_v1']))
+    r = vl(a60, '--require', 'sa')
+    res['verify_old_unsuffixed_sa_does_not_satisfy_require'] = bool(r.returncode == 1 and f'ek_Sa39_{V8}.json' in r.stdout and 'zorunlu ama yok' in r.stdout and 'geçersiz kılınmış kanıt' in r.stdout and 'SHA uyuşmuyor' not in r.stdout.replace('(SHA doğrulandı', ''))
+    r = vl(a60, '--require', 'sb'); res['verify_old_unsuffixed_sa_does_not_satisfy_require_sb'] = bool(r.returncode == 1 and f'ek_Sa39_{V8}.json' in r.stdout and f'ek_Sb39_{V8}.json' in r.stdout)
+    res['verify_old_sa_evidence_sha_verified'] = bool('geçersiz kılınmış kanıt (S8; SHA doğrulandı' in vl(a60).stdout)
+    old_b = open(old_sa_p, 'rb').read(); open(old_sa_p, 'wb').write(old_b + b' '); r = vl(a60)
+    res['verify_old_sa_evidence_tamper_detected'] = bool(r.returncode == 1 and 'geçersiz kılınmış kanıt SHA uyuşmuyor' in r.stdout); open(old_sa_p, 'wb').write(old_b)
+    os.rename(old_sa_p, old_sa_p + '.bak'); r = vl(a60); res['verify_old_sa_evidence_missing_is_error'] = bool(r.returncode == 1 and 'geçersiz kılınmış kanıt eksik' in r.stdout); os.rename(old_sa_p + '.bak', old_sa_p)
+    sa_new = os.path.join(root, 'on_kayit', f'analiz_kumesi_kilidi_ieee39_ek_Sa39_{V8}.json'); json.dump({}, open(sa_new, 'w')); r = vl(a60, '--require', 'sa')
+    res['verify_suffixed_sa_is_verified_not_skipped'] = bool(r.returncode == 1 and 'kilit eki Sa39:' in r.stdout and 'zorunlu ama yok' not in r.stdout); os.remove(sa_new)
+    r = subprocess.run(py + [os.path.join(ROOT, 'verify_locks39.py'), '--root', os.path.join(tmp, 'bos_kok'), '--runs-root', runs], capture_output=True, text=True, encoding='utf-8', errors='replace')
+    res['verify_without_generator_files_dies'] = bool(r.returncode != 0 and 'sürüm hesaplanamadı' in (r.stderr + r.stdout))
+    res['verify_frozen_has_s8'] = bool(_wl_frozen().get('on_kayit/IEEE39_SOZLESME_DEGISIKLIK_S8.md') == '70169642e82fa79d7ce2d04938ba6ed4946e8daaf92821cf201699fe0940ceee')
     return dict(pass_=bool(all(res.values())), checks=res, failed=[k for k, v in res.items() if not v])
 
 def s_sa_path():
@@ -885,21 +1076,58 @@ def s_sa_path():
         res['resolve_rejects_colon_and_dotdot'] = raises(lambda: st.resolve('runs/C:x/y')) and raises(lambda: st.resolve('runs/../y'))
         st.CFG.sa_dir = os.path.join(tmp, 'baska', name); os.makedirs(st.CFG.sa_dir, exist_ok=True)
         res['locate_sa_outside_runs_dies'] = raises(lambda: st.locate_sa('x' * 64))
+        # ---- N5: davranışsal — yalnız eski (son eksiz / başka sürüm8) kanıt varsa locate_sa durur
+        def exit_msg(fn):
+            try: fn(); return None
+            except SystemExit as e: return str(e.code)
+        old_v8 = '1e2ab319'; res['old_v8_differs_from_current'] = bool(old_v8 != V8 and st.SA_LOCK_NAME != 'analiz_kumesi_kilidi_ieee39_ek_Sa39.json' and V8 in st.SA_LOCK_NAME and st.SB_LOCK_NAME != 'analiz_kumesi_kilidi_ieee39_ek_Sb39.json')
+        r_old = os.path.join(tmp, 'eski', 'runs'); os.makedirs(os.path.join(r_old, f'ieee39_static_a_{old_v8}'), exist_ok=True)
+        json.dump(dict(generator_version=old_v8 + '0' * 56), open(os.path.join(r_old, f'ieee39_static_a_{old_v8}', 'manifest.json'), 'w'))
+        st.configure(['--stage', 'b', '--runs-root', r_old]); st.CFG.sa_dir = None
+        m1 = exit_msg(lambda: st.locate_sa('x' * 64)); res['locate_sa_old_version_folder_only_dies'] = bool(m1 and 'farklı kod sürümüyle' in m1)
+        st.CFG.sa_dir = os.path.join(r_old, f'ieee39_static_a_{old_v8}'); m1b = exit_msg(lambda: st.locate_sa('x' * 64)); res['locate_sa_old_version_folder_explicit_dies'] = bool(m1b and 'farklı kod sürümüyle' in m1b)
+        res['sa_name_ok_rejects_old_v8'] = bool(not st.sa_name_ok(f'ieee39_static_a_{old_v8}') and st.sa_name_ok(f'ieee39_static_a_{V8}'))
+        r_new = os.path.join(tmp, 'yeni', 'runs'); d_new = os.path.join(r_new, f'ieee39_static_a_{V8}'); os.makedirs(d_new, exist_ok=True)
+        json.dump(dict(generator_version=V), open(os.path.join(d_new, 'manifest.json'), 'w')); json.dump(dict(success=True), open(os.path.join(d_new, 'report.json'), 'w')); json.dump(dict(pass_=True), open(os.path.join(d_new, 'audit.json'), 'w'))
+        onk_t = os.path.join(tmp, 'yeni', 'on_kayit'); os.makedirs(onk_t, exist_ok=True)
+        shutil.copyfile(os.path.join(PROJ, 'on_kayit', 'analiz_kumesi_kilidi_ieee39_ek_Sa39.json'), os.path.join(onk_t, 'analiz_kumesi_kilidi_ieee39_ek_Sa39.json'))      # eski son eksiz kilit eki yalnız var
+        st.configure(['--stage', 'b', '--runs-root', r_new]); st.CFG.sa_dir = None; st.CFG.sa_lock = os.path.join(onk_t, st.SA_LOCK_NAME)
+        m2 = exit_msg(lambda: st.locate_sa('x' * 64)); res['locate_sa_only_old_unsuffixed_lock_annex_dies'] = bool(m2 and 'kilit eki yok' in m2 and V8 in m2 and not os.path.exists(st.CFG.sa_lock))
     finally: st.CFG, st.STAGE, st.OUT, st.SMOKE = old_cfg, old_stage, old_out, old_smoke
     return dict(pass_=bool(all(res.values())), checks=res, failed=[k for k, v in res.items() if not v])
 
-def _flat_x():
-    x = np.ones(sc.NST); x[0] = 100.0; return x
+_FO = dict(alt=None, rec=None, J={}, keep=[])                     # alt: sınır kipi (x0[-1] değerleri kümesi → alt_equal, geri kalanı aynı çözüm); rec: x0[-1] kaydı; J: id(x) → taklit J; keep: id'lerin yaşaması için
+
+def _flat_x(): return _s8_flat()
+
+def _jmock(x):
+    """Taklit J (x[0]'dan bağımsız): θ'da 2π-periyodik (1 − cos), V_2'de içbükey (tepe V_2 = 1,09 → yol boyunca t = 0,3'te yükselir); x̂ = _s8_flat için tam 100."""
+    x = np.asarray(x, float); r = _s8_flat(); NB = sc.NB
+    return float(100.0 + 10.0 * np.sum(1.0 - np.cos(x[:NB - 1] - r[:NB - 1])) + 200.0 * 0.09 ** 2 - 200.0 * (abs(x[NB - 1 + 2]) - 1.09) ** 2)
+
+def _jfun(x, z=None, u=None, mask=None, C=None):
+    """Kayıtlı çözümler için açıkça verilen J (id ile), diğer her şey (x̂, bariyer yolu) _jmock."""
+    return _FO['J'].get(id(x), _jmock(x))
 
 def _fake_outcome(x0):
-    """x0'dan belirlenen taklit çözüm: None = yakınsamadı; ΔJ x[0]'da taşınır (J_flat = 100). Aynı x0 → aynı sonuç (aşama içi ve denetçi ile bire bir)."""
-    k = int(round(abs(float(x0[-1])) * 1e6)) % 50
+    """x0'dan belirlenen taklit çözüm: None = yakınsamadı. J açıkça kaydedilir (_FO['J']), x[0]'a bağlı DEĞİL. Aynı x0 → aynı sonuç (aşama içi ve denetçi ile bire bir).
+    k: 1 alt_low, 2 alt_high, 3 aynı çözüm (|ΔJ| ≤ tol_J), 4 alt_equal, 5 wrap_only, 6 sign_only (bara 3), 7 kanonik eşit ama |ΔJ| > tol_J (J koruması), 8 küresel V_ref < 0 (sign_only),
+    9 alt_equal: Δθ = 2π + 0,3 (bariyer sarma ister) + V_2 kayması (bariyer iç tepe ister), diğer: aynı çözüm."""
+    if _FO['rec'] is not None: _FO['rec'].append(float(x0[-1]))
+    k = (4 if float(x0[-1]) in _FO['alt'] else 10) if _FO['alt'] is not None else int(round(abs(float(x0[-1])) * 1e6)) % 50
     if k == 0: return None
-    x = _flat_x()
-    if k == 1: x[0] += -3.0; x[1] += 3.0
-    elif k == 2: x[0] += 4.0; x[1] += 4.0
-    elif k == 3: x[0] += 5e-5; x[1] += 2e-5                       # |ΔJ| = 5e-5 ≤ tol_J (1e-4): aynı havza
+    x = _flat_x(); dj = 0.0
+    if k == 1: x[1] += 3.0; dj = -3.0
+    elif k == 2: x[1] += 4.0; dj = 4.0
+    elif k == 3: x[1] += 5e-5; dj = 5e-5                           # |ΔJ| = 5e-5 ≤ tol_J (1e-4): aynı çözüm (d = 5e-5 < 1e-4)
+    elif k == 4: x[1] += 0.3                                      # J aynı, durum farklı: alt_equal (j_barrier denetçiyle karşılaştırılır)
+    elif k == 5: x[1] += 2 * np.pi                                # yalnız 2π: wrap_only
+    elif k == 6: x[sc.NB - 1 + 3] = -x[sc.NB - 1 + 3]; x[3] += np.pi          # V işareti + π: sign_only
+    elif k == 7: x[1] += 1e-9; dj = 5.0                           # d ≈ 1e-9 ama |ΔJ| = 5 > tol_J → alt_high
+    elif k == 8: x = _s8_ops(('negref',))(x)                      # V_ref < 0, ref dışı θ + π: küresel işaret → sign_only
+    elif k == 9: x[1] += 2 * np.pi + 0.3; x[sc.NB - 1 + 2] += 0.3  # alt_equal; bariyer: sarma + yol boyunca iç tepe
     else: x[1] += 1e-9 * k
+    _FO['J'][id(x)] = 100.0 + dj; _FO['keep'].append(x)
     return x
 
 def s_audit_t16():
@@ -923,26 +1151,50 @@ def s_audit_t16():
     old = (st.CFG, st.STAGE, st.OUT, st.SMOKE, dict(st.SPLIT_OF))
     def fw(z, u, mask, x0=None, **kw):
         x = _fake_outcome(x0); return dict(se_code='nonconv') if x is None else dict(se_code='ok', x_hat=x)
-    jf = lambda x, z, u, mask, C=None: float(x[0])
-    sc.wls_masked = fw; st.j_obj = jf; au.wls_masked_a = lambda z, u, mask, x0, C: _fake_outcome(x0); au.j_a = jf
+    _FO.update(alt=None, rec=None, J={}, keep=[])
+    sc.wls_masked = fw; st.j_obj = _jfun; au.wls_masked_a = lambda z, u, mask, x0, C: _fake_outcome(x0); au.j_a = _jfun
+    import inspect, textwrap
+    def prod(stage, allr):
+        if stage == 'a': return st.t16(allr, byop, (406,), 200)
+        sel, r16 = st.t16_select_b([dict(group_id=g_, split=s_) for g_, s_ in sorted(splits.items())]); return st.t16_run(sel, byop, r16)
+    def mutate(fn_name, pairs):                                                                                                         # denetçi işlevinin kaynağı bellek içinde değiştirilir (dosya değişmez)
+        src = textwrap.dedent(inspect.getsource(getattr(au, fn_name)))
+        for o_, n_ in pairs: assert src.count(o_) == 1, (fn_name, o_); src = src.replace(o_, n_)
+        ns = dict(vars(au)); exec(compile(src, f'<mutant {fn_name}>', 'exec'), ns); return ns[fn_name]
+    def audit_with(fn_name, pairs, rd, man, C, stage):
+        orig = getattr(au, fn_name); setattr(au, fn_name, mutate(fn_name, pairs))
+        try: return bool(au.audit_t16(rd, man, C, stage, byop)['pass_'])
+        finally: setattr(au, fn_name, orig)
+    MUTANTS = {'no_J_guard': ('t16_recompute', [('if d < D_SAME and abs(dj) <= tol:', 'if d < D_SAME:')]),
+               'ceiling_strict_lt': ('t16_recompute', [('ceil = bool(n_alt <= allowed)', 'ceil = bool(n_alt < allowed)')]),
+               'ceiling_lenient': ('t16_recompute', [('ceil = bool(n_alt <= allowed)', 'ceil = bool(n_alt <= allowed + 1)')]),
+               'alias_swapped': ('t16_recompute', [('nsign += int(sgn); nwrap += int(not sgn)', 'nsign += int(not sgn); nwrap += int(sgn)')]),
+               'alias_threshold_dropped': ('t16_recompute', [('if raw > D_SAME:', 'if True:')]),
+               'no_global_V_ref_negation': ('canon_a', [('if V[REF] < 0:', 'if False:')]),
+               'no_per_bus_negation': ('canon_a', [('if k != REF and V[k] < 0:', 'if False:')]),
+               'dist_no_wrap': ('canon_dist', [('dth = np.abs(dth - 2 * np.pi * np.round(dth / (2 * np.pi)))', 'dth = np.abs(dth)')]),
+               'barrier_no_wrap': ('barrier_a', [('dth = dth - 2 * np.pi * np.round(dth / (2 * np.pi))', 'dth = dth')]),
+               'barrier_endpoints_only': ('barrier_a', [('for i in range(11):', 'for i in (0, 10):')]),
+               'barrier_coarse_grid': ('barrier_a', [('for i in range(11):', 'for i in range(5):'), ('t = i / 10;', 't = i / 4;')]),
+               'barrier_V_not_interpolated': ('barrier_a', [('(1 - t) * ah[NB - 1:] + t * as_[NB - 1:]', 'ah[NB - 1:]')])}
     try:
         st.configure(['--stage', 'b', '--runs-root', os.path.join(tmp, 'runs')]); st.SPLIT_OF.clear(); st.SPLIT_OF.update(splits)
-        C = dict(group_splits=dict(splits), NB=sc.NB); man = dict(seed=sc.SEED)
-        res['seed_matches'] = bool(au.SEED == sc.SEED and au.C_MAX_T16 == st.C_MAX_T16 and au.TOL_J_REL == st.TOL_J_REL)
+        C = dict(group_splits=dict(splits), NB=sc.NB, REF=sc.REF); man = dict(seed=sc.SEED)
+        res['seed_matches'] = bool(au.SEED == sc.SEED and au.C_MAX_T16 == st.C_MAX_T16 and au.TOL_J_REL == st.TOL_J_REL and au.D_SAME == st.D_SAME)
         for stage in ('a', 'b'):
             rd = os.path.join(tmp, 'run_' + stage); st.OUT = rd; st.STAGE = stage; allr = make(rd, stage)
-            if stage == 'a': T16 = st.t16(allr, byop, (406,), 200)
-            else:
-                sel, r16 = st.t16_select_b([dict(group_id=g_, split=s_) for g_, s_ in sorted(splits.items())]); T16 = st.t16_run(sel, byop, r16)
+            T16 = prod(stage, allr)
             for g_, s_ in splits.items():                                     # test grupları: denetçi açarsa patlasın
                 if s_ == 'test': open(os.path.join(rd, f'records_g{g_}.npz'), 'wb').write(b'bozuk: test grubu dosyasi acilmamali')
             rp = os.path.join(rd, 'report.json'); json.dump(dict(tests=dict(T16=T16)), open(rp, 'w'), default=g._jdef)
             r = au.audit_t16(rd, man, C, stage, byop)
             res[f'{stage}_audit_passes_and_all_fields_agree'] = bool(r['pass_'] and r['mismatches'] == [])
             res[f'{stage}_nontrivial'] = bool(T16['selected'] == 200 and T16['multimin_low'] > 0 and T16['multimin_high'] > 0 and T16['nonconv_from_perturbed'] > 0 and T16['n_same_basin'] > 0
+                                              and T16['alt_equal'] > 0 and T16['wrap_only'] > 0 and T16['sign_only'] > 0 and all('j_barrier' in x_ for x_ in T16['alt_records'] if x_['label'] == 'alt_equal') and len(T16['alt_records']) == T16['alt_low'] + T16['alt_high'] + T16['alt_equal']
                                               and T16['n_starts'] == 2 * (T16['selected'] - T16['skipped']) and (stage == 'b' or T16['skipped'] > 0))
-            res[f'{stage}_recomputed_equals_report'] = bool({k: v for k, v in r['recomputed'].items() if k not in ('max_diff', 'max_diff_same_basin', 'multimin_rate', 'max_rel_dJ_same_basin')}
-                                                              == {k: T16[k] for k in r['recomputed'] if k not in ('max_diff', 'max_diff_same_basin', 'multimin_rate', 'max_rel_dJ_same_basin')})
+            fk = ('max_diff', 'max_diff_same_solution', 'multimin_rate', 'max_rel_dJ_same_solution')
+            res[f'{stage}_recomputed_equals_report'] = bool({k: v for k, v in r['recomputed'].items() if k not in fk} == {k: T16[k] for k in r['recomputed'] if k not in fk} and len(r['alt_equal_j_barrier']) == T16['alt_equal'])
+            res[f'{stage}_j_barrier_compared'] = bool(all(abs(x_['j_barrier'] - b_) <= 1e-8 for x_, b_ in zip([y for y in T16['alt_records'] if y['label'] == 'alt_equal'], r['alt_equal_j_barrier'])))
             rep0 = json.load(open(rp, encoding='utf-8')); tam = {}
             def tamper(name, mut):
                 j = json.loads(json.dumps(rep0)); mut(j['tests']['T16']); json.dump(j, open(rp, 'w')); tam[name] = not au.audit_t16(rd, man, C, stage, byop)['pass_']
@@ -950,9 +1202,32 @@ def s_audit_t16():
             tamper('nstarts', lambda t: t.__setitem__('n_starts', t['n_starts'] - 1)); tamper('allowed', lambda t: t.__setitem__('allowed', t['allowed'] + 1))
             tamper('pass', lambda t: t.__setitem__('pass_', not t['pass_'])); tamper('relj', lambda t: t.__setitem__('max_rel_dJ_same_basin', 0.5)); tamper('cmax', lambda t: t.__setitem__('c_max', 0.5))
             tamper('skipped', lambda t: t.__setitem__('skipped', t['skipped'] + 1))
-            json.dump(rep0, open(rp, 'w')); json.dump(dict(tests=dict()), open(rp, 'w')); tam['missing'] = not au.audit_t16(rd, man, C, stage, byop)['pass_']
-            res[f'{stage}_tamper_fails_audit'] = bool(all(tam.values())); res[f'{stage}_tamper_detail'] = tam
+            tamper('alt_equal', lambda t: t.__setitem__('alt_equal', t['alt_equal'] + 1)); tamper('wrap_only', lambda t: t.__setitem__('wrap_only', t['wrap_only'] + 1)); tamper('sign_only', lambda t: t.__setitem__('sign_only', t['sign_only'] - 1))
+            tamper('n_same_solution', lambda t: t.__setitem__('n_same_solution', t['n_same_solution'] + 1)); tamper('multimin_high_alias', lambda t: t.__setitem__('multimin_high', t['multimin_high'] + 1))
+            tamper('max_diff_same_solution', lambda t: t.__setitem__('max_diff_same_solution', 0.5)); tamper('core_pass', lambda t: t.__setitem__('core_pass', not t['core_pass']))
+            tamper('alt_records_label', lambda t: t['alt_records'][0].__setitem__('label', 'alt_high' if t['alt_records'][0]['label'] != 'alt_high' else 'alt_low'))
+            tamper('alt_records_drop', lambda t: t['alt_records'].pop()); tamper('alt_records_id', lambda t: t['alt_records'][0].__setitem__('record_id', 'x'))
+            ie = lambda t: next(i for i, y in enumerate(t['alt_records']) if y['label'] == 'alt_equal')
+            tamper('j_barrier_changed', lambda t: t['alt_records'][ie(t)].__setitem__('j_barrier', t['alt_records'][ie(t)]['j_barrier'] + 1e-4)); tamper('j_barrier_missing', lambda t: t['alt_records'][ie(t)].pop('j_barrier'))
+            tamper('alt_records_missing_field', lambda t: t.pop('alt_records'))
+            def tol_ok():                                                                                       # j_barrier toleransı (S8 §2.8, mutlak 1e-8): +1e-10 kayma KABUL (yalnız rapor), +1e-4 reddedilir (yukarıda)
+                j = json.loads(json.dumps(rep0)); y = j['tests']['T16']['alt_records'][ie(j['tests']['T16'])]; y['j_barrier'] += 1e-10; json.dump(j, open(rp, 'w')); return au.audit_t16(rd, man, C, stage, byop)['pass_']
+            tam_ok = tol_ok()
+            json.dump(rep0, open(rp, 'w')); killed = {k_: not audit_with(fn_, pr_, rd, man, C, stage) for k_, (fn_, pr_) in MUTANTS.items()}                 # N2: ana raporda denetçi mutantları
+            # sınır senaryoları: n_alt == allowed (tavan tam sınırda geçer) ve allowed + 1 (düşer); üretim ve denetçi aynı x0 → aynı sonuç
+            _FO['rec'] = []; _FO['alt'] = set(); Trec = prod(stage, allr); seq = list(_FO['rec']); _FO['rec'] = None; allowed_ = Trec['allowed']
+            res[f'{stage}_boundary_seq_ok'] = bool(len(set(seq)) == len(seq) and len(seq) > allowed_ + 1 and Trec['alt_equal'] == 0)
+            for tag, m_ in (('eq', allowed_), ('over', allowed_ + 1)):
+                _FO['alt'] = set(seq[:m_]); Tb = prod(stage, allr); json.dump(dict(tests=dict(T16=Tb)), open(rp, 'w'), default=g._jdef)
+                res[f'{stage}_boundary_{tag}_production'] = bool(Tb['alt_equal'] == m_ and Tb['n_starts'] == Trec['n_starts'] and Tb['ceiling_pass'] is (tag == 'eq') and Tb['pass_'] is (tag == 'eq') and Tb['allowed'] == allowed_)
+                res[f'{stage}_boundary_{tag}_audit_agrees'] = bool(au.audit_t16(rd, man, C, stage, byop)['pass_'])
+                for k_, (fn_, pr_) in MUTANTS.items(): killed[k_] = killed[k_] or not audit_with(fn_, pr_, rd, man, C, stage)
+            _FO['alt'] = None
+            res[f'{stage}_audit_mutants_all_killed'] = bool(all(killed.values())); res[f'{stage}_audit_mutants_detail'] = killed
+            json.dump(dict(tests=dict()), open(rp, 'w')); tam['missing'] = not au.audit_t16(rd, man, C, stage, byop)['pass_']
+            res[f'{stage}_tamper_fails_audit'] = bool(all(tam.values())); res[f'{stage}_tamper_detail'] = tam; res[f'{stage}_j_barrier_tiny_shift_tolerated'] = bool(tam_ok)
     finally:
+        _FO.update(alt=None, rec=None, J={}, keep=[])
         sc.wls_masked, st.j_obj, au.wls_masked_a, au.j_a = real; st.CFG, st.STAGE, st.OUT, st.SMOKE = old[:4]; st.SPLIT_OF.clear(); st.SPLIT_OF.update(old[4])
     res['mocks_restored'] = bool((sc.wls_masked, st.j_obj, au.wls_masked_a, au.j_a) == real)
     flat = {k: v for k, v in res.items() if not isinstance(v, dict)}
@@ -1012,7 +1287,7 @@ def _wl_root(tmp, n):
     def cp(rel):
         d = os.path.join(root, rel); os.makedirs(os.path.dirname(d), exist_ok=True); shutil.copyfile(os.path.join(PROJ, rel), d)
     sums = open(os.path.join(PROJ, 'kaynaklar', 'sigma', 'SHA256SUMS'), encoding='utf-8').read().split(chr(10))
-    for rel in set(_wl_frozen()) | set(wl.REQUIRED_CODE) | {f'on_kayit/{x}' for x in wl.DEFS} | {'generator/combined_report39.py', 'generator/verify_locks39.py', 'generator/v39_ext/297bb456/full39.py', 'on_kayit/split_assignment_ieee39_ext.json',
+    for rel in set(_wl_frozen()) | {'on_kayit/analiz_kumesi_kilidi_ieee39_ek_Sa39.json'} | set(wl.REQUIRED_CODE) | {f'on_kayit/{x}' for x in wl.DEFS} | {'generator/combined_report39.py', 'generator/verify_locks39.py', 'generator/v39_ext/297bb456/full39.py', 'on_kayit/split_assignment_ieee39_ext.json',
                                                                                               'on_kayit/EK_S_STATIK_TEMIZ.md', 'on_kayit/EK_Sb_SIBER_TUREVLER.md', 'kaynaklar/sigma/SHA256SUMS'} | {'kaynaklar/sigma/' + l.split(maxsplit=1)[1].strip().lstrip('*') for l in sums if l.strip()}: cp(rel)
     ctx = wl.Ctx(root, runs); J = lambda p, o: (os.makedirs(os.path.dirname(p), exist_ok=True), json.dump(o, open(p, 'w', encoding='utf-8')))
     for k, rn, split_rel, gv in (('main', 'ieee39_full_v1', 'on_kayit/split_assignment_ieee39.json', 'a' * 64), ('ext', 'ieee39_full_v1_ext_297bb456', 'on_kayit/split_assignment_ieee39_ext.json', '297bb456' + '0' * 56)):
@@ -1067,7 +1342,11 @@ def s_write_lock():
     import inspect
     res['annex_fields_in_verify_annex'] = bool(len(wl.ANNEX_FIELDS) >= 12 and all(f"'{k}'" in inspect.getsource(st.verify_annex) for k in wl.ANNEX_FIELDS))
     res['s7_frozen_in_verify_locks'] = bool(_wl_frozen().get('on_kayit/IEEE39_SOZLESME_DEGISIKLIK_S7.md') == wl.S7_SHA == st.file_sha(os.path.join(PROJ, wl.S7_REL)))
-    res['lock_names_match'] = bool(os.path.basename(wl.LOCK_REL) == st.LOCK_NAME and os.path.basename(wl.SA_REL) == st.SA_LOCK_NAME and os.path.basename(wl.SB_REL) == st.SB_LOCK_NAME)
+    res['s8_frozen_in_verify_locks'] = bool(_wl_frozen().get('on_kayit/IEEE39_SOZLESME_DEGISIKLIK_S8.md') == wl.S8_SHA == st.file_sha(os.path.join(PROJ, wl.S8_REL)) == '70169642e82fa79d7ce2d04938ba6ed4946e8daaf92821cf201699fe0940ceee')
+    res['annex_fields_has_s8_and_verify_annex_parity'] = bool('s8_sha256' in wl.ANNEX_FIELDS and 's7_sha256' in wl.ANNEX_FIELDS)
+    ctx0 = wl.Ctx(PROJ, None)
+    res['lock_names_match'] = bool(os.path.basename(wl.LOCK_REL) == st.LOCK_NAME and os.path.basename(ctx0.sa_rel()) == st.SA_LOCK_NAME and os.path.basename(ctx0.sb_rel()) == st.SB_LOCK_NAME
+                                   and st.SA_LOCK_NAME == f'analiz_kumesi_kilidi_ieee39_ek_Sa39_{V8}.json' and st.SB_LOCK_NAME == f'analiz_kumesi_kilidi_ieee39_ek_Sb39_{V8}.json' and ctx0.version() == st.V)
     for n in (120, 60):
         ctx = _wl_root(tmp, n); base = ['--root', ctx.root, '--runs-root', ctx.runs]; lockp = ctx.P(wl.LOCK_REL); M = ['main'] + base + ['--attest-no-dsa-test-eval', '--labelval', 'ieee39_labelval_v1', '--n-groups', str(n), '--gate', 'sentetik']
         raises = lambda argv: _quiet(lambda: wl.main(argv))[0]
@@ -1118,6 +1397,7 @@ def s_write_lock():
             res[f'{n}_main_static39_check_inputs'] = bool(not ex and st.N_GROUPS == n and (st.RUN_EXT is None) == (n == 60))
         finally: st.CFG, st.STAGE, st.OUT, st.SMOKE, st.ACC, st.N_GROUPS, st.RUN_EXT = old_; st.ACCESS_BUF.clear()
         h0 = st.file_sha(lockp); res[f'{n}_main_overwrite_refused'] = bool(raises(M) and raises(M + ['--overwrite']) and st.file_sha(lockp) == h0)
+        res[f'{n}_old_unsuffixed_sa_does_not_satisfy_require_sa'] = bool(vl(ctx, 'sa')[0] != 0)          # Sa39 henüz yok; eski son eksiz kanıt dosyası --require sa'yı karşılamaz
         # ---- Sa39
         lsha = st.file_sha(lockp); ra = _wl_run(ctx, 'a', n, lsha); SA = ['sa'] + base + ['--run', ra, '--gate', 'sentetik', '--open-item', 'N1']; da = ctx.P(ra)
         for nm, mut, fn in (('report_success_false', 'report.json', lambda d: d.__setitem__('success', False)), ('audit_fail', 'audit.json', lambda d: d.__setitem__('pass_', False)),
@@ -1129,20 +1409,22 @@ def s_write_lock():
         os.remove(os.path.join(da, 'records_g0.npz')); res[f'{n}_sa_refuses_missing_record'] = raises(SA); open(os.path.join(da, 'records_g0.npz'), 'wb').write(b'g0')
         for bad_run in (os.path.abspath(da), da.replace('\\', '/'), 'runs/../x', ra.replace('runs/', ''), 'runs/ieee39_static_a_smoke_' + ra[-8:], ra + '/', 'C:' + ra, ra.replace('static_a', 'static_b')):
             res[f'{n}_sa_run_dir_relative_enforced[{bad_run[-30:]}]'] = raises(['sa'] + base + ['--run', bad_run])
-        ex, _ = _quiet(lambda: wl.main(SA)); sap = ctx.P(wl.SA_REL); res[f'{n}_sa_written'] = bool(not ex and os.path.exists(sap))
+        ex, _ = _quiet(lambda: wl.main(SA)); sap = ctx.P(ctx.sa_rel()); res[f'{n}_sa_written'] = bool(not ex and os.path.exists(sap))
         S_ = json.load(open(sap, encoding='utf-8'))
         res[f'{n}_sa_fields'] = bool(S_['run_dir'] == ra and not os.path.isabs(S_['run_dir']) and S_['parent_lock_sha'] == lsha and S_['parent_files_unchanged'] is True and S_['parent_files_checked'] == len(L['sha256'])
                                      and S_['report_success'] is True and S_['audit_verdict'] is True and S_['generator_version'] == ctx.version() and S_['dsa_test_evaluation_before_lock'] is False
                                      and sum(k.startswith('records_g') for k in S_['static_a_files']) == n and {'manifest.json', 'report.json', 'audit.json'} <= set(S_['static_a_files']))
+        res[f'{n}_sa_name_versioned'] = bool(os.path.basename(sap) == st.SA_LOCK_NAME and sap.endswith(f'_ek_Sa39_{ctx.version()[:8]}.json') and not os.path.exists(ctx.P('on_kayit/analiz_kumesi_kilidi_ieee39_ek_Sa39.json') + '.yeni'))
         res[f'{n}_sa_verify_locks39_rc0'] = bool(vl(ctx, 'sa')[0] == 0); res[f'{n}_sa_overwrite_refused'] = raises(SA)
         # ---- Sb39
         sasha = st.file_sha(sap); rb = _wl_run(ctx, 'b', n, lsha, sasha); SB = ['sb'] + base + ['--run', rb]; db = ctx.P(rb)
         old = _wl_mut(os.path.join(db, 'manifest.json'), lambda d: d.__setitem__('static_a_lock_annex_sha', '0' * 64)); res[f'{n}_sb_refuses_wrong_sa_sha'] = raises(SB); open(os.path.join(db, 'manifest.json'), 'wb').write(old)
         old = _wl_mut(os.path.join(db, 'audit.json'), lambda d: d.pop('pass_')); res[f'{n}_sb_refuses_audit_verdict_missing'] = raises(SB); open(os.path.join(db, 'audit.json'), 'wb').write(old)
-        ex, _ = _quiet(lambda: wl.main(SB)); sbp = ctx.P(wl.SB_REL); res[f'{n}_sb_written'] = bool(not ex and os.path.exists(sbp))
+        ex, _ = _quiet(lambda: wl.main(SB)); sbp = ctx.P(ctx.sb_rel()); res[f'{n}_sb_written'] = bool(not ex and os.path.exists(sbp))
         B_ = json.load(open(sbp, encoding='utf-8'))
         res[f'{n}_sb_fields'] = bool(B_['root_lock_sha'] == lsha and B_['parent_lock_sha'] == sasha and B_['run_dir'] == rb and B_['audit_verdict'] is True and B_['report_success'] is True
                                      and B_['parent_files_checked'] == len(L['sha256']) + len(S_['static_a_files']) and 'static_b_files' in B_)
+        res[f'{n}_sb_name_versioned'] = bool(os.path.basename(sbp) == st.SB_LOCK_NAME)
         res[f'{n}_sb_verify_locks39_rc0'] = bool(vl(ctx, 'sb')[0] == 0)
         # ---- onay eki (yalnız 120 bağlamında; static39.verify_annex gerçek)
         if n != 120: continue
@@ -1161,7 +1443,7 @@ def s_write_lock():
         ex, _ = _quiet(lambda: wl.main(AN('a', out_a))); ex2, _ = _quiet(lambda: wl.main(AN('b', out_b)))
         res['annex_written'] = bool(not ex and not ex2 and os.path.exists(out_a) and os.path.exists(out_b))
         AA = json.load(open(out_a, encoding='utf-8'))
-        res['annex_fields_complete'] = bool(all(k in AA and AA[k] not in (None, '', {}, []) for k in wl.ANNEX_FIELDS) and AA['butce_s'] <= st.BUDGET_CAP['a'] and AA['s7_sha256'] == wl.S7_SHA and AA['kullanici_onay_tarihi'] == '2026-11-08'
+        res['annex_fields_complete'] = bool(all(k in AA and AA[k] not in (None, '', {}, []) for k in wl.ANNEX_FIELDS) and AA['butce_s'] <= st.BUDGET_CAP['a'] and AA['s7_sha256'] == wl.S7_SHA and AA['s8_sha256'] == wl.S8_SHA and AA['kullanici_onay_tarihi'] == '2026-11-08'
                                             and set(AA['kosu_karti']) == {'path', 'sha256'} and 'sa_kilit_eki_sha256' in json.load(open(out_b, encoding='utf-8')))
         old_ = (st.CFG, st.STAGE, st.OUT, st.SMOKE, st.ACC, st.N_GROUPS, st.RUN_EXT)
         try:
@@ -1170,8 +1452,10 @@ def s_write_lock():
                 res[f'annex_{stage}_accepted_by_static39_verify_annex'] = bool(not ex)
         finally: st.CFG, st.STAGE, st.OUT, st.SMOKE, st.ACC, st.N_GROUPS, st.RUN_EXT = old_; st.ACCESS_BUF.clear()
         res['annex_overwrite_refused'] = bool(raises(AN('a', out_a)) and not raises(AN('a', out_a) + ['--overwrite']))
-        onk_f = os.path.join(ctx.root, 'on_kayit', 'IEEE39_STATIK_KOSU_ONAYI_a.json'); open(onk_f, 'w').write('{}')
+        onk_f = os.path.join(ctx.root, 'on_kayit', f'IEEE39_STATIK_KOSU_ONAYI_a_{V8}.json'); open(onk_f, 'w').write('{}')
         res['annex_on_kayit_existing_never_overwritten'] = bool(raises(AN('a', onk_f)) and raises(AN('a', onk_f) + ['--overwrite']) and open(onk_f).read() == '{}')
+        s8p = ctx.P(wl.S8_REL); s8_old = open(s8p, 'rb').read(); open(s8p, 'wb').write(s8_old + b' ')
+        res['annex_s8_file_changed_refused'] = bool(raises(AN('a', os.path.join(tmp, 'cikti', 's8_y.json'))) and not os.path.exists(os.path.join(tmp, 'cikti', 's8_y.json'))); open(s8p, 'wb').write(s8_old)
         res['annex_on_kayit_new_file_allowed_dry'] = bool(not raises(AN('a', os.path.join(ctx.root, 'on_kayit', 'yeni_onay.json')) + ['--dry']))
     return dict(pass_=bool(all(res.values())), checks=res, n_checks=len(res), failed=[k for k, v in res.items() if not v])
 
@@ -1248,7 +1532,7 @@ def main():
     run('S_T8', s_t8); run('S_T9', lambda: s_t9(base)); run('S_T10', s_t10); run('S_T11', s_t11)
     run('S_T12', lambda: s_t12(base)); run('S_T13', lambda: s_t13(base)); run('S_T14', s_t14); run('S_T15_C3', s_t15_c3)
     run('S_T16', lambda: s_t16(CTX['clean200'])); run('S_FAILCLOSED', s_failclosed)
-    run('S_T16_RULE', s_t16_rule); run('S_AUDIT_T16', s_audit_t16); run('S_AUDIT_ACCESS', s_audit_access); run('S_LOCK_ACCEPT', s_lock_accept); run('S_LOCK_CONSUMERS', s_lock_consumers); run('S_SA_PATH', s_sa_path); run('S_WRITE_LOCK', s_write_lock); run('S_LABELVAL', s_labelval)
+    run('S_T16_RULE', s_t16_rule); run('S_T16_S8_REAL', s_t16_s8_real); run('S_AUDIT_T16', s_audit_t16); run('S_AUDIT_ACCESS', s_audit_access); run('S_LOCK_ACCEPT', s_lock_accept); run('S_LOCK_CONSUMERS', s_lock_consumers); run('S_SA_PATH', s_sa_path); run('S_WRITE_LOCK', s_write_lock); run('S_LABELVAL', s_labelval)
     # S-T7: iki ayrı süreçte tohum yeniden üretimi (2 eğitim çapası; temiz + 9 türev; 4 gürültü); süreçler sırayla
     try:
         anc = [p for p in train if p['event_type'] == 'none']; ops = [anc[0]['op_id'], anc[len(anc) // 2]['op_id']]

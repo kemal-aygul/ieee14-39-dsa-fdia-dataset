@@ -5,7 +5,7 @@
 #   --smoke N        yalnız ilk N eğitim grubu → runs/ieee39_static_<a|b>_smoke_<sürüm8>/ (kod doğrulama; success hep false; onay eki gerekmez)
 #   --runs-root DIR  runs/ klasörünün yeri (varsayılan: depo/runs); girdi koşuları ve çıktı bu kökte (kök ajan C: klonunu gösterebilir)
 #   --lock P / --annex P   kilit ve onay eki yolunu değiştirir (varsayılan on_kayit/…)
-# Fail-closed (sözleşme §10, IEEE14 kod gate dersleri): kilit yok/uyuşmuyor, onay eki (on_kayit/IEEE39_STATIK_KOSU_ONAYI_<a|b>.json) yok/uyuşmuyor,
+# Fail-closed (sözleşme §10, IEEE14 kod gate dersleri): kilit yok/uyuşmuyor, onay eki (on_kayit/IEEE39_STATIK_KOSU_ONAYI_<a|b>_<sürüm8>.json; S8) yok/uyuşmuyor,
 # --approved yok (smoke dışında), kod sınaması raporu yok/geçmemiş → sıfırdan farklı çıkış. -O ile çalıştırılmaz (§2.2 madde 12).
 # Test hijyeni (AGENTS kural 1): test bölmesinde yalnız sayım; bütün karar/durdurma/rapor istatistikleri STAT_SPLITS (test dışı) ile; ayrıntılı bölme
 # istatistikleri DESC_SPLITS = train/val/cal için hesaplanır (kalibrasyon dahil; test için yalnız sayım); T3/durdurma/büyüklük havuzu sözleşme §8 gereği test dışıdır (bkz. tasarım notu, açık madde).
@@ -28,8 +28,6 @@ EXT_SPLIT_SHA = '0b7340f830fb90285a99600fdbe821df99481bad66acf9624da4fcb0a2505f0
 RUN_MAIN, RUN_COMBINED = 'ieee39_full_v1', 'ieee39_combined_v1'
 RUN_EXT = None                                           # ek koşu klasör adı kilitten (accept_set → set_acceptance) türetilir; 60 grup yedeğinde yok
 LOCK_NAME = 'analiz_kumesi_kilidi_ieee39.json'
-SA_LOCK_NAME = 'analiz_kumesi_kilidi_ieee39_ek_Sa39.json'
-SB_LOCK_NAME = 'analiz_kumesi_kilidi_ieee39_ek_Sb39.json'
 SEED = sc.SEED
 N_GROUPS, N_NOISE = 120, 4                                # N_GROUPS kilitten (set_acceptance) güncellenir: 120 ya da 60
 SPLITS = ('train', 'val', 'cal', 'test')
@@ -41,12 +39,15 @@ SIGMA_SOURCE = ('Ek S §3 (A6) aynen (sözleşme §2): V %1, P %2, Q %3, Pf %2, 
 BUDGET_CAP = dict(a=4 * 3600.0, b=36 * 3600.0)           # §9 geçici üst sınırlar: gerçek koşuda onay ekindeki butce_s bunları AŞAMAZ (fail-closed; kapı N1)
 SMOKE_BUDGET = dict(a=3600.0, b=2 * 3600.0)              # smoke varsayılan bütçesi: 1 sa (a) / 2 sa (b)
 CODETEST_TAG = 'ieee39_static_codetest_'
-C_MAX_T16 = 0.01          # T16 tavanı: multimin_low + multimin_high ≤ floor(C_MAX_T16 · n_starts); n_starts = 2 · (selected − skipped). Değer sözleşme değişikliği S7 ile sabitlenir; S7 kullanıcı kararı: %1 (8 Kasım 2026; on_kayit/IEEE39_SOZLESME_DEGISIKLIK_S7.md)
-TOL_J_REL = 1e-6          # ayrı minimum: |J_pert − J_flat| > TOL_J_REL · max(1, J_flat) (S7)
-T16_TOL_J_RULE = 'tol_J = 1e-6 * max(1, J_flat); distinct minimum iff |J_pert - J_flat| > tol_J (contract amendment S7)'
+C_MAX_T16 = 0.01          # T16 tavanı: alt_low + alt_high + alt_equal ≤ floor(C_MAX_T16 · n_starts) (S8; S7'de yalnız ayrık-J alt_low + alt_high); n_starts = 2 · (selected − skipped). Değer S7 ile sabitlenir: %1 (8 Kasım 2026; on_kayit/IEEE39_SOZLESME_DEGISIKLIK_S7.md)
+TOL_J_REL = 1e-6          # tol_J = TOL_J_REL · max(1, J_flat): aynı çözüm ⇔ d < D_SAME ve |J_start − J_flat| ≤ tol_J (S7 tol_J; S8 sınıflama)
+D_SAME = 1e-4             # kanonik durum uzaklığı eşiği (S7 §2.1 eşiği korunur; S8 §2 madde 2)
+T16_TOL_J_RULE = 'tol_J = 1e-6 * max(1, J_flat); same solution iff canonical d < 1e-4 and |J_start - J_flat| <= tol_J, else alt_low/alt_high/alt_equal by J sign (contract amendment S8)'
 REQUIRED_CODE = ('generator/static39.py', 'generator/static_core39.py', 'generator/audit_static39.py', 'generator/code_test_static39.py',
                  'generator/gen_core39.py', 'c3_rules39.json', 'feature_schema_ieee39_1.3.0.json')
 V = g.code_version(['gen_core39.py', 'static_core39.py', 'static39.py']); V8 = V[:8]
+SA_LOCK_NAME = f'analiz_kumesi_kilidi_ieee39_ek_Sa39_{V8}.json'    # S8: kilit eki ve onay eki adları sürüm8 son ekli (eski son eksiz dosyalar geçersiz kılınmış kanıt; verify_locks39 yalnız sürüm son ekliyi kabul eder)
+SB_LOCK_NAME = f'analiz_kumesi_kilidi_ieee39_ek_Sb39_{V8}.json'
 ACCESS_BUF = []; SPLIT_OF = {}
 ACC = None                                               # kabul edilen analiz kümesi (accept_set sonucu; check_inputs doldurur)
 
@@ -95,12 +96,12 @@ def configure(argv):
         argv=list(argv), runs=runs, onk=onk, approved='--approved' in argv, child='--t13b-child' in argv,
         lock=os.path.abspath(argval(argv, '--lock', os.path.join(onk, LOCK_NAME))),
         sa_lock=os.path.join(onk, SA_LOCK_NAME), sb_lock=os.path.join(onk, SB_LOCK_NAME),
-        annex=os.path.abspath(argval(argv, '--annex', os.path.join(onk, f'IEEE39_STATIK_KOSU_ONAYI_{STAGE}.json'))),
+        annex=os.path.abspath(argval(argv, '--annex', os.path.join(onk, f'IEEE39_STATIK_KOSU_ONAYI_{STAGE}_{V8}.json'))),
         sa_dir=argval(argv, '--sa-dir'), freeze=os.path.join(onk, 'ieee39_freeze.json'),
         main_points=os.path.join(runs, RUN_MAIN, 'points.json'), ext_points=None,       # ext_points kilit doğrulanınca set_acceptance ile yazılır (60 grupta yok)
         main_split=os.path.join(runs, RUN_MAIN, 'split_assignment.json'), ext_split=os.path.join(onk, 'split_assignment_ieee39_ext.json'),
         ek_s=os.path.join(onk, 'EK_S_STATIK_TEMIZ.md'), ek_sb=os.path.join(onk, 'EK_Sb_SIBER_TUREVLER.md'),
-        contract=os.path.join(onk, 'IEEE39_VERI_SOZLESMESI.md'), s7=os.path.join(onk, 'IEEE39_SOZLESME_DEGISIKLIK_S7.md'), schema=sc.SCHEMA_PATH, c3_rules=sc.C3_RULES_PATH)
+        contract=os.path.join(onk, 'IEEE39_VERI_SOZLESMESI.md'), s7=os.path.join(onk, 'IEEE39_SOZLESME_DEGISIKLIK_S7.md'), s8=os.path.join(onk, 'IEEE39_SOZLESME_DEGISIKLIK_S8.md'), schema=sc.SCHEMA_PATH, c3_rules=sc.C3_RULES_PATH)
     OUT = os.path.join(runs, 'ieee39_static_' + STAGE + '_' + ('smoke_' if SMOKE else '') + V8)
     return CFG
 
@@ -227,7 +228,7 @@ def verify_annex(stage, lock_sha):
     if not os.path.exists(p): die(f'onay eki yok: {p}')
     logfile(p, 'onay eki')
     A = json.load(open(p, encoding='utf-8')); bad = []
-    for k in ('stage', 'kod_sha256', 'sozlesme_sha256', 'lock_sha256', 's7_sha256', 'kodtest_rapor_sha256', 'kosu_karti', 'pip_freeze_sha256', 'butce_s', 'hiz_olcumu', 'sorumlu', 'donanim', 'kullanici_onay_tarihi'):
+    for k in ('stage', 'kod_sha256', 'sozlesme_sha256', 'lock_sha256', 's7_sha256', 's8_sha256', 'kodtest_rapor_sha256', 'kosu_karti', 'pip_freeze_sha256', 'butce_s', 'hiz_olcumu', 'sorumlu', 'donanim', 'kullanici_onay_tarihi'):
         if k not in A or A[k] in (None, '', {}, []): bad.append(f'alan eksik: {k}')
     if stage == 'b' and not A.get('sa_kilit_eki_sha256'): bad.append('alan eksik: sa_kilit_eki_sha256')
     if bad: die(f'onay eki eksik: {bad}')
@@ -243,6 +244,8 @@ def verify_annex(stage, lock_sha):
     if logfile(CFG.contract, 'sözleşme (SHA denetimi)') != A['sozlesme_sha256']: die('onay eki sozlesme_sha256 uyuşmuyor')
     if not os.path.exists(CFG.s7): die(f'sözleşme değişikliği S7 dosyası yok: {CFG.s7}')                       # S7 (T16 kuralı, 60 grup yedeği): gerçek koşuda zorunlu
     if logfile(CFG.s7, 'sözleşme değişikliği S7 (SHA denetimi)') != A['s7_sha256']: die('onay eki s7_sha256 uyuşmuyor')
+    if not os.path.exists(CFG.s8): die(f'sözleşme değişikliği S8 dosyası yok: {CFG.s8}')                       # S8 (T16 kanonik durum sınıflaması, sürüm son ekli adlar): gerçek koşuda zorunlu
+    if logfile(CFG.s8, 'sözleşme değişikliği S8 (SHA denetimi)') != A['s8_sha256']: die('onay eki s8_sha256 uyuşmuyor')
     kk = A['kosu_karti']                                  # koşu kartı: on_kayit altında yol + SHA (N2)
     kp = str(kk.get('path', '')) if isinstance(kk, dict) else ''
     if not (kp.startswith('on_kayit/') and '..' not in kp.split('/') and os.path.exists(os.path.join(PROJ, kp))): die(f'onay eki kosu_karti.path on_kayit altında mevcut dosya değil: {kp}')
@@ -405,7 +408,7 @@ def base_manifest(stage, lock, schema, annex, budget):
                 lock_sha=file_sha(CFG.lock), annex_sha=file_sha(CFG.annex) if annex else None, annex=None if annex is None else dict(
                     kullanici_onay_tarihi=annex['kullanici_onay_tarihi'], hiz_olcumu=annex['hiz_olcumu'], sorumlu=annex['sorumlu']),
                 points_sha_main=file_sha(CFG.main_points), points_sha_ext=file_sha(CFG.ext_points) if RUN_EXT else None, runs_root=CFG.runs, analysis_acceptance=ACC,
-                s7_sha=file_sha(CFG.s7) if annex else None,
+                s7_sha=file_sha(CFG.s7) if annex else None, s8_sha=file_sha(CFG.s8) if annex else None,
                 sigma_source=SIGMA_SOURCE, q_limit_source=g.Q_LIMIT_SOURCE, ek_s_sha=file_sha(CFG.ek_s), ek_sb_sha=file_sha(CFG.ek_sb),
                 contract_sha=file_sha(CFG.contract), n_groups=N_GROUPS, noise_per_point=N_NOISE, files={}, n_records=0, budget_s=budget, smoke=SMOKE,
                 approved=bool(annex), pip_freeze_sha256=pip_freeze_sha(pip_freeze_text()), blas_threads={v: os.environ[v] for v in BLAS_VARS}, python=platform.python_version(),
@@ -460,29 +463,62 @@ def j_obj(x, z, u, mask):
     av = np.asarray(mask[:sc.M], bool); rr = (np.asarray(z, float)[:sc.M] - g.hx(np.asarray(x, float), u)[:sc.M])[av]
     return float(np.sum(g.W[av] * rr**2))
 
+def t16_canon(x):
+    """S8 §2 madde 1: kanonik durum. Durum düzeni x = [θ (NB−1; ref açısı çıkarılmış, gen_core39.unpack REF'e 0 ekler), V (NB)].
+    (a) V_ref < 0 ⇒ V_ref → −V_ref ve ref dışı her θ_k → θ_k + π; (b) ref dışı her k için V_k < 0 ⇒ (V_k, θ_k) → (−V_k, θ_k + π).
+    Döner (kanonik kopya, flip): flip[k] = baranın fazör işareti çevrildi mi ((a) hepsini çevirir; (b) ile XOR); işaret alias'ını ayırt etmek için."""
+    x = np.array(x, float); NB, REF = sc.NB, sc.REF
+    oth = np.array([k for k in range(NB) if k != REF]); ti = np.array([k if k < REF else k - 1 for k in oth]); vi = NB - 1 + oth
+    flip = np.zeros(NB, bool)
+    if x[NB - 1 + REF] < 0: x[NB - 1 + REF] = -x[NB - 1 + REF]; x[ti] += np.pi; flip[:] = True
+    neg = x[vi] < 0
+    x[ti[neg]] += np.pi; x[vi[neg]] = -x[vi[neg]]; flip[oth[neg]] ^= True
+    return x, flip
+
+def t16_wrap(d): return d - 2 * np.pi * np.round(d / (2 * np.pi))
+
+def t16_dist(xh, xs):
+    """S8 §2 madde 1: kanonik uzaklık d = max(|Δθ|_s, |ΔV|), |Δθ|_s = |Δθ − 2π·round(Δθ/2π)|. Döner (d, ham max|x_s − x̂|, işaret deseni farklı mı)."""
+    kh, fh = t16_canon(xh); ks, fs = t16_canon(xs); NB = sc.NB
+    d = max(float(np.max(np.abs(t16_wrap(ks[:NB - 1] - kh[:NB - 1])))), float(np.max(np.abs(ks[NB - 1:] - kh[NB - 1:]))))
+    return d, float(np.max(np.abs(np.asarray(xs, float) - np.asarray(xh, float)))), bool(np.any(fh != fs))
+
+def t16_barrier(xh, xs, z, u, mask):
+    """S8 §2 madde 8: j_barrier = max_{t ∈ {0; 0,1; …; 1}} J((1−t)·kan(x̂) + t·kan(x_s)); açılar Δθ sarılmış (θ(t) = θ̂ + t·sar(θ_s − θ̂)). Yalnız rapor."""
+    kh, _ = t16_canon(xh); ks, _ = t16_canon(xs); NB = sc.NB; dth = t16_wrap(ks[:NB - 1] - kh[:NB - 1])
+    return max(j_obj(np.r_[kh[:NB - 1] + t * dth, (1 - t) * kh[NB - 1:] + t * ks[NB - 1:]], z, u, mask) for t in (k / 10 for k in range(11)))
+
 def t16_decide(starts, selected, skipped, nonconv):
-    """T16 karar kuralı (S7; S-a ve S-b için aynı). starts: yakınsayan bozulmuş başlangıçlar [dict(record_id, J_pert, J_flat, diff)]; nonconv yalnız sayılır.
-    Ayrı minimum: |J_pert − J_flat| > tol_J (tol_J = 1e-6·max(1, J_flat)); J_pert < J_flat → multimin_low, > → multimin_high. Aynı havza (≤ tol_J):
-    çekirdek sınama (aşama düzeyinde, kayıt başına değil) = aşamada en az bir aynı havza başlangıcı var ∧ hepsinde max|Δx̂| < 1e-4.
-    Tavan: low + high ≤ allowed = floor(C_MAX_T16 · n_starts); n_starts = 2 · (selected − skipped) (skipped = x̂'ı sonlu olmayan seçili kayıt; yakınsamayanlar n_starts'ta).
-    max_rel_dJ_same_basin yalnız rapor (tol_J payını gösterir; ölçüt değil)."""
-    low = high = 0; mm = set(); same = []; rel = []
+    """T16 karar kuralı (S8; S-a ve S-b için aynı). starts: yakınsayan bozulmuş başlangıçlar [dict(record_id, J_pert, J_flat, x_hat (saklanan ham x̂), x_start (başlangıcın çözümü), barrier (ops. sıfır argümanlı çağrılabilir))].
+    d = kanonik uzaklık (t16_dist). Aynı çözüm ⇔ d < D_SAME ∧ |ΔJ| ≤ tol_J (tol_J = TOL_J_REL·max(1, J_flat)); aksi hâlde alternatif: ΔJ < −tol_J → alt_low, > tol_J → alt_high, aradaki → alt_equal
+    (d < D_SAME ama |ΔJ| > tol_J de alt_low/alt_high). Alias (aynı çözüm, ham fark > D_SAME): işaret deseni farklıysa sign_only, değilse wrap_only. Çekirdek (aşama düzeyinde) = ≥ 1 aynı çözüm;
+    tavan: alt_low + alt_high + alt_equal ≤ allowed = floor(C_MAX_T16 · n_starts); n_starts = 2 · (selected − skipped) (skipped = x̂'ı sonlu olmayan seçili kayıt; yakınsamayanlar n_starts'ta).
+    Eski S7 alan adları S8 anlamıyla ayrıca yazılır (§2 madde 8 eşleme). j_barrier yalnız rapor (alt_equal başlangıçları için alt_records'ta)."""
+    low = high = eq = wrap = sign = 0; alt = []; same = []; rel = []; alld = []
     for s_ in starts:
-        d = s_['J_pert'] - s_['J_flat']; sc_ = max(1.0, s_['J_flat'])
-        if abs(d) > TOL_J_REL * sc_:
-            if d < 0: low += 1
-            else: high += 1
-            mm.add(s_['record_id'])
-        else: same.append(float(s_['diff'])); rel.append(abs(d) / sc_)
-    n_starts = 2 * (selected - skipped); allowed = int(np.floor(C_MAX_T16 * n_starts + 1e-9)); rate = (low + high) / n_starts if n_starts else None
-    core = bool(same and max(same) < 1e-4); ceil = bool(low + high <= allowed); alld = [float(s_['diff']) for s_ in starts]
+        d, raw, sg = t16_dist(s_['x_hat'], s_['x_start']); alld.append(d)
+        dj = s_['J_pert'] - s_['J_flat']; tol = TOL_J_REL * max(1.0, s_['J_flat'])
+        if d < D_SAME and abs(dj) <= tol:
+            same.append(d); rel.append(abs(dj) / max(1.0, s_['J_flat']))
+            if raw > D_SAME:
+                if sg: sign += 1
+                else: wrap += 1
+        elif dj < -tol: low += 1; alt.append(dict(record_id=s_['record_id'], label='alt_low'))
+        elif dj > tol: high += 1; alt.append(dict(record_id=s_['record_id'], label='alt_high'))
+        else:
+            eq += 1; jb = s_.get('barrier'); alt.append(dict(record_id=s_['record_id'], label='alt_equal', j_barrier=float(jb()) if callable(jb) else None))
+    n_starts = 2 * (selected - skipped); allowed = int(np.floor(C_MAX_T16 * n_starts + 1e-9)); n_alt = low + high + eq
+    rate = n_alt / n_starts if n_starts else None
+    core = bool(same); ceil = bool(n_alt <= allowed); md = max(same) if same else None; mr = max(rel) if rel else None
     return dict(pass_=bool(core and ceil), core_pass=core, ceiling_pass=ceil, max_diff=max(alld) if alld else None, n=len(starts), selected=selected, skipped=skipped,
-                nonconv_from_perturbed=nonconv, multimin_low=low, multimin_high=high, n_starts=n_starts, allowed=allowed, multimin_rate=rate, c_max=C_MAX_T16, tol_J_rule=T16_TOL_J_RULE,
-                multimin_records=sorted(mm), n_same_basin=len(same), max_diff_same_basin=max(same) if same else None, max_rel_dJ_same_basin=max(rel) if rel else None)
+                nonconv_from_perturbed=nonconv, alt_low=low, alt_high=high, alt_equal=eq, wrap_only=wrap, sign_only=sign, n_starts=n_starts, allowed=allowed, c_max=C_MAX_T16, tol_J_rule=T16_TOL_J_RULE,
+                n_same_solution=len(same), max_diff_same_solution=md, max_rel_dJ_same_solution=mr, alt_records=alt,
+                multimin_low=low, multimin_high=high, multimin_rate=rate, multimin_records=sorted({a_['record_id'] for a_ in alt}),
+                n_same_basin=len(same), max_diff_same_basin=md, max_rel_dJ_same_basin=mr)
 
 def t16_run(sel, byop, r16):
-    """Seçilen kayıtlarda 2 bozulmuş başlangıç (V ~ U[0,95; 1,05], θ ~ U[-0,1; 0,1]); karar kuralı t16_decide (sözleşme §5.2 + S7: maskeli WLS çoklu yerel minimum payı).
-    multimin yalnız RAPOR düzeyinde sayımdır (kayıt alanı/şema değişikliği yok); depolanan x̂ düz başlangıç çözümüdür."""
+    """Seçilen kayıtlarda 2 bozulmuş başlangıç (V ~ U[0,95; 1,05], θ ~ U[-0,1; 0,1]); karar kuralı t16_decide (sözleşme §5.2 + S8: kanonik durum uzaklığı sınıflaması).
+    alt_* yalnız RAPOR düzeyinde sayımdır (kayıt alanı/şema değişikliği yok); depolanan x̂ ham düz başlangıç çözümüdür (kanonikleştirilmez)."""
     starts = []; skipped = 0; nonconv = 0
     for r in sel:
         xh = np.asarray(r['x_hat'], float)
@@ -491,7 +527,9 @@ def t16_run(sel, byop, r16):
         for _ in range(2):
             x0 = np.r_[r16.uniform(-0.1, 0.1, sc.NB - 1), r16.uniform(0.95, 1.05, sc.NB)]
             s = sc.wls_masked(z, u, mask, x0=x0)
-            if s['se_code'] == 'ok': starts.append(dict(record_id=r['record_id'], J_pert=j_obj(s['x_hat'], z, u, mask), J_flat=jf, diff=float(np.max(np.abs(s['x_hat'] - xh)))))
+            if s['se_code'] == 'ok':
+                xs = s['x_hat']; starts.append(dict(record_id=r['record_id'], J_pert=j_obj(xs, z, u, mask), J_flat=jf, x_hat=xh, x_start=xs,
+                                                    barrier=lambda xh=xh, xs=xs, z=z, u=u, mask=mask: t16_barrier(xh, xs, z, u, mask)))
             else: nonconv += 1
     return t16_decide(starts, len(sel), skipped, nonconv)
 

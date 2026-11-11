@@ -6,7 +6,7 @@
 #   python audit_static39.py <run_dir> [--runs-root DIR] [--lock P]     → <run_dir>/audit.json; geçişte çıkış kodu 0.
 # --runs-root yoksa girdi koşuları <run_dir>'in üst klasöründe aranır. Koşu klasörleri ve grup tablosu kilitten (SHA'sı manifest lock_sha ile aynı olmalı; --lock yoksa
 # on_kayit/analiz_kumesi_kilidi_ieee39.json) AÇIK kabul kümesiyle (120: [ana, ana_ext_<sürüm8>] / 60: [ana]; S7) türetilir. S-a39 klasörü manifestte 'runs/<ad>' (göreli) yazılıdır.
-# T16 (S7): seçim, bozulmuş başlangıç çözümleri, sınıflama ve tavan report.json 'tests.T16'dan BAĞIMSIZ yeniden hesaplanır; uyuşmazlık denetimi düşürür. Yalnız test dışı grup dosyaları açılır.
+# T16 (S7 seçim + S8 sınıflama: kanonik durum uzaklığı, alt_low/alt_high/alt_equal, wrap_only/sign_only, j_barrier): seçim, bozulmuş başlangıç çözümleri, sınıflama ve tavan report.json 'tests.T16'dan BAĞIMSIZ yeniden hesaplanır; uyuşmazlık denetimi düşürür. Yalnız test dışı grup dosyaları açılır.
 # Test bölmesi: yalnız biçim/yapı sınamaları (geçti/kaldı) ve sayımlar; istatistikler yalnız split != 'test'.
 import os
 for _v in ('OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS', 'MKL_NUM_THREADS'): os.environ[_v] = '1'
@@ -30,7 +30,7 @@ V_WIN = (0.90, 1.10); Q_MARGIN = 0.09; K2_TOL = 1e-8; ALPHA_MAX = 1.05; LJ = 0.0
 C2R_RANGE = (8, 11); D2_KS = (2, 4)
 FAMS_ = ['C1', 'C2-F', 'C2-R', 'C2-V', 'C2o', 'C3', 'D1', 'D2', 'D3']
 SEED = 20261105                                   # sözleşme tohumu (elle yazılı; manifest 'seed' ile karşılaştırılır)
-C_MAX_T16 = 0.01; TOL_J_REL = 1e-6                # S7 (kullanıcı kararı bekliyor): T16 tavanı ve ayrı-minimum toleransı; static39.py'dekiyle karşılaştırılır (rapor c_max)
+C_MAX_T16 = 0.01; TOL_J_REL = 1e-6; D_SAME = 1e-4   # S7/S8: T16 tavanı, tol_J ve kanonik uzaklık eşiği; static39.py'dekiyle karşılaştırılır (rapor c_max)
 
 # ---- Açık kabul kümesi: static39.py ile AYNI metin (code_test_static39 AST ile sınar)
 ACCEPT_SETS = {120: dict(fallback_c=False, split=dict(train=72, val=18, cal=12, test=18), band=dict(train=24, val=6, cal=4, test=6)),
@@ -347,7 +347,7 @@ def audit_access(run, runs, man, C, stage):
             ('bölme otoritesi', man.get('split_sha_main')), ('özellik şeması', man.get('feature_schema_sha')),
             ('C3 kural dosyası', man.get('c3_rules_sha')), ('kod (SHA denetimi)', man.get('gen_core39_sha')), ('sözleşme', man.get('contract_sha'))]
     if ACC['run_ext']: need += [('girdi: nokta verisi', man.get('points_sha_ext')), ('bölme otoritesi', man.get('split_sha_ext'))]       # 60 grup yedeğinde ek koşu yok
-    if not man.get('smoke'): need += [('onay eki', man.get('annex_sha')), ('sözleşme değişikliği S7', man.get('s7_sha'))]
+    if not man.get('smoke'): need += [('onay eki', man.get('annex_sha')), ('sözleşme değişikliği S7', man.get('s7_sha')), ('sözleşme değişikliği S8', man.get('s8_sha'))]
     if stage == 'b':
         need += [('S-a39 manifest', man.get('static_a_manifest_sha'))]
         if man.get('freeze_source') == 'ieee39_freeze.json': need += [('dondurma kaydı', man.get('freeze_sha'))]
@@ -581,6 +581,28 @@ def j_a(x, z, u, mask, C):
     M = C['M_WLS']; av = np.asarray(mask[:M], bool)
     return float(np.sum((1 / C['SIG'][:M]**2)[av] * (np.asarray(z, float)[:M] - hx(np.asarray(x, float), u, C)[:M])[av]**2))
 
+def canon_a(x, C):
+    """S8 §2 madde 1 (bağımsız yazım): durum [θ (NB−1, ref çıkarılmış), V (NB)] → kanonik. Döner (kopya, çevrilme dizisi: baranın fazör işareti çevrildi mi)."""
+    NB, REF = C['NB'], C['REF']; y = np.array(x, float); th = np.insert(y[:NB - 1], REF, 0.0); V = y[NB - 1:].copy(); fl = np.zeros(NB, int)
+    nonref = np.arange(NB) != REF
+    if V[REF] < 0: V[REF] = -V[REF]; th[nonref] += np.pi; fl += 1
+    for k in range(NB):
+        if k != REF and V[k] < 0: V[k] = -V[k]; th[k] += np.pi; fl[k] += 1
+    return np.r_[np.delete(th, REF), V], fl % 2
+
+def canon_dist(xh, xs, C):
+    """Kanonik uzaklık d = max(|Δθ|_s, |ΔV|) (sarma: Δθ − 2π·round(Δθ/2π)); ayrıca ham max|Δx| ve işaret deseninin farklı olup olmadığı."""
+    NB = C['NB']; ah, fh = canon_a(xh, C); as_, fs = canon_a(xs, C); dth = as_[:NB - 1] - ah[:NB - 1]; dth = np.abs(dth - 2 * np.pi * np.round(dth / (2 * np.pi)))
+    return float(max(dth.max(), np.abs(as_[NB - 1:] - ah[NB - 1:]).max())), float(np.abs(np.asarray(xs, float) - np.asarray(xh, float)).max()), bool((fh != fs).any())
+
+def barrier_a(xh, xs, z, u, mask, C):
+    """j_barrier (bağımsız yazım): t = 0, 0,1, …, 1 üzerinde J((1−t)·kan(x̂) + t·kan(x_s)); θ farkı sarılmış. Karşılaştırma toleransı (S8 §2.8): mutlak, |Δ| ≤ 1e-8."""
+    NB = C['NB']; ah, _ = canon_a(xh, C); as_, _ = canon_a(xs, C); dth = as_[:NB - 1] - ah[:NB - 1]; dth = dth - 2 * np.pi * np.round(dth / (2 * np.pi))
+    best = -np.inf
+    for i in range(11):
+        t = i / 10; best = max(best, j_a(np.r_[ah[:NB - 1] + t * dth, (1 - t) * ah[NB - 1:] + t * as_[NB - 1:]], z, u, mask, C))
+    return float(best)
+
 def t16_recompute(run, C, stage, byop):
     """Seçim kuralı: S-a — test dışı bütün kayıtlar record_id sırasında, anahtar (406,), 200 kayıt (seçim sırası); S-b — test dışı feasible = 1 ∧ se_code = ok kayıtları grup/kayıt sırasında,
     anahtar (408,), 200 kayıt (sıralı indeks). Her kayıtta 2 bozulmuş başlangıç. Test grubu dosyaları AÇILMAZ; yalnız split ∈ STAT kayıtlar okunur."""
@@ -611,20 +633,23 @@ def t16_recompute(run, C, stage, byop):
             x0 = np.r_[r16.uniform(-0.1, 0.1, C['NB'] - 1), r16.uniform(0.95, 1.05, C['NB'])]
             xs = wls_masked_a(z, u, mask, x0, C)
             if xs is None: nonconv += 1; continue
-            starts.append((r['record_id'], j_a(xs, z, u, mask, C), jf, float(np.max(np.abs(xs - xh)))))
-    low = high = 0; mm = set(); same = []; rel = []
-    for rid, jp, jf, df in starts:
-        d = jp - jf
-        if abs(d) > TOL_J_REL * max(1.0, jf):
-            if d < 0: low += 1
-            else: high += 1
-            mm.add(rid)
-        else: same.append(df); rel.append(abs(d) / max(1.0, jf))
-    n_starts = 2 * (len(picks) - skipped); allowed = int(np.floor(C_MAX_T16 * n_starts + 1e-9)); rate = (low + high) / n_starts if n_starts else None   # n_starts = 2·(selected − skipped)
-    core = bool(same and max(same) < 1e-4); ceil = bool(low + high <= allowed)
-    return dict(pass_=bool(core and ceil), core_pass=core, ceiling_pass=ceil, max_diff=max(d_[3] for d_ in starts) if starts else None, n=len(starts), selected=len(picks), skipped=skipped,
-                nonconv_from_perturbed=nonconv, multimin_low=low, multimin_high=high, n_starts=n_starts, allowed=allowed, multimin_rate=rate, c_max=C_MAX_T16, multimin_records=sorted(mm),
-                n_same_basin=len(same), max_diff_same_basin=max(same) if same else None, max_rel_dJ_same_basin=max(rel) if rel else None)
+            starts.append((r['record_id'], j_a(xs, z, u, mask, C), jf, xh, xs, z, u, mask))
+    nlow = nhigh = neq = nwrap = nsign = 0; alts = []; same = []; rel = []; alld = []
+    for rid, jp, jf, xh, xs, z, u, mask in starts:
+        d, raw, sgn = canon_dist(xh, xs, C); alld.append(d)
+        dj = jp - jf; tol = TOL_J_REL * max(1.0, jf)
+        if d < D_SAME and abs(dj) <= tol:
+            same.append(d); rel.append(abs(dj) / max(1.0, jf))
+            if raw > D_SAME: nsign += int(sgn); nwrap += int(not sgn)
+        elif dj < -tol: nlow += 1; alts.append((rid, 'alt_low', None))
+        elif dj > tol: nhigh += 1; alts.append((rid, 'alt_high', None))
+        else: neq += 1; alts.append((rid, 'alt_equal', barrier_a(xh, xs, z, u, mask, C)))
+    n_starts = 2 * (len(picks) - skipped); allowed = int(np.floor(C_MAX_T16 * n_starts + 1e-9)); n_alt = nlow + nhigh + neq   # n_starts = 2·(selected − skipped)
+    core = bool(len(same) > 0); ceil = bool(n_alt <= allowed)
+    return dict(pass_=bool(core and ceil), core_pass=core, ceiling_pass=ceil, max_diff=max(alld) if alld else None, n=len(starts), selected=len(picks), skipped=skipped,
+                nonconv_from_perturbed=nonconv, alt_low=nlow, alt_high=nhigh, alt_equal=neq, wrap_only=nwrap, sign_only=nsign, n_starts=n_starts, allowed=allowed, c_max=C_MAX_T16,
+                n_same_solution=len(same), max_diff_same_solution=max(same) if same else None, max_rel_dJ_same_solution=max(rel) if rel else None, alt_records=alts,
+                multimin_rate=n_alt / n_starts if n_starts else None, multimin_records=sorted({a_[0] for a_ in alts}))
 
 def audit_t16(run, man, C, stage, byop):
     """T16'yı yeniden hesaplar ve report.json tests.T16 ile karşılaştırır; tek alan uyuşmazsa geçmez (sayımlar/kümeler tam; ondalıklar 1e-8)."""
@@ -635,15 +660,28 @@ def audit_t16(run, man, C, stage, byop):
     mine = t16_recompute(run, C, stage, byop)
     if rep is None or mine is None: return dict(pass_=False, why='rapor T16 yok ya da havuz boş', report_has=rep is not None, recomputed_has=mine is not None)
     bad = []
-    for k in ('pass_', 'core_pass', 'ceiling_pass', 'n', 'selected', 'skipped', 'nonconv_from_perturbed', 'multimin_low', 'multimin_high', 'n_starts', 'allowed', 'n_same_basin'):
+    for k in ('pass_', 'core_pass', 'ceiling_pass', 'n', 'selected', 'skipped', 'nonconv_from_perturbed', 'alt_low', 'alt_high', 'alt_equal', 'wrap_only', 'sign_only', 'n_starts', 'allowed', 'n_same_solution'):
         if rep.get(k) != mine[k]: bad.append((k, rep.get(k), mine[k]))
+    for k, k7 in (('alt_low', 'multimin_low'), ('alt_high', 'multimin_high'), ('n_same_solution', 'n_same_basin')):         # S7 alan adları S8 anlamıyla (§2 madde 8 eşlemesi)
+        if rep.get(k7) != mine[k]: bad.append((k7, rep.get(k7), mine[k]))
     if sorted(rep.get('multimin_records', [None])) != mine['multimin_records']: bad.append(('multimin_records', rep.get('multimin_records'), mine['multimin_records']))
-    for k in ('multimin_rate', 'max_diff', 'max_diff_same_basin', 'max_rel_dJ_same_basin'):
+    for k in ('multimin_rate', 'max_diff', 'max_diff_same_solution', 'max_rel_dJ_same_solution'):
         a_, b_ = rep.get(k), mine[k]
         if (a_ is None) != (b_ is None) or (a_ is not None and abs(float(a_) - float(b_)) > 1e-8): bad.append((k, a_, b_))
+    for k, k7 in (('max_diff_same_solution', 'max_diff_same_basin'), ('max_rel_dJ_same_solution', 'max_rel_dJ_same_basin')):
+        a_, b_ = rep.get(k7), mine[k]
+        if (a_ is None) != (b_ is None) or (a_ is not None and abs(float(a_) - float(b_)) > 1e-8): bad.append((k7, a_, b_))
+    ra = rep.get('alt_records'); ma = mine['alt_records']                       # kayıt kimliği + etiket tam eşit (başlangıç sırasıyla); j_barrier yalnız alt_equal'da, mutlak 1e-8 toleransla (S8 §2.8)
+    if not (isinstance(ra, list) and len(ra) == len(ma)): bad.append(('alt_records', None if ra is None else len(ra), len(ma)))
+    else:
+        for i, (x, (rid, lab, jb)) in enumerate(zip(ra, ma)):
+            ok = isinstance(x, dict) and x.get('record_id') == rid and x.get('label') == lab
+            if ok and lab == 'alt_equal': xb = x.get('j_barrier'); ok = isinstance(xb, (int, float)) and not isinstance(xb, bool) and abs(float(xb) - jb) <= 1e-8
+            if ok and lab != 'alt_equal': ok = 'j_barrier' not in x
+            if not ok: bad.append((f'alt_records[{i}]', x, (rid, lab, jb)))
     if rep.get('c_max') != C_MAX_T16: bad.append(('c_max', rep.get('c_max'), C_MAX_T16))
-    return dict(pass_=bool(not bad), mismatches=bad[:8], recomputed={k: v for k, v in mine.items() if k != 'multimin_records'}, n_multimin_records=len(mine['multimin_records']),
-                note='bağımsız seçim (anahtar 406/408) + çözüm + sınıflama; test grubu dosyaları açılmadı')
+    return dict(pass_=bool(not bad), mismatches=bad[:8], recomputed={k: v for k, v in mine.items() if k not in ('multimin_records', 'alt_records')}, n_alt_records=len(ma), alt_equal_j_barrier=[m[2] for m in ma if m[1] == 'alt_equal'],
+                note='bağımsız seçim (anahtar 406/408) + çözüm + S8 sınıflaması (kanonik durum uzaklığı); j_barrier mutlak 1e-8 toleransla karşılaştırıldı (S8 §2.8); test grubu dosyaları açılmadı')
 
 RUNS_ROOT = [None]
 

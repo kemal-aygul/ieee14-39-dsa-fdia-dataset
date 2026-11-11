@@ -5,6 +5,8 @@ Kullanım:  python verify_locks39.py [--root DIR] [--runs-root DIR] [--require m
   --root       depo kökü (varsayılan: bu dosyanın üst klasörü; kök ajan C: klonunu gösterebilir)
   --runs-root  runs/ klasörünün yeri (varsayılan: <root>/runs); kilitlerdeki 'runs/…' yolları buraya eşlenir
   --require    en az hangi kilit zincirinin bulunması zorunlu: main (varsayılan; yalnız ana kilit), sa (ana + Sa39), sb (ana + Sa39 + Sb39).
+               S8: Sa39/Sb39 adları sürüm8 son ekli (_ek_Sa39_<v8>.json); <v8> = sha256(gen_core39.py + static_core39.py + static39.py)[:8] (write_lock39.Ctx.version ile aynı).
+               Eski son eksiz _ek_Sa39.json "geçersiz kılınmış kanıt"tır: SHA'sı sabit denetlenir, --require'ı KARŞILAMAZ.
                Zorunlu olmayan ek yoksa "henüz yazılmadı" denir ve hata sayılmaz; VAR olan kilit her zaman tam doğrulanır (boş geçemez).
 Yalnız standart kütüphane. Çıkış 0 = her şey eşleşti; 1 = en az bir uyuşmazlık/eksik dosya.
 Büyük veri dosyaları (DATA_MANIFEST.md) repoda olmayabilir: yoksa ve data_release_sha256.json'da listeliyse "arşivde" sayılır; varsa SHA'sı denetlenir.
@@ -40,9 +42,20 @@ def check(rel, want, where):
 def load(rel):
     return json.load(open(P(rel), encoding='utf-8'))
 
+def current_version():
+    """write_lock39.Ctx.version / gen_core39.code_version(['gen_core39.py', 'static_core39.py', 'static39.py']) ile aynı (stdlib): bu kökteki üç dosyanın bayt birleşiminin SHA-256'sı."""
+    hs = hashlib.sha256()
+    for f in ('gen_core39.py', 'static_core39.py', 'static39.py'):
+        fp = os.path.join(ROOT, 'generator', f)
+        if not os.path.exists(fp): sys.exit(f'sürüm hesaplanamadı: {fp} yok')
+        hs.update(open(fp, 'rb').read())
+    return hs.hexdigest()
+V8 = current_version()[:8]
 LOCK = 'on_kayit/analiz_kumesi_kilidi_ieee39.json'
-SA = 'on_kayit/analiz_kumesi_kilidi_ieee39_ek_Sa39.json'
-SB = 'on_kayit/analiz_kumesi_kilidi_ieee39_ek_Sb39.json'
+SA = f'on_kayit/analiz_kumesi_kilidi_ieee39_ek_Sa39_{V8}.json'      # S8: yalnız bunlar --require sa|sb'yi karşılar
+SB = f'on_kayit/analiz_kumesi_kilidi_ieee39_ek_Sb39_{V8}.json'
+SA_OLD = 'on_kayit/analiz_kumesi_kilidi_ieee39_ek_Sa39.json'         # S8 ile geçersiz kılınmış kanıt (AGENTS kural 2: değiştirilmez); --require'ı karşılamaz
+SA_OLD_SHA = '626fb6f136ba35fc65cc171daa0ca9b784d99429303875bcd8925fec132553ef'
 
 # Açık kabul kümesi (S7 / §3(c) 60 grup yedeği): static39.py ile AYNI metin (code_test_static39 AST ile sınar). Kilit "ne diyorsa o" değildir.
 ACCEPT_SETS = {120: dict(fallback_c=False, split=dict(train=72, val=18, cal=12, test=18), band=dict(train=24, val=6, cal=4, test=6)),
@@ -103,15 +116,24 @@ def check_annex(rel, files_key, parent_rel, label, root_rel=None):
     for n, h in files.items(): check(rd + '/' + n, h, label)
     return A
 
-# 2) kilit eki Sa39 ve Sb39 (üst dosya zinciriyle)
+# 2a) geçersiz kılınmış eski Sa39 (son eksiz): SHA sabit; yalnız kanıt olarak denetlenir, zinciri ya da --require'ı karşılamaz
+if not os.path.exists(P(SA_OLD)): bad.append(f'geçersiz kılınmış kanıt eksik: {SA_OLD}')
+elif sha(SA_OLD) != SA_OLD_SHA: bad.append(f'geçersiz kılınmış kanıt SHA uyuşmuyor: {SA_OLD} ({sha(SA_OLD)[:16]} ≠ {SA_OLD_SHA[:16]})')
+else:
+    ok += 1; notes.append(f'{SA_OLD}: geçersiz kılınmış kanıt (S8; SHA doğrulandı; --require\'ı karşılamaz)')
+    try: _od = json.load(open(P(SA_OLD), encoding='utf-8')).get('run_dir')
+    except ValueError: _od = None; bad.append(f'geçersiz kılınmış kanıt JSON değil: {SA_OLD}')
+    if isinstance(_od, str) and os.path.isdir(P(_od)): check_annex(SA_OLD, 'static_a_files', LOCK, 'geçersiz kılınmış kanıt (eski Sa39)')
+    else: notes.append(f'eski Sa39 sabitlenmiş dosyaları atlandı (run_dir yok: {_od!r})')
+# 2) kilit eki Sa39 ve Sb39 (üst dosya zinciriyle; yalnız bu sürümün son ekli adları)
 sa_exists, sb_exists = os.path.exists(P(SA)), os.path.exists(P(SB))
 if sa_exists: check_annex(SA, 'static_a_files', LOCK, 'kilit eki Sa39')
-elif REQUIRE in ('sa', 'sb'): bad.append(f'kilit eki Sa39 zorunlu ama yok: {SA}')
+elif REQUIRE in ('sa', 'sb'): bad.append(f'kilit eki Sa39 zorunlu ama yok (yalnız sürüm son ekli kabul edilir): {SA}')
 else: notes.append('kilit eki Sa39 henüz yazılmadı')
 if sb_exists:
     if not sa_exists: bad.append('Sb39 var ama Sa39 yok (zincir kopuk)')
     else: check_annex(SB, 'static_b_files', SA, 'kilit eki Sb39', root_rel=LOCK)
-elif REQUIRE == 'sb': bad.append(f'kilit eki Sb39 zorunlu ama yok: {SB}')
+elif REQUIRE == 'sb': bad.append(f'kilit eki Sb39 zorunlu ama yok (yalnız sürüm son ekli kabul edilir): {SB}')
 else: notes.append('kilit eki Sb39 henüz yazılmadı')
 
 # 3) dondurulmuş IEEE39 belgeleri ve çekirdek (verify_locks.py FROZEN listesindeki IEEE39 girdileri; değerler dondurma kayıtlarından)
@@ -128,6 +150,7 @@ FROZEN = {
     'on_kayit/ieee39_freeze.json': 'cbf194f4792a52107f891763e00a1a975b968a2104618b96ef553b5f5f61ca7f',
     'on_kayit/IEEE39_SOZLESME_DEGISIKLIK_S6.md': '18866b7af44a53dc8e773dc5c7451b5e46ee119430db8ccba921ed53e2aa75b5',
     'on_kayit/IEEE39_SOZLESME_DEGISIKLIK_S7.md': '6ca1bb35dcb2b1f2d2d7f4fa9986ba4aa46e34adb3501b2fcc17e36ccfe980f4',
+    'on_kayit/IEEE39_SOZLESME_DEGISIKLIK_S8.md': '70169642e82fa79d7ce2d04938ba6ed4946e8daaf92821cf201699fe0940ceee',
     'on_kayit/IEEE39_TEK_MAKINE_KARAR_KAYDI_K1.md': '379d8a682c4d450f92c6328a0994ab96e93907b0dd87dbea2bf771372e85e92c',
     'on_kayit/ieee39_shard_plan.json': '36bb95f319344ce1d3294814648e3837e5248c5b58e9c1fefc5ebd898c6f57b4',
     'on_kayit/EK_S_STATIK_TEMIZ.md': '567d7546', 'on_kayit/EK_Sb_SIBER_TUREVLER.md': 'cec5d55b',

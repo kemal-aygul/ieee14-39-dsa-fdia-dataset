@@ -2,8 +2,8 @@
 # alanlar dosyalardan okunur, elle yazılmaz; yazımdan sonra verify_locks39 ve static39.verify_annex eşdeğeri denetim çalışır; geçmezse yazılan dosya silinir.
 #   python write_lock39.py main  --attest-no-dsa-test-eval (--labelval ieee39_labelval_v1 | --labelval-waived "<kullanıcı kararı>") [--n-groups 120|60] [--ext-run ieee39_full_v1_ext_<v8>] [--gate T] [--note T]
 #        → on_kayit/analiz_kumesi_kilidi_ieee39.json (ana + ek koşu + birleşik rapor; B2). 60 grup yedeğinde (--n-groups 60) yalnız ana koşu.
-#   python write_lock39.py sa --run runs/ieee39_static_a_<v8> [--gate T] [--decisions T] [--open-item T ...]   → on_kayit/analiz_kumesi_kilidi_ieee39_ek_Sa39.json (B3 sonrası)
-#   python write_lock39.py sb --run runs/ieee39_static_b_<v8> [...]                                          → ..._ek_Sb39.json (B4 sonrası; Sa39 üzerine, root_lock_sha ile)
+#   python write_lock39.py sa --run runs/ieee39_static_a_<v8> [--gate T] [--decisions T] [--open-item T ...]   → on_kayit/analiz_kumesi_kilidi_ieee39_ek_Sa39_<v8>.json (B3 sonrası; S8: sürüm8 son ekli)
+#   python write_lock39.py sb --run runs/ieee39_static_b_<v8> [...]                                          → ..._ek_Sb39_<v8>.json (B4 sonrası; Sa39 üzerine, root_lock_sha ile)
 #   python write_lock39.py annex --stage a|b --out PATH --card on_kayit/<kart>.md --budget-s N --speed T --responsible T --hardware T --approval-date YYYY-MM-DD [--approval-note T] [--lock P] [--sa-annex P]
 #        → koşu onay eki (static39.verify_annex alanları). Onay tarihi ve bütçe YALNIZ komut satırından gelir; araç onay uydurmaz. pip freeze bu yorumlayıcıdan alınır (static39 ile aynı olmalı).
 # Ortak: --dry (yaz-ma, yazdır; bellek içi denetim yine çalışır), --root DIR (depo kökü), --runs-root DIR (runs/ yeri), --overwrite (yalnız on_kayit dışı çıktı için). on_kayit altında VAR olan dosya ASLA üzerine yazılmaz.
@@ -16,6 +16,7 @@ GEN_CORE_SHA = 'e6de3220c705a626bd43861a56f06fb2defe3f990d10031c8b0035746a988533
 MAIN_SPLIT_SHA = '6c414cea1adae8c41b2e0360e9ed943441c25f4184d7c3b17808f1c2e9910c17'
 EXT_SPLIT_SHA = '0b7340f830fb90285a99600fdbe821df99481bad66acf9624da4fcb0a2505f04'
 S7_SHA = '6ca1bb35dcb2b1f2d2d7f4fa9986ba4aa46e34adb3501b2fcc17e36ccfe980f4'            # on_kayit/IEEE39_SOZLESME_DEGISIKLIK_S7.md (verify_locks39 FROZEN)
+S8_SHA = '70169642e82fa79d7ce2d04938ba6ed4946e8daaf92821cf201699fe0940ceee'            # on_kayit/IEEE39_SOZLESME_DEGISIKLIK_S8.md (verify_locks39 FROZEN)
 BUDGET_CAP = dict(a=4 * 3600.0, b=36 * 3600.0)                                         # static39.BUDGET_CAP
 REQUIRED_CODE = ('generator/static39.py', 'generator/static_core39.py', 'generator/audit_static39.py', 'generator/code_test_static39.py',
                  'generator/gen_core39.py', 'c3_rules39.json', 'feature_schema_ieee39_1.3.0.json')
@@ -23,13 +24,13 @@ CT_CROSS = (('code_test_sha', 'generator/code_test_static39.py'), ('audit_sha', 
             ('combined_report39_sha', 'generator/combined_report39.py'), ('verify_locks39_sha', 'generator/verify_locks39.py'),
             ('feature_schema_sha', 'feature_schema_ieee39_1.3.0.json'), ('static_core39_sha', 'generator/static_core39.py'), ('static39_sha', 'generator/static39.py'),
             ('gen_core39_sha', 'generator/gen_core39.py'))
-ANNEX_FIELDS = ('stage', 'kod_sha256', 'sozlesme_sha256', 'lock_sha256', 's7_sha256', 'kodtest_rapor_sha256', 'kosu_karti', 'pip_freeze_sha256', 'butce_s', 'hiz_olcumu', 'sorumlu', 'donanim', 'kullanici_onay_tarihi')
+ANNEX_FIELDS = ('stage', 'kod_sha256', 'sozlesme_sha256', 'lock_sha256', 's7_sha256', 's8_sha256', 'kodtest_rapor_sha256', 'kosu_karti', 'pip_freeze_sha256', 'butce_s', 'hiz_olcumu', 'sorumlu', 'donanim', 'kullanici_onay_tarihi')
 CODETEST_TAG = 'ieee39_static_codetest_'
 RUN_MAIN, RUN_COMBINED, RUN_LABELVAL = 'ieee39_full_v1', 'ieee39_combined_v1', 'ieee39_labelval_v1'
 LOCK_REL = 'on_kayit/analiz_kumesi_kilidi_ieee39.json'
-SA_REL = 'on_kayit/analiz_kumesi_kilidi_ieee39_ek_Sa39.json'
-SB_REL = 'on_kayit/analiz_kumesi_kilidi_ieee39_ek_Sb39.json'
-CONTRACT_REL, S7_REL, SCHEMA_REL = 'on_kayit/IEEE39_VERI_SOZLESMESI.md', 'on_kayit/IEEE39_SOZLESME_DEGISIKLIK_S7.md', 'feature_schema_ieee39_1.3.0.json'
+SA_REL_FMT = 'on_kayit/analiz_kumesi_kilidi_ieee39_ek_Sa39_{v8}.json'                   # S8: kilit eki adları sürüm8 son ekli (static39.SA_LOCK_NAME / SB_LOCK_NAME ile aynı; code_test_static39 sınar)
+SB_REL_FMT = 'on_kayit/analiz_kumesi_kilidi_ieee39_ek_Sb39_{v8}.json'
+CONTRACT_REL, S7_REL, S8_REL, SCHEMA_REL = 'on_kayit/IEEE39_VERI_SOZLESMESI.md', 'on_kayit/IEEE39_SOZLESME_DEGISIKLIK_S7.md', 'on_kayit/IEEE39_SOZLESME_DEGISIKLIK_S8.md', 'feature_schema_ieee39_1.3.0.json'
 RUN_FILES = ('labels.json', 'points.json', 'report.json', 'audit.json', 'manifest.json', 'split_assignment.json', 's4_cct.jsonl', 's5_refine.jsonl', 'env_pip_freeze.txt')   # + phase_done_<main|ext>.json
 LV_VOLATILE = ('manifest_id', 'created', 'python', 'numpy', 'platform')                  # labelval39.VOLATILE ile aynı (manifest_id tarifi)
 LV_MIN_N = 100
@@ -72,6 +73,8 @@ class Ctx:
         rel = rel.replace('\\', '/')
         return os.path.join(self.runs, rel[len('runs/'):]) if rel.startswith('runs/') else os.path.join(self.root, rel)
     def sha(self, rel): return sha(self.P(rel))
+    def sa_rel(self): return SA_REL_FMT.format(v8=self.version()[:8])
+    def sb_rel(self): return SB_REL_FMT.format(v8=self.version()[:8])
     def version(self):
         hs = hashlib.sha256()                                  # gen_core39.code_version(['gen_core39.py', 'static_core39.py', 'static39.py'])
         for f in ('gen_core39.py', 'static_core39.py', 'static39.py'): hs.update(open(os.path.join(self.root, 'generator', f), 'rb').read())
@@ -251,11 +254,11 @@ def cmd_static(ctx, a, stage):
     files = {x: sha(os.path.join(d, x)) for x in names}
     if stage == 'a': parent_rel, root_rel, fkey, scope, n_par = LOCK_REL, None, 'static_a_files', 'IEEE39 statik adım S-a39 (temiz gürültülü ölçüm + WLS-SSE); ana kilide türev eki', len(lock['sha256'])
     else:
-        parent_rel, root_rel, fkey, scope = SA_REL, LOCK_REL, 'static_b_files', 'IEEE39 statik adım S-b39 (siber türevler; 9 aile); kilit eki Sa39 üzerine türev eki'
-        if not os.path.exists(ctx.P(SA_REL)): die(f'kilit eki Sa39 yok: {SA_REL}')
-        sa = jload(ctx.P(SA_REL)); sbad = annex_problems(ctx, SA_REL, sa, LOCK_REL, 'static_a_files', acc['n_groups'])
+        parent_rel, root_rel, fkey, scope = ctx.sa_rel(), LOCK_REL, 'static_b_files', 'IEEE39 statik adım S-b39 (siber türevler; 9 aile); kilit eki Sa39 üzerine türev eki'
+        if not os.path.exists(ctx.P(parent_rel)): die(f'kilit eki Sa39 yok: {parent_rel}')
+        sa = jload(ctx.P(parent_rel)); sbad = annex_problems(ctx, parent_rel, sa, LOCK_REL, 'static_a_files', acc['n_groups'])
         if sbad: die(f'kilit eki Sa39 doğrulanamadı: {sbad}')
-        if man.get('static_a_lock_annex_sha') != ctx.sha(SA_REL): die('manifest static_a_lock_annex_sha ≠ kilit eki Sa39 SHA')
+        if man.get('static_a_lock_annex_sha') != ctx.sha(parent_rel): die('manifest static_a_lock_annex_sha ≠ kilit eki Sa39 SHA')
         n_par = len(lock['sha256']) + len(sa['static_a_files'])
     A = dict(locked_at=time.strftime('%Y-%m-%d %H:%M:%S'), scope=scope, parent_lock=parent_rel, parent_lock_sha=ctx.sha(parent_rel))
     if root_rel: A['root_lock_sha'] = ctx.sha(root_rel)
@@ -269,9 +272,10 @@ def cmd_static(ctx, a, stage):
     if os.path.exists(ctx.P('kaynaklar/sigma/SHA256SUMS')): A['sigma_archive'] = dict(dir='kaynaklar/sigma', sha256sums=ctx.sha('kaynaklar/sigma/SHA256SUMS'))
     A['writer'] = 'generator/write_lock39.py'; A['writer_sha256'] = sha(os.path.abspath(__file__)); A[fkey] = files
     # bellek içi denetim: dosya ve kuyruk (parent_files_checked, parent zinciri) hesaplandığı hâliyle sınanır
-    bad = annex_problems(ctx, SA_REL if stage == 'a' else SB_REL, A, parent_rel, fkey, acc['n_groups'], root_rel)
+    out_rel = ctx.sa_rel() if stage == 'a' else ctx.sb_rel()
+    bad = annex_problems(ctx, out_rel, A, parent_rel, fkey, acc['n_groups'], root_rel)
     if bad: die(f'kilit eki bellek içi denetimi geçmedi: {bad}')
-    return emit(ctx, a, SA_REL if stage == 'a' else SB_REL, A, 'sa' if stage == 'a' else 'sb')
+    return emit(ctx, a, out_rel, A, 'sa' if stage == 'a' else 'sb')
 
 # ---------------------------------------------------------------- koşu onay eki
 def pip_freeze_sha():
@@ -283,7 +287,7 @@ def pip_freeze_sha():
     return hashlib.sha256(fr.encode('utf-8')).hexdigest()
 
 def annex_field_problems(ctx, A, stage, lock_sha, sa_sha=None):
-    """static39.verify_annex eşdeğeri (gerçek koşu): alanlar, bütçe tavanı, kod/sözleşme/S7/kart/pip/kod sınaması SHA'ları ve çapraz denetim."""
+    """static39.verify_annex eşdeğeri (gerçek koşu): alanlar, bütçe tavanı, kod/sözleşme/S7/S8/kart/pip/kod sınaması SHA'ları ve çapraz denetim."""
     bad = [f'alan eksik: {k}' for k in ANNEX_FIELDS if k not in A or A[k] in (None, '', {}, [])]
     if stage == 'b' and not A.get('sa_kilit_eki_sha256'): bad.append('alan eksik: sa_kilit_eki_sha256')
     if bad: return bad
@@ -297,6 +301,7 @@ def annex_field_problems(ctx, A, stage, lock_sha, sa_sha=None):
     if A['lock_sha256'] != lock_sha: bad.append('lock_sha256 kilitle uyuşmuyor')
     if A['sozlesme_sha256'] != ctx.sha(CONTRACT_REL): bad.append('sozlesme_sha256 uyuşmuyor')
     if not os.path.exists(ctx.P(S7_REL)) or ctx.sha(S7_REL) != A['s7_sha256'] or A['s7_sha256'] != S7_SHA: bad.append('s7_sha256 S7 dosyası/dondurulmuş SHA ile uyuşmuyor')
+    if not os.path.exists(ctx.P(S8_REL)) or ctx.sha(S8_REL) != A['s8_sha256'] or A['s8_sha256'] != S8_SHA: bad.append('s8_sha256 S8 dosyası/dondurulmuş SHA ile uyuşmuyor')
     kk = A['kosu_karti']; kp = str(kk.get('path', '')) if isinstance(kk, dict) else ''
     if not (kp.startswith('on_kayit/') and '..' not in kp.split('/') and os.path.exists(ctx.P(kp))): bad.append(f'kosu_karti.path on_kayit altında mevcut dosya değil: {kp}')
     elif ctx.sha(kp) != kk.get('sha256'): bad.append('kosu_karti.sha256 uyuşmuyor')
@@ -325,10 +330,10 @@ def cmd_annex(ctx, a):
     if not (kp.startswith('on_kayit/') and '..' not in kp.split('/') and os.path.exists(ctx.P(kp))): die(f'--card on_kayit altında mevcut dosya olmalı: {a.card!r}')
     sa_sha = None
     if st == 'b':
-        sap = os.path.abspath(a.sa_annex) if a.sa_annex else ctx.P(SA_REL)
+        sap = os.path.abspath(a.sa_annex) if a.sa_annex else ctx.P(ctx.sa_rel())
         if not os.path.exists(sap): die(f'kilit eki Sa39 yok: {sap}')
         sa_sha = sha(sap)
-    A = dict(stage=st, kod_sha256={r: ctx.sha(r) for r in REQUIRED_CODE}, sozlesme_sha256=ctx.sha(CONTRACT_REL), lock_sha256=sha(lock_p), s7_sha256=ctx.sha(S7_REL),
+    A = dict(stage=st, kod_sha256={r: ctx.sha(r) for r in REQUIRED_CODE}, sozlesme_sha256=ctx.sha(CONTRACT_REL), lock_sha256=sha(lock_p), s7_sha256=ctx.sha(S7_REL), s8_sha256=ctx.sha(S8_REL),
              kodtest_rapor_sha256=None, kosu_karti=dict(path=kp, sha256=ctx.sha(kp)), pip_freeze_sha256=pip_freeze_sha(), butce_s=a.budget_s, hiz_olcumu=a.speed, sorumlu=a.responsible,
              donanim=a.hardware, kullanici_onay_tarihi=a.approval_date + (f' ({a.approval_note})' if a.approval_note else ''))
     ct = ctx.P(f'runs/{CODETEST_TAG}{ctx.version()[:8]}/report.json')
