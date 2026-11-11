@@ -588,6 +588,17 @@ Bu dosya, `E:\1001 projesi 2026\docs\PROJECT_STATE.md` içindeki bu faaliyete ai
         - **B3a gate'i (Opus): PASS.** Engellemeyen not: kart §6'daki "labels.json erişim günlüğünde olmamalı" ifadesi denetimden katıdır (denetim yalnız SHA doğrulama rolüne izin verir); sonraki kart sürümünde düzeltilecek.
       - **Onay eki a (yeni):** `on_kayit/IEEE39_STATIK_KOSU_ONAYI_a_88d748d4.json`, SHA `28472bc6d6227b6971f7680e7faa29ca1252ab54646797d1744e6bb1dbe57351` (onay tarihi 2026-11-11; önce `--dry`, başlatıcı ortamında; pip freeze `7ff49d0b…`).
       - B3 öncesi: boş commit 12,19 GB, boş fiziksel 3,13 GB; C: boş 39 GB; `runs/ieee39_static_a_88d748d4` yok. B3 (S-a39 üretim) başlatılıyor; günlük `runs/sa39_88d748d4_konsol.log`.
+      - **B3 (yeniden), sürüm8 `88d748d4` [S]:** 11:39:54–11:57:44, `CIKIS 0`, `success` true, 14.400 kayıt. Günlük adı kart §4.5'ten bilerek sapar (`runs/sa39_88d748d4_konsol.log`; eski günlük değişmesin diye).
+        - T2 1,662e-8 (3.600 nokta); T3 p = 0,967 (n = 12.240); T7, T8 (72/18/12/18), T13b_a (10 çapa, 0 fark), S-T0 50/50 geçti. T16 (S8): 400/400 aynı çözüm, alternatif ve alias sayıları 0, max_diff 3,30e-9.
+        - Denetim 13/13 PASS. Manifest: v8 `88d748d4…`, onay eki `28472bc6…`, kilit `84c31cbf…`, s7 `6ca1bb35…`, s8 `70169642…`. clean_false_alarm: eski %37,2, cal %1,78 (n = 12.240). Medyan σ/|Pf| %0,93.
+        - SHA: report `96aaccf8bcc7…`, audit `d08bd8f098ac…`, manifest `e3c700d2ce9d…`, features_primary `b481c67ccd7e…` (eski koşuyla aynı dosya). E: yedeği 131 dosya bayt eşit.
+        - Süre: döngü 1.015,9 s, done 1.065,7 s, konsol 1.070 s (bütçe 3.600 s'nin %29,7'si). P = 794,6 s döngüyü %21,8 küçük kestirdi; P(W_done) %1 içinde. Kural değişmez; B4a'da P(W_done) ve 6 × W_done P'nin yanında gösterilir.
+        - **S8 §4 bit karşılaştırması: ÖZDEŞ.** 2.754/2.754 test dışı dizi; 18 test grubunda yalnız `record_id` yüklendi, 18/18 liste aynı; features_primary 12.240 test dışı satır × 12 sütun aynı (test satırları önce maskelendi). 72 eğitim kaydı tohumdan bit düzeyinde yeniden üretildi.
+        - Gate betikleri kalıcı yere kopyalandı: `runs/gate_betikleri/` (E:, git dışı): bitcmp_sa39_s8.py `ffb61258…`, repro72_sa39.py `52913a91…`, integrity_sa39.py `b94522a7…`.
+        - Eski koşu (`…_1e2ab319`) eski Sa39 ekindeki 131 sabit SHA ile hâlâ eşleşiyor (P12).
+        - **B3 gate'i (Opus): PASS.**
+      - **Sa39 kilit eki (yeni):** `on_kayit/analiz_kumesi_kilidi_ieee39_ek_Sa39_88d748d4.json`, SHA `a4c1f48324b36f3f63266fbc9dfd045c78ca0da3b61479f966ca28e4172468b3` (C: ve E: aynı). `verify_locks39 --require sa`: 321 eşleşme, 0 sorun.
+      - B4a (yeniden): S-b39 duman başlatılıyor; `--sa-dir runs/ieee39_static_a_smoke_88d748d4`, günlük `runs/sb39_smoke_88d748d4_konsol.log`.
 
 - 9 Kasım 2026 [K]: kullanıcının isteğiyle graf (GNN) veri eki planı taslağı yazıldı (`plan_taslak/GRAF_VERI_EKI_PLANI.md` v0.1, commit `efc2453`).
   - Süreç notu [S]: bu satır `3f1e264`'te dosya yolu ve commit kimliği eksik yazılmıştı.
