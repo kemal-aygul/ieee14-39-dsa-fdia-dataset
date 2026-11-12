@@ -1,0 +1,204 @@
+{
+ "bus_index": "0 tabanlı; graf düğüm sırasıyla aynı (constants.json); target_buses JSON dizesi, değerler 0 tabanlı (dönüşüm yok)",
+ "card": "on_kayit/Z1C_TANIM_KARTI.md",
+ "card_sha256": "a608efbb8cdca17a6b7aa781475622db8775d2a08d0de60f8b9aff1e127b2bc1",
+ "epsilon": 1e-06,
+ "epsilon_rule": "m_b > 1e-6 (göreli; ε·max|c| çarpımlı biçim kullanılmaz) [K, A-Z8]",
+ "family_rule": {
+  "C1": {
+   "bus_label_defined": false,
+   "c_A": 1,
+   "dos": 0,
+   "stage": "b",
+   "structural_check": "c ≡ 0, target_buses/changed_buses = []",
+   "y_channel": "mask_true",
+   "y_target_y_changed": "tüm sıfır"
+  },
+  "C2-F": {
+   "bus_label_defined": true,
+   "c_A": 1,
+   "dos": 0,
+   "stage": "b",
+   "structural_check": "c sonlu ve max|c| > 0; target_buses geçerli (boş değil, yinelenmez, {0..NB−1}∖{REF})",
+   "y_channel": "mask_true",
+   "y_target_y_changed": "§3 tanımına göre"
+  },
+  "C2-R": {
+   "bus_label_defined": true,
+   "c_A": 1,
+   "dos": 0,
+   "stage": "b",
+   "structural_check": "c sonlu ve max|c| > 0; target_buses geçerli (boş değil, yinelenmez, {0..NB−1}∖{REF})",
+   "y_channel": "mask_true",
+   "y_target_y_changed": "§3 tanımına göre"
+  },
+  "C2-V": {
+   "bus_label_defined": true,
+   "c_A": 1,
+   "dos": 0,
+   "stage": "b",
+   "structural_check": "c sonlu ve max|c| > 0; target_buses geçerli (boş değil, yinelenmez, {0..NB−1}∖{REF})",
+   "y_channel": "mask_true",
+   "y_target_y_changed": "§3 tanımına göre"
+  },
+  "C2o": {
+   "bus_label_defined": true,
+   "c_A": 1,
+   "dos": 0,
+   "stage": "b",
+   "structural_check": "c sonlu ve max|c| > 0; target_buses geçerli (boş değil, yinelenmez, {0..NB−1}∖{REF})",
+   "y_channel": "mask_true",
+   "y_target_y_changed": "§3 tanımına göre"
+  },
+  "C3": {
+   "bus_label_defined": true,
+   "c_A": 1,
+   "dos": 0,
+   "stage": "b",
+   "structural_check": "c sonlu ve max|c| > 0; target_buses geçerli (boş değil, yinelenmez, {0..NB−1}∖{REF})",
+   "y_channel": "mask_true",
+   "y_target_y_changed": "§3 tanımına göre"
+  },
+  "D1": {
+   "bus_label_defined": true,
+   "c_A": 0,
+   "dos": 1,
+   "stage": "b",
+   "structural_check": "c ≡ 0, listeler [], mask_true tüm sıfır",
+   "y_channel": "tüm sıfır",
+   "y_target_y_changed": "tüm sıfır"
+  },
+  "D2": {
+   "bus_label_defined": true,
+   "c_A": 0,
+   "dos": 1,
+   "stage": "b",
+   "structural_check": "c ≡ 0, listeler [], mask_true tüm sıfır",
+   "y_channel": "tüm sıfır",
+   "y_target_y_changed": "tüm sıfır"
+  },
+  "D3": {
+   "bus_label_defined": true,
+   "c_A": 1,
+   "dos": 1,
+   "stage": "b",
+   "structural_check": "c sonlu ve max|c| > 0; target_buses geçerli (boş değil, yinelenmez, {0..NB−1}∖{REF})",
+   "y_channel": "mask_true",
+   "y_target_y_changed": "§3 tanımına göre"
+  },
+  "clean": {
+   "bus_label_defined": true,
+   "c_A": 0,
+   "dos": 0,
+   "stage": "a",
+   "structural_check": "attack_family=clean, c_A=0, dos=0, mask_true tüm sıfır; c/target_buses/changed_buses okunmaz",
+   "y_channel": "tüm sıfır",
+   "y_target_y_changed": "tüm sıfır"
+  }
+ },
+ "files": {
+  "arrays": {
+   "bus_label_defined": {
+    "dtype": "bool",
+    "meaning": "bara düzeyi etiketin tanımlı olup olmadığı (aile kuralı)",
+    "shape": "(n,)"
+   },
+   "record_id": {
+    "dtype": "<U (graf kayıt dosyasıyla aynı)",
+    "shape": "(n,)"
+   },
+   "y_changed": {
+    "dtype": "bool",
+    "meaning": "ikincil: m_b > ε; REF dahil",
+    "shape": "(n, 14)"
+   },
+   "y_channel": {
+    "dtype": "bool",
+    "meaning": "kanal düzeyi: mask_true = supp(a) (C1 ve saldırı aileleri); temiz, D1, D2 tüm sıfır",
+    "shape": "(n, 92)"
+   },
+   "y_target": {
+    "dtype": "bool",
+    "meaning": "birincil: b ∈ target_buses ve m_b > ε; REF içermez",
+    "shape": "(n, 14)"
+   }
+  },
+  "pattern": "labels_loc_<sa|sb>_g<N>.npz"
+ },
+ "groups_spec": "all",
+ "histogram": {
+  "edges": [
+   1e-16,
+   1e-15,
+   1e-14,
+   1e-13,
+   1e-12,
+   1e-11,
+   1e-10,
+   1e-09,
+   1e-08,
+   1e-07,
+   1e-06,
+   1e-05,
+   0.0001,
+   0.001,
+   0.01,
+   0.1,
+   1.0
+  ],
+  "rule": "np.searchsorted(edges, m_b, side='right'); exact_zero ve (0,1e-16) ayrı; yalnız eğitim"
+ },
+ "m_b_expression": "max(abs(c[θ_b]), abs(c[V_b])) / max(abs(c)); REF: abs(c[V_REF]) / max(abs(c)); float64",
+ "preconditions_and_consistency": "kart §3; kaynak veri kusuru (§7: durur, yazılmaz) ve tutarlılık ihlali (§7: kod kusuru, durur); boş y_target yalnız sayılır",
+ "reads": {
+  "S_a": [
+   "record_id",
+   "split",
+   "group_id",
+   "attack_family",
+   "c_A",
+   "dos",
+   "se_code",
+   "mask_true"
+  ],
+  "S_b": [
+   "record_id",
+   "split",
+   "group_id",
+   "attack_family",
+   "c_A",
+   "dos",
+   "feasible",
+   "se_code",
+   "c",
+   "target_buses",
+   "changed_buses",
+   "mask_true"
+  ],
+  "graph": [
+   "record_id"
+  ],
+  "role_graph": "structural-check",
+  "role_source": "export"
+ },
+ "ref_decision": "[K, 12 Kasım 2026] y_changed REF dahil (\"A-Z3 aynen\"); y_target REF içermez (target_buses REF dışlar); saklanan changed_buses REF içermez ve etiket olarak kullanılmaz",
+ "row_set": {
+  "S_a": "se_code == ok",
+  "S_b": "feasible == 1 and se_code == ok",
+  "expected_rows": {
+   "a": 14400,
+   "b": 115262
+  },
+  "rule": "features_primary ve graf kayıt dosyalarıyla aynı satır kümesi; record_id graf kayıt dosyasındaki diziyle bit düzeyinde aynı"
+ },
+ "schema": "localization_labels/1",
+ "state_vector": {
+  "NB": 14,
+  "N_ST": 27,
+  "REF": 0,
+  "layout": "c = [θ (NB−1; ref açısı çıkarılmış, rad), V (NB, pu)]",
+  "theta_col": "b (b < REF), b−1 (b > REF)",
+  "v_col": "NB−1+b"
+ },
+ "system": "ieee14"
+}

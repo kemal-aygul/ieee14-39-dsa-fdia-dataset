@@ -1,0 +1,1175 @@
+{
+ "tool": "audit_localization 1.0",
+ "system": "ieee14",
+ "loc_dir": "ieee14_localization_v1",
+ "t": "2026-11-13 00:27:56",
+ "synthetic": false,
+ "checks": {
+  "constants": {
+   "pass_": true,
+   "sa_sb_equal": true,
+   "dims": {
+    "NB": 14,
+    "NL": 20,
+    "REF": 0,
+    "NC": 92
+   },
+   "expected": [
+    14,
+    0,
+    92
+   ]
+  },
+  "label_files": {
+   "pass_": true,
+   "expected": 240,
+   "present": 240,
+   "missing": [],
+   "unexpected": []
+  },
+  "structure_source": {
+   "pass_": true,
+   "counts": {},
+   "groups": []
+  },
+  "preconditions": {
+   "pass_": true,
+   "counts": {},
+   "groups": []
+  },
+  "layout_dtypes_shapes": {
+   "pass_": true,
+   "counts": {},
+   "groups": []
+  },
+  "row_set": {
+   "pass_": true,
+   "counts": {},
+   "groups": []
+  },
+  "row_order": {
+   "pass_": true,
+   "counts": {},
+   "groups": []
+  },
+  "labels_y_target": {
+   "pass_": true,
+   "counts": {},
+   "groups": [],
+   "note": "uretici dizisi ile kaynaktan yeniden turetilen dizi bit duzeyinde esit"
+  },
+  "labels_y_changed": {
+   "pass_": true,
+   "counts": {},
+   "groups": [],
+   "note": "uretici dizisi ile kaynaktan yeniden turetilen dizi bit duzeyinde esit"
+  },
+  "labels_y_channel": {
+   "pass_": true,
+   "counts": {},
+   "groups": [],
+   "note": "uretici dizisi ile kaynaktan yeniden turetilen dizi bit duzeyinde esit"
+  },
+  "labels_bus_label_defined": {
+   "pass_": true,
+   "counts": {},
+   "groups": [],
+   "note": "uretici dizisi ile kaynaktan yeniden turetilen dizi bit duzeyinde esit"
+  },
+  "family_C1_defined_false": {
+   "pass_": true,
+   "counts": {},
+   "groups": []
+  },
+  "family_defined_true": {
+   "pass_": true,
+   "counts": {},
+   "groups": []
+  },
+  "family_zero_labels": {
+   "pass_": true,
+   "counts": {},
+   "groups": []
+  },
+  "consistency": {
+   "pass_": true,
+   "counts": {},
+   "groups": []
+  },
+  "source_sha_vs_lock": {
+   "pass_": true,
+   "counts": {},
+   "groups": []
+  },
+  "row_totals": {
+   "pass_": true,
+   "rows": {
+    "a": 14400,
+    "b": 115262
+   },
+   "expected": {
+    "a": 14400,
+    "b": 115262
+   }
+  },
+  "report_present": {
+   "pass_": true
+  },
+  "report_counts": {
+   "pass_": true,
+   "n_matched": 310,
+   "mismatches": []
+  },
+  "report_coverage": {
+   "pass_": true,
+   "not_found": [],
+   "hist_not_found": [],
+   "note": "rapor anahtar adlari belirsiz (F4-F6); eslesmeyen sayilar uretici cikti bicimiyle uzlastirilmali"
+  },
+  "report_hygiene": {
+   "pass_": true,
+   "n_violations": 0,
+   "examples": []
+  },
+  "schema_json": {
+   "pass_": true,
+   "eps": 1e-06,
+   "why": ""
+  },
+  "manifest": {
+   "pass_": true,
+   "problems": [],
+   "n_problems": 0,
+   "covered": {
+    "labels": 240,
+    "locks": 3,
+    "sources": 240,
+    "graph": 240
+   }
+  },
+  "producer_access_log": {
+   "pass_": true,
+   "n_entries": 486,
+   "problems": [],
+   "n_problems": 0
+  },
+  "locks": {
+   "pass_": true,
+   "problems": [],
+   "locks": {
+    "G": "on_kayit/analiz_kumesi_kilidi_ieee14_ek_G.json",
+    "Sa": "on_kayit/analiz_kumesi_kilidi_ieee14_ek_Sa.json",
+    "Sb": "on_kayit/analiz_kumesi_kilidi_ieee14_ek_Sb.json"
+   }
+  },
+  "z0_residue_measured": {
+   "pass_": true,
+   "covers_all_train_groups": true,
+   "n_train_groups": 72,
+   "note": "Z0 olcusu: changed_buses icinde max(|c_th|,|c_V|) < 1e-9*max|c| olan en az bir REF disi bara bulunan kayit orani (kart §4)"
+  },
+  "own_access": {
+   "pass_": true,
+   "n_entries": 729
+  }
+ },
+ "warnings": [],
+ "format_assumptions": [
+  "F1 etiket npz: tam olarak record_id, y_target, y_changed, y_channel, bus_label_defined anahtarlari (kart §3); dosya adi labels_loc_<sa|sb>_g<N>.npz, loc_dir icinde duz.",
+  "F2 record_id dtype graf dosyasindaki record_id dtype ile ayni olmali (kart: bit duzeyinde ayni).",
+  "F3 loc_dir icindeki dosyalar: report.json, manifest.json, access_log.jsonl, schema.json (kart §6). Eksik dosya basarisizliktir.",
+  "F4 report.json: aile ve bolme adlari yol belirteci (anahtar) olarak gecer ya da liste-of-sozluk satirlarinda family/split alanlari olarak; metrikler son anahtar ad(lar)i ile esleştirilir (esnek takma ad kumeleri, bkz. METRICS). Bulunamayan sayi report_coverage kontrolunu kaldirir, bulunan ama farkli sayi report_counts kontrolunu kaldirir.",
+  "F5 histogram: yalniz train, yolunda \"hist\" gecen yaprak; grup belirteci target / non_target / ref; deger 19 uzunluklu liste [sifir, (0,1e-16), searchsorted dilim 1..17] ya da 18 uzunluklu liste (searchsorted dilim 0..17, sifir ve (0,1e-16) birlikte). Aile duzeyinde ya da tum ailelerin toplami olarak aranir.",
+  "F6 eps yakinligi: yalniz train, yolunda \"prox\" / \"near\" gecen yaprak; grup belirteci aynisi; deger [(1e-7,1e-6], (1e-6,1e-5]] ikili listesi ya da yolunda 1e-7/1e-5 gecen iki skaler.",
+  "F7 test/cal icin raporda yolunda test/cal gecen yapraklarda: hist/prox/near/edges/bin/mean/std/min/max/median/quantile/percentile/dist/mb adli anahtar, tamsayi olmayan sayi ya da >= 3 elemanli sayi listesi dagilim sayilir ve basarisizliktir.",
+  "F8 manifest.json: (yol, sha256) ciftleri genel olarak taranir (sozluk {ad: sha} ya da {path/file/name, sha256}); records_g*.npz kaynak, graph_records_* graf, analiz_kumesi_kilidi_* kilit (PROJ goreli), digerleri loc_dir icinde cozulur. Her etiket npz'si, Sa/Sb/G kilitleri ve (kosulan grup kumesi icin) her kaynak/graf dosyasinin SHA'si manifestte bulunmali ve diskle eslesmeli.",
+  "F9 uretici access_log.jsonl: satirlar {path, sha256, role, [split]}; split yoksa grup eki constants group_splits ile cozulur; kaynak stage'i yolun ust klasor adindan (sa_dir/sb_dir taban adi) bulunur.",
+  "F10 kaynak/graf/kilit dosyalari: kilit zinciri on_kayit/analiz_kumesi_kilidi_<sistem>_ek_G*.json {sa_lock, sa_lock_sha, sb_lock, sb_lock_sha, graph_dir, graph_files}; Sa kilidi {run_dir, static_a_files{ad: sha}}, Sb kilidi {run_dir, static_b_files{ad: sha}} (kilit adlarindaki dizin: PROJ goreli).",
+  "F11 mask_true ⊆ mask_avail (D3) kart §4 okuma listesinde olmadigi icin denetlenmez.",
+  "F12 beklenen grup kumesi constants.json group_splits anahtarlaridir (her iki asama); --groups ile daraltilir.",
+  "F13 schema.json icinde adinda \"eps\" gecen sayisal bir alan varsa 1e-6 olmali; yoksa uyari."
+ ],
+ "groups_spec": "all",
+ "code_sha256": "ef544fc2a792be01b5dcb56ca60650767876fae6388760c65be332eb09d9d780",
+ "counts": {
+  "train": {
+   "clean": {
+    "n": 8640,
+    "defined": 8640
+   },
+   "C1": {
+    "n": 8640,
+    "defined": 0
+   },
+   "C2-F": {
+    "n": 8640,
+    "defined": 8640,
+    "y_target_sum": 17342,
+    "y_changed_sum": 29688,
+    "empty_y_target": 0,
+    "empty_y_changed": 0,
+    "target_le_eps": 0,
+    "a": 3905,
+    "b": 0,
+    "extra": 0
+   },
+   "C2-R": {
+    "n": 324,
+    "defined": 324,
+    "y_target_sum": 333,
+    "y_changed_sum": 333,
+    "empty_y_target": 0,
+    "empty_y_changed": 0,
+    "target_le_eps": 106,
+    "a": 104,
+    "b": 0,
+    "extra": 0
+   },
+   "C2-V": {
+    "n": 8640,
+    "defined": 8640,
+    "y_target_sum": 17249,
+    "y_changed_sum": 29746,
+    "empty_y_target": 0,
+    "empty_y_changed": 0,
+    "target_le_eps": 0,
+    "a": 3966,
+    "b": 0,
+    "extra": 0
+   },
+   "C2o": {
+    "n": 8640,
+    "defined": 8640,
+    "y_target_sum": 17310,
+    "y_changed_sum": 29772,
+    "empty_y_target": 0,
+    "empty_y_changed": 0,
+    "target_le_eps": 0,
+    "a": 3903,
+    "b": 0,
+    "extra": 0
+   },
+   "C3": {
+    "n": 8382,
+    "defined": 8382,
+    "y_target_sum": 16716,
+    "y_changed_sum": 28353,
+    "empty_y_target": 0,
+    "empty_y_changed": 0,
+    "target_le_eps": 0,
+    "a": 3370,
+    "b": 0,
+    "extra": 0
+   },
+   "D1": {
+    "n": 8620,
+    "defined": 8620
+   },
+   "D2": {
+    "n": 8631,
+    "defined": 8631
+   },
+   "D3": {
+    "n": 8640,
+    "defined": 8640,
+    "y_target_sum": 17350,
+    "y_changed_sum": 30022,
+    "empty_y_target": 0,
+    "empty_y_changed": 0,
+    "target_le_eps": 0,
+    "a": 3987,
+    "b": 0,
+    "extra": 0
+   }
+  },
+  "val": {
+   "clean": {
+    "n": 2160,
+    "defined": 2160
+   },
+   "C1": {
+    "n": 2160,
+    "defined": 0
+   },
+   "C2-F": {
+    "n": 2160,
+    "defined": 2160,
+    "y_target_sum": 4338,
+    "y_changed_sum": 7476,
+    "empty_y_target": 0,
+    "empty_y_changed": 0,
+    "target_le_eps": 0,
+    "a": 986,
+    "b": 0,
+    "extra": 0
+   },
+   "C2-R": {
+    "n": 67,
+    "defined": 67,
+    "y_target_sum": 67,
+    "y_changed_sum": 67,
+    "empty_y_target": 0,
+    "empty_y_changed": 0,
+    "target_le_eps": 26,
+    "a": 23,
+    "b": 0,
+    "extra": 0
+   },
+   "C2-V": {
+    "n": 2160,
+    "defined": 2160,
+    "y_target_sum": 4386,
+    "y_changed_sum": 7549,
+    "empty_y_target": 0,
+    "empty_y_changed": 0,
+    "target_le_eps": 0,
+    "a": 985,
+    "b": 0,
+    "extra": 0
+   },
+   "C2o": {
+    "n": 2160,
+    "defined": 2160,
+    "y_target_sum": 4273,
+    "y_changed_sum": 7469,
+    "empty_y_target": 0,
+    "empty_y_changed": 0,
+    "target_le_eps": 0,
+    "a": 1002,
+    "b": 0,
+    "extra": 0
+   },
+   "C3": {
+    "n": 2102,
+    "defined": 2102,
+    "y_target_sum": 4125,
+    "y_changed_sum": 7048,
+    "empty_y_target": 0,
+    "empty_y_changed": 0,
+    "target_le_eps": 0,
+    "a": 843,
+    "b": 0,
+    "extra": 0
+   },
+   "D1": {
+    "n": 2158,
+    "defined": 2158
+   },
+   "D2": {
+    "n": 2159,
+    "defined": 2159
+   },
+   "D3": {
+    "n": 2160,
+    "defined": 2160,
+    "y_target_sum": 4276,
+    "y_changed_sum": 7428,
+    "empty_y_target": 0,
+    "empty_y_changed": 0,
+    "target_le_eps": 0,
+    "a": 1006,
+    "b": 0,
+    "extra": 0
+   }
+  },
+  "cal": {
+   "clean": {
+    "n": 1440,
+    "defined": 1440
+   },
+   "C1": {
+    "n": 1440,
+    "defined": 0
+   },
+   "C2-F": {
+    "n": 1440,
+    "defined": 1440,
+    "y_target_sum": 2895,
+    "y_changed_sum": 5044,
+    "empty_y_target": 0,
+    "empty_y_changed": 0,
+    "target_le_eps": 0,
+    "a": 681,
+    "b": 0,
+    "extra": 0
+   },
+   "C2-R": {
+    "n": 50,
+    "defined": 50,
+    "y_target_sum": 50,
+    "y_changed_sum": 50,
+    "empty_y_target": 0,
+    "empty_y_changed": 0,
+    "target_le_eps": 18,
+    "a": 17,
+    "b": 0,
+    "extra": 0
+   },
+   "C2-V": {
+    "n": 1440,
+    "defined": 1440,
+    "y_target_sum": 2925,
+    "y_changed_sum": 5041,
+    "empty_y_target": 0,
+    "empty_y_changed": 0,
+    "target_le_eps": 0,
+    "a": 670,
+    "b": 0,
+    "extra": 0
+   },
+   "C2o": {
+    "n": 1440,
+    "defined": 1440,
+    "y_target_sum": 2834,
+    "y_changed_sum": 4880,
+    "empty_y_target": 0,
+    "empty_y_changed": 0,
+    "target_le_eps": 0,
+    "a": 654,
+    "b": 0,
+    "extra": 0
+   },
+   "C3": {
+    "n": 1392,
+    "defined": 1392,
+    "y_target_sum": 2730,
+    "y_changed_sum": 4669,
+    "empty_y_target": 0,
+    "empty_y_changed": 0,
+    "target_le_eps": 0,
+    "a": 554,
+    "b": 0,
+    "extra": 0
+   },
+   "D1": {
+    "n": 1437,
+    "defined": 1437
+   },
+   "D2": {
+    "n": 1440,
+    "defined": 1440
+   },
+   "D3": {
+    "n": 1440,
+    "defined": 1440,
+    "y_target_sum": 2894,
+    "y_changed_sum": 4897,
+    "empty_y_target": 0,
+    "empty_y_changed": 0,
+    "target_le_eps": 0,
+    "a": 628,
+    "b": 0,
+    "extra": 0
+   }
+  },
+  "test": {
+   "clean": {
+    "n": 2160,
+    "defined": 2160
+   },
+   "C1": {
+    "n": 2160,
+    "defined": 0
+   },
+   "C2-F": {
+    "n": 2160,
+    "defined": 2160,
+    "y_target_sum": 4302,
+    "y_changed_sum": 7403,
+    "empty_y_target": 0,
+    "empty_y_changed": 0,
+    "target_le_eps": 0,
+    "a": 960,
+    "b": 0,
+    "extra": 0
+   },
+   "C2-R": {
+    "n": 87,
+    "defined": 87,
+    "y_target_sum": 89,
+    "y_changed_sum": 89,
+    "empty_y_target": 0,
+    "empty_y_changed": 0,
+    "target_le_eps": 30,
+    "a": 28,
+    "b": 0,
+    "extra": 0
+   },
+   "C2-V": {
+    "n": 2160,
+    "defined": 2160,
+    "y_target_sum": 4239,
+    "y_changed_sum": 7310,
+    "empty_y_target": 0,
+    "empty_y_changed": 0,
+    "target_le_eps": 0,
+    "a": 964,
+    "b": 0,
+    "extra": 0
+   },
+   "C2o": {
+    "n": 2160,
+    "defined": 2160,
+    "y_target_sum": 4292,
+    "y_changed_sum": 7387,
+    "empty_y_target": 0,
+    "empty_y_changed": 0,
+    "target_le_eps": 0,
+    "a": 976,
+    "b": 0,
+    "extra": 0
+   },
+   "C3": {
+    "n": 2098,
+    "defined": 2098,
+    "y_target_sum": 4072,
+    "y_changed_sum": 7004,
+    "empty_y_target": 0,
+    "empty_y_changed": 0,
+    "target_le_eps": 0,
+    "a": 865,
+    "b": 0,
+    "extra": 0
+   },
+   "D1": {
+    "n": 2156,
+    "defined": 2156
+   },
+   "D2": {
+    "n": 2159,
+    "defined": 2159
+   },
+   "D3": {
+    "n": 2160,
+    "defined": 2160,
+    "y_target_sum": 4354,
+    "y_changed_sum": 7504,
+    "empty_y_target": 0,
+    "empty_y_changed": 0,
+    "target_le_eps": 0,
+    "a": 982,
+    "b": 0,
+    "extra": 0
+   }
+  }
+ },
+ "train_only": {
+  "histogram_bins": [
+   "zero",
+   "(0,1e-16)",
+   "searchsorted_1",
+   "searchsorted_2",
+   "searchsorted_3",
+   "searchsorted_4",
+   "searchsorted_5",
+   "searchsorted_6",
+   "searchsorted_7",
+   "searchsorted_8",
+   "searchsorted_9",
+   "searchsorted_10",
+   "searchsorted_11",
+   "searchsorted_12",
+   "searchsorted_13",
+   "searchsorted_14",
+   "searchsorted_15",
+   "searchsorted_16",
+   "searchsorted_17"
+  ],
+  "edges": [
+   1e-16,
+   1e-15,
+   1e-14,
+   1e-13,
+   1e-12,
+   1e-11,
+   1e-10,
+   1e-09,
+   1e-08,
+   1e-07,
+   1e-06,
+   1e-05,
+   0.0001,
+   0.001,
+   0.01,
+   0.1,
+   1.0
+  ],
+  "histogram": {
+   "C2-F": {
+    "target": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     307,
+     8664,
+     8370
+    ],
+    "nontarget": [
+     78727,
+     3905,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     108,
+     5482,
+     6486,
+     270
+    ],
+    "ref": [
+     8640,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "C2-R": {
+    "target": [
+     2,
+     22,
+     80,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     9,
+     324
+    ],
+    "nontarget": [
+     3773,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "ref": [
+     324,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "C2-V": {
+    "target": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     9,
+     124,
+     1289,
+     7939,
+     7886
+    ],
+    "nontarget": [
+     78608,
+     3885,
+     81,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     4,
+     75,
+     559,
+     3310,
+     7787,
+     758
+    ],
+    "ref": [
+     8640,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "C2o": {
+    "target": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     269,
+     8673,
+     8366
+    ],
+    "nontarget": [
+     78645,
+     3903,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     117,
+     5581,
+     6490,
+     274
+    ],
+    "ref": [
+     8640,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "C3": {
+    "target": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     297,
+     8266,
+     8150
+    ],
+    "nontarget": [
+     77243,
+     3370,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     104,
+     5213,
+     6088,
+     232
+    ],
+    "ref": [
+     8382,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "D3": {
+    "target": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     5,
+     318,
+     8682,
+     8345
+    ],
+    "nontarget": [
+     78311,
+     3987,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     149,
+     5594,
+     6633,
+     295
+    ],
+    "ref": [
+     8640,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "eps_proximity": {
+   "C2-F": {
+    "target": [
+     0,
+     0
+    ],
+    "nontarget": [
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0
+    ]
+   },
+   "C2-R": {
+    "target": [
+     0,
+     0
+    ],
+    "nontarget": [
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0
+    ]
+   },
+   "C2-V": {
+    "target": [
+     0,
+     1
+    ],
+    "nontarget": [
+     0,
+     4
+    ],
+    "ref": [
+     0,
+     0
+    ]
+   },
+   "C2o": {
+    "target": [
+     0,
+     0
+    ],
+    "nontarget": [
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0
+    ]
+   },
+   "C3": {
+    "target": [
+     0,
+     0
+    ],
+    "nontarget": [
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0
+    ]
+   },
+   "D3": {
+    "target": [
+     0,
+     0
+    ],
+    "nontarget": [
+     0,
+     0
+    ],
+    "ref": [
+     0,
+     0
+    ]
+   }
+  },
+  "z0_residue": {
+   "C2-F": {
+    "n_train": 8640,
+    "n_with_nonref_residue": 3905,
+    "fraction": 0.4519675925925926
+   },
+   "C2-R": {
+    "n_train": 324,
+    "n_with_nonref_residue": 104,
+    "fraction": 0.32098765432098764
+   },
+   "C2-V": {
+    "n_train": 8640,
+    "n_with_nonref_residue": 3966,
+    "fraction": 0.45902777777777776
+   },
+   "C2o": {
+    "n_train": 8640,
+    "n_with_nonref_residue": 3903,
+    "fraction": 0.4517361111111111
+   },
+   "C3": {
+    "n_train": 8382,
+    "n_with_nonref_residue": 3370,
+    "fraction": 0.40205201622524456
+   },
+   "D3": {
+    "n_train": 8640,
+    "n_with_nonref_residue": 3987,
+    "fraction": 0.46145833333333336
+   }
+  }
+ },
+ "z0_residue": {
+  "C2-F": {
+   "n_train": 8640,
+   "n_with_nonref_residue": 3905,
+   "fraction": 0.4519675925925926
+  },
+  "C2-R": {
+   "n_train": 324,
+   "n_with_nonref_residue": 104,
+   "fraction": 0.32098765432098764
+  },
+  "C2-V": {
+   "n_train": 8640,
+   "n_with_nonref_residue": 3966,
+   "fraction": 0.45902777777777776
+  },
+  "C2o": {
+   "n_train": 8640,
+   "n_with_nonref_residue": 3903,
+   "fraction": 0.4517361111111111
+  },
+  "C3": {
+   "n_train": 8382,
+   "n_with_nonref_residue": 3370,
+   "fraction": 0.40205201622524456
+  },
+  "D3": {
+   "n_train": 8640,
+   "n_with_nonref_residue": 3987,
+   "fraction": 0.46145833333333336
+  }
+ },
+ "per_split_group_pass_fail": {
+  "train": {
+   "groups": 144,
+   "groups_fail": 0,
+   "groups_pass": 144
+  },
+  "val": {
+   "groups": 36,
+   "groups_fail": 0,
+   "groups_pass": 36
+  },
+  "cal": {
+   "groups": 24,
+   "groups_fail": 0,
+   "groups_pass": 24
+  },
+  "test": {
+   "groups": 36,
+   "groups_fail": 0,
+   "groups_pass": 36
+  }
+ },
+ "rows": {
+  "train/a": 8640,
+  "train/b": 69157,
+  "val/a": 2160,
+  "val/b": 17286,
+  "cal/a": 1440,
+  "cal/b": 11519,
+  "test/a": 2160,
+  "test/b": 17300
+ },
+ "pass_": true,
+ "n_checks": 27,
+ "failed_checks": []
+}

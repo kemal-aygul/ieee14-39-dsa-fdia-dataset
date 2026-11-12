@@ -1,0 +1,837 @@
+{
+ "by_family_split": {
+  "S-a": {
+   "clean": {
+    "cal": {
+     "bus_label_defined": 1440,
+     "changed_buses_le_eps": 0,
+     "empty_y_changed": 0,
+     "empty_y_target": 0,
+     "n": 1440,
+     "ref_in_y_changed": 0,
+     "target_buses_le_eps": 0,
+     "y_changed_nonref_not_in_changed_buses": 0,
+     "y_changed_size_total": 0,
+     "y_target_size_total": 0
+    },
+    "test": {
+     "bus_label_defined": 2160,
+     "changed_buses_le_eps": 0,
+     "empty_y_changed": 0,
+     "empty_y_target": 0,
+     "n": 2160,
+     "ref_in_y_changed": 0,
+     "target_buses_le_eps": 0,
+     "y_changed_nonref_not_in_changed_buses": 0,
+     "y_changed_size_total": 0,
+     "y_target_size_total": 0
+    },
+    "train": {
+     "bus_label_defined": 8640,
+     "changed_buses_le_eps": 0,
+     "empty_y_changed": 0,
+     "empty_y_target": 0,
+     "n": 8640,
+     "ref_in_y_changed": 0,
+     "target_buses_le_eps": 0,
+     "y_changed_nonref_not_in_changed_buses": 0,
+     "y_changed_size_total": 0,
+     "y_target_size_total": 0
+    },
+    "val": {
+     "bus_label_defined": 2160,
+     "changed_buses_le_eps": 0,
+     "empty_y_changed": 0,
+     "empty_y_target": 0,
+     "n": 2160,
+     "ref_in_y_changed": 0,
+     "target_buses_le_eps": 0,
+     "y_changed_nonref_not_in_changed_buses": 0,
+     "y_changed_size_total": 0,
+     "y_target_size_total": 0
+    }
+   }
+  },
+  "S-b": {
+   "C1": {
+    "cal": {
+     "bus_label_defined": 0,
+     "changed_buses_le_eps": 0,
+     "empty_y_changed": 0,
+     "empty_y_target": 0,
+     "n": 1440,
+     "ref_in_y_changed": 0,
+     "target_buses_le_eps": 0,
+     "y_changed_nonref_not_in_changed_buses": 0,
+     "y_changed_size_total": 0,
+     "y_target_size_total": 0
+    },
+    "test": {
+     "bus_label_defined": 0,
+     "changed_buses_le_eps": 0,
+     "empty_y_changed": 0,
+     "empty_y_target": 0,
+     "n": 2160,
+     "ref_in_y_changed": 0,
+     "target_buses_le_eps": 0,
+     "y_changed_nonref_not_in_changed_buses": 0,
+     "y_changed_size_total": 0,
+     "y_target_size_total": 0
+    },
+    "train": {
+     "bus_label_defined": 0,
+     "changed_buses_le_eps": 0,
+     "empty_y_changed": 0,
+     "empty_y_target": 0,
+     "n": 8640,
+     "ref_in_y_changed": 0,
+     "target_buses_le_eps": 0,
+     "y_changed_nonref_not_in_changed_buses": 0,
+     "y_changed_size_total": 0,
+     "y_target_size_total": 0
+    },
+    "val": {
+     "bus_label_defined": 0,
+     "changed_buses_le_eps": 0,
+     "empty_y_changed": 0,
+     "empty_y_target": 0,
+     "n": 2160,
+     "ref_in_y_changed": 0,
+     "target_buses_le_eps": 0,
+     "y_changed_nonref_not_in_changed_buses": 0,
+     "y_changed_size_total": 0,
+     "y_target_size_total": 0
+    }
+   },
+   "C2-F": {
+    "cal": {
+     "bus_label_defined": 1440,
+     "changed_buses_le_eps": 681,
+     "empty_y_changed": 0,
+     "empty_y_target": 0,
+     "n": 1440,
+     "ref_in_y_changed": 0,
+     "target_buses_le_eps": 0,
+     "y_changed_nonref_not_in_changed_buses": 0,
+     "y_changed_size_total": 5044,
+     "y_target_size_total": 2895
+    },
+    "test": {
+     "bus_label_defined": 2160,
+     "changed_buses_le_eps": 960,
+     "empty_y_changed": 0,
+     "empty_y_target": 0,
+     "n": 2160,
+     "ref_in_y_changed": 0,
+     "target_buses_le_eps": 0,
+     "y_changed_nonref_not_in_changed_buses": 0,
+     "y_changed_size_total": 7403,
+     "y_target_size_total": 4302
+    },
+    "train": {
+     "bus_label_defined": 8640,
+     "changed_buses_le_eps": 3905,
+     "empty_y_changed": 0,
+     "empty_y_target": 0,
+     "n": 8640,
+     "ref_in_y_changed": 0,
+     "target_buses_le_eps": 0,
+     "y_changed_nonref_not_in_changed_buses": 0,
+     "y_changed_size_total": 29688,
+     "y_target_size_total": 17342
+    },
+    "val": {
+     "bus_label_defined": 2160,
+     "changed_buses_le_eps": 986,
+     "empty_y_changed": 0,
+     "empty_y_target": 0,
+     "n": 2160,
+     "ref_in_y_changed": 0,
+     "target_buses_le_eps": 0,
+     "y_changed_nonref_not_in_changed_buses": 0,
+     "y_changed_size_total": 7476,
+     "y_target_size_total": 4338
+    }
+   },
+   "C2-R": {
+    "cal": {
+     "bus_label_defined": 50,
+     "changed_buses_le_eps": 17,
+     "empty_y_changed": 0,
+     "empty_y_target": 0,
+     "n": 50,
+     "ref_in_y_changed": 0,
+     "target_buses_le_eps": 18,
+     "y_changed_nonref_not_in_changed_buses": 0,
+     "y_changed_size_total": 50,
+     "y_target_size_total": 50
+    },
+    "test": {
+     "bus_label_defined": 87,
+     "changed_buses_le_eps": 28,
+     "empty_y_changed": 0,
+     "empty_y_target": 0,
+     "n": 87,
+     "ref_in_y_changed": 0,
+     "target_buses_le_eps": 30,
+     "y_changed_nonref_not_in_changed_buses": 0,
+     "y_changed_size_total": 89,
+     "y_target_size_total": 89
+    },
+    "train": {
+     "bus_label_defined": 324,
+     "changed_buses_le_eps": 104,
+     "empty_y_changed": 0,
+     "empty_y_target": 0,
+     "n": 324,
+     "ref_in_y_changed": 0,
+     "target_buses_le_eps": 106,
+     "y_changed_nonref_not_in_changed_buses": 0,
+     "y_changed_size_total": 333,
+     "y_target_size_total": 333
+    },
+    "val": {
+     "bus_label_defined": 67,
+     "changed_buses_le_eps": 23,
+     "empty_y_changed": 0,
+     "empty_y_target": 0,
+     "n": 67,
+     "ref_in_y_changed": 0,
+     "target_buses_le_eps": 26,
+     "y_changed_nonref_not_in_changed_buses": 0,
+     "y_changed_size_total": 67,
+     "y_target_size_total": 67
+    }
+   },
+   "C2-V": {
+    "cal": {
+     "bus_label_defined": 1440,
+     "changed_buses_le_eps": 670,
+     "empty_y_changed": 0,
+     "empty_y_target": 0,
+     "n": 1440,
+     "ref_in_y_changed": 0,
+     "target_buses_le_eps": 0,
+     "y_changed_nonref_not_in_changed_buses": 0,
+     "y_changed_size_total": 5041,
+     "y_target_size_total": 2925
+    },
+    "test": {
+     "bus_label_defined": 2160,
+     "changed_buses_le_eps": 964,
+     "empty_y_changed": 0,
+     "empty_y_target": 0,
+     "n": 2160,
+     "ref_in_y_changed": 0,
+     "target_buses_le_eps": 0,
+     "y_changed_nonref_not_in_changed_buses": 0,
+     "y_changed_size_total": 7310,
+     "y_target_size_total": 4239
+    },
+    "train": {
+     "bus_label_defined": 8640,
+     "changed_buses_le_eps": 3966,
+     "empty_y_changed": 0,
+     "empty_y_target": 0,
+     "n": 8640,
+     "ref_in_y_changed": 0,
+     "target_buses_le_eps": 0,
+     "y_changed_nonref_not_in_changed_buses": 0,
+     "y_changed_size_total": 29746,
+     "y_target_size_total": 17249
+    },
+    "val": {
+     "bus_label_defined": 2160,
+     "changed_buses_le_eps": 985,
+     "empty_y_changed": 0,
+     "empty_y_target": 0,
+     "n": 2160,
+     "ref_in_y_changed": 0,
+     "target_buses_le_eps": 0,
+     "y_changed_nonref_not_in_changed_buses": 0,
+     "y_changed_size_total": 7549,
+     "y_target_size_total": 4386
+    }
+   },
+   "C2o": {
+    "cal": {
+     "bus_label_defined": 1440,
+     "changed_buses_le_eps": 654,
+     "empty_y_changed": 0,
+     "empty_y_target": 0,
+     "n": 1440,
+     "ref_in_y_changed": 0,
+     "target_buses_le_eps": 0,
+     "y_changed_nonref_not_in_changed_buses": 0,
+     "y_changed_size_total": 4880,
+     "y_target_size_total": 2834
+    },
+    "test": {
+     "bus_label_defined": 2160,
+     "changed_buses_le_eps": 976,
+     "empty_y_changed": 0,
+     "empty_y_target": 0,
+     "n": 2160,
+     "ref_in_y_changed": 0,
+     "target_buses_le_eps": 0,
+     "y_changed_nonref_not_in_changed_buses": 0,
+     "y_changed_size_total": 7387,
+     "y_target_size_total": 4292
+    },
+    "train": {
+     "bus_label_defined": 8640,
+     "changed_buses_le_eps": 3903,
+     "empty_y_changed": 0,
+     "empty_y_target": 0,
+     "n": 8640,
+     "ref_in_y_changed": 0,
+     "target_buses_le_eps": 0,
+     "y_changed_nonref_not_in_changed_buses": 0,
+     "y_changed_size_total": 29772,
+     "y_target_size_total": 17310
+    },
+    "val": {
+     "bus_label_defined": 2160,
+     "changed_buses_le_eps": 1002,
+     "empty_y_changed": 0,
+     "empty_y_target": 0,
+     "n": 2160,
+     "ref_in_y_changed": 0,
+     "target_buses_le_eps": 0,
+     "y_changed_nonref_not_in_changed_buses": 0,
+     "y_changed_size_total": 7469,
+     "y_target_size_total": 4273
+    }
+   },
+   "C3": {
+    "cal": {
+     "bus_label_defined": 1392,
+     "changed_buses_le_eps": 554,
+     "empty_y_changed": 0,
+     "empty_y_target": 0,
+     "n": 1392,
+     "ref_in_y_changed": 0,
+     "target_buses_le_eps": 0,
+     "y_changed_nonref_not_in_changed_buses": 0,
+     "y_changed_size_total": 4669,
+     "y_target_size_total": 2730
+    },
+    "test": {
+     "bus_label_defined": 2098,
+     "changed_buses_le_eps": 865,
+     "empty_y_changed": 0,
+     "empty_y_target": 0,
+     "n": 2098,
+     "ref_in_y_changed": 0,
+     "target_buses_le_eps": 0,
+     "y_changed_nonref_not_in_changed_buses": 0,
+     "y_changed_size_total": 7004,
+     "y_target_size_total": 4072
+    },
+    "train": {
+     "bus_label_defined": 8382,
+     "changed_buses_le_eps": 3370,
+     "empty_y_changed": 0,
+     "empty_y_target": 0,
+     "n": 8382,
+     "ref_in_y_changed": 0,
+     "target_buses_le_eps": 0,
+     "y_changed_nonref_not_in_changed_buses": 0,
+     "y_changed_size_total": 28353,
+     "y_target_size_total": 16716
+    },
+    "val": {
+     "bus_label_defined": 2102,
+     "changed_buses_le_eps": 843,
+     "empty_y_changed": 0,
+     "empty_y_target": 0,
+     "n": 2102,
+     "ref_in_y_changed": 0,
+     "target_buses_le_eps": 0,
+     "y_changed_nonref_not_in_changed_buses": 0,
+     "y_changed_size_total": 7048,
+     "y_target_size_total": 4125
+    }
+   },
+   "D1": {
+    "cal": {
+     "bus_label_defined": 1437,
+     "changed_buses_le_eps": 0,
+     "empty_y_changed": 0,
+     "empty_y_target": 0,
+     "n": 1437,
+     "ref_in_y_changed": 0,
+     "target_buses_le_eps": 0,
+     "y_changed_nonref_not_in_changed_buses": 0,
+     "y_changed_size_total": 0,
+     "y_target_size_total": 0
+    },
+    "test": {
+     "bus_label_defined": 2156,
+     "changed_buses_le_eps": 0,
+     "empty_y_changed": 0,
+     "empty_y_target": 0,
+     "n": 2156,
+     "ref_in_y_changed": 0,
+     "target_buses_le_eps": 0,
+     "y_changed_nonref_not_in_changed_buses": 0,
+     "y_changed_size_total": 0,
+     "y_target_size_total": 0
+    },
+    "train": {
+     "bus_label_defined": 8620,
+     "changed_buses_le_eps": 0,
+     "empty_y_changed": 0,
+     "empty_y_target": 0,
+     "n": 8620,
+     "ref_in_y_changed": 0,
+     "target_buses_le_eps": 0,
+     "y_changed_nonref_not_in_changed_buses": 0,
+     "y_changed_size_total": 0,
+     "y_target_size_total": 0
+    },
+    "val": {
+     "bus_label_defined": 2158,
+     "changed_buses_le_eps": 0,
+     "empty_y_changed": 0,
+     "empty_y_target": 0,
+     "n": 2158,
+     "ref_in_y_changed": 0,
+     "target_buses_le_eps": 0,
+     "y_changed_nonref_not_in_changed_buses": 0,
+     "y_changed_size_total": 0,
+     "y_target_size_total": 0
+    }
+   },
+   "D2": {
+    "cal": {
+     "bus_label_defined": 1440,
+     "changed_buses_le_eps": 0,
+     "empty_y_changed": 0,
+     "empty_y_target": 0,
+     "n": 1440,
+     "ref_in_y_changed": 0,
+     "target_buses_le_eps": 0,
+     "y_changed_nonref_not_in_changed_buses": 0,
+     "y_changed_size_total": 0,
+     "y_target_size_total": 0
+    },
+    "test": {
+     "bus_label_defined": 2159,
+     "changed_buses_le_eps": 0,
+     "empty_y_changed": 0,
+     "empty_y_target": 0,
+     "n": 2159,
+     "ref_in_y_changed": 0,
+     "target_buses_le_eps": 0,
+     "y_changed_nonref_not_in_changed_buses": 0,
+     "y_changed_size_total": 0,
+     "y_target_size_total": 0
+    },
+    "train": {
+     "bus_label_defined": 8631,
+     "changed_buses_le_eps": 0,
+     "empty_y_changed": 0,
+     "empty_y_target": 0,
+     "n": 8631,
+     "ref_in_y_changed": 0,
+     "target_buses_le_eps": 0,
+     "y_changed_nonref_not_in_changed_buses": 0,
+     "y_changed_size_total": 0,
+     "y_target_size_total": 0
+    },
+    "val": {
+     "bus_label_defined": 2159,
+     "changed_buses_le_eps": 0,
+     "empty_y_changed": 0,
+     "empty_y_target": 0,
+     "n": 2159,
+     "ref_in_y_changed": 0,
+     "target_buses_le_eps": 0,
+     "y_changed_nonref_not_in_changed_buses": 0,
+     "y_changed_size_total": 0,
+     "y_target_size_total": 0
+    }
+   },
+   "D3": {
+    "cal": {
+     "bus_label_defined": 1440,
+     "changed_buses_le_eps": 628,
+     "empty_y_changed": 0,
+     "empty_y_target": 0,
+     "n": 1440,
+     "ref_in_y_changed": 0,
+     "target_buses_le_eps": 0,
+     "y_changed_nonref_not_in_changed_buses": 0,
+     "y_changed_size_total": 4897,
+     "y_target_size_total": 2894
+    },
+    "test": {
+     "bus_label_defined": 2160,
+     "changed_buses_le_eps": 982,
+     "empty_y_changed": 0,
+     "empty_y_target": 0,
+     "n": 2160,
+     "ref_in_y_changed": 0,
+     "target_buses_le_eps": 0,
+     "y_changed_nonref_not_in_changed_buses": 0,
+     "y_changed_size_total": 7504,
+     "y_target_size_total": 4354
+    },
+    "train": {
+     "bus_label_defined": 8640,
+     "changed_buses_le_eps": 3987,
+     "empty_y_changed": 0,
+     "empty_y_target": 0,
+     "n": 8640,
+     "ref_in_y_changed": 0,
+     "target_buses_le_eps": 0,
+     "y_changed_nonref_not_in_changed_buses": 0,
+     "y_changed_size_total": 30022,
+     "y_target_size_total": 17350
+    },
+    "val": {
+     "bus_label_defined": 2160,
+     "changed_buses_le_eps": 1006,
+     "empty_y_changed": 0,
+     "empty_y_target": 0,
+     "n": 2160,
+     "ref_in_y_changed": 0,
+     "target_buses_le_eps": 0,
+     "y_changed_nonref_not_in_changed_buses": 0,
+     "y_changed_size_total": 7428,
+     "y_target_size_total": 4276
+    }
+   }
+  }
+ },
+ "card_sha256": "a608efbb8cdca17a6b7aa781475622db8775d2a08d0de60f8b9aff1e127b2bc1",
+ "difference_to_stored_changed_buses": {
+  "a_changed_buses_with_m_le_eps": "by_family_split[*][*][*].changed_buses_le_eps (sayısal kalıntı)",
+  "b_records_with_ref_in_y_changed": "by_family_split[*][*][*].ref_in_y_changed (yapısal REF dışlaması)",
+  "y_changed_nonref_not_in_changed_buses_total": 0
+ },
+ "epsilon": 1e-06,
+ "findings": {
+  "empty_y_target_attack_records": 0,
+  "note": "kart §3 bulgusu (kusur değil); boş y_changed ve y_changed∖{REF} ⊄ changed_buses 0 olmak zorundadır (aksi koşuyu durdurur)"
+ },
+ "group_ids": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59,
+  60,
+  61,
+  62,
+  63,
+  64,
+  65,
+  66,
+  67,
+  68,
+  69,
+  70,
+  71,
+  72,
+  73,
+  74,
+  75,
+  76,
+  77,
+  78,
+  79,
+  80,
+  81,
+  82,
+  83,
+  84,
+  85,
+  86,
+  87,
+  88,
+  89,
+  90,
+  91,
+  92,
+  93,
+  94,
+  95,
+  96,
+  97,
+  98,
+  99,
+  100,
+  101,
+  102,
+  103,
+  104,
+  105,
+  106,
+  107,
+  108,
+  109,
+  110,
+  111,
+  112,
+  113,
+  114,
+  115,
+  116,
+  117,
+  118,
+  119
+ ],
+ "groups_spec": "all",
+ "hygiene": {
+  "graph_role": "structural-check",
+  "source_role": "export",
+  "test_cal_statistics": "yalnız sayım; histogram/ε yakınlığı yalnız eğitim"
+ },
+ "rows": {
+  "S-a": {
+   "cal": {
+    "n_excluded": 0,
+    "n_rows": 1440,
+    "n_source": 1440
+   },
+   "test": {
+    "n_excluded": 0,
+    "n_rows": 2160,
+    "n_source": 2160
+   },
+   "train": {
+    "n_excluded": 0,
+    "n_rows": 8640,
+    "n_source": 8640
+   },
+   "val": {
+    "n_excluded": 0,
+    "n_rows": 2160,
+    "n_source": 2160
+   }
+  },
+  "S-b": {
+   "cal": {
+    "n_excluded": 1441,
+    "n_rows": 11519,
+    "n_source": 12960
+   },
+   "test": {
+    "n_excluded": 2140,
+    "n_rows": 17300,
+    "n_source": 19440
+   },
+   "train": {
+    "n_excluded": 8603,
+    "n_rows": 69157,
+    "n_source": 77760
+   },
+   "val": {
+    "n_excluded": 2154,
+    "n_rows": 17286,
+    "n_source": 19440
+   }
+  }
+ },
+ "rows_total": {
+  "S-a": 14400,
+  "S-b": 115262
+ },
+ "schema": "localization_labels/1",
+ "system": "ieee14",
+ "train_only": {
+  "bin_labels": [
+   "(0,1e-16)",
+   "[1e-16,1e-15)",
+   "[1e-15,1e-14)",
+   "[1e-14,1e-13)",
+   "[1e-13,1e-12)",
+   "[1e-12,1e-11)",
+   "[1e-11,1e-10)",
+   "[1e-10,1e-09)",
+   "[1e-09,1e-08)",
+   "[1e-08,1e-07)",
+   "[1e-07,1e-06)",
+   "[1e-06,1e-05)",
+   "[1e-05,0.0001)",
+   "[0.0001,0.001)",
+   "[0.001,0.01)",
+   "[0.01,0.1)",
+   "[0.1,1)",
+   "[1,inf)"
+  ],
+  "edges": [
+   1e-16,
+   1e-15,
+   1e-14,
+   1e-13,
+   1e-12,
+   1e-11,
+   1e-10,
+   1e-09,
+   1e-08,
+   1e-07,
+   1e-06,
+   1e-05,
+   0.0001,
+   0.001,
+   0.01,
+   0.1,
+   1.0
+  ],
+  "groups": {
+   "non_target": {
+    "exact_zero": 395307,
+    "hist": [
+     395307,
+     19050,
+     81,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     4,
+     76,
+     1037,
+     25180,
+     33484,
+     1829
+    ],
+    "prox": [
+     0,
+     4
+    ],
+    "total": 476052
+   },
+   "ref": {
+    "exact_zero": 43266,
+    "hist": [
+     43266,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "prox": [
+     0,
+     0
+    ],
+    "total": 43266
+   },
+   "target": {
+    "exact_zero": 2,
+    "hist": [
+     2,
+     22,
+     80,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     9,
+     135,
+     2480,
+     42233,
+     41441
+    ],
+    "prox": [
+     0,
+     1
+    ],
+    "total": 86406
+   }
+  },
+  "groups_note": "target: b ∈ target_buses; non_target: hedef olmayan REF dışı baralar; ref: REF barası",
+  "hist_layout": "hist = [m_b == 0] + [searchsorted dilimi 0..17] (19 uzunluk); prox = [(1e-7,1e-6], (1e-6,1e-5]]",
+  "prox_labels": [
+   "(1e-7,1e-6]",
+   "(1e-6,1e-5]"
+  ],
+  "rule": "dilim = np.searchsorted(edges, m_b, side='right'); m_b = 0 ayrı sayılır (hist[0]); 0 < m_b < 1e-16 → hist[1]; ...; m_b = 1 → hist[18] (son dilim)",
+  "scope": "yalnız eğitim bölmesi; test/cal için hesaplanmaz"
+ }
+}
