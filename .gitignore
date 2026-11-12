@@ -26,3 +26,4 @@ Thumbs.db
 # Graf eki (GRAF_VERI_EKI_PLANI §5): büyük npz çıktılar izlenmez; SHA'lar _ek_G kilitlerinde
 runs/*_graph_v1*/graph_records_*.npz
 runs/graph_codetest_*/
+runs/leakage_codetest_*/
