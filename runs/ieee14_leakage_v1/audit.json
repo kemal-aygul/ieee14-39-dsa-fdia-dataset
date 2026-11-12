@@ -1,0 +1,1691 @@
+{
+ "tool": "audit_leakage 1.0",
+ "code_sha256": "57315e31ba4f8683611d7c8c7c081b169a25a4359cdb1e74f2f8a89a48e54404",
+ "system": "ieee14",
+ "session": "6a3c422d",
+ "leak_dir": "runs/ieee14_leakage_v1",
+ "verdict": "PASS",
+ "failed": [],
+ "unverified": [],
+ "groups_subset": null,
+ "elapsed_s": 3.4,
+ "source_files": {
+  "points": [
+   "runs/full_v1",
+   "runs/full_v1_ext_1342feda"
+  ],
+  "split_files": [
+   "runs/full_v1/split_assignment.json",
+   "on_kayit/split_assignment_ext.json"
+  ],
+  "sa": "runs/static_a_0411896d",
+  "sb": "runs/static_b_0411896d",
+  "constants": "runs/static_a_0411896d/constants.json",
+  "locks": [],
+  "ddof": 0
+ },
+ "checks": [
+  {
+   "id": 1,
+   "name": "identity_provenance",
+   "status": "PASS",
+   "report_section": "checks/check1",
+   "violations": [],
+   "mismatches": [],
+   "unverified_required": [],
+   "comparisons": [
+    {
+     "name": "op_id",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "families/op_id/n_cross_split",
+     "status": "match"
+    },
+    {
+     "name": "record_id",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "families/record_id/n_cross_split",
+     "status": "match"
+    },
+    {
+     "name": "seed_key",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "families/seed_key/n_cross_split",
+     "status": "match"
+    },
+    {
+     "name": "parent_record_id",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "families/parent_record_id/n_cross_split",
+     "status": "match"
+    },
+    {
+     "name": "parent_id",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "families/points_parent_id/n_cross_split",
+     "status": "match"
+    },
+    {
+     "name": "n_keys_op_id",
+     "auditor": 3600,
+     "exporter": 3600,
+     "report_path": "families/op_id/n_keys",
+     "status": "match"
+    },
+    {
+     "name": "n_keys_record_id",
+     "auditor": 144000,
+     "exporter": 144000,
+     "report_path": "families/record_id/n_keys",
+     "status": "match"
+    },
+    {
+     "name": "n_keys_seed_key",
+     "auditor": 144000,
+     "exporter": 144000,
+     "report_path": "families/seed_key/n_keys",
+     "status": "match"
+    },
+    {
+     "name": "n_keys_parent_record_id",
+     "auditor": 14400,
+     "exporter": 14400,
+     "report_path": "families/parent_record_id/n_keys",
+     "status": "match"
+    },
+    {
+     "name": "n_keys_parent_id",
+     "auditor": 600,
+     "exporter": 600,
+     "report_path": "families/points_parent_id/n_keys",
+     "status": "match"
+    },
+    {
+     "name": "op_id_duplicate_rows_in_points",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "duplicates_within_same_key_family/op_id_points",
+     "status": "match"
+    },
+    {
+     "name": "attack_log_vs_records.attack_log_group_not_in_constants",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "attack_log_vs_records/attack_log_group_not_in_constants",
+     "status": "match"
+    },
+    {
+     "name": "attack_log_vs_records.in_log_not_in_npz",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "attack_log_vs_records/in_log_not_in_npz",
+     "status": "match"
+    },
+    {
+     "name": "attack_log_vs_records.in_npz_not_in_log",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "attack_log_vs_records/in_npz_not_in_log",
+     "status": "match"
+    },
+    {
+     "name": "attack_log_vs_records.n_attack_log_duplicate_ids",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "attack_log_vs_records/n_attack_log_duplicate_ids",
+     "status": "match"
+    },
+    {
+     "name": "attack_log_vs_records.n_attack_log_ids",
+     "auditor": 129600,
+     "exporter": 129600,
+     "report_path": "attack_log_vs_records/n_attack_log_ids",
+     "status": "match"
+    },
+    {
+     "name": "attack_log_vs_records.n_attack_log_lines_all_groups",
+     "auditor": 129600,
+     "exporter": 129600,
+     "report_path": "attack_log_vs_records/n_attack_log_lines_all_groups",
+     "status": "match"
+    },
+    {
+     "name": "attack_log_vs_records.n_records_b_npz",
+     "auditor": 129600,
+     "exporter": 129600,
+     "report_path": "attack_log_vs_records/n_records_b_npz",
+     "status": "match"
+    },
+    {
+     "name": "duplicates_within_same_key_family.op_id_points",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "duplicates_within_same_key_family/op_id_points",
+     "status": "match"
+    },
+    {
+     "name": "duplicates_within_same_key_family.record_id_a",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "duplicates_within_same_key_family/record_id_a",
+     "status": "match"
+    },
+    {
+     "name": "duplicates_within_same_key_family.seed_key_a",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "duplicates_within_same_key_family/seed_key_a",
+     "status": "match"
+    },
+    {
+     "name": "duplicates_within_same_key_family.record_id_b",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "duplicates_within_same_key_family/record_id_b",
+     "status": "match"
+    },
+    {
+     "name": "duplicates_within_same_key_family.seed_key_b",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "duplicates_within_same_key_family/seed_key_b",
+     "status": "match"
+    },
+    {
+     "name": "rows_by_split.a.train",
+     "auditor": 8640,
+     "exporter": 8640,
+     "report_path": "rows_by_split/a/train",
+     "status": "match"
+    },
+    {
+     "name": "rows_by_split.a.val",
+     "auditor": 2160,
+     "exporter": 2160,
+     "report_path": "rows_by_split/a/val",
+     "status": "match"
+    },
+    {
+     "name": "rows_by_split.a.cal",
+     "auditor": 1440,
+     "exporter": 1440,
+     "report_path": "rows_by_split/a/cal",
+     "status": "match"
+    },
+    {
+     "name": "rows_by_split.a.test",
+     "auditor": 2160,
+     "exporter": 2160,
+     "report_path": "rows_by_split/a/test",
+     "status": "match"
+    },
+    {
+     "name": "rows_by_split.b.train",
+     "auditor": 77760,
+     "exporter": 77760,
+     "report_path": "rows_by_split/b/train",
+     "status": "match"
+    },
+    {
+     "name": "rows_by_split.b.val",
+     "auditor": 19440,
+     "exporter": 19440,
+     "report_path": "rows_by_split/b/val",
+     "status": "match"
+    },
+    {
+     "name": "rows_by_split.b.cal",
+     "auditor": 12960,
+     "exporter": 12960,
+     "report_path": "rows_by_split/b/cal",
+     "status": "match"
+    },
+    {
+     "name": "rows_by_split.b.test",
+     "auditor": 19440,
+     "exporter": 19440,
+     "report_path": "rows_by_split/b/test",
+     "status": "match"
+    },
+    {
+     "name": "rows_by_split.points.train",
+     "auditor": 2160,
+     "exporter": 2160,
+     "report_path": "rows_by_split/points/train",
+     "status": "match"
+    },
+    {
+     "name": "rows_by_split.points.val",
+     "auditor": 540,
+     "exporter": 540,
+     "report_path": "rows_by_split/points/val",
+     "status": "match"
+    },
+    {
+     "name": "rows_by_split.points.cal",
+     "auditor": 360,
+     "exporter": 360,
+     "report_path": "rows_by_split/points/cal",
+     "status": "match"
+    },
+    {
+     "name": "rows_by_split.points.test",
+     "auditor": 540,
+     "exporter": 540,
+     "report_path": "rows_by_split/points/test",
+     "status": "match"
+    },
+    {
+     "name": "pass",
+     "auditor": true,
+     "exporter": true,
+     "report_path": "pass_",
+     "status": "match"
+    }
+   ],
+   "notes": [],
+   "recomputed": {
+    "op_id": 0,
+    "record_id": 0,
+    "seed_key": 0,
+    "parent_record_id": 0,
+    "parent_id": 0,
+    "op_id_duplicate_rows_in_points": 0,
+    "n_ids": {
+     "op_id": 3600,
+     "record_id": 144000,
+     "seed_key": 144000,
+     "parent_record_id": 14400,
+     "parent_id": 600
+    },
+    "duplicates_within_same_key_family": {
+     "op_id_points": 0,
+     "record_id_a": 0,
+     "seed_key_a": 0,
+     "record_id_b": 0,
+     "seed_key_b": 0
+    },
+    "attack_log_vs_records": {
+     "attack_log_group_not_in_constants": 0,
+     "in_log_not_in_npz": 0,
+     "in_npz_not_in_log": 0,
+     "n_attack_log_duplicate_ids": 0,
+     "n_attack_log_ids": 129600,
+     "n_attack_log_lines_all_groups": 129600,
+     "n_records_b_npz": 129600
+    },
+    "rows_by_split": {
+     "a": {
+      "train": 8640,
+      "val": 2160,
+      "cal": 1440,
+      "test": 2160
+     },
+     "b": {
+      "train": 77760,
+      "val": 19440,
+      "cal": 12960,
+      "test": 19440
+     },
+     "points": {
+      "train": 2160,
+      "val": 540,
+      "cal": 360,
+      "test": 540
+     }
+    },
+    "pass": true
+   }
+  },
+  {
+   "id": 2,
+   "name": "near_duplicates",
+   "status": "PASS",
+   "report_section": "checks/check2",
+   "violations": [],
+   "mismatches": [],
+   "unverified_required": [],
+   "comparisons": [
+    {
+     "name": "threshold",
+     "auditor": 2.3946753653445394,
+     "exporter": 2.3946753653445394,
+     "report_path": "threshold",
+     "status": "match"
+    },
+    {
+     "name": "val_n_below",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "splits/val/k",
+     "status": "match"
+    },
+    {
+     "name": "val_n",
+     "auditor": 90,
+     "exporter": 90,
+     "report_path": "splits/val/n",
+     "status": "match"
+    },
+    {
+     "name": "val_p_value",
+     "auditor": 1.0,
+     "exporter": 1.0,
+     "report_path": "splits/val/p_value",
+     "status": "match"
+    },
+    {
+     "name": "val_fraction_below",
+     "auditor": 0.0,
+     "exporter": 0.0,
+     "report_path": "splits/val/frac",
+     "status": "match"
+    },
+    {
+     "name": "cal_n_below",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "splits/cal/k",
+     "status": "match"
+    },
+    {
+     "name": "cal_n",
+     "auditor": 60,
+     "exporter": 60,
+     "report_path": "splits/cal/n",
+     "status": "match"
+    },
+    {
+     "name": "cal_p_value",
+     "auditor": 1.0,
+     "exporter": 1.0,
+     "report_path": "splits/cal/p_value",
+     "status": "match"
+    },
+    {
+     "name": "cal_fraction_below",
+     "auditor": 0.0,
+     "exporter": 0.0,
+     "report_path": "splits/cal/frac",
+     "status": "match"
+    },
+    {
+     "name": "n_train_anchors",
+     "auditor": 360,
+     "exporter": 360,
+     "report_path": "n_train_anchors",
+     "status": "match"
+    },
+    {
+     "name": "anchors_train",
+     "auditor": 360,
+     "exporter": 360,
+     "report_path": "anchors_by_split/train",
+     "status": "match"
+    },
+    {
+     "name": "test_anchor_count",
+     "auditor": 90,
+     "exporter": 90,
+     "report_path": "test/n_anchors_counted",
+     "status": "match"
+    },
+    {
+     "name": "train_n_below",
+     "auditor": 3,
+     "exporter": 3,
+     "report_path": "train_in_sample/n_below",
+     "status": "match"
+    },
+    {
+     "name": "train_fraction_below",
+     "auditor": 0.008333333333333333,
+     "exporter": 0.008333333333333333,
+     "report_path": "train_in_sample/frac",
+     "status": "match"
+    },
+    {
+     "name": "expected_rate",
+     "auditor": 0.01,
+     "exporter": 0.01,
+     "report_path": "params/expected_rate",
+     "status": "match"
+    },
+    {
+     "name": "percentile",
+     "auditor": 1.0,
+     "exporter": 1.0,
+     "report_path": "params/threshold_pctl",
+     "status": "match"
+    },
+    {
+     "name": "rule.val.pass",
+     "auditor": true,
+     "exporter": true,
+     "report_path": "splits/val/pass_",
+     "status": "match"
+    },
+    {
+     "name": "rule.cal.pass",
+     "auditor": true,
+     "exporter": true,
+     "report_path": "splits/cal/pass_",
+     "status": "match"
+    },
+    {
+     "name": "rule.check2.pass",
+     "auditor": true,
+     "exporter": true,
+     "report_path": "pass_",
+     "status": "match"
+    }
+   ],
+   "notes": [],
+   "recomputed": {
+    "ddof": 0,
+    "p0": 0.01,
+    "test_anchor_count": 90,
+    "n_train_anchors": 360,
+    "dim": 16,
+    "mean": [
+     1.0555268754950418,
+     1.0034823055555562,
+     1.0007136527777778,
+     0.9976008888888888,
+     1.002294236111111,
+     0.9940230833333307,
+     0.995841500000001,
+     0.9984209027777783,
+     1.0004923472222211,
+     0.9960698472222218,
+     0.9980911805555547,
+     1.005732833333332,
+     0.338083738888889,
+     0.34096133333333345,
+     0.5048905555555553,
+     0.5038955749999998
+    ],
+    "std": [
+     0.08900168909471835,
+     0.028659669412801653,
+     0.027996004923897273,
+     0.029138915637737937,
+     0.029674455709926047,
+     0.02828242619678146,
+     0.028634292067767672,
+     0.026404009820248323,
+     0.027868129279379573,
+     0.02818159361605634,
+     0.034633856232548575,
+     0.028975940866710653,
+     0.17552381993375543,
+     0.176551467685504,
+     0.1338787173674044,
+     0.14025538337430102
+    ],
+    "zero_std_components": 0,
+    "n_train_nn": 360,
+    "threshold": 2.3946753653445394,
+    "percentile": 1.0,
+    "percentile_method": "linear",
+    "train": {
+     "n": 360,
+     "n_nn": 360,
+     "n_below": 3,
+     "fraction_below": 0.008333333333333333
+    },
+    "val": {
+     "n": 90,
+     "n_below": 0,
+     "fraction_below": 0.0,
+     "p_value": 1.0,
+     "n_exact_duplicates": 0,
+     "min_distance": 2.5003987129281406
+    },
+    "cal": {
+     "n": 60,
+     "n_below": 0,
+     "fraction_below": 0.0,
+     "p_value": 1.0,
+     "n_exact_duplicates": 0,
+     "min_distance": 2.5598017334934764
+    },
+    "test": null,
+    "alt_conventions": {
+     "ddof0_linear": {
+      "threshold": 2.3946753653445394,
+      "val_n_below": 0,
+      "cal_n_below": 0
+     },
+     "ddof0_lower": {
+      "threshold": 2.3946753653445394,
+      "val_n_below": 0,
+      "cal_n_below": 0
+     },
+     "ddof0_higher": {
+      "threshold": 2.3946753653445394,
+      "val_n_below": 0,
+      "cal_n_below": 0
+     },
+     "ddof0_nearest": {
+      "threshold": 2.3946753653445394,
+      "val_n_below": 0,
+      "cal_n_below": 0
+     },
+     "ddof0_midpoint": {
+      "threshold": 2.3946753653445394,
+      "val_n_below": 0,
+      "cal_n_below": 0
+     },
+     "ddof1_linear": {
+      "threshold": 2.3913471144444767,
+      "val_n_below": 0,
+      "cal_n_below": 0
+     },
+     "ddof1_lower": {
+      "threshold": 2.3913471144444767,
+      "val_n_below": 0,
+      "cal_n_below": 0
+     },
+     "ddof1_higher": {
+      "threshold": 2.3913471144444767,
+      "val_n_below": 0,
+      "cal_n_below": 0
+     },
+     "ddof1_nearest": {
+      "threshold": 2.3913471144444767,
+      "val_n_below": 0,
+      "cal_n_below": 0
+     },
+     "ddof1_midpoint": {
+      "threshold": 2.3913471144444767,
+      "val_n_below": 0,
+      "cal_n_below": 0
+     }
+    },
+    "decision_rule": {
+     "applied": true,
+     "alpha": 0.01,
+     "split_pass": {
+      "val": true,
+      "cal": true
+     }
+    }
+   }
+  },
+  {
+   "id": 3,
+   "name": "group_integrity",
+   "status": "PASS",
+   "report_section": "checks/check3",
+   "violations": [],
+   "mismatches": [],
+   "unverified_required": [],
+   "comparisons": [
+    {
+     "name": "groups_train",
+     "auditor": 72,
+     "exporter": 72,
+     "report_path": "groups_by_split/train",
+     "status": "match"
+    },
+    {
+     "name": "groups_val",
+     "auditor": 18,
+     "exporter": 18,
+     "report_path": "groups_by_split/val",
+     "status": "match"
+    },
+    {
+     "name": "groups_cal",
+     "auditor": 12,
+     "exporter": 12,
+     "report_path": "groups_by_split/cal",
+     "status": "match"
+    },
+    {
+     "name": "groups_test",
+     "auditor": 18,
+     "exporter": 18,
+     "report_path": "groups_by_split/test",
+     "status": "match"
+    },
+    {
+     "name": "n_groups",
+     "auditor": 120,
+     "exporter": 120,
+     "report_path": "groups_checked",
+     "status": "match"
+    },
+    {
+     "name": "n_groups_in_multiple_splits",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "groups_in_multiple_split_file_entries",
+     "status": "match"
+    },
+    {
+     "name": "row_mismatch_counts.points_opid_group_mismatch",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "row_mismatch_counts/points_opid_group_mismatch",
+     "status": "match"
+    },
+    {
+     "name": "row_mismatch_counts.points_split_ne_group",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "row_mismatch_counts/points_split_ne_group",
+     "status": "match"
+    },
+    {
+     "name": "row_mismatch_counts.records_a_groupid_ne_file_group",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "row_mismatch_counts/records_a_groupid_ne_file_group",
+     "status": "match"
+    },
+    {
+     "name": "row_mismatch_counts.records_a_id_group_mismatch",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "row_mismatch_counts/records_a_id_group_mismatch",
+     "status": "match"
+    },
+    {
+     "name": "row_mismatch_counts.records_a_split_ne_group",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "row_mismatch_counts/records_a_split_ne_group",
+     "status": "match"
+    },
+    {
+     "name": "row_mismatch_counts.records_b_groupid_ne_file_group",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "row_mismatch_counts/records_b_groupid_ne_file_group",
+     "status": "match"
+    },
+    {
+     "name": "row_mismatch_counts.records_b_id_group_mismatch",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "row_mismatch_counts/records_b_id_group_mismatch",
+     "status": "match"
+    },
+    {
+     "name": "row_mismatch_counts.records_b_split_ne_group",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "row_mismatch_counts/records_b_split_ne_group",
+     "status": "match"
+    },
+    {
+     "name": "row_mismatch_counts.attack_log_split_ne_group",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "row_mismatch_counts/attack_log_split_ne_group",
+     "status": "match"
+    },
+    {
+     "name": "groups_with_authority_label_conflict",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "groups_with_authority_label_conflict",
+     "status": "match"
+    },
+    {
+     "name": "groups_with_rows_in_other_split",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "groups_with_rows_in_other_split",
+     "status": "match"
+    },
+    {
+     "name": "points_groups_not_in_split_files",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "points_groups_not_in_split_files",
+     "status": "match"
+    },
+    {
+     "name": "info_only.alpha_lj_mismatch",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "info_only/alpha_lj_mismatch",
+     "status": "match"
+    },
+    {
+     "name": "info_only.alpha_lj_points_vs_split_file_compared",
+     "auditor": 102,
+     "exporter": 102,
+     "report_path": "info_only/alpha_lj_points_vs_split_file_compared",
+     "status": "match"
+    },
+    {
+     "name": "info_only.band_mismatch_groups",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "info_only/band_mismatch_groups",
+     "status": "match"
+    },
+    {
+     "name": "info_only.groups_without_points",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "info_only/groups_without_points",
+     "status": "match"
+    },
+    {
+     "name": "points_train",
+     "auditor": 2160,
+     "exporter": null,
+     "report_path": null,
+     "status": "missing_optional"
+    },
+    {
+     "name": "points_val",
+     "auditor": 540,
+     "exporter": null,
+     "report_path": null,
+     "status": "missing_optional"
+    },
+    {
+     "name": "points_cal",
+     "auditor": 360,
+     "exporter": null,
+     "report_path": null,
+     "status": "missing_optional"
+    },
+    {
+     "name": "points_test",
+     "auditor": 540,
+     "exporter": null,
+     "report_path": null,
+     "status": "missing_optional"
+    },
+    {
+     "name": "groups_train_band0",
+     "auditor": 24,
+     "exporter": 24,
+     "report_path": "descriptive/groups_by_band_by_split/train/0",
+     "status": "match"
+    },
+    {
+     "name": "groups_train_band1",
+     "auditor": 24,
+     "exporter": 24,
+     "report_path": "descriptive/groups_by_band_by_split/train/1",
+     "status": "match"
+    },
+    {
+     "name": "groups_train_band2",
+     "auditor": 24,
+     "exporter": 24,
+     "report_path": "descriptive/groups_by_band_by_split/train/2",
+     "status": "match"
+    },
+    {
+     "name": "groups_val_band0",
+     "auditor": 6,
+     "exporter": 6,
+     "report_path": "descriptive/groups_by_band_by_split/val/0",
+     "status": "match"
+    },
+    {
+     "name": "groups_val_band1",
+     "auditor": 6,
+     "exporter": 6,
+     "report_path": "descriptive/groups_by_band_by_split/val/1",
+     "status": "match"
+    },
+    {
+     "name": "groups_val_band2",
+     "auditor": 6,
+     "exporter": 6,
+     "report_path": "descriptive/groups_by_band_by_split/val/2",
+     "status": "match"
+    },
+    {
+     "name": "groups_cal_band0",
+     "auditor": 4,
+     "exporter": 4,
+     "report_path": "descriptive/groups_by_band_by_split/cal/0",
+     "status": "match"
+    },
+    {
+     "name": "groups_cal_band1",
+     "auditor": 4,
+     "exporter": 4,
+     "report_path": "descriptive/groups_by_band_by_split/cal/1",
+     "status": "match"
+    },
+    {
+     "name": "groups_cal_band2",
+     "auditor": 4,
+     "exporter": 4,
+     "report_path": "descriptive/groups_by_band_by_split/cal/2",
+     "status": "match"
+    },
+    {
+     "name": "groups_test_band0",
+     "auditor": 6,
+     "exporter": 6,
+     "report_path": "descriptive/groups_by_band_by_split/test/0",
+     "status": "match"
+    },
+    {
+     "name": "groups_test_band1",
+     "auditor": 6,
+     "exporter": 6,
+     "report_path": "descriptive/groups_by_band_by_split/test/1",
+     "status": "match"
+    },
+    {
+     "name": "groups_test_band2",
+     "auditor": 6,
+     "exporter": 6,
+     "report_path": "descriptive/groups_by_band_by_split/test/2",
+     "status": "match"
+    },
+    {
+     "name": "pass",
+     "auditor": true,
+     "exporter": true,
+     "report_path": "pass_",
+     "status": "match"
+    }
+   ],
+   "notes": [],
+   "recomputed": {
+    "n_groups": 120,
+    "groups_per_split": {
+     "train": 72,
+     "val": 18,
+     "cal": 12,
+     "test": 18
+    },
+    "groups_per_split_band": {
+     "train": {
+      "0": 24,
+      "1": 24,
+      "2": 24
+     },
+     "val": {
+      "0": 6,
+      "1": 6,
+      "2": 6
+     },
+     "cal": {
+      "0": 4,
+      "1": 4,
+      "2": 4
+     },
+     "test": {
+      "0": 6,
+      "1": 6,
+      "2": 6
+     }
+    },
+    "points_per_split": {
+     "train": 2160,
+     "val": 540,
+     "cal": 360,
+     "test": 540
+    },
+    "n_group_ids_duplicated_in_split_files": 0,
+    "n_groups_in_multiple_splits": 0,
+    "n_constants_vs_split_file_mismatch": 0,
+    "n_points_group_mismatch": 0,
+    "n_op_group_mismatch": 0,
+    "n_parent_group_mismatch": 0,
+    "n_group_size_mismatch": 0,
+    "row_mismatch_counts": {
+     "points_opid_group_mismatch": 0,
+     "points_split_ne_group": 0,
+     "records_a_groupid_ne_file_group": 0,
+     "records_a_id_group_mismatch": 0,
+     "records_a_split_ne_group": 0,
+     "records_b_groupid_ne_file_group": 0,
+     "records_b_id_group_mismatch": 0,
+     "records_b_split_ne_group": 0,
+     "attack_log_split_ne_group": 0
+    },
+    "n_record_label_mismatch": 0,
+    "groups_with_authority_label_conflict": 0,
+    "groups_with_rows_in_other_split": 0,
+    "points_groups_not_in_split_files": 0,
+    "info_only": {
+     "alpha_lj_mismatch": 0,
+     "alpha_lj_points_vs_split_file_compared": 102,
+     "band_mismatch_groups": 0,
+     "groups_without_points": 0
+    },
+    "pass": true
+   }
+  },
+  {
+   "id": 4,
+   "name": "sb_vs_parent_split",
+   "status": "PASS",
+   "report_section": "checks/check4",
+   "violations": [],
+   "mismatches": [],
+   "unverified_required": [],
+   "comparisons": [
+    {
+     "name": "counts.n_cross_group",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "counts/n_cross_group",
+     "status": "match"
+    },
+    {
+     "name": "counts.n_cross_split",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "counts/n_cross_split",
+     "status": "match"
+    },
+    {
+     "name": "counts.n_derivatives",
+     "auditor": 129600,
+     "exporter": 129600,
+     "report_path": "counts/n_derivatives",
+     "status": "match"
+    },
+    {
+     "name": "counts.n_event_cross_group",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "counts/n_event_cross_group",
+     "status": "match"
+    },
+    {
+     "name": "counts.n_event_cross_split",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "counts/n_event_cross_split",
+     "status": "match"
+    },
+    {
+     "name": "counts.n_event_parent_missing",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "counts/n_event_parent_missing",
+     "status": "match"
+    },
+    {
+     "name": "counts.n_event_points",
+     "auditor": 3000,
+     "exporter": 3000,
+     "report_path": "counts/n_event_points",
+     "status": "match"
+    },
+    {
+     "name": "counts.n_parent_id_pattern_mismatch",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "counts/n_parent_id_pattern_mismatch",
+     "status": "match"
+    },
+    {
+     "name": "counts.n_parent_missing",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "counts/n_parent_missing",
+     "status": "match"
+    },
+    {
+     "name": "counts_by_derivative_split.train.cross_group",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "counts_by_derivative_split/train/cross_group",
+     "status": "match"
+    },
+    {
+     "name": "counts_by_derivative_split.train.cross_split",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "counts_by_derivative_split/train/cross_split",
+     "status": "match"
+    },
+    {
+     "name": "counts_by_derivative_split.train.n_derivatives",
+     "auditor": 77760,
+     "exporter": 77760,
+     "report_path": "counts_by_derivative_split/train/n_derivatives",
+     "status": "match"
+    },
+    {
+     "name": "counts_by_derivative_split.train.parent_missing",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "counts_by_derivative_split/train/parent_missing",
+     "status": "match"
+    },
+    {
+     "name": "event_counts_by_split.train.cross_group",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "event_counts_by_split/train/cross_group",
+     "status": "match"
+    },
+    {
+     "name": "event_counts_by_split.train.cross_split",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "event_counts_by_split/train/cross_split",
+     "status": "match"
+    },
+    {
+     "name": "event_counts_by_split.train.n_event_points",
+     "auditor": 1800,
+     "exporter": 1800,
+     "report_path": "event_counts_by_split/train/n_event_points",
+     "status": "match"
+    },
+    {
+     "name": "event_counts_by_split.train.parent_missing",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "event_counts_by_split/train/parent_missing",
+     "status": "match"
+    },
+    {
+     "name": "counts_by_derivative_split.val.cross_group",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "counts_by_derivative_split/val/cross_group",
+     "status": "match"
+    },
+    {
+     "name": "counts_by_derivative_split.val.cross_split",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "counts_by_derivative_split/val/cross_split",
+     "status": "match"
+    },
+    {
+     "name": "counts_by_derivative_split.val.n_derivatives",
+     "auditor": 19440,
+     "exporter": 19440,
+     "report_path": "counts_by_derivative_split/val/n_derivatives",
+     "status": "match"
+    },
+    {
+     "name": "counts_by_derivative_split.val.parent_missing",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "counts_by_derivative_split/val/parent_missing",
+     "status": "match"
+    },
+    {
+     "name": "event_counts_by_split.val.cross_group",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "event_counts_by_split/val/cross_group",
+     "status": "match"
+    },
+    {
+     "name": "event_counts_by_split.val.cross_split",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "event_counts_by_split/val/cross_split",
+     "status": "match"
+    },
+    {
+     "name": "event_counts_by_split.val.n_event_points",
+     "auditor": 450,
+     "exporter": 450,
+     "report_path": "event_counts_by_split/val/n_event_points",
+     "status": "match"
+    },
+    {
+     "name": "event_counts_by_split.val.parent_missing",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "event_counts_by_split/val/parent_missing",
+     "status": "match"
+    },
+    {
+     "name": "counts_by_derivative_split.cal.cross_group",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "counts_by_derivative_split/cal/cross_group",
+     "status": "match"
+    },
+    {
+     "name": "counts_by_derivative_split.cal.cross_split",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "counts_by_derivative_split/cal/cross_split",
+     "status": "match"
+    },
+    {
+     "name": "counts_by_derivative_split.cal.n_derivatives",
+     "auditor": 12960,
+     "exporter": 12960,
+     "report_path": "counts_by_derivative_split/cal/n_derivatives",
+     "status": "match"
+    },
+    {
+     "name": "counts_by_derivative_split.cal.parent_missing",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "counts_by_derivative_split/cal/parent_missing",
+     "status": "match"
+    },
+    {
+     "name": "event_counts_by_split.cal.cross_group",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "event_counts_by_split/cal/cross_group",
+     "status": "match"
+    },
+    {
+     "name": "event_counts_by_split.cal.cross_split",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "event_counts_by_split/cal/cross_split",
+     "status": "match"
+    },
+    {
+     "name": "event_counts_by_split.cal.n_event_points",
+     "auditor": 300,
+     "exporter": 300,
+     "report_path": "event_counts_by_split/cal/n_event_points",
+     "status": "match"
+    },
+    {
+     "name": "event_counts_by_split.cal.parent_missing",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "event_counts_by_split/cal/parent_missing",
+     "status": "match"
+    },
+    {
+     "name": "counts_by_derivative_split.test.cross_group",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "counts_by_derivative_split/test/cross_group",
+     "status": "match"
+    },
+    {
+     "name": "counts_by_derivative_split.test.cross_split",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "counts_by_derivative_split/test/cross_split",
+     "status": "match"
+    },
+    {
+     "name": "counts_by_derivative_split.test.n_derivatives",
+     "auditor": 19440,
+     "exporter": 19440,
+     "report_path": "counts_by_derivative_split/test/n_derivatives",
+     "status": "match"
+    },
+    {
+     "name": "counts_by_derivative_split.test.parent_missing",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "counts_by_derivative_split/test/parent_missing",
+     "status": "match"
+    },
+    {
+     "name": "event_counts_by_split.test.cross_group",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "event_counts_by_split/test/cross_group",
+     "status": "match"
+    },
+    {
+     "name": "event_counts_by_split.test.cross_split",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "event_counts_by_split/test/cross_split",
+     "status": "match"
+    },
+    {
+     "name": "event_counts_by_split.test.n_event_points",
+     "auditor": 450,
+     "exporter": 450,
+     "report_path": "event_counts_by_split/test/n_event_points",
+     "status": "match"
+    },
+    {
+     "name": "event_counts_by_split.test.parent_missing",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "event_counts_by_split/test/parent_missing",
+     "status": "match"
+    },
+    {
+     "name": "sb_derivatives.n_derivatives",
+     "auditor": 129600,
+     "exporter": 129600,
+     "report_path": "sb_derivatives/n_derivatives",
+     "status": "match"
+    },
+    {
+     "name": "sb_derivatives.parent_group_mismatch",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "sb_derivatives/parent_group_mismatch",
+     "status": "match"
+    },
+    {
+     "name": "sb_derivatives.parent_id_pattern_mismatch",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "sb_derivatives/parent_id_pattern_mismatch",
+     "status": "match"
+    },
+    {
+     "name": "sb_derivatives.parent_missing",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "sb_derivatives/parent_missing",
+     "status": "match"
+    },
+    {
+     "name": "sb_derivatives.parent_split_mismatch",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "sb_derivatives/parent_split_mismatch",
+     "status": "match"
+    },
+    {
+     "name": "points_events.n_event_points",
+     "auditor": 3000,
+     "exporter": 3000,
+     "report_path": "points_events/n_event_points",
+     "status": "match"
+    },
+    {
+     "name": "points_events.parent_group_mismatch",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "points_events/parent_group_mismatch",
+     "status": "match"
+    },
+    {
+     "name": "points_events.parent_missing",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "points_events/parent_missing",
+     "status": "match"
+    },
+    {
+     "name": "points_events.parent_split_mismatch",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "points_events/parent_split_mismatch",
+     "status": "match"
+    },
+    {
+     "name": "info_only.topology_id_differs_from_parent",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "info_only/topology_id_differs_from_parent",
+     "status": "match"
+    },
+    {
+     "name": "pass",
+     "auditor": true,
+     "exporter": true,
+     "report_path": "pass_",
+     "status": "match"
+    }
+   ],
+   "notes": [],
+   "recomputed": {
+    "n_derivatives": 129600,
+    "n_parent_found": 129600,
+    "n_parent_missing": 0,
+    "n_cross_split": 0,
+    "n_parent_group_mismatch": 0,
+    "n_parent_stored_vs_derived_mismatch": 0,
+    "derivatives_per_split": {
+     "train": 77760,
+     "val": 19440,
+     "cal": 12960,
+     "test": 19440
+    },
+    "cross_split_per_split": {
+     "train": 0,
+     "val": 0,
+     "cal": 0,
+     "test": 0
+    },
+    "n_attack_log_rows": 129600,
+    "n_in_log_not_npz": 0,
+    "n_in_npz_not_log": 0,
+    "n_attack_log_duplicate_ids": 0,
+    "counts": {
+     "n_cross_group": 0,
+     "n_cross_split": 0,
+     "n_derivatives": 129600,
+     "n_event_cross_group": 0,
+     "n_event_cross_split": 0,
+     "n_event_parent_missing": 0,
+     "n_event_points": 3000,
+     "n_parent_id_pattern_mismatch": 0,
+     "n_parent_missing": 0
+    },
+    "counts_by_derivative_split": {
+     "train": {
+      "cross_group": 0,
+      "cross_split": 0,
+      "n_derivatives": 77760,
+      "parent_missing": 0
+     },
+     "val": {
+      "cross_group": 0,
+      "cross_split": 0,
+      "n_derivatives": 19440,
+      "parent_missing": 0
+     },
+     "cal": {
+      "cross_group": 0,
+      "cross_split": 0,
+      "n_derivatives": 12960,
+      "parent_missing": 0
+     },
+     "test": {
+      "cross_group": 0,
+      "cross_split": 0,
+      "n_derivatives": 19440,
+      "parent_missing": 0
+     }
+    },
+    "event_counts_by_split": {
+     "train": {
+      "cross_group": 0,
+      "cross_split": 0,
+      "n_event_points": 1800,
+      "parent_missing": 0
+     },
+     "val": {
+      "cross_group": 0,
+      "cross_split": 0,
+      "n_event_points": 450,
+      "parent_missing": 0
+     },
+     "cal": {
+      "cross_group": 0,
+      "cross_split": 0,
+      "n_event_points": 300,
+      "parent_missing": 0
+     },
+     "test": {
+      "cross_group": 0,
+      "cross_split": 0,
+      "n_event_points": 450,
+      "parent_missing": 0
+     }
+    },
+    "sb_derivatives": {
+     "n_derivatives": 129600,
+     "parent_group_mismatch": 0,
+     "parent_id_pattern_mismatch": 0,
+     "parent_missing": 0,
+     "parent_split_mismatch": 0
+    },
+    "points_events": {
+     "n_event_points": 3000,
+     "parent_group_mismatch": 0,
+     "parent_missing": 0,
+     "parent_split_mismatch": 0
+    },
+    "info_only": {
+     "topology_id_differs_from_parent": 0
+    },
+    "pass": true
+   }
+  },
+  {
+   "id": 5,
+   "name": "pool_statistic_provenance",
+   "status": "PASS",
+   "report_section": "checks/check5",
+   "violations": [],
+   "mismatches": [],
+   "unverified_required": [],
+   "comparisons": [
+    {
+     "name": "item 5.1a: pool code excludes test (ast of static_core.py)",
+     "auditor": true,
+     "exporter": true,
+     "report_path": "checks/check5/items/5.1a",
+     "status": "match"
+    },
+    {
+     "name": "item 5.1b: disk sha == S-b manifest static_core sha",
+     "auditor": true,
+     "exporter": true,
+     "report_path": "checks/check5/items/5.1b",
+     "status": "match"
+    },
+    {
+     "name": "item 5.1b: detail.current == disk sha",
+     "auditor": "b342a9af3f0df855280ae0a6f23170825cfac5c55ab4689126164efcaa4f2ab1",
+     "exporter": "b342a9af3f0df855280ae0a6f23170825cfac5c55ab4689126164efcaa4f2ab1",
+     "report_path": "checks/check5/items/5.1b",
+     "status": "match"
+    },
+    {
+     "name": "item 5.1b: detail.manifest == S-b manifest sha",
+     "auditor": "b342a9af3f0df855280ae0a6f23170825cfac5c55ab4689126164efcaa4f2ab1",
+     "exporter": "b342a9af3f0df855280ae0a6f23170825cfac5c55ab4689126164efcaa4f2ab1",
+     "report_path": "checks/check5/items/5.1b",
+     "status": "match"
+    },
+    {
+     "name": "item 5.1c: points SHAs vs S-a manifest",
+     "auditor": [
+      true,
+      true
+     ],
+     "exporter": [
+      true,
+      true
+     ],
+     "report_path": "checks/check5/items/5.1c",
+     "status": "match"
+    },
+    {
+     "name": "item 5.1c: split-file SHAs vs S-a manifest",
+     "auditor": [
+      true,
+      true
+     ],
+     "exporter": [
+      true,
+      true
+     ],
+     "report_path": "checks/check5/items/5.1c",
+     "status": "match"
+    },
+    {
+     "name": "item 5.1c: all true",
+     "auditor": true,
+     "exporter": true,
+     "report_path": "checks/check5/items/5.1c",
+     "status": "match"
+    },
+    {
+     "name": "item 5.2a: norm_train.json groups not in train",
+     "auditor": 0,
+     "exporter": 0,
+     "report_path": "checks/check5/items/5.2a",
+     "status": "match"
+    },
+    {
+     "name": "item 5.2a: norm_train.json n_groups",
+     "auditor": 72,
+     "exporter": 72,
+     "report_path": "checks/check5/items/5.2a",
+     "status": "match"
+    },
+    {
+     "name": "item 5.2a: norm_train.json n_records",
+     "auditor": 8640,
+     "exporter": 8640,
+     "report_path": "checks/check5/items/5.2a",
+     "status": "match"
+    },
+    {
+     "name": "item 5.2a: only train groups",
+     "auditor": true,
+     "exporter": true,
+     "report_path": "checks/check5/items/5.2a",
+     "status": "match"
+    },
+    {
+     "name": "item 5.2b: graph manifest code_sha256 == disk sha of generator/export_graph.py",
+     "auditor": true,
+     "exporter": true,
+     "report_path": "checks/check5/items/5.2b",
+     "status": "match"
+    },
+    {
+     "name": "item 5.3: M1-a access log record entries by split",
+     "auditor": {
+      "train": 144,
+      "val": 36
+     },
+     "exporter": {
+      "train": 144,
+      "val": 36
+     },
+     "report_path": "checks/check5/items/5.3",
+     "status": "match"
+    },
+    {
+     "name": "item 5.3: M1-a unique record paths",
+     "auditor": 90,
+     "exporter": 90,
+     "report_path": "checks/check5/items/5.3",
+     "status": "match"
+    },
+    {
+     "name": "item 5.3: M1-a non train/val splits opened",
+     "auditor": [],
+     "exporter": [],
+     "report_path": "checks/check5/items/5.3",
+     "status": "match"
+    },
+    {
+     "name": "item 5.3b: M1-a manifest code SHAs == disk",
+     "auditor": true,
+     "exporter": true,
+     "report_path": "checks/check5/items/5.3b",
+     "status": "match"
+    },
+    {
+     "name": "item 5.4: S-a T3 by_split keys",
+     "auditor": [
+      "cal",
+      "train",
+      "val"
+     ],
+     "exporter": [
+      "cal",
+      "train",
+      "val"
+     ],
+     "report_path": "checks/check5/items/5.4",
+     "status": "match"
+    },
+    {
+     "name": "item 5.4: S-a T3 n",
+     "auditor": 12240,
+     "exporter": 12240,
+     "report_path": "checks/check5/items/5.4",
+     "status": "match"
+    },
+    {
+     "name": "item 5.4: T3 pool has no test entry",
+     "auditor": true,
+     "exporter": true,
+     "report_path": "checks/check5/items/5.4",
+     "status": "match"
+    }
+   ],
+   "notes": [
+    "item 5.1d: status 'partial' (exporter scope limit; not independently verified)",
+    "item 5.2b: detail.guard_found (norm.update only on train) is not independently re-derived by the auditor",
+    "items with status partial/unverifiable are the exporter's own scope limits; they are reported, not failed"
+   ],
+   "recomputed": {
+    "item_ids": [
+     "5.1a",
+     "5.1b",
+     "5.1c",
+     "5.1d",
+     "5.2a",
+     "5.2b",
+     "5.3",
+     "5.3b",
+     "5.4"
+    ],
+    "item_status_counts": {
+     "verified": 7,
+     "partial": 2
+    }
+   }
+  }
+ ],
+ "access_log": {
+  "status": "PASS",
+  "n_entries": 257,
+  "violations": [],
+  "warnings": [],
+  "role_split_counts": {
+   "structural-check/mixed": 12,
+   "metadata/None": 5,
+   "structural-check/cal": 24,
+   "structural-check/test": 36,
+   "identity-read/train": 144,
+   "identity-read/val": 36
+  }
+ },
+ "manifest": {
+  "status": "PASS",
+  "notes": [],
+  "checked": 263,
+  "mismatches": [],
+  "missing": [],
+  "unlisted": []
+ },
+ "report_hygiene": {
+  "status": "PASS",
+  "violations": []
+ },
+ "sources": {
+  "status": "PASS",
+  "notes": [
+   "4 manifest-recorded SHAs checked"
+  ],
+  "mismatches": []
+ },
+ "format_assumptions": [
+  "report.json: five check sections found by key aliases (case/punctuation-insensitive), searched BFS to depth 3: identity|identity_provenance|check1|1 ; near_duplicate(s)|check2 ; group_integrity|groups|check3 ; sb_vs_parent|derivative_parent|check4 ; provenance|pools|check5. A list of {\"name\"|\"check\"|\"id\": ...} dicts is also accepted.",
+  "check 1 counts = number of distinct ids appearing in >=2 splits, as {key: {cross_split|matches|...: n}} or flat key_cross_split; keys op_id, record_id, seed_key, parent_record_id (parent_id optional).",
+  "check 2: threshold (scalar), per split val/cal as sub-dict or flat: n_below, n, p_value (exact one-sided upper binomial tail, p0 = 0.01), fraction; test must be null/absent; optional standardization mean/std vectors (train, ddof as per --ddof, default 0, population std).",
+  "check 2 conventions fixed by the auditor: anchors = points with event_type none; vector (alpha, lj..., pv...) with alpha/lj from the pre-registered split file, pv from points.json; Euclidean distance; train-only mean/std (zero std replaced by 1); train NN excludes same-group pairs; threshold = np.percentile(train cross-group NN distances, 1) linear; below = strict <; p-value = P(X >= k), X~Bin(n, 0.01). Alternative ddof/percentile conventions are listed in audit.json (alt_conventions) for reconciliation.",
+  "check 3: groups per split as groups_per_split{split} or split sub-dict n_groups; multi-split group count; points per split optional.",
+  "check 4: n_cross_split (S-b derivatives whose parent S-a record is in another split, stored npz parent_record_id), optional n_derivatives/n_parent_missing.",
+  "check 5: any {path|file|name + sha256} dicts, {path: sha} maps or <x>_sha256 + <x>[_path] siblings in the check-5 section are verified against disk (repo root, then leak_dir); any key containing \"split\" holding a list of split names must not contain test (unless key starts with excluded/forbidden/not/never) and norm_train must list train only. Check 5 is UNVERIFIED if the section has no verifiable claim.",
+  "access_log.jsonl: JSON lines with path, role, optional split (inferred from records_g<N>.npz / attack_log_g<N>.jsonl via the split files when absent; a wrong label is a failure), optional sha256 (compared with disk). Test: count/structural-check only; cal: count/structural-check, and stat only on points.json/split_assignment*/constants.json; stat on an unattributable shared file is a warning.",
+  "manifest.json: files = {relative name: sha256} (or list of {path, sha256}) relative to leak_dir; other path+sha pairs anywhere in the manifest resolved against repo root then leak_dir; code_file/code_sha256 are not checked (exporter code is deliberately not read). Unlisted files are a warning.",
+  "report hygiene: under any key path containing the token \"test\" (or a dict with split == \"test\"): only None/bool/int counts, vocabulary strings, hex SHAs or paths; floats and statistic/distance-named keys (even integer counts such as below-threshold counts) fail. Forbidden keys (th, V, pg, qg, slack_p, slack_q, h_true, z, x_hat, ...) fail anywhere.",
+  "sources (auto-discovered, override with CLI): ieee14 points = runs/full_v1 + runs/full_v1_ext_<8hex>; ieee39 = runs/ieee39_full_v1 + runs/ieee39_full_v1_ext_<8hex>; split files = runs/full_v1/split_assignment.json + on_kayit/split_assignment_ext.json (ieee14), on_kayit/split_assignment_ieee39[_ext].json (ieee39); S-a/S-b dirs from the last on_kayit/analiz_kumesi_kilidi_<system>_ek_S{a,b}*.json run_dir; constants = S-a dir constants.json.",
+  "S-b ids: record_id/family from attack_log.jsonl (combined file), seed_key/parent_record_id/topology_id from the S-b npz id keys only; S-a ids from the S-a npz id keys (records_index.jsonl has no ids)."
+ ]
+}

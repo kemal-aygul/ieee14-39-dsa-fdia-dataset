@@ -1,0 +1,514 @@
+{
+ "all_pass": true,
+ "checks": {
+  "check1": {
+   "attack_log_vs_records": {
+    "attack_log_group_not_in_constants": 0,
+    "in_log_not_in_npz": 0,
+    "in_npz_not_in_log": 0,
+    "n_attack_log_duplicate_ids": 0,
+    "n_attack_log_ids": 129600,
+    "n_attack_log_lines_all_groups": 129600,
+    "n_records_b_npz": 129600
+   },
+   "duplicates_within_same_key_family": {
+    "op_id_points": 0,
+    "record_id_a": 0,
+    "record_id_b": 0,
+    "seed_key_a": 0,
+    "seed_key_b": 0
+   },
+   "evidence": "[S] kimlik eşleşme sayıları; test/cal yalnız sayım",
+   "examples_train_val_only": {},
+   "families": {
+    "op_id": {
+     "n_cross_split": 0,
+     "n_keys": 3600,
+     "pairs": {}
+    },
+    "parent_record_id": {
+     "n_cross_split": 0,
+     "n_keys": 14400,
+     "pairs": {}
+    },
+    "points_parent_id": {
+     "n_cross_split": 0,
+     "n_keys": 600,
+     "pairs": {}
+    },
+    "record_id": {
+     "n_cross_split": 0,
+     "n_keys": 144000,
+     "pairs": {}
+    },
+    "seed_key": {
+     "n_cross_split": 0,
+     "n_keys": 144000,
+     "pairs": {}
+    }
+   },
+   "id": 1,
+   "name": "kimlik_ve_koken",
+   "pass_": true,
+   "rows_by_split": {
+    "a": {
+     "cal": 1440,
+     "test": 2160,
+     "train": 8640,
+     "val": 2160
+    },
+    "b": {
+     "cal": 12960,
+     "test": 19440,
+     "train": 77760,
+     "val": 19440
+    },
+    "points": {
+     "cal": 360,
+     "test": 540,
+     "train": 2160,
+     "val": 540
+    }
+   }
+  },
+  "check2": {
+   "anchors_by_split": {
+    "cal": 60,
+    "test": 90,
+    "train": 360,
+    "val": 90
+   },
+   "anchors_skipped_label_ne_authority": {},
+   "dim": 16,
+   "evidence": "[S] hesap; eşik kuralı [Ö] A-Z1",
+   "id": 2,
+   "n_const_components": 0,
+   "n_train_anchors": 360,
+   "n_train_groups": 72,
+   "name": "yakin_kopya",
+   "params": {
+    "binom_alpha": 0.01,
+    "event_type": "none",
+    "exclude": "same-group pairs",
+    "expected_rate": 0.01,
+    "standardize": "train only (ddof=0)",
+    "test": "A-Z6: test icin mesafe hesaplanmaz",
+    "threshold_pctl": 1.0,
+    "vector": "(alpha, lj, pv)"
+   },
+   "pass_": true,
+   "splits": {
+    "cal": {
+     "frac": 0.0,
+     "k": 0,
+     "n": 60,
+     "n_below": 0,
+     "n_groups": 12,
+     "n_groups_with_any_below": 0,
+     "p_value": 1.0,
+     "pass_": true,
+     "status": "computed"
+    },
+    "val": {
+     "frac": 0.0,
+     "k": 0,
+     "n": 90,
+     "n_below": 0,
+     "n_groups": 18,
+     "n_groups_with_any_below": 0,
+     "p_value": 1.0,
+     "pass_": true,
+     "status": "computed"
+    }
+   },
+   "status": "computed",
+   "test": {
+    "n_anchors_counted": 90,
+    "status": "not_computed_A-Z6"
+   },
+   "threshold": 2.3946753653445394,
+   "train_in_sample": {
+    "frac": 0.008333333333333333,
+    "n": 360,
+    "n_below": 3
+   }
+  },
+  "check3": {
+   "authorities": [
+    "on_kayit/split_assignment*.json (veya runs/*/split_assignment.json)",
+    "constants.json group_splits (S-a, S-b)",
+    "records_index.jsonl",
+    "points.json split",
+    "kayıt npz split",
+    "attack_log.jsonl (kayıt kimliği -> grup)"
+   ],
+   "descriptive": {
+    "groups_by_band_by_split": {
+     "cal": {
+      "0": 4,
+      "1": 4,
+      "2": 4
+     },
+     "test": {
+      "0": 6,
+      "1": 6,
+      "2": 6
+     },
+     "train": {
+      "0": 24,
+      "1": 24,
+      "2": 24
+     },
+     "val": {
+      "0": 6,
+      "1": 6,
+      "2": 6
+     }
+    },
+    "points_by_band_by_row_split": {
+     "cal": {
+      "0": 120,
+      "1": 120,
+      "2": 120
+     },
+     "test": {
+      "0": 180,
+      "1": 180,
+      "2": 180
+     },
+     "train": {
+      "0": 720,
+      "1": 720,
+      "2": 720
+     },
+     "val": {
+      "0": 180,
+      "1": 180,
+      "2": 180
+     }
+    },
+    "points_per_group_by_group_split": {
+     "cal": {
+      "max": 30,
+      "min": 30,
+      "n_groups": 12,
+      "total": 360
+     },
+     "test": {
+      "n_groups": 18,
+      "total": 540
+     },
+     "train": {
+      "max": 30,
+      "min": 30,
+      "n_groups": 72,
+      "total": 2160
+     },
+     "val": {
+      "max": 30,
+      "min": 30,
+      "n_groups": 18,
+      "total": 540
+     }
+    }
+   },
+   "evidence": "[S] T8 bağımsız tekrarı",
+   "groups_by_split": {
+    "cal": 12,
+    "test": 18,
+    "train": 72,
+    "val": 18
+   },
+   "groups_checked": 120,
+   "groups_in_multiple_split_file_entries": 0,
+   "groups_with_authority_label_conflict": 0,
+   "groups_with_rows_in_other_split": 0,
+   "id": 3,
+   "info_only": {
+    "alpha_lj_mismatch": 0,
+    "alpha_lj_points_vs_split_file_compared": 102,
+    "band_mismatch_groups": 0,
+    "groups_without_points": 0
+   },
+   "name": "grup_butunlugu",
+   "pass_": true,
+   "points_groups_not_in_split_files": 0,
+   "row_mismatch_counts": {
+    "attack_log_split_ne_group": 0,
+    "points_opid_group_mismatch": 0,
+    "points_split_ne_group": 0,
+    "records_a_groupid_ne_file_group": 0,
+    "records_a_id_group_mismatch": 0,
+    "records_a_split_ne_group": 0,
+    "records_b_groupid_ne_file_group": 0,
+    "records_b_id_group_mismatch": 0,
+    "records_b_split_ne_group": 0
+   }
+  },
+  "check4": {
+   "counts": {
+    "n_cross_group": 0,
+    "n_cross_split": 0,
+    "n_derivatives": 129600,
+    "n_event_cross_group": 0,
+    "n_event_cross_split": 0,
+    "n_event_parent_missing": 0,
+    "n_event_points": 3000,
+    "n_parent_id_pattern_mismatch": 0,
+    "n_parent_missing": 0
+   },
+   "counts_by_derivative_split": {
+    "cal": {
+     "cross_group": 0,
+     "cross_split": 0,
+     "n_derivatives": 12960,
+     "parent_missing": 0
+    },
+    "test": {
+     "cross_group": 0,
+     "cross_split": 0,
+     "n_derivatives": 19440,
+     "parent_missing": 0
+    },
+    "train": {
+     "cross_group": 0,
+     "cross_split": 0,
+     "n_derivatives": 77760,
+     "parent_missing": 0
+    },
+    "val": {
+     "cross_group": 0,
+     "cross_split": 0,
+     "n_derivatives": 19440,
+     "parent_missing": 0
+    }
+   },
+   "event_counts_by_split": {
+    "cal": {
+     "cross_group": 0,
+     "cross_split": 0,
+     "n_event_points": 300,
+     "parent_missing": 0
+    },
+    "test": {
+     "cross_group": 0,
+     "cross_split": 0,
+     "n_event_points": 450,
+     "parent_missing": 0
+    },
+    "train": {
+     "cross_group": 0,
+     "cross_split": 0,
+     "n_event_points": 1800,
+     "parent_missing": 0
+    },
+    "val": {
+     "cross_group": 0,
+     "cross_split": 0,
+     "n_event_points": 450,
+     "parent_missing": 0
+    }
+   },
+   "evidence": "[S] sayım (test dahil yalnız sayım)",
+   "id": 4,
+   "info_only": {
+    "topology_id_differs_from_parent": 0
+   },
+   "name": "turev_ebeveyn_bolmesi",
+   "pass_": true,
+   "points_events": {
+    "n_event_points": 3000,
+    "parent_group_mismatch": 0,
+    "parent_missing": 0,
+    "parent_split_mismatch": 0
+   },
+   "sb_derivatives": {
+    "n_derivatives": 129600,
+    "parent_group_mismatch": 0,
+    "parent_id_pattern_mismatch": 0,
+    "parent_missing": 0,
+    "parent_split_mismatch": 0
+   }
+  },
+  "check5": {
+   "contradictions": [],
+   "id": 5,
+   "items": [
+    {
+     "detail": {
+      "file": "generator/static_core.py",
+      "func": "magnitude_pool"
+     },
+     "evidence": "[S] kod metni (ast); p['split'] == 'test' → continue",
+     "id": "5.1a",
+     "status": "verified",
+     "topic": "büyüklük havuzu: kod yolu test dışlıyor"
+    },
+    {
+     "detail": {
+      "current": "b342a9af3f0df855280ae0a6f23170825cfac5c55ab4689126164efcaa4f2ab1",
+      "manifest": "b342a9af3f0df855280ae0a6f23170825cfac5c55ab4689126164efcaa4f2ab1"
+     },
+     "evidence": "[S] S-b manifest.json ↔ dosya SHA",
+     "id": "5.1b",
+     "status": "verified",
+     "topic": "havuz kodu SHA: manifest kaydı = geçerli dosya"
+    },
+    {
+     "detail": {
+      "points": [
+       true,
+       true
+      ],
+      "splits": [
+       true,
+       true
+      ]
+     },
+     "evidence": "[S] manifest points_sha_*/split_sha_* ↔ okunan dosya SHA",
+     "id": "5.1c",
+     "status": "verified",
+     "topic": "havuzun kurulduğu points/bölme dosyaları = bugün okunanlar"
+    },
+    {
+     "detail": {
+      "candidates_by_split": {
+       "cal": 240,
+       "test": 360,
+       "train": 1440,
+       "val": 360
+      },
+      "manifest_pool_n": 2040,
+      "nontest_upper_bound": 2040,
+      "note": "havuz val ve cal değerlerini de içerir (S-K3 yalnız testi dışlar)"
+     },
+     "evidence": "[S] sayım; G = 1 süzgeci (kâhin alanı) okunmadığından yalnız üst sınır uyumu doğrulanır",
+     "id": "5.1d",
+     "status": "partial",
+     "topic": "havuz boyutu: test dışı aday sayısı üst sınırı"
+    },
+    {
+     "detail": {
+      "groups_not_train": 0,
+      "n_groups": 72,
+      "n_records": 8640,
+      "n_records_expected_from_index": 8640,
+      "scope": "S-a train only (mask_avail = 1 ve sonlu değerler; ZI kanalları hariç)"
+     },
+     "evidence": "[S] norm_train.json groups ↔ bölme otoritesi",
+     "id": "5.2a",
+     "status": "verified",
+     "topic": "norm_train.json: yalnız eğitim grupları"
+    },
+    {
+     "detail": {
+      "code_sha_matches": true,
+      "guard_found": true
+     },
+     "evidence": "[S] kod metni + graf manifest code_sha256",
+     "id": "5.2b",
+     "status": "verified",
+     "topic": "norm_train.json üreticisi: norm.update yalnız eğitimde; kod SHA = kayıtlı"
+    },
+    {
+     "detail": {
+      "manifest_n_record_files_opened": 90,
+      "non_train_val_splits": [],
+      "record_entries_by_split": {
+       "train": 144,
+       "val": 36
+      },
+      "thresholds_in": "threshold_theta*.json, oof_threshold.json (n_unsafe_train alanı var)",
+      "unique_record_paths": 90
+     },
+     "evidence": "[S] M1-a access_log.jsonl + manifest; eşiğin satır düzeyinde (yalnız eğitim) kurulduğu kod okumasıyla [E] desteklenir, kayıtlı çıktıdan doğrulanamaz",
+     "id": "5.3",
+     "status": "partial",
+     "topic": "θ / P̂_1 eşiği: M1-a yalnız train/val kayıt dosyası açtı"
+    },
+    {
+     "detail": {},
+     "evidence": "[S] manifest code ↔ dosya SHA",
+     "id": "5.3b",
+     "status": "verified",
+     "topic": "M1-a kodu SHA: manifest kaydı = geçerli dosya"
+    },
+    {
+     "detail": {
+      "by_split_keys": [
+       "cal",
+       "train",
+       "val"
+      ],
+      "n": 12240,
+      "n_expected_nontest_from_index": 12240
+     },
+     "evidence": "[S] S-a report.json tests.T3",
+     "id": "5.4",
+     "status": "verified",
+     "topic": "T3 havuzu: yalnız test dışı bölmeler (train/val/cal)"
+    }
+   ],
+   "name": "havuz_ve_istatistik_koken",
+   "note": "pass_ = doğrulanabilir hiçbir maddede çelişki yok; kapsam sınırı items[].status alanında (\"partial\", \"unverifiable\") açıktır [S/E]",
+   "partially_verified": [
+    "5.1d",
+    "5.3"
+   ],
+   "pass_": true,
+   "unverifiable": []
+  }
+ },
+ "groups_processed_by_split": {
+  "cal": 12,
+  "test": 18,
+  "train": 72,
+  "val": 18
+ },
+ "groups_spec": "all",
+ "n_groups_processed": 120,
+ "notes": [
+  "Denetim 2 geçti/kaldı ölçütü (binom p >= 0.01) plana yazılı değildir; [Ö], koşu kartında sabitlenmelidir.",
+  "Aynı grubun çapaları α ve lj paylaşır; çapa düzeyi binom testi bağımsız gözlem varsayar (n çapa sayısıdır, etkin örnek grup sayısına yakındır).",
+  "seed_key, parent_record_id ve topology_id attack_log.jsonl içinde yoktur; yalnız kayıt npz anahtarlarından (anahtar süzgeçli) okunmuştur."
+ ],
+ "schema": "leakage_audit/1",
+ "subset_run": false,
+ "system": "ieee14",
+ "test_hygiene": {
+  "file_opens_by_role_split": {
+   "identity-read|train": 144,
+   "identity-read|val": 36,
+   "metadata|None": 5,
+   "structural-check|cal": 24,
+   "structural-check|mixed": 12,
+   "structural-check|test": 36
+  },
+  "npz_keys_ever_requested": [
+   "group_id",
+   "op_id",
+   "parent_record_id",
+   "record_id",
+   "seed_key",
+   "split",
+   "topology_id"
+  ],
+  "points_forbidden_keys_retained": [],
+  "points_keys_retained": [
+   "alpha",
+   "band",
+   "dispatch_id",
+   "event_type",
+   "group_id",
+   "lj",
+   "op_id",
+   "parent_id",
+   "pv",
+   "split"
+  ],
+  "test_cal_record_files_opened_with_roles": [
+   "structural-check"
+  ],
+  "test_distance_computed": false
+ }
+}
