@@ -1,0 +1,1529 @@
+{
+ "all_pass": true,
+ "card_sha256": "5427db95d04af43fea063ffad61cf731b429b023f29690f6aa3a7a629f693848",
+ "code": {
+  "file": "generator/strata_ids.py",
+  "sha256": "4210c0f12fa8b63caec1c25ca249dd2920939683d7ebde48b3980b171a59f32d"
+ },
+ "numpy": "2.3.5",
+ "real_train_only": {
+  "ok": true,
+  "systems": {
+   "ieee14": {
+    "checks": {
+     "access_log_train_only_and_roles": {
+      "n_non_train_groups": 48,
+      "n_npz_entries": 12,
+      "ok": true
+     },
+     "determinism_repeat": {
+      "ok": true
+     },
+     "dtypes_and_column_order": {
+      "ok": true
+     },
+     "hygiene_no_nontrain_values": {
+      "ok": true
+     },
+     "info_k4_family_by_bin_train_subset": {
+      "counts": {
+       "C2-F:0": 99,
+       "C2-F:1": 138,
+       "C2-F:2": 123,
+       "C2-R:0": 6,
+       "C2-R:1": 6,
+       "C2-R:2": 1,
+       "C2-V:0": 127,
+       "C2-V:1": 114,
+       "C2-V:2": 119,
+       "C2o:0": 132,
+       "C2o:1": 120,
+       "C2o:2": 108,
+       "C3:0": 127,
+       "C3:1": 120,
+       "C3:2": 104,
+       "D3:0": 110,
+       "D3:1": 118,
+       "D3:2": 132
+      },
+      "ok": true
+     },
+     "k4_cutpoints_independent": {
+      "n": 2160,
+      "ok": true,
+      "q1_hex": "0x1.688535d8f8b92p+1",
+      "q2_hex": "0x1.2126a08aa556bp+3"
+     },
+     "locks_verified_real": {
+      "ok": true
+     },
+     "manifest": {
+      "ok": true
+     },
+     "record_id_bit_identical_to_graph": {
+      "ok": true
+     },
+     "record_id_equals_graph_files": {
+      "ok": true,
+      "rows": {
+       "a": 360,
+       "b": 2881
+      }
+     },
+     "runtime_key_spy": {
+      "keys_seen": [
+       "attack_family",
+       "dos_rate",
+       "feasible",
+       "group_id",
+       "op_id",
+       "record_id",
+       "rtu_lost",
+       "se_code",
+       "split",
+       "target_magnitude",
+       "topology_id"
+      ],
+      "ok": true
+     },
+     "table_equals_independent_recomputation": {
+      "groups": [
+       2,
+       3,
+       4
+      ],
+      "n_rows": 3241,
+      "ok": true
+     }
+    },
+    "ok": true
+   },
+   "ieee39": {
+    "checks": {
+     "access_log_train_only_and_roles": {
+      "n_non_train_groups": 48,
+      "n_npz_entries": 12,
+      "ok": true
+     },
+     "dtypes_and_column_order": {
+      "ok": true
+     },
+     "hygiene_no_nontrain_values": {
+      "ok": true
+     },
+     "info_k4_family_by_bin_train_subset": {
+      "counts": {
+       "C2-F:0": 119,
+       "C2-F:1": 124,
+       "C2-F:2": 117,
+       "C2-R:0": 25,
+       "C2-R:1": 27,
+       "C2-R:2": 38,
+       "C2-V:0": 131,
+       "C2-V:1": 115,
+       "C2-V:2": 114,
+       "C2o:0": 121,
+       "C2o:1": 126,
+       "C2o:2": 113,
+       "C3:0": 110,
+       "C3:1": 120,
+       "C3:2": 98,
+       "D3:0": 130,
+       "D3:1": 112,
+       "D3:2": 118
+      },
+      "ok": true
+     },
+     "k4_cutpoints_independent": {
+      "n": 2160,
+      "ok": true,
+      "q1_hex": "0x1.a23afa189ff17p+4",
+      "q2_hex": "0x1.bfb42572dbdb7p+5"
+     },
+     "locks_verified_real": {
+      "ok": true
+     },
+     "manifest": {
+      "ok": true
+     },
+     "record_id_bit_identical_to_graph": {
+      "ok": true
+     },
+     "record_id_equals_graph_files": {
+      "ok": true,
+      "rows": {
+       "a": 360,
+       "b": 2930
+      }
+     },
+     "runtime_key_spy": {
+      "keys_seen": [
+       "attack_family",
+       "dos_rate",
+       "feasible",
+       "group_id",
+       "op_id",
+       "record_id",
+       "rtu_lost",
+       "se_code",
+       "split",
+       "target_magnitude",
+       "topology_id"
+      ],
+      "ok": true
+     },
+     "table_equals_independent_recomputation": {
+      "groups": [
+       0,
+       1,
+       4
+      ],
+      "n_rows": 3290,
+      "ok": true
+     }
+    },
+    "ok": true
+   }
+  }
+ },
+ "scope": "yalnız eğitim grupları ve sentetik veri; gerçek test/cal/val kayıt dosyası açılmadı",
+ "stop_cases": {
+  "checks": {
+   "C1_rate_not_NaN": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_c1r\\runs/static_b_0411896d\\records_g0.npz: D1/D3 dışında dos_rate NaN değil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "C1_target_finite": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_c1m\\runs/static_b_0411896d\\records_g0.npz: C1/D1/D2 kayıtlarında target_magnitude NaN değil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "C2F_rate_not_NaN": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_c2r\\runs/static_b_0411896d\\records_g0.npz: D1/D3 dışında dos_rate NaN değil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "D1_rate_0.0": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_d1r0.0\\runs/static_b_0411896d\\records_g0.npz: D1 dos_rate (0.05, 0.1, 0.2, 0.3) kümesinde değil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "D1_rate_0.1000001": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_d1r0.1000001\\runs/static_b_0411896d\\records_g0.npz: D1 dos_rate (0.05, 0.1, 0.2, 0.3) kümesinde değil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "D1_rate_0.15": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_d1r0.15\\runs/static_b_0411896d\\records_g0.npz: D1 dos_rate (0.05, 0.1, 0.2, 0.3) kümesinde değil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "D1_rate_invalid_test": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_d1rt\\runs/static_b_0411896d\\records_g1.npz: D1 dos_rate (0.05, 0.1, 0.2, 0.3) kümesinde değil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "D1_rate_nan": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_d1rnan\\runs/static_b_0411896d\\records_g0.npz: D1 dos_rate (0.05, 0.1, 0.2, 0.3) kümesinde değil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "D1_target_finite": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_d1m\\runs/static_b_0411896d\\records_g2.npz: C1/D1/D2 kayıtlarında target_magnitude NaN değil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "D2_K_missing_for_system_without_default": {
+    "expected": "SourceDataDefect",
+    "message": "D2 k kümesi yok (constants.json D2_K)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "D2_rtu_bool": {
+    "expected": "SourceDataDefect",
+    "message": "b:g0_d0:19:D2: rtu_lost tamsayı listesi değil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "D2_rtu_dup": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_rtudup\\runs/static_b_0411896d\\records_g0.npz: D2 rtu_lost geçersiz (yinelenen/aralık dışı/uzunluk) (b:g0_d0:19:D2)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "D2_rtu_empty": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_rtuempty\\runs/static_b_0411896d\\records_g0.npz: D2 rtu_lost geçersiz (yinelenen/aralık dışı/uzunluk) (b:g0_d0:19:D2)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "D2_rtu_float": {
+    "expected": "SourceDataDefect",
+    "message": "b:g0_d0:19:D2: rtu_lost tamsayı listesi değil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "D2_rtu_len3": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_rtulen3\\runs/static_b_0411896d\\records_g0.npz: D2 rtu_lost geçersiz (yinelenen/aralık dışı/uzunluk) (b:g0_d0:19:D2)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "D2_rtu_len_valid_but_test_invalid": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_rtut\\runs/static_b_0411896d\\records_g1.npz: D2 rtu_lost geçersiz (yinelenen/aralık dışı/uzunluk) (b:g1_d0:19:D2)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "D2_rtu_negative": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_rtunegative\\runs/static_b_0411896d\\records_g0.npz: D2 rtu_lost geçersiz (yinelenen/aralık dışı/uzunluk) (b:g0_d0:19:D2)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "D2_rtu_nonjson": {
+    "expected": "SourceDataDefect",
+    "message": "b:g0_d0:19:D2: rtu_lost JSON değil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "D2_rtu_range": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_rturange\\runs/static_b_0411896d\\records_g0.npz: D2 rtu_lost geçersiz (yinelenen/aralık dışı/uzunluk) (b:g0_d0:19:D2)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "D2_rtu_scalar": {
+    "expected": "SourceDataDefect",
+    "message": "b:g0_d0:19:D2: rtu_lost tamsayı listesi değil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "D2_target_finite": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_d2m\\runs/static_b_0411896d\\records_g3.npz: C1/D1/D2 kayıtlarında target_magnitude NaN değil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "D3_rate_0.2": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_d3r\\runs/static_b_0411896d\\records_g0.npz: D3 dos_rate 0.10 değil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "D3_rate_NaN": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_d3n\\runs/static_b_0411896d\\records_g0.npz: D3 dos_rate 0.10 değil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "G_lock_entry_missing": {
+    "expected": "LockMismatch",
+    "message": "Z1c kilidindeki on_kayit/analiz_kumesi_kilidi_ieee14_ek_G.json SHA diskle/uyuşmuyor ya da yok",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "G_lock_file_missing": {
+    "expected": "LockMismatch",
+    "message": "kilit yok: on_kayit/analiz_kumesi_kilidi_ieee14_ek_G.json",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "G_lock_graph_dir_mismatch": {
+    "expected": "LockMismatch",
+    "message": "G kilidi graph_dir (runs/baska) graf klasörüyle (C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_lkgd\\runs/ieee14_graph_v1) uyuşmuyor",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "G_lock_records_other_lock_sha_mismatch": {
+    "expected": "LockMismatch",
+    "message": "G kilidindeki sb_lock_sha diskle uyuşmuyor",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "K4_target_NaN_g0": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_k4nan0\\runs/static_b_0411896d\\records_g0.npz: K4 ailelerinde target_magnitude sonlu ve > 0 değil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "K4_target_NaN_g1": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_k4nan1\\runs/static_b_0411896d\\records_g1.npz: K4 ailelerinde target_magnitude sonlu ve > 0 değil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "K4_target_NaN_g2": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_k4nan2\\runs/static_b_0411896d\\records_g2.npz: K4 ailelerinde target_magnitude sonlu ve > 0 değil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "K4_target_NaN_g3": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_k4nan3\\runs/static_b_0411896d\\records_g3.npz: K4 ailelerinde target_magnitude sonlu ve > 0 değil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "K4_target_inf": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_k4inf\\runs/static_b_0411896d\\records_g0.npz: K4 ailelerinde target_magnitude sonlu ve > 0 değil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "K4_target_inf_test": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_k4inft\\runs/static_b_0411896d\\records_g1.npz: K4 ailelerinde target_magnitude sonlu ve > 0 değil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "K4_target_negative": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_k4negative\\runs/static_b_0411896d\\records_g0.npz: K4 ailelerinde target_magnitude sonlu ve > 0 değil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "K4_target_negative_test": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_k4negativet\\runs/static_b_0411896d\\records_g1.npz: K4 ailelerinde target_magnitude sonlu ve > 0 değil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "K4_target_zero": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_k4zero\\runs/static_b_0411896d\\records_g0.npz: K4 ailelerinde target_magnitude sonlu ve > 0 değil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "K4_target_zero_test": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_k4zerot\\runs/static_b_0411896d\\records_g1.npz: K4 ailelerinde target_magnitude sonlu ve > 0 değil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "NB_mismatch": {
+    "expected": "SourceDataDefect",
+    "message": "NB 15 != 14",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "S_a_family_not_clean": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_saf\\runs/static_a_0411896d\\records_g0.npz: S-a dosyasında attack_family clean değil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "S_a_family_not_clean_in_excluded_row": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_saf2\\runs/static_a_0411896d\\records_g0.npz: S-a dosyasında attack_family clean değil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "S_a_family_not_clean_test": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_saf3\\runs/static_a_0411896d\\records_g1.npz: S-a dosyasında attack_family clean değil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "S_b_clean_family": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_sbc\\runs/static_b_0411896d\\records_g0.npz: S-b dosyasında beklenmeyen aile 'clean'",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "S_b_unknown_family": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_unk\\runs/static_b_0411896d\\records_g0.npz: S-b dosyasında beklenmeyen aile 'Z9'",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "Sa_lock_entry_missing": {
+    "expected": "LockMismatch",
+    "message": "G kilidindeki sa_lock_sha diskle uyuşmuyor",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "Sa_lock_run_dir_mismatch": {
+    "expected": "LockMismatch",
+    "message": "kilit run_dir (runs/baska) kaynak klasörle (C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_lkrd\\runs/static_a_0411896d) uyuşmuyor",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "Sb_lock_entry_missing": {
+    "expected": "LockMismatch",
+    "message": "G kilidindeki sb_lock_sha diskle uyuşmuyor",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "Z1c_lock_file_missing": {
+    "expected": "LockMismatch",
+    "message": "kilit yok: on_kayit/analiz_kumesi_kilidi_ieee14_ek_Z1c.json",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "Z1c_lock_graph_entry_missing": {
+    "expected": "LockMismatch",
+    "message": "graf kayıt dosyası Z1c kilidinde yok: graph_records_sb_g4.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "Z1c_lock_graph_sha_mismatch": {
+    "expected": "LockMismatch",
+    "message": "graf kayıt dosyası SHA Z1c kilidindeki ile uyuşmuyor: graph_records_sa_g3.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "Z1c_lock_lock_files_mismatch": {
+    "expected": "LockMismatch",
+    "message": "Z1c kilidindeki on_kayit/analiz_kumesi_kilidi_ieee14_ek_Sb.json SHA diskle/uyuşmuyor ya da yok",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "Z1c_lock_source_entry_missing": {
+    "expected": "LockMismatch",
+    "message": "kaynak grup dosyası Z1c kilidinde yok: records_g0.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "Z1c_lock_source_sha_mismatch": {
+    "expected": "LockMismatch",
+    "message": "kaynak grup dosyası SHA Z1c kilidindeki ile uyuşmuyor: records_g1.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "Z1c_lock_wrong_package": {
+    "expected": "LockMismatch",
+    "message": "Z1c kilidi paket/sistem uyuşmuyor",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "Z1c_lock_wrong_system": {
+    "expected": "LockMismatch",
+    "message": "Z1c kilidi paket/sistem uyuşmuyor",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "bad_groups_spec": {
+    "expected": "SourceDataDefect",
+    "message": "geçersiz --groups: x",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "band_out_of_range": {
+    "expected": "SourceDataDefect",
+    "message": "group_band değerleri {0, 1, 2} dışında",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "card_file_tampered": {
+    "expected": "LockMismatch",
+    "message": "kart SHA beklenenle uyuşmuyor: 5f56baf678a0e4b4d6c4abbfce5e303636aeca3c64cd0b13ffc4452ee57fa45c != 5427db95d04af43fea063ffad61cf731b429b023f29690f6aa3a7a629f693848",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "card_sha_mismatch": {
+    "expected": "LockMismatch",
+    "message": "kart SHA beklenenle uyuşmuyor: 5427db95d04af43fea063ffad61cf731b429b023f29690f6aa3a7a629f693848 != 0000000000000000000000000000000000000000000000000000000000000000",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "consistency_mag_bin_out_of_range": {
+    "expected": "ConsistencyDefect",
+    "message": "mag_bin yalnız K4 ailelerinde ve {0,1,2} olmalı",
+    "ok": true,
+    "out_exists": false,
+    "raised": "ConsistencyDefect"
+   },
+   "consistency_mag_bin_wrong_for_K4": {
+    "expected": "ConsistencyDefect",
+    "message": "mag_bin yalnız K4 ailelerinde ve {0,1,2} olmalı",
+    "ok": true,
+    "out_exists": false,
+    "raised": "ConsistencyDefect"
+   },
+   "consistency_q1_gt_q2": {
+    "expected": "ConsistencyDefect",
+    "message": "q1 > q2",
+    "ok": true,
+    "out_exists": false,
+    "raised": "ConsistencyDefect"
+   },
+   "constants_not_in_Sb_lock": {
+    "expected": "LockMismatch",
+    "message": "G kilidindeki sb_lock_sha diskle uyuşmuyor",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "constants_sha_mismatch": {
+    "expected": "LockMismatch",
+    "message": "constants.json SHA S-b kilidindeki ile uyuşmuyor",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "duplicate_record_id": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_dupr\\runs/static_b_0411896d\\records_g0.npz: yinelenen record_id",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "event_mismatch_test_group": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_evt\\runs/static_a_0411896d\\records_g1.npz: event_type = n1 ⇔ topology_id ≠ base ihlali",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "event_n1_but_base_topology": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_evn1\\runs/static_a_0411896d\\records_g0.npz: event_type = n1 ⇔ topology_id ≠ base ihlali",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "event_none_but_n1_topology": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_evnone\\runs/static_a_0411896d\\records_g0.npz: event_type = n1 ⇔ topology_id ≠ base ihlali",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "event_type_invalid": {
+    "expected": "SourceDataDefect",
+    "message": "runs/full_v1/points.json: geçersiz event_type",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "event_type_missing": {
+    "expected": "SourceDataDefect",
+    "message": "runs/full_v1/points.json: geçersiz event_type",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_S_a_event_mismatch": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex13\\runs/static_a_0411896d\\records_g3.npz: event_type = n1 ⇔ topology_id ≠ base ihlali",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_S_a_op_not_in_points": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex12\\runs/static_a_0411896d\\records_g2.npz: op_id points birleşiminde yok (a:g2_d0:0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_S_a_topology_invalid": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex11\\runs/static_a_0411896d\\records_g1.npz: geçersiz topology_id 'foo'",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_infeasible_D1_rate_g0": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex1infeasible0\\runs/static_b_0411896d\\records_g0.npz: D1 dos_rate (0.05, 0.1, 0.2, 0.3) kümesinde değil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_infeasible_D1_rate_g1": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex1infeasible1\\runs/static_b_0411896d\\records_g1.npz: D1 dos_rate (0.05, 0.1, 0.2, 0.3) kümesinde değil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_infeasible_D1_rate_g2": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex1infeasible2\\runs/static_b_0411896d\\records_g2.npz: D1 dos_rate (0.05, 0.1, 0.2, 0.3) kümesinde değil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_infeasible_D1_rate_g3": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex1infeasible3\\runs/static_b_0411896d\\records_g3.npz: D1 dos_rate (0.05, 0.1, 0.2, 0.3) kümesinde değil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_infeasible_D2_len3": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex10infeasible\\runs/static_b_0411896d\\records_g1.npz: D2 rtu_lost geçersiz (yinelenen/aralık dışı/uzunluk) (b:g1_d1:20:D2)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_infeasible_D3_rate": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex7infeasible\\runs/static_b_0411896d\\records_g1.npz: D3 dos_rate 0.10 değil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_infeasible_event_n1_mismatch_g0": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex6infeasible0\\runs/static_b_0411896d\\records_g0.npz: event_type = n1 ⇔ topology_id ≠ base ihlali",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_infeasible_event_n1_mismatch_g1": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex6infeasible1\\runs/static_b_0411896d\\records_g1.npz: event_type = n1 ⇔ topology_id ≠ base ihlali",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_infeasible_event_n1_mismatch_g2": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex6infeasible2\\runs/static_b_0411896d\\records_g2.npz: event_type = n1 ⇔ topology_id ≠ base ihlali",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_infeasible_event_n1_mismatch_g3": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex6infeasible3\\runs/static_b_0411896d\\records_g3.npz: event_type = n1 ⇔ topology_id ≠ base ihlali",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_infeasible_family_g0": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex4infeasible0\\runs/static_b_0411896d\\records_g0.npz: S-b dosyasında beklenmeyen aile 'Z9'",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_infeasible_family_g1": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex4infeasible1\\runs/static_b_0411896d\\records_g1.npz: S-b dosyasında beklenmeyen aile 'Z9'",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_infeasible_family_g2": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex4infeasible2\\runs/static_b_0411896d\\records_g2.npz: S-b dosyasında beklenmeyen aile 'Z9'",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_infeasible_family_g3": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex4infeasible3\\runs/static_b_0411896d\\records_g3.npz: S-b dosyasında beklenmeyen aile 'Z9'",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_infeasible_nonD1D3_rate": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex8infeasible\\runs/static_b_0411896d\\records_g2.npz: D1/D3 dışında dos_rate NaN değil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_infeasible_nonD2_rtu": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex9infeasible\\runs/static_b_0411896d\\records_g3.npz: D2 dışında rtu_lost '[]' değil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_infeasible_op_not_in_points_g0": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex5infeasible0\\runs/static_b_0411896d\\records_g0.npz: op_id points birleşiminde yok (b:g0_d0:12:C1)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_infeasible_op_not_in_points_g1": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex5infeasible1\\runs/static_b_0411896d\\records_g1.npz: op_id points birleşiminde yok (b:g1_d0:12:C1)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_infeasible_op_not_in_points_g2": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex5infeasible2\\runs/static_b_0411896d\\records_g2.npz: op_id points birleşiminde yok (b:g2_d0:12:C1)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_infeasible_op_not_in_points_g3": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex5infeasible3\\runs/static_b_0411896d\\records_g3.npz: op_id points birleşiminde yok (b:g3_d0:12:C1)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_infeasible_rtu_dup_g0": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex2infeasible0\\runs/static_b_0411896d\\records_g0.npz: D2 rtu_lost geçersiz (yinelenen/aralık dışı/uzunluk) (b:g0_d0:19:D2)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_infeasible_rtu_dup_g1": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex2infeasible1\\runs/static_b_0411896d\\records_g1.npz: D2 rtu_lost geçersiz (yinelenen/aralık dışı/uzunluk) (b:g1_d0:19:D2)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_infeasible_rtu_dup_g2": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex2infeasible2\\runs/static_b_0411896d\\records_g2.npz: D2 rtu_lost geçersiz (yinelenen/aralık dışı/uzunluk) (b:g2_d0:19:D2)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_infeasible_rtu_dup_g3": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex2infeasible3\\runs/static_b_0411896d\\records_g3.npz: D2 rtu_lost geçersiz (yinelenen/aralık dışı/uzunluk) (b:g3_d0:19:D2)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_infeasible_topology_g0": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex3infeasible0\\runs/static_b_0411896d\\records_g0.npz: geçersiz topology_id 'n1:Line_99'",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_infeasible_topology_g1": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex3infeasible1\\runs/static_b_0411896d\\records_g1.npz: geçersiz topology_id 'n1:Line_99'",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_infeasible_topology_g2": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex3infeasible2\\runs/static_b_0411896d\\records_g2.npz: geçersiz topology_id 'n1:Line_99'",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_infeasible_topology_g3": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex3infeasible3\\runs/static_b_0411896d\\records_g3.npz: geçersiz topology_id 'n1:Line_99'",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_se_not_ok_D1_rate_g0": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex1se_not_ok0\\runs/static_b_0411896d\\records_g0.npz: D1 dos_rate (0.05, 0.1, 0.2, 0.3) kümesinde değil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_se_not_ok_D1_rate_g1": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex1se_not_ok1\\runs/static_b_0411896d\\records_g1.npz: D1 dos_rate (0.05, 0.1, 0.2, 0.3) kümesinde değil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_se_not_ok_D1_rate_g2": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex1se_not_ok2\\runs/static_b_0411896d\\records_g2.npz: D1 dos_rate (0.05, 0.1, 0.2, 0.3) kümesinde değil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_se_not_ok_D1_rate_g3": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex1se_not_ok3\\runs/static_b_0411896d\\records_g3.npz: D1 dos_rate (0.05, 0.1, 0.2, 0.3) kümesinde değil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_se_not_ok_D2_len3": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex10se_not_ok\\runs/static_b_0411896d\\records_g1.npz: D2 rtu_lost geçersiz (yinelenen/aralık dışı/uzunluk) (b:g1_d1:20:D2)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_se_not_ok_D3_rate": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex7se_not_ok\\runs/static_b_0411896d\\records_g1.npz: D3 dos_rate 0.10 değil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_se_not_ok_event_n1_mismatch_g0": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex6se_not_ok0\\runs/static_b_0411896d\\records_g0.npz: event_type = n1 ⇔ topology_id ≠ base ihlali",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_se_not_ok_event_n1_mismatch_g1": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex6se_not_ok1\\runs/static_b_0411896d\\records_g1.npz: event_type = n1 ⇔ topology_id ≠ base ihlali",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_se_not_ok_event_n1_mismatch_g2": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex6se_not_ok2\\runs/static_b_0411896d\\records_g2.npz: event_type = n1 ⇔ topology_id ≠ base ihlali",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_se_not_ok_event_n1_mismatch_g3": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex6se_not_ok3\\runs/static_b_0411896d\\records_g3.npz: event_type = n1 ⇔ topology_id ≠ base ihlali",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_se_not_ok_family_g0": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex4se_not_ok0\\runs/static_b_0411896d\\records_g0.npz: S-b dosyasında beklenmeyen aile 'Z9'",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_se_not_ok_family_g1": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex4se_not_ok1\\runs/static_b_0411896d\\records_g1.npz: S-b dosyasında beklenmeyen aile 'Z9'",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_se_not_ok_family_g2": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex4se_not_ok2\\runs/static_b_0411896d\\records_g2.npz: S-b dosyasında beklenmeyen aile 'Z9'",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_se_not_ok_family_g3": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex4se_not_ok3\\runs/static_b_0411896d\\records_g3.npz: S-b dosyasında beklenmeyen aile 'Z9'",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_se_not_ok_nonD1D3_rate": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex8se_not_ok\\runs/static_b_0411896d\\records_g2.npz: D1/D3 dışında dos_rate NaN değil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_se_not_ok_nonD2_rtu": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex9se_not_ok\\runs/static_b_0411896d\\records_g3.npz: D2 dışında rtu_lost '[]' değil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_se_not_ok_op_not_in_points_g0": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex5se_not_ok0\\runs/static_b_0411896d\\records_g0.npz: op_id points birleşiminde yok (b:g0_d0:12:C1)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_se_not_ok_op_not_in_points_g1": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex5se_not_ok1\\runs/static_b_0411896d\\records_g1.npz: op_id points birleşiminde yok (b:g1_d0:12:C1)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_se_not_ok_op_not_in_points_g2": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex5se_not_ok2\\runs/static_b_0411896d\\records_g2.npz: op_id points birleşiminde yok (b:g2_d0:12:C1)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_se_not_ok_op_not_in_points_g3": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex5se_not_ok3\\runs/static_b_0411896d\\records_g3.npz: op_id points birleşiminde yok (b:g3_d0:12:C1)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_se_not_ok_rtu_dup_g0": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex2se_not_ok0\\runs/static_b_0411896d\\records_g0.npz: D2 rtu_lost geçersiz (yinelenen/aralık dışı/uzunluk) (b:g0_d0:19:D2)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_se_not_ok_rtu_dup_g1": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex2se_not_ok1\\runs/static_b_0411896d\\records_g1.npz: D2 rtu_lost geçersiz (yinelenen/aralık dışı/uzunluk) (b:g1_d0:19:D2)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_se_not_ok_rtu_dup_g2": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex2se_not_ok2\\runs/static_b_0411896d\\records_g2.npz: D2 rtu_lost geçersiz (yinelenen/aralık dışı/uzunluk) (b:g2_d0:19:D2)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_se_not_ok_rtu_dup_g3": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex2se_not_ok3\\runs/static_b_0411896d\\records_g3.npz: D2 rtu_lost geçersiz (yinelenen/aralık dışı/uzunluk) (b:g3_d0:19:D2)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_se_not_ok_topology_g0": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex3se_not_ok0\\runs/static_b_0411896d\\records_g0.npz: geçersiz topology_id 'n1:Line_99'",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_se_not_ok_topology_g1": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex3se_not_ok1\\runs/static_b_0411896d\\records_g1.npz: geçersiz topology_id 'n1:Line_99'",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_se_not_ok_topology_g2": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex3se_not_ok2\\runs/static_b_0411896d\\records_g2.npz: geçersiz topology_id 'n1:Line_99'",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_se_not_ok_topology_g3": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ex3se_not_ok3\\runs/static_b_0411896d\\records_g3.npz: geçersiz topology_id 'n1:Line_99'",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "excl_target_magnitude_violation_is_not_a_precondition": {
+    "ok": true
+   },
+   "graph_file_missing": {
+    "expected": "SourceDataDefect",
+    "message": "dosya yok: C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_gmiss\\runs/ieee14_graph_v1\\graph_records_sb_g3.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "graph_record_id_order_mismatch_test": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_gordt\\runs/static_b_0411896d\\records_g1.npz: satır kümesi graf kayıt dosyasıyla uyuşmuyor (19 satır, graf 19)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "graph_record_id_order_mismatch_train": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_gord\\runs/static_b_0411896d\\records_g0.npz: satır kümesi graf kayıt dosyasıyla uyuşmuyor (19 satır, graf 19)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "graph_record_id_value_mismatch": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_gval\\runs/static_a_0411896d\\records_g0.npz: satır kümesi graf kayıt dosyasıyla uyuşmuyor (6 satır, graf 6)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "graph_row_count_mismatch": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_gcnt\\runs/static_a_0411896d\\records_g1.npz: satır kümesi graf kayıt dosyasıyla uyuşmuyor (6 satır, graf 5)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "graph_sha_mismatch": {
+    "expected": "LockMismatch",
+    "message": "graf kayıt dosyası SHA G kilidindeki ile uyuşmuyor: graph_records_sb_g2.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "group_id_mismatch": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_gidm\\runs/static_b_0411896d\\records_g0.npz: group_id grup 0 ile uyuşmuyor",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "group_sets_differ": {
+    "expected": "SourceDataDefect",
+    "message": "group_splits ve group_band grup kümeleri aynı değil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "group_splits_bad_value": {
+    "expected": "SourceDataDefect",
+    "message": "group_splits geçersiz bölme değeri içeriyor",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "groups_train_subset_does_not_open_test": {
+    "ok": true
+   },
+   "manifest_n_points_mismatch": {
+    "expected": "SourceDataDefect",
+    "message": "S-a manifest n_points 14 != 15",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "no_train_group_selected": {
+    "expected": "SourceDataDefect",
+    "message": "seçilen gruplarda eğitim grubu yok: K4 kesim noktası hesaplanamaz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "nonD2_rtu_nonempty": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_rtun\\runs/static_b_0411896d\\records_g0.npz: D2 dışında rtu_lost '[]' değil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "nothing_written_on_precondition_failure": {
+    "ok": true
+   },
+   "op_id_group_mismatch": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_opg\\runs/static_b_0411896d\\records_g0.npz: record_id/op_id grubu ya da aşaması dosyayla uyuşmuyor (b:g0_d0:12:C1)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "op_id_not_in_points": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_opnf\\runs/static_b_0411896d\\records_g0.npz: op_id points birleşiminde yok (b:g0_d0:12:C1)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "points_count_14": {
+    "expected": "SourceDataDefect",
+    "message": "points birleşiminde 14 öğe, beklenen 15",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "points_count_16": {
+    "expected": "SourceDataDefect",
+    "message": "points birleşiminde 16 öğe, beklenen 15",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "points_duplicate_op_id_across_files": {
+    "expected": "SourceDataDefect",
+    "message": "runs/full_v1_ext_1342feda/points.json: yinelenen op_id (birleşimde) g0_d0",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "points_duplicate_op_id_within_file": {
+    "expected": "SourceDataDefect",
+    "message": "runs/full_v1/points.json: yinelenen op_id (birleşimde) g0_d0",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "points_entry_missing_in_root_lock": {
+    "expected": "LockMismatch",
+    "message": "G kilidindeki root_lock_sha diskle uyuşmuyor",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "points_item_not_dict": {
+    "expected": "SourceDataDefect",
+    "message": "runs/full_v1/points.json: points öğesi op_id/event_type biçiminde değil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "points_sha_mismatch_with_manifest_and_lock": {
+    "expected": "LockMismatch",
+    "message": "runs/full_v1/points.json SHA S-a manifest points_sha_main ile uyuşmuyor",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "points_sha_vs_manifest_only": {
+    "expected": "LockMismatch",
+    "message": "runs/full_v1_ext_1342feda/points.json SHA S-a manifest points_sha_ext ile uyuşmuyor",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "points_sha_vs_root_lock": {
+    "expected": "LockMismatch",
+    "message": "G kilidindeki root_lock_sha diskle uyuşmuyor",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "record_id_group_mismatch": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_ridg\\runs/static_b_0411896d\\records_g0.npz: record_id/op_id grubu ya da aşaması dosyayla uyuşmuyor (b:g9_d0:0:C1)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "record_id_stage_mismatch": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_rids\\runs/static_b_0411896d\\records_g0.npz: record_id/op_id grubu ya da aşaması dosyayla uyuşmuyor (a:g0_d0:0:C1)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "root_lock_file_missing": {
+    "expected": "LockMismatch",
+    "message": "kilit yok: on_kayit/analiz_kumesi_kilidi_ieee14.json",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "row_counts_mismatch_all": {
+    "expected": "SourceDataDefect",
+    "message": "kart §6 beklenen satır sayıları {'a': 1, 'b': 1}, bulunan {'a': 30, 'b': 95}",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "row_split_mismatch_test": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_splt\\runs/static_b_0411896d\\records_g1.npz: kayıt split değerleri grup bölmesiyle (test) uyuşmuyor",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "row_split_mismatch_train": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_spl\\runs/static_b_0411896d\\records_g0.npz: kayıt split değerleri grup bölmesiyle (train) uyuşmuyor",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "sa_manifest_not_in_Sa_lock": {
+    "expected": "LockMismatch",
+    "message": "G kilidindeki sa_lock_sha diskle uyuşmuyor",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "sa_manifest_sha_vs_lock": {
+    "expected": "LockMismatch",
+    "message": "S-a manifest SHA Sa kilidindeki ile uyuşmuyor",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "source_file_missing": {
+    "expected": "SourceDataDefect",
+    "message": "dosya yok: C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_smiss\\runs/static_b_0411896d\\records_g2.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "source_sha_mismatch_cal_S_a": {
+    "expected": "LockMismatch",
+    "message": "kaynak grup dosyası SHA Sa/Sb kilidindeki ile uyuşmuyor: records_g2.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "source_sha_mismatch_test_S_b": {
+    "expected": "LockMismatch",
+    "message": "kaynak grup dosyası SHA Sa/Sb kilidindeki ile uyuşmuyor: records_g1.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "source_sha_mismatch_train_S_b": {
+    "expected": "LockMismatch",
+    "message": "kaynak grup dosyası SHA Sa/Sb kilidindeki ile uyuşmuyor: records_g0.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "source_sha_mismatch_val_S_a": {
+    "expected": "LockMismatch",
+    "message": "kaynak grup dosyası SHA Sa/Sb kilidindeki ile uyuşmuyor: records_g3.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "topology_empty_n1": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_topempty_n1\\runs/static_b_0411896d\\records_g0.npz: geçersiz topology_id 'n1:'",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "topology_garbage": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_topgarbage\\runs/static_b_0411896d\\records_g0.npz: geçersiz topology_id 'foo'",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "topology_invalid_S_a": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_topa\\runs/static_a_0411896d\\records_g2.npz: geçersiz topology_id 'n1:Line_99'",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "topology_prefix": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_topprefix\\runs/static_b_0411896d\\records_g0.npz: geçersiz topology_id 'N1:Line_3'",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "topology_unknown_line": {
+    "expected": "SourceDataDefect",
+    "message": "C:\\Users\\kemal\\AppData\\Local\\Temp\\strata_ct_q6otz1o1\\f_topunknown_line\\runs/static_b_0411896d\\records_g0.npz: geçersiz topology_id 'n1:Line_99'",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "unknown_group_selected": {
+    "expected": "SourceDataDefect",
+    "message": "constants.json grup listesinde olmayan grup: [77]",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   }
+  },
+  "n": 173,
+  "ok": true
+ },
+ "synthetic": {
+  "checks": {
+   "access_log_roles": {
+    "ok": true
+   },
+   "counts_equal_independent": {
+    "n_cells": 110,
+    "n_l3_cells": 64,
+    "ok": true
+   },
+   "cutpoints_independent_of_nontrain_values": {
+    "ok": true
+   },
+   "k4_cutpoints_hand": {
+    "n": 24,
+    "ok": true,
+    "q1_hex": "0x1.0000000000000p+0",
+    "q2_hex": "0x1.0000000000000p+1"
+   },
+   "key_spy": {
+    "keys_seen": [
+     "attack_family",
+     "dos_rate",
+     "feasible",
+     "group_id",
+     "op_id",
+     "record_id",
+     "rtu_lost",
+     "se_code",
+     "split",
+     "target_magnitude",
+     "topology_id"
+    ],
+    "ok": true
+   },
+   "manifest_binds_files": {
+    "ok": true
+   },
+   "no_timestamps": {
+    "ok": true
+   },
+   "npz_allow_pickle_false": {
+    "ok": true
+   },
+   "order_equals_graph_record_id_order": {
+    "ok": true
+   },
+   "points_object_hook_keeps_only_op_id_event": {
+    "ok": true
+   },
+   "pool_has_no_rowset_filter": {
+    "n_pool": 24,
+    "n_rowset_only": 20,
+    "ok": true
+   },
+   "raw_target_magnitude_not_written": {
+    "ok": true
+   },
+   "report_fields": {
+    "ok": true
+   },
+   "table_equals_hand_computed": {
+    "columns_in_order": true,
+    "n_rows": 125,
+    "ok": true
+   },
+   "test_group_bins_hand": {
+    "bins": [
+     0,
+     1,
+     0,
+     1,
+     1,
+     2,
+     2,
+     1,
+     0,
+     0
+    ],
+    "ok": true
+   }
+  },
+  "ok": true
+ },
+ "synthetic_determinism": {
+  "arrays_equal": true,
+  "manifest_equal_including_npz_sha": true,
+  "ok": true,
+  "report_and_access_log_bytes_equal": true
+ },
+ "test_code_sha256": "1311a0cbb9645adf514c21bdccf654c1dc2dafdde67f4386b91c8e542e65c5fd",
+ "unit": {
+  "checks": {
+   "assign_equals_scalar_rule": true,
+   "assign_ties_to_lower_bin": true,
+   "assign_ulp_neighbours": true,
+   "cutpoints_equal_numpy_rule": true,
+   "cutpoints_linear_hand_n10": true,
+   "cutpoints_order_independent": true,
+   "cutpoints_plateau_12": true,
+   "cutpoints_plateau_hand": true,
+   "cutpoints_refuses_0_e": true,
+   "cutpoints_refuses_2_inf": true,
+   "cutpoints_refuses_2_nan": true,
+   "literals_match_card": true,
+   "parse_int_list": true,
+   "role_and_key_guard": true
+  },
+  "ok": true
+ },
+ "write_safety_and_cli": {
+  "checks": {
+   "cli_existing_out_refused": true,
+   "cli_exit_0": true,
+   "cli_exit_3_source_defect": true,
+   "cli_exit_4_consistency": true,
+   "cli_exit_5_lock_mismatch": true,
+   "equal_source_dir": true,
+   "error_message_has_no_target_value_test_group": true,
+   "existing_empty_out_refused": true,
+   "exit_code_constants": true,
+   "nonempty_out": true,
+   "on_kayit": true,
+   "out_is_file": true,
+   "repo_parent": true,
+   "repo_root": true,
+   "second_run_same_out_refused": true,
+   "sources_unchanged": true,
+   "under_S_a": true,
+   "under_S_b": true,
+   "under_graph": true
+  },
+  "ok": true
+ }
+}

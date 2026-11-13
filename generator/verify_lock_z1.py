@@ -2,7 +2,7 @@
 Yalniz standart kutuphane. leakage_audit.py / audit_leakage.py / write_lock_z1.py'yi ICE AKTARMAZ ve OKUMAZ (yalniz disktaki SHA'larini hesaplar).
 verify_locks.py / verify_locks39.py / verify_lock_graph.py DEGISTIRILMEZ; bu dosya onlarin Z1a eslenigidir.
 
-Kullanim:  python verify_lock_z1.py [--root DIR] [--runs-root DIR] [--package {Z1a,Z1c,all}] [--require TOKENLAR]
+Kullanim:  python verify_lock_z1.py [--root DIR] [--runs-root DIR] [--package {Z1a,Z1c,Z1b,all}] [--require TOKENLAR]
            python verify_lock_z1.py --selftest [--workdir DIR]       (sentetik kilit + sizinti klasoru + bozulmalar)
   --root        depo koku (varsayilan: bu dosyanin ust klasoru)
   --runs-root   runs/ klasorunun yeri (varsayilan: <root>/runs); kilitteki 'runs/...' yollari buraya eslenir
@@ -31,11 +31,11 @@ Her kilit icin (hata mesajlari [K#] oneki tasir):
 Cikis 0 = tum denetimler gecti (uyarilar olabilir); 1 = en az bir hata.
 
 PAKETLER VE CLI TASARIMI
-  --package {Z1a,Z1c,all}   dogrulanacak paket (varsayilan all: secilen paketlerin VAR olan her kilidi tam dogrulanir; kilit yoksa yalniz "henuz yazilmadi").
+  --package {Z1a,Z1c,Z1b,all}   dogrulanacak paket (varsayilan all: secilen paketlerin VAR olan her kilidi tam dogrulanir; kilit yoksa yalniz "henuz yazilmadi").
   --require TOKENLAR        virgullu; her belirtec bir (paket, sistem) hedefi: bu kilit YOKSA hata.
                               ieee14 | ieee39        -> Z1a hedefi (GERIYE UYUMLU: eski `--require ieee14,ieee39` cagrilari ayni anlama gelir, Z1c'yi zorunlu kilmaz)
-                              Z1a:ieee14 | Z1c:ieee39 -> o paketin o sistemi
-                              Z1a | Z1c               -> o paketin iki sistemi
+                              Z1a:ieee14 | Z1c:ieee39 | Z1b:ieee14 -> o paketin o sistemi
+                              Z1a | Z1c | Z1b         -> o paketin iki sistemi
                             --package ile secilmeyen bir paketi istemek hatadir (cikis != 0). Ornek: --require ieee14,ieee39,Z1c:ieee14,Z1c:ieee39
   Z1a = sizinti denetimi klasoru runs/<sistem>_leakage_v1 (5 dosya). Z1c = yerellestirme etiketi klasoru runs/<sistem>_localization_v1 (2*120 etiket npz + 6 sabit dosya = 246).
 
@@ -53,6 +53,24 @@ Z1c kilidi (K0-K7; kodlar Z1a ile ayni anlamda, Z1a kurallari DEGISMEDI; anahtar
   K5 kayitli SHA source/lock/graph kayit dosyalari, plan, card (card_file == on_kayit/Z1C_KOSU_EKI.md TAM; tanim karti ve Z1a karti reddedilir) ve card_def (== pin) SHA'lari diskle ayni; sayilar dogru.
   K6 kimlik      Z1a ile ayni (source_v8 ieee14'te null; ieee39'da dosya adi son eki ve runs/ieee39_static_a_<v8>/ yollariyla ayni).
   K7 kod kaymasi exporter/auditor/writer SHA'si degismisse yalniz UYARI.
+
+Z1b kilidi (Z0-Z7; Z1b_KILIT_SPEC §3/§4; anahtarlar ZKEYS tablosunda; Z1a/Z1c kurallari DEGISMEDI; yazici koduna BAKILMADAN yazildi):
+  Z1b = degerlendirme katmanlari klasoru runs/<sistem>_strata_v1 (6 dosya: strata_ids.npz, report.json, manifest.json, access_log.jsonl, audit.json, audit_access_log.jsonl).
+  Aranan dosyalar: on_kayit/analiz_kumesi_kilidi_ieee14_ek_Z1b.json ; on_kayit/analiz_kumesi_kilidi_ieee39_ek_Z1b_88d748d4.json
+  Z0 yapi        ZKEYS tam anahtar kumesi (fazla/eksik hata) ve tipler; package 'Z1b'; sabit yollar (kod, plan, tanim karti, ozet, constants, dir); card_file == on_kayit/Z1B_KOSU_EKI.md TAM;
+                 card_def_sha256 == pin; files/points_files/lock_files sabit anahtar kumeleri (6 / 2 / 5); gate ve decisions bos olmayan metin; kimlik (system, source_v8 ieee14'te null,
+                 ieee39'da 88d748d4 == dosya adi son eki).
+  Z1 klasor      kilitteki files == diskteki TUM dosyalar (tam 6; fazla/eksik/alt klasor yok); SHA'lar tutar.
+  Z2 denetim     audit.json: pass_ true, delivery_verdict true, groups_spec 'all', failed_checks bos, her kontrol pass_ true, n_checks == len(checks), system, code_sha256 == kilit auditor SHA;
+                 kilitteki audit_verdict/n_checks/failed/warnings audit.json ile birebir.
+  Z3 uretim      report.json: card_sha256 == pin, system, groups_spec 'all', rows_total == kart §6 toplamlari == kilit, k4 == kilit k4; manifest: code_sha256 == kilit producer SHA (P-3), card_sha256 == pin.
+  Z4 manifest    manifest.files diskle ve kilit files ile ayni (strata_ids.npz/report.json/access_log.jsonl zorunlu; manifest kendisi ve beklenmeyen ad yok); manifest.points_files / constants_sha256 /
+                 locks == kilit points_files / constants_sha256 / lock_files.
+  Z5 kayitli SHA points (ayrica ana kilitteki sha256 ile), constants (ayrica Sb kilidi static_b_files[constants.json] ile), 5 kaynak kilit, plan, card, card_def, codetest, codetest raporu
+                 (yol runs/strata_codetest_<ilk8 producer SHA>/report.json, all_pass true, kod SHA == producer), selftest ve ozet yazicisi SHA'lari diskle ayni.
+  Z6 ozet        ozet var ve SHA == kilit; anahtar kumesi tam (19); run_files == files; k4/counts/counts_l3/rows_total == report.json; card_def_sha256 == pin; annex_sha256 == kilit card_sha256;
+                 audit_verdict 'PASS'; strata/val_note/run_dir/schema/system/source_v8 sabit degerleri.
+  Z7 kod kaymasi uretici/denetci/kilit yazicisi/ozet yazicisi diskte degismisse yalniz UYARI.
 """
 import argparse, hashlib, json, os, re, shutil, sys, tempfile
 
@@ -598,14 +616,366 @@ def verify_z1c(root, runs, require, out=print):
     return not bad, warns
 
 
-PACKAGES = ('Z1a', 'Z1c')
+# ===========================================================================================================================
+# Z1b (degerlendirme katmanlari) paketi: _ek_Z1b kilidi. Z1a/Z1c koduna dokunmaz; ayri anahtar tablosu (ZKEYS) ve ayri dogrulayici.
+# Sema: kok ajanin Z1B_KILIT_SPEC sartnamesi (§3 kilit, §2 ozet, §4 dogrulayici). Yazici koduna BAKILMADAN yazilmistir.
+ZB_PRODUCER = 'generator/strata_ids.py'
+ZB_AUDITOR = 'generator/audit_strata.py'
+ZB_CODETEST = 'generator/code_test_strata.py'
+ZB_SELFTEST = 'generator/selftest_audit_strata.py'
+ZB_SUMMARY_WRITER = 'generator/write_strata_summary.py'
+ZB_WRITER = 'generator/write_lock_z1.py'
+ZB_PLAN = 'plan_taslak/ZENGINLESTIRME_PLANI_Z1.md'
+ZB_CARD_DEF = 'on_kayit/Z1B_TANIM_KARTI.md'
+ZB_CARD_RUN = 'on_kayit/Z1B_KOSU_EKI.md'                      # Z1b kosu eki: card_file TAM bu yol olmali (tanim karti ve baska kartlar reddedilir)
+ZB_CARD_DEF_SHA = '5427db95d04af43fea063ffad61cf731b429b023f29690f6aa3a7a629f693848'     # dondurulmus tanim karti pini
+ZB_FILES = ('strata_ids.npz', 'report.json', 'manifest.json', 'access_log.jsonl', 'audit.json', 'audit_access_log.jsonl')
+ZB_MANIFEST_FILES = ('strata_ids.npz', 'report.json', 'access_log.jsonl')      # uretici manifest.files'inin zorunlu cekirdegi (audit dosyalari manifestten SONRA yazilir)
+ZB_SCOPE = 'Z1-b değerlendirme katmanları'
+ZB_V8 = {'ieee14': None, 'ieee39': '88d748d4'}
+ZB_ROWS = {'ieee14': {'S-a': 14400, 'S-b': 115262}, 'ieee39': {'S-a': 14400, 'S-b': 116800}}     # kart §6 (tam kosu toplamlari)
+ZB_STRATA = {'K1': 'group_band', 'K2': 'topology_id: base/n1', 'K3': 'attack_family', 'K4': 'target_magnitude tersilleri (kart §3)',
+             'K5': 'dos_rate (D1), len(rtu_lost) (D2)', 'K6': 'points.json event_type'}
+ZB_VAL_NOTE = 'Doğrulama bölmesindeki alt kümeler M1-a açısından seçim sonrasıdır (kart §1).'
+ZB_SUMMARY_SCHEMA = 'z1b_summary_v1'
+ZB_SUMMARY_KEYS = ('schema', 'system', 'source_v8', 'card_def_file', 'card_def_sha256', 'annex_file', 'annex_sha256', 'strata', 'k4', 'counts', 'counts_l3',
+                   'rows_total', 'run_dir', 'run_files', 'audit_n_checks', 'audit_verdict', 'val_note', 'writer_file', 'writer_sha256')
+
+
+def _zb_sys(system):
+    v8 = ZB_V8[system]; sfx = '' if v8 is None else f'_{v8}'; s39 = '39' if system == 'ieee39' else ''
+    pts = ('runs/full_v1/points.json', 'runs/full_v1_ext_1342feda/points.json') if system == 'ieee14' else ('runs/ieee39_full_v1/points.json', 'runs/ieee39_full_v1_ext_297bb456/points.json')
+    return dict(
+        v8=v8, run_dir=f'runs/{system}_strata_v1',
+        summary=f'on_kayit/DEGERLENDIRME_KATMANLARI_{system}{sfx}.json',
+        lock_name=f'analiz_kumesi_kilidi_{system}_ek_Z1b{sfx}.json',
+        root_lock=f'on_kayit/analiz_kumesi_kilidi_{system}.json',
+        sb_lock=f'on_kayit/analiz_kumesi_kilidi_{system}_ek_Sb{s39}{sfx}.json',
+        locks=(f'on_kayit/analiz_kumesi_kilidi_{system}.json', f'on_kayit/analiz_kumesi_kilidi_{system}_ek_G{sfx}.json',
+               f'on_kayit/analiz_kumesi_kilidi_{system}_ek_Sa{s39}{sfx}.json', f'on_kayit/analiz_kumesi_kilidi_{system}_ek_Sb{s39}{sfx}.json',
+               f'on_kayit/analiz_kumesi_kilidi_{system}_ek_Z1c{sfx}.json'),
+        points=pts,
+        constants=('runs/static_b_0411896d/constants.json' if system == 'ieee14' else 'runs/ieee39_static_b_88d748d4/constants.json'))
+
+
+# Kilit anahtar tablosu (sartname §3; mantiksal ad = kilit anahtari). Fazla/eksik anahtar Z0 hatasi.
+ZKEYS = {k: k for k in (
+    'locked_at', 'scope', 'package', 'system', 'source_v8', 'dir', 'files', 'n_files',
+    'producer_code_file', 'producer_code_sha256', 'auditor_code_file', 'auditor_code_sha256',
+    'codetest_file', 'codetest_sha256', 'codetest_report_file', 'codetest_report_sha256', 'selftest_file', 'selftest_sha256',
+    'audit_verdict', 'audit_n_checks', 'audit_failed', 'audit_warnings', 'rows_total', 'k4', 'points_files',
+    'constants_file', 'constants_sha256', 'lock_files', 'n_lock_files', 'summary_file', 'summary_sha256',
+    'summary_writer_file', 'summary_writer_sha256', 'plan_file', 'plan_sha256', 'card_file', 'card_sha256',
+    'card_def_file', 'card_def_sha256', 'gate', 'decisions', 'open_items', 'writer', 'writer_sha256')}
+Z_HEX = ('producer_code_sha256', 'auditor_code_sha256', 'codetest_sha256', 'codetest_report_sha256', 'selftest_sha256', 'constants_sha256', 'summary_sha256',
+         'summary_writer_sha256', 'plan_sha256', 'card_sha256', 'card_def_sha256', 'writer_sha256')
+Z_STR = ('locked_at', 'scope', 'package', 'system', 'dir', 'producer_code_file', 'auditor_code_file', 'codetest_file', 'codetest_report_file', 'selftest_file',
+         'audit_verdict', 'constants_file', 'summary_file', 'summary_writer_file', 'plan_file', 'card_file', 'card_def_file', 'gate', 'decisions', 'writer')
+Z_DICT = ('files', 'k4', 'rows_total', 'points_files', 'lock_files')
+Z_HEXMAP = ('files', 'points_files', 'lock_files')
+Z_INT = ('n_files', 'audit_n_checks', 'n_lock_files')
+Z_LIST = ('audit_failed', 'audit_warnings', 'open_items')
+Z_FIXED = (('producer_code_file', ZB_PRODUCER), ('auditor_code_file', ZB_AUDITOR), ('codetest_file', ZB_CODETEST), ('selftest_file', ZB_SELFTEST),
+           ('summary_writer_file', ZB_SUMMARY_WRITER), ('plan_file', ZB_PLAN), ('card_def_file', ZB_CARD_DEF), ('writer', ZB_WRITER))
+# ===========================================================================================================================
+
+
+def verify_z1b(root, runs, require, out=print):
+    """Z1b kilitleri (Z0-Z7). require: sistem adlari (bu sistemler icin kilit ZORUNLU). Doner (ok, uyarilar)."""
+    bad, warns = [], []
+    d = os.path.join(root, 'on_kayit'); P = _mkP(root, runs); n_locks = 0
+    for system in SYSTEMS:
+        S = _zb_sys(system)
+        pat = r'analiz_kumesi_kilidi_ieee14_ek_Z1b\.json' if system == 'ieee14' else r'analiz_kumesi_kilidi_ieee39_ek_Z1b_[0-9a-f]{8}\.json'
+        listing = sorted(os.listdir(d)) if os.path.isdir(d) else []
+        found = [f for f in listing if re.fullmatch(pat, f)]
+        for f in listing:
+            if f.startswith(f'analiz_kumesi_kilidi_{system}_ek_Z1b') and f not in found: bad.append(f'Z1b/{system}/{f}: [Z0] Z1b kilit dosya adi bicimi gecersiz')
+        if not found:
+            if system in require: bad.append(f'Z1b/{system}: _ek_Z1b kilidi yok (--require)')
+            else: out(f'Z1b/{system}: _ek_Z1b kilidi henuz yazilmadi (zorunlu degil)')
+            continue
+        for fn in found:
+            n_locks += 1; tag = f'Z1b/{system}/{fn}'; b0 = len(bad)
+
+            def F(code, msg): bad.append(f'{tag}: [{code}] {msg}')
+            try: J = load_json(os.path.join(d, fn))
+            except Exception as ex: F('Z0', f'kilit okunamadi {ex!r}'); out(f'FAIL  {tag}'); continue
+            if not isinstance(J, dict): F('Z0', 'kilit bir sozluk degil'); out(f'FAIL  {tag}'); continue
+            g = lambda name: J.get(ZKEYS[name])
+            # ---- Z0 yapi
+            ok0 = True
+            for name, key in ZKEYS.items():
+                if key not in J: F('Z0', f'zorunlu anahtar yok: {key}'); ok0 = False
+            for key in sorted(set(J) - set(ZKEYS.values())): F('Z0', f'beklenmeyen fazladan anahtar: {key}'); ok0 = False
+            for name in Z_HEX:
+                if name in J and not (isinstance(g(name), str) and HEX64.fullmatch(g(name))): F('Z0', f'{name} gecerli SHA-256 degil'); ok0 = False
+            for name in Z_STR:
+                if name in J and not (isinstance(g(name), str) and g(name).strip()): F('Z0', f'{name} bos/metin degil'); ok0 = False
+            for name in Z_DICT:
+                if name in J and not (isinstance(g(name), dict) and g(name)): F('Z0', f'{name} bos/sozluk degil'); ok0 = False
+            for name in Z_HEXMAP:
+                if isinstance(g(name), dict) and not all(isinstance(k, str) and isinstance(v, str) and HEX64.fullmatch(v) for k, v in g(name).items()): F('Z0', f'{name} degerleri SHA-256 degil'); ok0 = False
+            for name in Z_INT:
+                if name in J and not (isinstance(g(name), int) and not isinstance(g(name), bool) and g(name) >= 0): F('Z0', f'{name} tam sayi degil'); ok0 = False
+            for name in Z_LIST:
+                if name in J and not isinstance(g(name), list): F('Z0', f'{name} liste degil'); ok0 = False
+            for name in ('audit_failed', 'audit_warnings', 'open_items'):
+                if isinstance(g(name), list) and not all(isinstance(x, str) for x in g(name)): F('Z0', f'{name} ogeleri metin degil'); ok0 = False
+            if 'source_v8' in J and g('source_v8') is not None and not isinstance(g('source_v8'), str): F('Z0', 'source_v8 null/metin degil'); ok0 = False
+            if g('package') != 'Z1b' and isinstance(g('package'), str): F('Z0', f'package {g("package")!r} != Z1b'); ok0 = False
+            if isinstance(g('locked_at'), str) and not re.fullmatch(r'\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}', g('locked_at')): F('Z0', f'locked_at bicimi YYYY-MM-DD HH:MM:SS degil: {g("locked_at")!r}'); ok0 = False
+            if isinstance(g('scope'), str) and ZB_SCOPE not in g('scope'): F('Z0', f'scope {ZB_SCOPE!r} icermiyor: {g("scope")!r}'); ok0 = False
+            for nm, fixed in Z_FIXED:
+                if isinstance(g(nm), str) and g(nm) != fixed: F('Z0', f'{nm} {g(nm)!r} != {fixed}'); ok0 = False
+            if isinstance(g('card_file'), str) and g('card_file') != ZB_CARD_RUN: F('Z0', f'card_file {g("card_file")!r} != {ZB_CARD_RUN} (Z1b kosu eki olmali; tanim karti ve diger kartlar kabul edilmez)'); ok0 = False
+            if isinstance(g('card_def_sha256'), str) and g('card_def_sha256') != ZB_CARD_DEF_SHA: F('Z0', f'card_def_sha256 != tanim karti pini ({ZB_CARD_DEF_SHA[:12]}...)'); ok0 = False
+            if isinstance(g('dir'), str) and g('dir').replace('\\', '/').rstrip('/') != S['run_dir']: F('Z0', f'dir {g("dir")!r} != {S["run_dir"]}'); ok0 = False
+            if isinstance(g('constants_file'), str) and g('constants_file') != S['constants']: F('Z0', f'constants_file {g("constants_file")!r} != {S["constants"]}'); ok0 = False
+            if isinstance(g('summary_file'), str) and g('summary_file') != S['summary']: F('Z0', f'summary_file {g("summary_file")!r} != {S["summary"]}'); ok0 = False
+            if isinstance(g('files'), dict) and set(g('files')) != set(ZB_FILES): F('Z0', f'files anahtar kumesi tam 6 dosya degil: fazla={sorted(set(g("files")) - set(ZB_FILES))} eksik={sorted(set(ZB_FILES) - set(g("files")))}'); ok0 = False
+            if isinstance(g('points_files'), dict) and set(g('points_files')) != set(S['points']): F('Z0', f'points_files yollari {sorted(g("points_files"))} != {sorted(S["points"])}'); ok0 = False
+            if isinstance(g('lock_files'), dict) and set(g('lock_files')) != set(S['locks']): F('Z0', f'lock_files yollari sabit 5 kaynak kilit degil: fazla={sorted(set(g("lock_files")) - set(S["locks"]))} eksik={sorted(set(S["locks"]) - set(g("lock_files")))}'); ok0 = False
+            if isinstance(g('rows_total'), dict) and set(g('rows_total')) != {'S-a', 'S-b'}: F('Z0', f'rows_total anahtarlari {sorted(g("rows_total"))} != [S-a, S-b]'); ok0 = False
+            if isinstance(g('k4'), dict) and not {'n', 'q1_hex', 'q2_hex'} <= set(g('k4')): F('Z0', 'k4 n/q1_hex/q2_hex icermiyor'); ok0 = False
+            # kimlik (Z1c K6 kurali): system == dosya adindaki sistem; source_v8 ieee14'te null; ieee39'da 8 hane hex == dosya adi son eki == sabit v8
+            if g('system') != system: F('Z0', f'kilitteki system {g("system")!r} != dosya adindaki sistem {system!r}'); ok0 = False
+            v8 = g('source_v8')
+            if system == 'ieee14':
+                if 'source_v8' in J and v8 is not None: F('Z0', f'ieee14 icin source_v8 null olmali: {v8!r}'); ok0 = False
+            elif 'source_v8' in J:
+                if not (isinstance(v8, str) and HEX8.fullmatch(v8)): F('Z0', f'source_v8 8 haneli hex degil: {v8!r}'); ok0 = False
+                else:
+                    m_ = re.fullmatch(r'analiz_kumesi_kilidi_ieee39_ek_Z1b_([0-9a-f]{8})\.json', fn)
+                    if not m_ or m_.group(1) != v8: F('Z0', f'dosya adi son eki != kilitteki source_v8 ({v8})'); ok0 = False
+                    if v8 != ZB_V8[system]: F('Z0', f'source_v8 {v8!r} != sabit {ZB_V8[system]!r}'); ok0 = False
+            if g('n_files') != 6 or (isinstance(g('files'), dict) and len(g('files')) != 6): F('Z0', f'n_files ({g("n_files")}) / len(files) != 6'); ok0 = False
+            if g('n_lock_files') != 5 or (isinstance(g('lock_files'), dict) and len(g('lock_files')) != 5): F('Z0', f'n_lock_files ({g("n_lock_files")}) / len(lock_files) != 5'); ok0 = False
+            if not ok0: out(f'FAIL  {tag}'); continue         # tipler guvenilmezken bagimli denetimler calistirilmaz
+            files = g('files'); folder = S['run_dir']
+            # ---- Z1 klasor
+            gd = P(folder); ondisk = set()
+            if gd is None or not os.path.isdir(gd): F('Z1', f'dir diskte yok: {folder}'); gd = None
+            else:
+                ondisk = {f for f in os.listdir(gd) if os.path.isfile(os.path.join(gd, f))}
+                sub = [f for f in os.listdir(gd) if os.path.isdir(os.path.join(gd, f))]
+                if sub: F('Z1', f'klasorde alt klasor var: {sorted(sub)[:3]}')
+                extra = sorted(ondisk - set(ZB_FILES))
+                if extra: F('Z1', f'kilitte olmayan fazladan dosya: {extra[:5]}')
+                for name in ZB_FILES:
+                    if name not in ondisk: F('Z1', f'eksik dosya (diskte yok): {name}')
+                for name, h in files.items():
+                    if name in ondisk and sha_of(os.path.join(gd, name)) != h: F('Z1', f'SHA uyusmuyor: {name}')
+            have = lambda n: gd is not None and n in ondisk
+            # ---- Z2 denetim (audit.json)
+            AJ = None
+            if g('audit_verdict') != 'PASS': F('Z2', f'kilitte audit_verdict {g("audit_verdict")!r} (PASS olmali)')
+            if g('audit_failed') != []: F('Z2', f'kilitte audit_failed bos degil: {g("audit_failed")[:3]}')
+            if have('audit.json'):
+                try:
+                    AJ = load_json(os.path.join(gd, 'audit.json'))
+                    if not isinstance(AJ, dict): raise ValueError('sozluk degil')
+                    if AJ.get('pass_') is not True: F('Z2', 'audit.json pass_ true degil')
+                    if AJ.get('delivery_verdict') is not True: F('Z2', f'audit.json delivery_verdict {AJ.get("delivery_verdict")!r} (true olmali)')
+                    if AJ.get('groups_spec') != 'all': F('Z2', f'audit.json groups_spec {str(AJ.get("groups_spec"))[:40]!r} (all olmali)')
+                    fc = AJ.get('failed_checks')
+                    if not isinstance(fc, list): F('Z2', 'audit.json failed_checks liste degil/yok')
+                    elif fc: F('Z2', f'audit.json failed_checks bos degil: {fc[:3]}')
+                    if AJ.get('system') != system: F('Z2', f'audit.json system {AJ.get("system")!r} != {system!r}')
+                    cs = AJ.get('code_sha256')
+                    if not (isinstance(cs, str) and HEX64.fullmatch(cs)): F('Z2', 'audit.json code_sha256 yok/gecersiz (denetim kodu kosuya baglanmamis)')
+                    elif cs != g('auditor_code_sha256'): F('Z2', 'audit.json code_sha256 != kilitteki auditor_code_sha256 (kilitteki denetim kodu bu kosuyu uretmedi)')
+                    chk = AJ.get('checks')
+                    if not (isinstance(chk, dict) and chk and all(isinstance(c, dict) for c in chk.values())): F('Z2', 'audit.json checks sozluk degil/bos')
+                    else:
+                        for nm, c in chk.items():
+                            if c.get('pass_') is not True: F('Z2', f'audit.json kontrol {nm!r} pass_ true degil')
+                        if AJ.get('n_checks') != len(chk): F('Z2', f'audit.json n_checks {AJ.get("n_checks")!r} != kontrol sayisi {len(chk)}')
+                        if g('audit_n_checks') != len(chk): F('Z2', f'kilit audit_n_checks {g("audit_n_checks")} != audit.json kontrol sayisi {len(chk)}')
+                    if g('audit_verdict') != ('PASS' if AJ.get('pass_') is True else 'FAIL'): F('Z2', f'kilit audit_verdict {g("audit_verdict")!r} audit.json pass_ ile celisiyor')
+                    if AJ.get('failed_checks') != g('audit_failed'): F('Z2', f'kilit audit_failed {g("audit_failed")!r} != audit.json failed_checks {AJ.get("failed_checks")!r}')
+                    if AJ.get('n_checks') != g('audit_n_checks'): F('Z2', f'kilit audit_n_checks {g("audit_n_checks")!r} != audit.json n_checks {AJ.get("n_checks")!r}')
+                    if not (isinstance(AJ.get('warnings'), list) and AJ['warnings'] == g('audit_warnings')): F('Z2', f'kilit audit_warnings != audit.json warnings ({AJ.get("warnings")!r})')
+                    rows = AJ.get('rows')               # N-5: audit.json bolme toplamlari == rows_total
+                    if not (isinstance(rows, dict) and rows and all(isinstance(v, int) and not isinstance(v, bool) for v in rows.values())): F('Z2', 'audit.json rows sozluk degil/gecersiz')
+                    else:
+                        tot = {f'S-{st}': sum(v for k, v in rows.items() if k.endswith('/' + st)) for st in 'ab'}
+                        if tot != g('rows_total'): F('Z2', f'audit.json rows bolme toplamlari {tot!r} != kilit rows_total {g("rows_total")!r}')
+                except Exception as ex: F('Z2', f'audit.json okunamadi/gecersiz {ex!r}'); AJ = None
+            # B-1: denetimin okudugu baytlara bag (audit_access_log.jsonl 'audit-read' girdileri == kilit files == disk)
+            if have('audit_access_log.jsonl'):
+                try:
+                    want = ('strata_ids.npz', 'report.json', 'manifest.json', 'access_log.jsonl'); gd_n = os.path.normcase(os.path.abspath(gd)); seen = {}
+                    with open(os.path.join(gd, 'audit_access_log.jsonl'), encoding='utf-8') as fh:
+                        for ln, line in enumerate(fh, 1):
+                            if not line.strip(): continue
+                            e = json.loads(line)
+                            if not isinstance(e, dict): raise ValueError(f'satir {ln} sozluk degil')
+                            if e.get('role') != 'audit-read': continue
+                            pth = e.get('path')
+                            if not isinstance(pth, str) or not pth: F('Z2', f'audit_access_log satir {ln}: audit-read yolu gecersiz'); continue
+                            cands = [pth] if os.path.isabs(pth) or re.match(r'[A-Za-z]:', pth) else [os.path.join(root, pth), P(pth)]
+                            hit = next((c for c in cands if c and os.path.normcase(os.path.dirname(os.path.abspath(c))) == gd_n), None)
+                            if hit is None: continue                       # koşu klasorune cozulmeyen audit-read girdisi bu kuralin konusu degil
+                            seen.setdefault(os.path.basename(hit), set()).add(e.get('sha256'))
+                    if set(seen) != set(want): F('Z2', f'audit_access_log audit-read girdileri tam {list(want)} degil: fazla={sorted(set(seen) - set(want))} eksik={sorted(set(want) - set(seen))}')
+                    for nm, hs in sorted(seen.items()):
+                        if len(hs) != 1: F('Z2', f'audit_access_log {nm} icin celisen yinelenen SHA girdileri: {sorted(map(str, hs))}'); continue
+                        h = next(iter(hs))
+                        if not (isinstance(h, str) and HEX64.fullmatch(h)): F('Z2', f'audit_access_log {nm} SHA gecersiz'); continue
+                        if nm in files and h != files[nm]: F('Z2', f'denetimin okudugu {nm} SHA != kilit files (denetimden sonra degismis)')
+                        if nm in ondisk and h != sha_of(os.path.join(gd, nm)): F('Z2', f'denetimin okudugu {nm} SHA != diskteki (denetimden sonra degismis)')
+                except Exception as ex: F('Z2', f'audit_access_log.jsonl okunamadi/gecersiz {ex!r}')
+            # ---- Z3 uretim (report.json, manifest.json kod/kart baglari)
+            RJ = MJ = None
+            if g('rows_total') != ZB_ROWS[system]: F('Z3', f'kilitte rows_total {g("rows_total")!r} != kart §6 {ZB_ROWS[system]!r}')
+            if have('report.json'):
+                try:
+                    RJ = load_json(os.path.join(gd, 'report.json'))
+                    if not isinstance(RJ, dict): raise ValueError('sozluk degil')
+                    if RJ.get('card_sha256') != ZB_CARD_DEF_SHA: F('Z3', 'report.json card_sha256 != tanim karti pini')
+                    if RJ.get('system') != system: F('Z3', f'report.json system {RJ.get("system")!r} != {system!r}')
+                    if RJ.get('groups_spec') != 'all': F('Z3', f'report.json groups_spec {str(RJ.get("groups_spec"))[:40]!r} (all olmali)')
+                    if RJ.get('rows_total') != ZB_ROWS[system]: F('Z3', f'report.json rows_total {RJ.get("rows_total")!r} != kart §6 {ZB_ROWS[system]!r}')
+                    if RJ.get('rows_total') != g('rows_total'): F('Z3', f'report.json rows_total != kilit rows_total ({g("rows_total")!r})')
+                    if RJ.get('k4') != g('k4'): F('Z3', 'report.json k4 != kilit k4')
+                    if AJ is not None:                  # N-5: report k4 == audit.json train_only.cuts (bagimsiz yeniden hesap)
+                        tc = ((AJ.get('train_only') or {}).get('cuts') if isinstance(AJ.get('train_only'), dict) else None)
+                        k4r = RJ.get('k4') if isinstance(RJ.get('k4'), dict) else {}
+                        if not isinstance(tc, dict): F('Z3', 'audit.json train_only.cuts yok')
+                        elif {'n': k4r.get('n'), 'q1_hex': k4r.get('q1_hex'), 'q2_hex': k4r.get('q2_hex'), 'numpy': k4r.get('numpy_version')} != {k: tc.get(k) for k in ('n', 'q1_hex', 'q2_hex', 'numpy')}:
+                            F('Z3', 'report.json k4 (n, q1_hex, q2_hex, numpy_version) != audit.json train_only.cuts')
+                except Exception as ex: F('Z3', f'report.json okunamadi/gecersiz {ex!r}'); RJ = None
+            if have('manifest.json'):
+                try:
+                    MJ = load_json(os.path.join(gd, 'manifest.json'))
+                    if not isinstance(MJ, dict): raise ValueError('sozluk degil')
+                    mc = MJ.get('code_sha256')
+                    if not (isinstance(mc, str) and HEX64.fullmatch(mc)): F('Z3', 'manifest.json code_sha256 yok/gecersiz')
+                    elif mc != g('producer_code_sha256'): F('Z3', 'manifest.json code_sha256 != kilitteki producer_code_sha256 (P-3)')
+                    if MJ.get('card_sha256') != ZB_CARD_DEF_SHA: F('Z3', 'manifest.json card_sha256 != tanim karti pini')
+                    if MJ.get('system') != system: F('Z3', f'manifest.json system {MJ.get("system")!r} != {system!r}')
+                    if MJ.get('groups_spec') != 'all': F('Z3', f'manifest.json groups_spec {str(MJ.get("groups_spec"))[:40]!r} (all olmali)')
+                    if 'code_file' in MJ and MJ['code_file'] != ZB_PRODUCER: F('Z3', f'manifest.json code_file {MJ["code_file"]!r} != {ZB_PRODUCER}')
+                except Exception as ex: F('Z3', f'manifest.json okunamadi/gecersiz {ex!r}'); MJ = None
+            # ---- Z4 manifest
+            if MJ is not None:
+                mf = MJ.get('files')
+                if not (isinstance(mf, dict) and mf): F('Z4', 'manifest.files sozluk degil/bos')
+                else:
+                    for need in ZB_MANIFEST_FILES:
+                        if need not in mf: F('Z4', f'manifest.files {need} icermiyor')
+                    if set(mf) != set(ZB_MANIFEST_FILES): F('Z4', f'manifest.files tam 3 uretici dosyasi degil: fazla={sorted(set(mf) - set(ZB_MANIFEST_FILES))} eksik={sorted(set(ZB_MANIFEST_FILES) - set(mf))}')
+                    for name, h in mf.items():
+                        if name not in ZB_FILES or name == 'manifest.json': F('Z4', f'manifest.files beklenmeyen girdi: {name}'); continue
+                        if not (isinstance(h, str) and HEX64.fullmatch(h)): F('Z4', f'manifest.files {name} SHA gecersiz'); continue
+                        if name not in ondisk: F('Z4', f'manifest.files dosyasi diskte yok: {name}')
+                        elif sha_of(os.path.join(gd, name)) != h: F('Z4', f'manifest.files SHA diskle uyusmuyor: {name}')
+                        if files.get(name) != h: F('Z4', f'manifest.files SHA != kilit files: {name}')
+                if MJ.get('points_files') != g('points_files'): F('Z4', 'manifest.points_files != kilit points_files')
+                if MJ.get('constants_sha256') != g('constants_sha256'): F('Z4', 'manifest.constants_sha256 != kilit constants_sha256')
+                if MJ.get('locks') != g('lock_files'): F('Z4', 'manifest.locks != kilit lock_files')
+                for sect in ('source_files', 'graph_record_files'):
+                    if sect in MJ and not (isinstance(MJ[sect], dict) and all(isinstance(v, str) and HEX64.fullmatch(v) for v in MJ[sect].values())): F('Z4', f'manifest.{sect} gecersiz')
+            # ---- Z5 kayitli SHA'lar
+            def disk_eq(label, rel, want):
+                fp = P(rel)
+                if fp is None: F('Z5', f'{label} yolu gecersiz: {rel!r}'); return None
+                if not os.path.isfile(fp): F('Z5', f'{label} dosyasi diskte yok: {rel}'); return None
+                h = sha_of(fp)
+                if h != want: F('Z5', f'{label} SHA diskle uyusmuyor: {rel}')
+                return fp
+            for rel, h in g('points_files').items(): disk_eq('points_files', rel, h)
+            rootp = P(S['root_lock'])
+            if rootp and os.path.isfile(rootp):
+                try:
+                    shas = (load_json(rootp) or {}).get('sha256')
+                    if not isinstance(shas, dict): F('Z5', 'ana kilitte sha256 sozlugu yok')
+                    else:
+                        for rel, h in g('points_files').items():
+                            if shas.get(rel) != h: F('Z5', f'points_files SHA ana kilitteki degerle ayni degil: {rel}')
+                except Exception as ex: F('Z5', f'ana kilit okunamadi {ex!r}')
+            disk_eq('constants', g('constants_file'), g('constants_sha256'))
+            sbp = P(S['sb_lock'])
+            if sbp and os.path.isfile(sbp):
+                try:
+                    sbf = (load_json(sbp) or {}).get('static_b_files')
+                    if not (isinstance(sbf, dict) and isinstance(sbf.get('constants.json'), str)): F('Z5', 'Sb kilidinde static_b_files[constants.json] yok')
+                    elif sbf['constants.json'] != g('constants_sha256'): F('Z5', 'constants_sha256 != Sb kilidindeki static_b_files[constants.json]')
+                except Exception as ex: F('Z5', f'Sb kilidi okunamadi {ex!r}')
+            for rel, h in g('lock_files').items(): disk_eq('lock_files', rel, h)
+            disk_eq('plan', g('plan_file'), g('plan_sha256'))
+            disk_eq('card', g('card_file'), g('card_sha256'))
+            disk_eq('card_def', g('card_def_file'), g('card_def_sha256'))
+            disk_eq('codetest', g('codetest_file'), g('codetest_sha256'))
+            disk_eq('selftest', g('selftest_file'), g('selftest_sha256'))
+            disk_eq('summary_writer', g('summary_writer_file'), g('summary_writer_sha256'))
+            want_ct = f'runs/strata_codetest_{g("producer_code_sha256")[:8]}/report.json'
+            if g('codetest_report_file') != want_ct: F('Z5', f'codetest_report_file {g("codetest_report_file")!r} != {want_ct}')
+            cfp = disk_eq('codetest_report', g('codetest_report_file'), g('codetest_report_sha256'))
+            if cfp:
+                try:
+                    CT = load_json(cfp)
+                    if not isinstance(CT, dict): raise ValueError('sozluk degil')
+                    if CT.get('all_pass') is not True: F('Z5', 'kod sinamasi raporu all_pass true degil')
+                    cts = [x for x in (CT.get('code_sha256'), (CT.get('code') or {}).get('sha256') if isinstance(CT.get('code'), dict) else None) if x is not None]
+                    if not cts: F('Z5', 'kod sinamasi raporunda kod SHA yok (code.sha256 / code_sha256)')
+                    elif any(c != g('producer_code_sha256') for c in cts): F('Z5', 'kod sinamasi raporu kod SHA != kilitteki producer_code_sha256')
+                    if CT.get('test_code_sha256') != g('codetest_sha256'): F('Z5', 'kod sinamasi raporundaki test_code_sha256 yok/!= kilitteki codetest_sha256 (rapor kilitli sinama koduyla uretilmemis)')
+                except Exception as ex: F('Z5', f'kod sinamasi raporu okunamadi/gecersiz {ex!r}')
+            # ---- Z6 ozet
+            sp = P(g('summary_file')); SJ = None
+            if sp is None or not os.path.isfile(sp): F('Z6', f'ozet dosyasi diskte yok: {g("summary_file")}')
+            else:
+                if sha_of(sp) != g('summary_sha256'): F('Z6', f'ozet SHA diskle/kilitle uyusmuyor: {g("summary_file")}')
+                try:
+                    SJ = load_json(sp)
+                    if not isinstance(SJ, dict): raise ValueError('sozluk degil')
+                except Exception as ex: F('Z6', f'ozet okunamadi/gecersiz {ex!r}'); SJ = None
+            if SJ is not None:
+                if set(SJ) != set(ZB_SUMMARY_KEYS): F('Z6', f'ozet anahtar kumesi tam degil: fazla={sorted(set(SJ) - set(ZB_SUMMARY_KEYS))} eksik={sorted(set(ZB_SUMMARY_KEYS) - set(SJ))}')
+                sg = SJ.get
+                if sg('schema') != ZB_SUMMARY_SCHEMA: F('Z6', f'ozet schema {sg("schema")!r} != {ZB_SUMMARY_SCHEMA!r}')
+                if sg('system') != system: F('Z6', f'ozet system {sg("system")!r} != {system!r}')
+                if sg('source_v8') != g('source_v8'): F('Z6', f'ozet source_v8 {sg("source_v8")!r} != kilit {g("source_v8")!r}')
+                if sg('card_def_file') != ZB_CARD_DEF: F('Z6', f'ozet card_def_file {sg("card_def_file")!r} != {ZB_CARD_DEF}')
+                if sg('card_def_sha256') != ZB_CARD_DEF_SHA: F('Z6', 'ozet card_def_sha256 != tanim karti pini')
+                if sg('annex_file') != ZB_CARD_RUN: F('Z6', f'ozet annex_file {sg("annex_file")!r} != {ZB_CARD_RUN}')
+                if sg('annex_sha256') != g('card_sha256'): F('Z6', 'ozet annex_sha256 != kilit card_sha256')
+                if sg('strata') != ZB_STRATA: F('Z6', 'ozet strata sabit sozlukle ayni degil')
+                if sg('run_dir') != folder: F('Z6', f'ozet run_dir {sg("run_dir")!r} != {folder}')
+                if sg('run_files') != files: F('Z6', 'ozet run_files != kilit files')
+                if sg('audit_verdict') != 'PASS': F('Z6', f'ozet audit_verdict {sg("audit_verdict")!r} (PASS olmali)')
+                if sg('audit_n_checks') != g('audit_n_checks') or isinstance(sg('audit_n_checks'), bool): F('Z6', f'ozet audit_n_checks {sg("audit_n_checks")!r} != kilit {g("audit_n_checks")!r}')
+                if sg('val_note') != ZB_VAL_NOTE: F('Z6', 'ozet val_note sabit metinle ayni degil')
+                if sg('writer_file') != ZB_SUMMARY_WRITER: F('Z6', f'ozet writer_file {sg("writer_file")!r} != {ZB_SUMMARY_WRITER}')
+                if sg('writer_sha256') != g('summary_writer_sha256'): F('Z6', 'ozet writer_sha256 != kilit summary_writer_sha256')
+                if SJ.get('k4') != g('k4'): F('Z6', 'ozet k4 != kilit k4')
+                if RJ is None: F('Z6', 'report.json okunamadigindan ozet k4/counts/counts_l3/rows_total ile karsilastirilamadi')
+                else:
+                    for k in ('k4', 'counts', 'counts_l3', 'rows_total'):
+                        if k not in RJ: F('Z6', f'report.json {k} yok')
+                        elif SJ.get(k) != RJ[k]: F('Z6', f'ozet {k} != report.json {k}')
+            # ---- Z7 kod kaymasi (yalniz uyari)
+            for key, rel in (('producer_code_sha256', g('producer_code_file')), ('auditor_code_sha256', g('auditor_code_file')), ('writer_sha256', g('writer')), ('summary_writer_sha256', g('summary_writer_file'))):
+                fp = P(rel)
+                if fp is None or not os.path.isfile(fp): warns.append(f'{tag}: [Z7] {rel} diskte yok, {key} dogrulanamadi')
+                elif sha_of(fp) != g(key): warns.append(f'{tag}: [Z7] {key} ({g(key)[:12]}...) != disktaki {rel} ({sha_of(fp)[:12]}...): kod kilitten sonra DEGISMIS (kilit kosuya bagli kalir)')
+            out(f'{"FAIL" if len(bad) > b0 else "PASS"}  {tag}')
+    for w in warns: out('WARN  ' + w)
+    for b in bad: out('FAIL  ' + b)
+    out(f'verify_lock_z1[Z1b]: {n_locks} kilit dogrulandi, {len(bad)} hata, {len(warns)} uyari')
+    return not bad, warns
+
+
+PACKAGES = ('Z1a', 'Z1c', 'Z1b')
 
 
 def parse_require(tokens):
     """--require belirteclerini {(paket, sistem)} kumesine cevirir. Belirtec bicimleri:
          ieee14 | ieee39        -> Z1a (GERIYE UYUMLU: eski cagrilar degismedi)
-         Z1a:ieee14, Z1c:ieee39 -> o paketin o sistemi
-         Z1a | Z1c              -> o paketin iki sistemi
+         Z1a:ieee14, Z1c:ieee39, Z1b:ieee14 -> o paketin o sistemi
+         Z1a | Z1c | Z1b        -> o paketin iki sistemi
     """
     out = set()
     for t in tokens:
@@ -614,7 +984,7 @@ def parse_require(tokens):
         if t in SYSTEMS: out.add(('Z1a', t))
         elif t in PACKAGES: out.update((t, s) for s in SYSTEMS)
         elif ':' in t and t.split(':', 1)[0] in PACKAGES and t.split(':', 1)[1] in SYSTEMS: out.add((t.split(':', 1)[0], t.split(':', 1)[1]))
-        else: raise ValueError(f'gecersiz --require belirteci: {t!r} (ieee14|ieee39|Z1a|Z1c|<paket>:<sistem>)')
+        else: raise ValueError(f'gecersiz --require belirteci: {t!r} (ieee14|ieee39|Z1a|Z1c|Z1b|<paket>:<sistem>)')
     return out
 
 
@@ -623,7 +993,7 @@ def verify(root, runs, require, out=print, packages=PACKAGES):
     req = parse_require(require)
     if any(p not in packages for p, _ in req): raise ValueError(f'--require, --package ile secilmeyen bir paketi istiyor: {sorted(p for p, _ in req if p not in packages)}')
     oks, warns = [], []
-    for pkg, fn in (('Z1a', verify_z1a), ('Z1c', verify_z1c)):
+    for pkg, fn in (('Z1a', verify_z1a), ('Z1c', verify_z1c), ('Z1b', verify_z1b)):
         if pkg not in packages: continue
         ok, w = fn(root, runs, tuple(s for p, s in req if p == pkg), out); oks.append(ok); warns += w
     return all(oks), warns
@@ -1057,17 +1427,379 @@ def _cases_z1c(work):
     return res
 
 
+SYN_CARD_DEF_B = b'sentetik Z1b tanim karti\n'
+
+
+def build_synth_b(base, system):
+    """Z1b sentetik depo koku (tek sistem; sartname §2/§3 semasi): kodlar, kartlar, plan, 5 kaynak kilit, points + constants, 6 dosyali strata klasoru,
+    kod sinamasi raporu, ozet ve _ek_Z1b kilidi. Pin (ZB_CARD_DEF_SHA) cagiran tarafindan sentetik tanim kartina ayarlanmis olmali."""
+    S = _zb_sys(system); pin = hashlib.sha256(SYN_CARD_DEF_B).hexdigest()
+    for rel in (ZB_PRODUCER, ZB_AUDITOR, ZB_CODETEST, ZB_SELFTEST, ZB_SUMMARY_WRITER, ZB_WRITER): _write(os.path.join(base, rel), f'# sentetik {rel}\n'.encode())
+    _write(os.path.join(base, ZB_PLAN), b'plan\n'); _write(os.path.join(base, ZB_CARD_DEF), SYN_CARD_DEF_B); _write(os.path.join(base, ZB_CARD_RUN), b'sentetik Z1b kosu eki\n')
+    sha = lambda p: sha_of(os.path.join(base, p))
+    for p in S['points']: _write(os.path.join(base, p), f'{{"points": [], "p": "{p}"}}'.encode())
+    _write(os.path.join(base, S['constants']), b'{"constants": 1}')
+    _write(os.path.join(base, S['root_lock']), dict(sha256={p: sha(p) for p in S['points']}))
+    _write(os.path.join(base, S['sb_lock']), dict(static_b_files={'constants.json': sha(S['constants'])}))
+    for p in S['locks']:
+        if not os.path.exists(os.path.join(base, p)): _write(os.path.join(base, p), f'{{"k": "{p}"}}'.encode())
+    lock_sha = {p: sha(p) for p in S['locks']}; pts = {p: sha(p) for p in S['points']}
+    gd = os.path.join(base, S['run_dir'])
+    k4 = dict(n=51840, q1_hex='0x1.4a5befe2e66a6p+1', q2_hex='0x1.205a764bb7c51p+3', numpy_version='2.3.5')
+    counts = dict(columns=['split', 'stage', 'n'], rows=[['train', 'sa', 8640], ['val', 'sb', 12]]); counts_l3 = dict(columns=['topology_id', 'n'], rows=[['base', 7200]])
+    _write(os.path.join(gd, 'strata_ids.npz'), b'npz-sentetik')
+    _write(os.path.join(gd, 'access_log.jsonl'), b'{"path": "x", "role": "stat"}\n')
+    _write(os.path.join(gd, 'report.json'), dict(schema='strata_ids/1', system=system, groups_spec='all', card_sha256=pin, k4=k4, counts=counts, counts_l3=counts_l3, rows_total=dict(ZB_ROWS[system])))
+    _write(os.path.join(gd, 'manifest.json'), dict(
+        schema='strata_ids/1', system=system, groups_spec='all', code_file=ZB_PRODUCER, code_sha256=sha(ZB_PRODUCER), card_file=ZB_CARD_DEF, card_sha256=pin,
+        files={n: sha_of(os.path.join(gd, n)) for n in ZB_MANIFEST_FILES}, points_files=pts, constants_sha256=sha(S['constants']), locks=lock_sha,
+        source_files={'runs/x/records_g0.npz': '1' * 64}, graph_record_files={'runs/y/graph_records_sa_g0.npz': '2' * 64}))
+    arows = {}
+    for st, key in (('a', 'S-a'), ('b', 'S-b')): q = 1000; arows.update({f'train/{st}': ZB_ROWS[system][key] - 3 * q, f'val/{st}': q, f'cal/{st}': q, f'test/{st}': q})
+    _write(os.path.join(gd, 'audit.json'), dict(tool='audit_strata 1.0', system=system, code_sha256=sha(ZB_AUDITOR), groups_spec='all', delivery_verdict=True, pass_=True, n_checks=5,
+                                                failed_checks=[], warnings=['sentetik uyari metni'], checks={f'chk{i}': dict(pass_=True) for i in range(5)}, rows=arows,
+                                                train_only=dict(cuts=dict(n=k4['n'], q1_hex=k4['q1_hex'], q2_hex=k4['q2_hex'], numpy=k4['numpy_version']))))
+    alog = [dict(t='2026-11-13 12:00:00', path=f'{S["run_dir"]}/{n}', sha256=sha_of(os.path.join(gd, n)), role='audit-read') for n in ('strata_ids.npz', 'report.json', 'manifest.json', 'access_log.jsonl')]
+    alog += [dict(t='2026-11-13 12:00:00', path=ZB_CARD_DEF, sha256=pin, role='lock'), dict(t='2026-11-13 12:00:00', path=S['run_dir'] + '/strata_ids.npz', sha256='0' * 64, role='count')]
+    _write(os.path.join(gd, 'audit_access_log.jsonl'), ''.join(json.dumps(e) + '\n' for e in alog).encode())
+    files = {n: sha_of(os.path.join(gd, n)) for n in ZB_FILES}
+    psha = sha(ZB_PRODUCER)
+    ctrep = f'runs/strata_codetest_{psha[:8]}/report.json'
+    _write(os.path.join(base, ctrep), dict(all_pass=True, code=dict(file=ZB_PRODUCER, sha256=psha), test_code_sha256=sha(ZB_CODETEST)))
+    summ = dict(schema=ZB_SUMMARY_SCHEMA, system=system, source_v8=S['v8'], card_def_file=ZB_CARD_DEF, card_def_sha256=pin, annex_file=ZB_CARD_RUN, annex_sha256=sha(ZB_CARD_RUN),
+                strata=dict(ZB_STRATA), k4=k4, counts=counts, counts_l3=counts_l3, rows_total=dict(ZB_ROWS[system]), run_dir=S['run_dir'], run_files=dict(files),
+                audit_n_checks=5, audit_verdict='PASS', val_note=ZB_VAL_NOTE, writer_file=ZB_SUMMARY_WRITER, writer_sha256=sha(ZB_SUMMARY_WRITER))
+    _write(os.path.join(base, S['summary']), summ)
+    J = dict(locked_at='2026-11-13 12:00:00', scope=f'{system.upper()} {ZB_SCOPE}', package='Z1b', system=system, source_v8=S['v8'], dir=S['run_dir'], files=dict(files), n_files=6,
+             producer_code_file=ZB_PRODUCER, producer_code_sha256=psha, auditor_code_file=ZB_AUDITOR, auditor_code_sha256=sha(ZB_AUDITOR),
+             codetest_file=ZB_CODETEST, codetest_sha256=sha(ZB_CODETEST), codetest_report_file=ctrep, codetest_report_sha256=sha(ctrep),
+             selftest_file=ZB_SELFTEST, selftest_sha256=sha(ZB_SELFTEST), audit_verdict='PASS', audit_n_checks=5, audit_failed=[], audit_warnings=['sentetik uyari metni'],
+             rows_total=dict(ZB_ROWS[system]), k4=k4, points_files=pts, constants_file=S['constants'], constants_sha256=sha(S['constants']),
+             lock_files=lock_sha, n_lock_files=5, summary_file=S['summary'], summary_sha256=sha(S['summary']),
+             summary_writer_file=ZB_SUMMARY_WRITER, summary_writer_sha256=sha(ZB_SUMMARY_WRITER), plan_file=ZB_PLAN, plan_sha256=sha(ZB_PLAN),
+             card_file=ZB_CARD_RUN, card_sha256=sha(ZB_CARD_RUN), card_def_file=ZB_CARD_DEF, card_def_sha256=pin,
+             gate='sentetik gate metni', decisions='sentetik kararlar', open_items=[], writer=ZB_WRITER, writer_sha256=sha(ZB_WRITER))
+    assert set(J) == set(ZKEYS.values()), sorted(set(J) ^ set(ZKEYS.values()))
+    _write(os.path.join(base, 'on_kayit', S['lock_name']), J)
+    return base
+
+
+def _cases_z1b(work):
+    res = []; K = ZKEYS
+    bases = {sy: build_synth_b(os.path.join(work, 'b_' + sy), sy) for sy in SYSTEMS}
+    SS = {sy: _zb_sys(sy) for sy in SYSTEMS}
+    lockp = lambda b, sy='ieee14': os.path.join(b, 'on_kayit', SS[sy]['lock_name'])
+    gdp = lambda b, sy='ieee14': os.path.join(b, SS[sy]['run_dir'])
+    sump = lambda b, sy='ieee14': os.path.join(b, SS[sy]['summary'])
+    mp = lambda b, sy='ieee14': os.path.join(gdp(b, sy), 'manifest.json')
+    def run(b, require=(), packages=('Z1b',)):
+        lines = []; ok, warns = verify(b, os.path.join(b, 'runs'), require, out=lines.append, packages=packages); return ok, warns, lines
+    for sy in SYSTEMS:
+        ok, warns, lines = run(bases[sy], ('Z1b:' + sy,)); res.append((f'Z1b dogru kilit {sy}: PASS, uyari yok', ok and not warns and any(l.startswith('PASS') for l in lines)))
+    res.append(('Z1b ieee14 dogru kilidinde source_v8 null; ieee39 88d748d4', load_json(lockp(bases['ieee14']))['source_v8'] is None and load_json(lockp(bases['ieee39'], 'ieee39'))['source_v8'] == '88d748d4'))
+    def alog_refresh(b, sy):
+        """audit_access_log.jsonl'deki audit-read SHA'larini diskteki dosyalara esitler (yalniz hedef kurali denemek icin)."""
+        gd = gdp(b, sy); ap_ = os.path.join(gd, 'audit_access_log.jsonl'); out_ = []
+        for line in open(ap_, encoding='utf-8'):
+            e = json.loads(line)
+            if e.get('role') == 'audit-read' and os.path.isfile(os.path.join(gd, os.path.basename(e['path']))): e['sha256'] = sha_of(os.path.join(gd, os.path.basename(e['path'])))
+            out_.append(json.dumps(e) + '\n')
+        open(ap_, 'wb').write(''.join(out_).encode())
+    def resync(b, sy='ieee14', folder=True, audit=True):
+        """Yalniz hedef kurali denemek icin: manifest.files, (audit-read SHA'lari,) kilit files, ozet run_files ve ozet SHA'sini diskten yeniden hesapla.
+        audit=False: denetim kaydi DENETIMDEN SONRA degisen dosyalari gormezden gelir (B-1 bozmalari)."""
+        gd = gdp(b, sy)
+        if folder:
+            mfs = {n: sha_of(os.path.join(gd, n)) for n in load_json(mp(b, sy))['files'] if os.path.isfile(os.path.join(gd, n))}
+            if any(load_json(mp(b, sy))['files'][n] != h for n, h in mfs.items()): _edit(mp(b, sy), lambda J: J['files'].update(mfs))      # bayt degisimini yalniz gerekirse yap
+            if audit: alog_refresh(b, sy)
+            _edit(lockp(b, sy), lambda J: J['files'].update({n: sha_of(os.path.join(gd, n)) for n in J['files'] if os.path.isfile(os.path.join(gd, n))}))
+            _edit(sump(b, sy), lambda J: J.__setitem__('run_files', load_json(lockp(b, sy))['files']))
+        _edit(lockp(b, sy), lambda J: J.__setitem__('summary_sha256', sha_of(sump(b, sy))))
+    def edit_in(name, fn, sy='ieee14'):
+        def f(b): _edit(os.path.join(gdp(b, sy), name), fn); resync(b, sy)
+        return f
+    def man(fn, folder=True):
+        def f(b): _edit(mp(b), fn); resync(b, folder=folder)
+        return f
+    def lk(fn, sy='ieee14'): return lambda b: _edit(lockp(b, sy), fn)
+    def setk(name, val, sy='ieee14'): return lk(lambda J: J.__setitem__(K[name], val), sy)
+    def summ(fn, sy='ieee14'):
+        def f(b): _edit(sump(b, sy), fn); resync(b, sy, folder=False)
+        return f
+    def sumset(key, val, sy='ieee14'): return summ(lambda J: J.__setitem__(key, val), sy)
+    def mut(name, fn, code, expect=None, sy='ieee14', expect_ok=False, expect_warn=None):
+        b = os.path.join(work, 'mb_' + name); shutil.copytree(bases[sy], b); fn(b); ok_, warns_, lines_ = run(b, ('Z1b:' + sy,))
+        fl = [l for l in lines_ if l.startswith('FAIL  ')]
+        good = (ok_ == expect_ok) and (code is None or any(f'[{code}]' in l and (expect is None or expect in l) for l in fl)) and (expect_warn is None or any(expect_warn in w for w in warns_))
+        res.append((f'Z1b bozulma {name}: ' + ('PASS beklenir' if expect_ok else f'FAIL beklenir [{code}]') + ('' if expect_warn is None else f'; uyari {expect_warn}'), good))
+    first = lambda dct: next(iter(dct))
+    app = lambda rel: (lambda b: open(os.path.join(b, rel), 'ab').write(b'x'))
+    # ---- Z1 klasor
+    for n in ZB_FILES: mut(f'tampered_{n}', lambda b, n=n: open(os.path.join(gdp(b), n), 'ab').write(b'x'), 'Z1', f'SHA uyusmuyor: {n}')
+    mut('extra_file', lambda b: open(os.path.join(gdp(b), 'ekstra.txt'), 'w').write('x'), 'Z1', 'fazladan')
+    mut('missing_file', lambda b: os.remove(os.path.join(gdp(b), 'audit_access_log.jsonl')), 'Z1', 'eksik dosya')
+    mut('subfolder', lambda b: os.makedirs(os.path.join(gdp(b), 'alt')), 'Z1', 'alt klasor')
+    mut('lock_files_set_five', lk(lambda J: J['files'].pop('audit_access_log.jsonl')), 'Z0', 'tam 6 dosya')
+    mut('lock_files_set_seven', lk(lambda J: J['files'].__setitem__('ekstra.txt', 'a' * 64)), 'Z0', 'tam 6 dosya')
+    mut('n_files_wrong', setk('n_files', 5), 'Z0', 'n_files')
+    mut('dir_wrong_name', setk('dir', 'runs/ieee14_strata_v2'), 'Z0', 'dir')
+    mut('dir_is_other_system', setk('dir', 'runs/ieee39_strata_v1'), 'Z0', 'dir')
+    mut('folder_missing', lambda b: shutil.rmtree(gdp(b)), 'Z1', 'dir diskte yok')
+    # ---- Z2 denetim
+    mut('audit_pass_false', edit_in('audit.json', lambda J: J.__setitem__('pass_', False)), 'Z2', 'pass_ true degil')
+    mut('audit_delivery_verdict_false', edit_in('audit.json', lambda J: J.__setitem__('delivery_verdict', False)), 'Z2', 'delivery_verdict')
+    mut('audit_delivery_verdict_missing', edit_in('audit.json', lambda J: J.pop('delivery_verdict')), 'Z2', 'delivery_verdict')
+    mut('audit_groups_spec_list', edit_in('audit.json', lambda J: J.__setitem__('groups_spec', [1, 2, 3])), 'Z2', 'groups_spec')
+    mut('audit_failed_checks_nonempty', edit_in('audit.json', lambda J: J.__setitem__('failed_checks', ['chk1'])), 'Z2', 'failed_checks')
+    mut('audit_one_check_fails', edit_in('audit.json', lambda J: J['checks']['chk3'].__setitem__('pass_', False)), 'Z2', "'chk3'")
+    mut('audit_n_checks_field_wrong', edit_in('audit.json', lambda J: J.__setitem__('n_checks', 4)), 'Z2', 'n_checks')
+    mut('audit_json_code_sha_differs', edit_in('audit.json', lambda J: J.__setitem__('code_sha256', '2' * 64)), 'Z2', 'code_sha256')
+    mut('lock_auditor_sha_mismatch', setk('auditor_code_sha256', '1' * 64), 'Z2', 'auditor_code_sha256')
+    mut('audit_system_wrong', edit_in('audit.json', lambda J: J.__setitem__('system', 'ieee39')), 'Z2', 'audit.json system')
+    mut('summary_verdict_disagrees', setk('audit_verdict', 'FAIL'), 'Z2', 'audit_verdict')
+    mut('summary_failed_disagrees', setk('audit_failed', ['chk1']), 'Z2', 'audit_failed')
+    mut('summary_n_checks_disagrees', setk('audit_n_checks', 4), 'Z2', 'audit_n_checks')
+    mut('summary_warnings_disagrees', setk('audit_warnings', ['baska uyari']), 'Z2', 'audit_warnings')
+    mut('summary_warnings_empty_vs_audit', setk('audit_warnings', []), 'Z2', 'audit_warnings')
+    def audit_and_lock_fail(b): edit_in('audit.json', lambda J: J.__setitem__('pass_', False))(b); _edit(lockp(b), lambda J: J.__setitem__('audit_verdict', 'FAIL'))
+    mut('audit_and_lock_both_fail_consistently', audit_and_lock_fail, 'Z2', 'PASS olmali')
+    # B-1: denetimin okudugu baytlara bag (audit_access_log.jsonl audit-read girdileri == kilit files == disk). audit=False: kayit denetimden SONRAKI degisikligi gormez.
+    def late(name, fn, sy='ieee14'):
+        def f(b): fn(os.path.join(gdp(b, sy), name)); resync(b, sy, audit=False)
+        return f
+    def jedit(fn): return lambda path: _edit(path, fn)
+    def raw_append(path): open(path, 'ab').write(b'x')
+    def alog_edit(fn, sy='ieee14'):
+        def f(b):
+            ap_ = os.path.join(gdp(b, sy), 'audit_access_log.jsonl'); es = [json.loads(l) for l in open(ap_, encoding='utf-8')]; es = fn(es)
+            open(ap_, 'wb').write(''.join(json.dumps(e) + '\n' for e in es).encode()); resync(b, sy, audit=False)
+        return f
+    mut('report_counts_changed_after_audit_all_resynced', late('report.json', jedit(lambda J: J['counts']['rows'].__setitem__(0, ['train', 'sa', 8639]))), 'Z2', 'denetimin okudugu report.json SHA != kilit files')
+    mut('report_changed_after_audit_total_kept', late('report.json', jedit(lambda J: J['counts']['rows'].insert(0, ['train', 'sa', 0]))), 'Z2', 'denetimin okudugu report.json')
+    mut('npz_changed_after_audit', late('strata_ids.npz', raw_append), 'Z2', 'denetimin okudugu strata_ids.npz SHA != kilit files')
+    mut('access_log_changed_after_audit', late('access_log.jsonl', raw_append), 'Z2', 'denetimin okudugu access_log.jsonl')
+    mut('manifest_changed_after_audit', late('manifest.json', jedit(lambda J: J.__setitem__('numpy', '0'))), 'Z2', 'denetimin okudugu manifest.json')
+    for nm in ('strata_ids.npz', 'report.json', 'manifest.json', 'access_log.jsonl'):
+        mut(f'audit_read_missing_{nm}', alog_edit(lambda es, nm=nm: [e for e in es if not (e['role'] == 'audit-read' and e['path'].endswith('/' + nm))]), 'Z2', f'eksik=[{nm!r}]')
+    mut('audit_read_all_missing', alog_edit(lambda es: [e for e in es if e['role'] != 'audit-read']), 'Z2', 'audit-read girdileri tam')
+    mut('audit_read_extra_name', alog_edit(lambda es: es + [dict(path='runs/ieee14_strata_v1/audit.json', sha256='1' * 64, role='audit-read')]), 'Z2', 'fazla=')
+    mut('audit_read_conflicting_duplicate', alog_edit(lambda es: es + [dict(path='runs/ieee14_strata_v1/report.json', sha256='1' * 64, role='audit-read')]), 'Z2', 'celisen yinelenen')
+    mut('audit_read_conflicting_duplicate_second_correct', alog_edit(lambda es: [dict(path='runs/ieee14_strata_v1/report.json', sha256='1' * 64, role='audit-read')] + es), 'Z2', 'celisen yinelenen')
+    mut('audit_read_sha_not_hex', alog_edit(lambda es: [dict(e, sha256='zz') if e['role'] == 'audit-read' and e['path'].endswith('/report.json') else e for e in es]), 'Z2', 'SHA gecersiz')
+    mut('audit_read_sha_missing', alog_edit(lambda es: [{k: v for k, v in e.items() if k != 'sha256'} if e['role'] == 'audit-read' and e['path'].endswith('/report.json') else e for e in es]), 'Z2', 'SHA gecersiz')
+    mut('audit_log_bad_json_line', lambda b: (open(os.path.join(gdp(b), 'audit_access_log.jsonl'), 'ab').write(b'{bozuk\n'), resync(b, audit=False)), 'Z2', 'audit_access_log.jsonl okunamadi')
+    mut('audit_read_duplicate_same_sha_ok', alog_edit(lambda es: es + [dict(e) for e in es if e['role'] == 'audit-read']), None, expect_ok=True)
+    mut('audit_read_identical_sha_other_folder_ignored_ok', alog_edit(lambda es: es + [dict(path='runs/baska_klasor/report.json', sha256='1' * 64, role='audit-read')]), None, expect_ok=True)
+    mut('audit_read_non_audit_role_in_folder_ignored_ok', alog_edit(lambda es: es + [dict(path='runs/ieee14_strata_v1/audit.json', sha256='1' * 64, role='count')]), None, expect_ok=True)
+    def alog_absolute(es, b=None): return es
+    def to_abs(b):
+        ap_ = os.path.join(gdp(b), 'audit_access_log.jsonl'); es = [json.loads(l) for l in open(ap_, encoding='utf-8')]
+        for e in es:
+            if e['role'] == 'audit-read': e['path'] = os.path.join(gdp(b), os.path.basename(e['path'])).replace('\\', '/')
+        open(ap_, 'wb').write(''.join(json.dumps(e) + '\n' for e in es).encode()); resync(b, audit=False)
+    mut('audit_read_absolute_paths_ok', to_abs, None, expect_ok=True)
+    # N-5: audit.json rows bolme toplamlari / train_only.cuts
+    mut('audit_rows_sum_differs_from_rows_total', edit_in('audit.json', lambda J: J['rows'].__setitem__('train/a', J['rows']['train/a'] - 1)), 'Z2', 'rows bolme toplamlari')
+    mut('audit_rows_missing', edit_in('audit.json', lambda J: J.pop('rows')), 'Z2', 'rows')
+    mut('audit_train_only_cuts_differ', edit_in('audit.json', lambda J: J['train_only']['cuts'].__setitem__('q2_hex', '0x1.0p+0')), 'Z3', 'train_only.cuts')
+    mut('audit_train_only_numpy_differs', edit_in('audit.json', lambda J: J['train_only']['cuts'].__setitem__('numpy', '0.0')), 'Z3', 'train_only.cuts')
+    mut('audit_train_only_missing', edit_in('audit.json', lambda J: J.pop('train_only')), 'Z3', 'train_only.cuts yok')
+    # ---- Z3 uretim
+    mut('report_card_sha', edit_in('report.json', lambda J: J.__setitem__('card_sha256', 'c' * 64)), 'Z3', 'report.json card_sha256')
+    mut('report_system', edit_in('report.json', lambda J: J.__setitem__('system', 'ieee39')), 'Z3', 'report.json system')
+    mut('report_groups_spec', edit_in('report.json', lambda J: J.__setitem__('groups_spec', 'train')), 'Z3', 'report.json groups_spec')
+    mut('report_rows_total_not_card', edit_in('report.json', lambda J: J['rows_total'].__setitem__('S-a', 8640)), 'Z3', 'report.json rows_total')
+    mut('lock_rows_total_not_card', setk('rows_total', {'S-a': 8640, 'S-b': 69157}), 'Z3', 'kart §6')
+    mut('lock_rows_total_ieee39_value_in_ieee14', setk('rows_total', dict(ZB_ROWS['ieee39'])), 'Z3', 'kart §6')
+    mut('report_k4_differs_from_lock', edit_in('report.json', lambda J: J['k4'].__setitem__('q1_hex', '0x1.0p+0')), 'Z3', 'report.json k4 != kilit k4')
+    mut('lock_k4_differs_from_report', lk(lambda J: J['k4'].__setitem__('n', 1)), 'Z3', 'report.json k4 != kilit k4')
+    mut('manifest_code_sha_differs', edit_in('manifest.json', lambda J: J.__setitem__('code_sha256', '3' * 64)), 'Z3', 'producer_code_sha256')
+    mut('lock_producer_sha_differs', setk('producer_code_sha256', '4' * 64), 'Z3', 'producer_code_sha256')
+    mut('manifest_card_sha', edit_in('manifest.json', lambda J: J.__setitem__('card_sha256', 'c' * 64)), 'Z3', 'manifest.json card_sha256')
+    mut('manifest_system', edit_in('manifest.json', lambda J: J.__setitem__('system', 'ieee39')), 'Z3', 'manifest.json system')
+    mut('manifest_groups_spec', edit_in('manifest.json', lambda J: J.__setitem__('groups_spec', ['1'])), 'Z3', 'manifest.json groups_spec')
+    # ---- Z4 manifest
+    mut('manifest_files_sha_wrong', man(lambda J: J['files'].__setitem__('report.json', '5' * 64), folder=False), 'Z4', 'manifest.files SHA diskle')
+    mut('manifest_files_missing_report', man(lambda J: J['files'].pop('report.json')), 'Z4', 'report.json icermiyor')
+    mut('manifest_files_missing_npz', man(lambda J: J['files'].pop('strata_ids.npz')), 'Z4', 'strata_ids.npz icermiyor')
+    mut('manifest_files_lists_manifest', man(lambda J: J['files'].__setitem__('manifest.json', '5' * 64), folder=False), 'Z4', 'beklenmeyen girdi')
+    mut('manifest_files_unexpected_name', man(lambda J: J['files'].__setitem__('baska.bin', '5' * 64), folder=False), 'Z4', 'beklenmeyen girdi')
+    mut('manifest_files_includes_audit_json', man(lambda J: J['files'].__setitem__('audit.json', '5' * 64), folder=False), 'Z4', 'tam 3 uretici dosyasi')
+    mut('manifest_files_sha_vs_lock_files', lk(lambda J: J['files'].__setitem__('access_log.jsonl', '6' * 64)), 'Z1', 'SHA uyusmuyor: access_log.jsonl')
+    mut('manifest_points_files_differ', man(lambda J: J['points_files'].__setitem__(first(J['points_files']), '7' * 64)), 'Z4', 'manifest.points_files')
+    mut('manifest_constants_differ', man(lambda J: J.__setitem__('constants_sha256', '8' * 64)), 'Z4', 'manifest.constants_sha256')
+    mut('manifest_locks_differ', man(lambda J: J['locks'].__setitem__(first(J['locks']), '9' * 64)), 'Z4', 'manifest.locks')
+    mut('manifest_locks_missing_one', man(lambda J: J['locks'].pop(first(J['locks']))), 'Z4', 'manifest.locks')
+    mut('manifest_source_files_not_hex', man(lambda J: J['source_files'].__setitem__('runs/x/records_g0.npz', 'zz')), 'Z4', 'source_files')
+    # ---- Z5 kayitli SHA
+    mut('points_file_tampered_on_disk', lambda b: open(os.path.join(b, SS['ieee14']['points'][0]), 'ab').write(b' '), 'Z5', 'points_files SHA diskle')
+    def relock(b, rel, key):               # kaynak kilidi degisti: kilit lock_files + manifest.locks tutarli yenilenir (yalniz Z5 kurali denenir)
+        s = sha_of(os.path.join(b, rel)); _edit(lockp(b), lambda J: J['lock_files'].__setitem__(rel, s)); _edit(mp(b), lambda J: J['locks'].__setitem__(rel, s)); resync(b)
+    def points_lock_main_differs(b):       # points kilitte/manifestte/diskte tutarli, ama ana kilitteki deger baska
+        rel = SS['ieee14']['points'][0]; _edit(os.path.join(b, SS['ieee14']['root_lock']), lambda J: J['sha256'].__setitem__(rel, 'a' * 64)); relock(b, SS['ieee14']['root_lock'], None)
+    mut('points_sha_differs_from_main_lock', points_lock_main_differs, 'Z5', 'ana kilitteki degerle')
+    mut('constants_tampered_on_disk', lambda b: open(os.path.join(b, SS['ieee14']['constants']), 'ab').write(b' '), 'Z5', 'constants SHA diskle')
+    def constants_sb_differs(b):
+        _edit(os.path.join(b, SS['ieee14']['sb_lock']), lambda J: J['static_b_files'].__setitem__('constants.json', 'b' * 64)); relock(b, SS['ieee14']['sb_lock'], None)
+    mut('constants_sha_differs_from_sb_lock', constants_sb_differs, 'Z5', 'Sb kilidindeki')
+    def sb_without_constants(b):
+        _edit(os.path.join(b, SS['ieee14']['sb_lock']), lambda J: J.pop('static_b_files')); relock(b, SS['ieee14']['sb_lock'], None)
+    mut('sb_lock_lacks_constants_entry', sb_without_constants, 'Z5', 'static_b_files')
+    mut('wrong_lock_sha', lk(lambda J: J['lock_files'].__setitem__(first(J['lock_files']), '9' * 64)), 'Z5', 'lock_files SHA')
+    mut('lock_file_tampered_on_disk', lambda b: open(os.path.join(b, SS['ieee14']['locks'][1]), 'ab').write(b' '), 'Z5', 'lock_files SHA')
+    mut('lock_files_missing_z1c', lk(lambda J: (J['lock_files'].pop(SS['ieee14']['locks'][4]), J.__setitem__('n_lock_files', 4))), 'Z0', 'sabit 5 kaynak kilit')
+    mut('lock_files_extra_entry', lk(lambda J: (J['lock_files'].__setitem__('on_kayit/baska_kilit.json', 'a' * 64), J.__setitem__('n_lock_files', 6))), 'Z0', 'sabit 5 kaynak kilit')
+    mut('n_lock_files_wrong', setk('n_lock_files', 4), 'Z0', 'n_lock_files')
+    mut('points_files_path_wrong', lk(lambda J: J['points_files'].__setitem__('runs/baska/points.json', J['points_files'].pop(first(J['points_files'])))), 'Z0', 'points_files yollari')
+    mut('wrong_plan_sha', setk('plan_sha256', 'a' * 64), 'Z5', 'plan SHA')
+    mut('plan_tampered', app(ZB_PLAN), 'Z5', 'plan SHA')
+    mut('tampered_card_addendum', app(ZB_CARD_RUN), 'Z5', 'card SHA')
+    mut('card_def_tampered_on_disk', app(ZB_CARD_DEF), 'Z5', 'card_def SHA diskle')
+    mut('codetest_tampered', app(ZB_CODETEST), 'Z5', 'codetest SHA diskle')
+    mut('selftest_tampered', app(ZB_SELFTEST), 'Z5', 'selftest SHA diskle')
+    mut('summary_writer_tampered', app(ZB_SUMMARY_WRITER), 'Z5', 'summary_writer SHA diskle')
+    mut('wrong_codetest_sha_in_lock', setk('codetest_sha256', 'a' * 64), 'Z5', 'codetest SHA')
+    mut('wrong_selftest_sha_in_lock', setk('selftest_sha256', 'a' * 64), 'Z5', 'selftest SHA')
+    mut('wrong_summary_writer_sha_in_lock', setk('summary_writer_sha256', 'a' * 64), 'Z5', 'summary_writer SHA')
+    ctp = lambda b: os.path.join(b, load_json(lockp(b))['codetest_report_file'])
+    mut('codetest_report_tampered', lambda b: open(ctp(b), 'ab').write(b' '), 'Z5', 'codetest_report SHA')
+    def ct_edit(fn):
+        def f(b): _edit(ctp(b), fn); _edit(lockp(b), lambda J: J.__setitem__('codetest_report_sha256', sha_of(ctp(b))))
+        return f
+    mut('codetest_report_all_pass_false', ct_edit(lambda J: J.__setitem__('all_pass', False)), 'Z5', 'all_pass')
+    mut('codetest_report_code_sha_differs', ct_edit(lambda J: J['code'].__setitem__('sha256', 'e' * 64)), 'Z5', 'kod SHA')
+    mut('codetest_report_no_code_sha', ct_edit(lambda J: J.pop('code')), 'Z5', 'kod SHA yok')
+    def ct_wrong_path(b):
+        old = ctp(b); new = os.path.join(b, 'runs', 'strata_codetest_deadbeef', 'report.json'); os.makedirs(os.path.dirname(new)); shutil.copy(old, new)
+        _edit(lockp(b), lambda J: J.__setitem__('codetest_report_file', 'runs/strata_codetest_deadbeef/report.json'))
+    mut('codetest_report_path_not_producer_sha8', ct_wrong_path, 'Z5', 'codetest_report_file')
+    mut('codetest_report_test_code_sha_differs', ct_edit(lambda J: J.__setitem__('test_code_sha256', 'f' * 64)), 'Z5', 'test_code_sha256')
+    mut('codetest_report_test_code_sha_missing', ct_edit(lambda J: J.pop('test_code_sha256')), 'Z5', 'test_code_sha256')
+    # ---- Z0 yapi (kartlar, sabit yollar, tipler)
+    def card_is_def(b): _edit(lockp(b), lambda J: (J.__setitem__('card_file', ZB_CARD_DEF), J.__setitem__('card_sha256', J['card_def_sha256'])))
+    mut('card_addendum_is_definition_card', card_is_def, 'Z0', 'Z1b kosu eki olmali')
+    def card_is_other(b):
+        o = os.path.join(b, 'on_kayit', 'Z1C_KOSU_EKI.md'); _write(o, b'z1c eki\n'); _edit(lockp(b), lambda J: (J.__setitem__('card_file', 'on_kayit/Z1C_KOSU_EKI.md'), J.__setitem__('card_sha256', sha_of(o))))
+    mut('card_file_is_z1c_run_card', card_is_other, 'Z0', 'Z1b kosu eki olmali')
+    def card_other_name(b):
+        o = os.path.join(b, 'on_kayit', 'Z1B_KOSU_EKI_ieee14.md'); shutil.copy(os.path.join(b, ZB_CARD_RUN), o); _edit(lockp(b), lambda J: J.__setitem__('card_file', 'on_kayit/Z1B_KOSU_EKI_ieee14.md'))
+    mut('card_file_other_name_under_on_kayit', card_other_name, 'Z0', 'Z1b kosu eki olmali')
+    mut('card_path_traversal', setk('card_file', 'on_kayit/../plan_taslak/ZENGINLESTIRME_PLANI_Z1.md'), 'Z0', 'card_file')
+    mut('card_def_sha_not_pin_in_lock', setk('card_def_sha256', 'd' * 64), 'Z0', 'pini')
+    mut('card_def_file_other_path', setk('card_def_file', 'on_kayit/baska_tanim.md'), 'Z0', 'card_def_file')
+    for nm, bad_val in (('producer_code_file', 'generator/other.py'), ('auditor_code_file', 'generator/other.py'), ('codetest_file', 'generator/other.py'), ('selftest_file', 'generator/other.py'),
+                        ('summary_writer_file', 'generator/other.py'), ('plan_file', 'plan_taslak/baska.md'), ('writer', 'generator/other.py'),
+                        ('constants_file', 'runs/static_b_0411896d/baska.json'), ('summary_file', 'on_kayit/DEGERLENDIRME_KATMANLARI_baska.json')):
+        mut(f'fixed_path_wrong_{nm}', setk(nm, bad_val), 'Z0', nm)
+    for key in ZKEYS.values(): mut(f'missing_key_{key}', lambda b, key=key: _edit(lockp(b), lambda J: J.pop(key)), 'Z0', f'zorunlu anahtar yok: {key}')
+    mut('extra_key', lk(lambda J: J.__setitem__('fazladan', 1)), 'Z0', 'fazladan anahtar')
+    mut('empty_gate', setk('gate', ''), 'Z0', 'gate')
+    mut('blank_gate', setk('gate', '   '), 'Z0', 'gate')
+    mut('gate_is_list', setk('gate', ['x']), 'Z0', 'gate')
+    mut('empty_decisions_string', setk('decisions', ''), 'Z0', 'decisions')
+    mut('decisions_is_list', setk('decisions', []), 'Z0', 'decisions')
+    mut('bad_hex_value', setk('writer_sha256', 'zz'), 'Z0', 'writer_sha256')
+    mut('bad_hex_in_files_map', lk(lambda J: J['files'].__setitem__('report.json', 'zz')), 'Z0', 'files degerleri')
+    mut('open_items_not_list', setk('open_items', 'x'), 'Z0', 'open_items')
+    mut('open_items_item_not_str', setk('open_items', [1]), 'Z0', 'open_items')
+    mut('package_not_z1b', setk('package', 'Z1c'), 'Z0', 'package')
+    mut('locked_at_bad_format', setk('locked_at', '12.11.2026'), 'Z0', 'locked_at')
+    mut('scope_wrong', setk('scope', 'baska kapsam'), 'Z0', 'scope')
+    mut('n_files_is_string', setk('n_files', '6'), 'Z0', 'n_files')
+    mut('audit_failed_not_list', setk('audit_failed', 'x'), 'Z0', 'audit_failed')
+    mut('audit_warnings_item_not_str', setk('audit_warnings', [1]), 'Z0', 'audit_warnings')
+    mut('rows_total_bad_keys', setk('rows_total', {'a': 14400, 'b': 115262}), 'Z0', 'rows_total anahtarlari')
+    mut('k4_missing_q1', lk(lambda J: J['k4'].pop('q1_hex')), 'Z0', 'k4')
+    mut('open_items_nonempty_ok', setk('open_items', ['acik madde']), None, expect_ok=True)
+    # ---- kimlik (Z0)
+    mut('wrong_system_in_lock', setk('system', 'ieee39'), 'Z0', 'dosya adindaki sistem')
+    mut('wrong_v8_filename', lambda b: os.rename(lockp(b, 'ieee39'), os.path.join(b, 'on_kayit', 'analiz_kumesi_kilidi_ieee39_ek_Z1b_deadbeef.json')), 'Z0', 'son eki', sy='ieee39')
+    mut('wrong_v8_in_lock', setk('source_v8', 'deadbeef', 'ieee39'), 'Z0', 'son eki', sy='ieee39')
+    mut('ieee39_v8_null', setk('source_v8', None, 'ieee39'), 'Z0', '8 haneli hex', sy='ieee39')
+    mut('ieee14_v8_not_null', setk('source_v8', '0411896d'), 'Z0', 'null olmali')
+    def v8_all_deadbeef(b):                # dosya adi ve source_v8 tutarli ama sabit 88d748d4 degil
+        _edit(lockp(b, 'ieee39'), lambda J: J.__setitem__('source_v8', 'deadbeef')); os.rename(lockp(b, 'ieee39'), os.path.join(b, 'on_kayit', 'analiz_kumesi_kilidi_ieee39_ek_Z1b_deadbeef.json'))
+    mut('ieee39_v8_consistent_but_not_fixed', v8_all_deadbeef, 'Z0', 'sabit', sy='ieee39')
+    mut('bad_filename_format', lambda b: os.rename(lockp(b, 'ieee39'), os.path.join(b, 'on_kayit', 'analiz_kumesi_kilidi_ieee39_ek_Z1b_XYZ.json')), 'Z0', 'bicimi gecersiz', sy='ieee39')
+    # ---- Z6 ozet
+    mut('summary_missing', lambda b: os.remove(sump(b)), 'Z6', 'ozet dosyasi diskte yok')
+    mut('summary_tampered_sha_mismatch', lambda b: open(sump(b), 'ab').write(b' '), 'Z6', 'ozet SHA')
+    mut('summary_extra_key', summ(lambda J: J.__setitem__('fazladan', 1)), 'Z6', 'anahtar kumesi')
+    for key in ZB_SUMMARY_KEYS: mut(f'summary_missing_key_{key}', summ(lambda J, key=key: J.pop(key)), 'Z6', 'anahtar kumesi')
+    mut('summary_not_json_object', lambda b: (open(sump(b), 'w').write('[1]'), resync(b, folder=False)), 'Z6', 'ozet okunamadi')
+    mut('summary_schema_wrong', sumset('schema', 'z1b_summary_v2'), 'Z6', 'schema')
+    mut('summary_system_wrong', sumset('system', 'ieee39'), 'Z6', 'ozet system')
+    mut('summary_source_v8_wrong', sumset('source_v8', 'deadbeef'), 'Z6', 'source_v8')
+    mut('summary_card_def_file_wrong', sumset('card_def_file', 'on_kayit/baska.md'), 'Z6', 'card_def_file')
+    mut('summary_card_def_sha_not_pin', sumset('card_def_sha256', 'd' * 64), 'Z6', 'card_def_sha256')
+    mut('summary_annex_file_wrong', sumset('annex_file', ZB_CARD_DEF), 'Z6', 'annex_file')
+    mut('summary_annex_sha_differs', sumset('annex_sha256', 'd' * 64), 'Z6', 'annex_sha256')
+    mut('summary_strata_differs', summ(lambda J: J['strata'].__setitem__('K1', 'baska')), 'Z6', 'strata')
+    mut('summary_run_dir_wrong', sumset('run_dir', 'runs/ieee14_strata_v2'), 'Z6', 'run_dir')
+    mut('summary_run_files_differs', summ(lambda J: J['run_files'].__setitem__('report.json', '1' * 64)), 'Z6', 'run_files')
+    mut('summary_run_files_missing_entry', summ(lambda J: J['run_files'].pop('audit.json')), 'Z6', 'run_files')
+    mut('summary_k4_differs', summ(lambda J: J['k4'].__setitem__('n', 1)), 'Z6', 'ozet k4')
+    mut('summary_counts_differs', summ(lambda J: J['counts']['rows'].__setitem__(0, ['train', 'sa', 1])), 'Z6', 'ozet counts != report.json counts')
+    mut('summary_counts_l3_differs', summ(lambda J: J['counts_l3']['rows'].pop()), 'Z6', 'counts_l3')
+    mut('summary_rows_total_differs', summ(lambda J: J['rows_total'].__setitem__('S-a', 1)), 'Z6', 'rows_total')
+    mut('summary_audit_verdict_not_pass', sumset('audit_verdict', 'FAIL'), 'Z6', 'audit_verdict')
+    mut('summary_audit_n_checks_differs', sumset('audit_n_checks', 4), 'Z6', 'audit_n_checks')
+    mut('summary_val_note_differs', sumset('val_note', 'baska not'), 'Z6', 'val_note')
+    mut('summary_writer_file_wrong', sumset('writer_file', 'generator/baska.py'), 'Z6', 'writer_file')
+    mut('summary_writer_sha_differs', sumset('writer_sha256', 'a' * 64), 'Z6', 'ozet writer_sha256')
+    def summary_vs_report(b):              # report.json degisir (kilit/manifest/ozet SHA'lari tutarli yenilenir), ozet eski kalir
+        _edit(os.path.join(gdp(b), 'report.json'), lambda J: J['counts_l3']['rows'].__setitem__(0, ['base', 1])); resync(b)
+    mut('report_changed_summary_stale', summary_vs_report, 'Z6', 'counts_l3')
+    # ---- Z7 kod kaymasi: yalniz uyari
+    mut('producer_drift_warn_only', app(ZB_PRODUCER), None, expect_ok=True, expect_warn='producer_code_sha256')
+    mut('auditor_drift_warn_only', app(ZB_AUDITOR), None, expect_ok=True, expect_warn='auditor_code_sha256')
+    mut('writer_drift_warn_only', app(ZB_WRITER), None, expect_ok=True, expect_warn='writer_sha256')
+    mut('writer_file_missing_warn_only', lambda b: os.remove(os.path.join(b, ZB_WRITER)), None, expect_ok=True, expect_warn='diskte yok')
+    # ---- paket / --require tasarimi
+    merged = os.path.join(work, 'merged_b'); build_synth(merged)
+    for sy in SYSTEMS: shutil.copytree(bases[sy], merged, dirs_exist_ok=True)
+    ok, warns, lines = run(merged, ('Z1b:ieee14', 'Z1b:ieee39'))
+    res.append(('Z1b iki sistem birlikte: PASS, uyari yok', ok and not warns and sum(l.startswith('PASS') for l in lines) == 2))
+    d = os.path.join(work, 'mb_nolock39'); shutil.copytree(merged, d); os.remove(lockp(d, 'ieee39'))
+    ok, warns, lines = run(d, ('Z1b:ieee39',)); res.append(('--require Z1b:ieee39, kilit yok: FAIL', not ok and any('Z1b/ieee39' in l and '--require' in l for l in lines)))
+    ok, warns, lines = run(d, ('Z1b:ieee14',)); res.append(('--require Z1b:ieee14 (kilit var), ieee39 yok ama zorunlu degil: PASS', ok and any('Z1b/ieee39' in l and 'henuz yazilmadi' in l for l in lines)))
+    ok, warns, lines = run(d, ('Z1b',)); res.append(('--require Z1b (iki sistem): ieee39 yok -> FAIL', not ok))
+    ok, warns, lines = run(d, ('ieee14', 'ieee39'), packages=PACKAGES)
+    res.append(('--require ieee14,ieee39 (eski bicim = Z1a) ve Z1b ieee39 yok: Z1b hata uretmez', not any(l.startswith('FAIL') and 'Z1b/' in l for l in lines)))
+    try: run(merged, ('Z1b:ieee14',), packages=('Z1a', 'Z1c')); sec = False
+    except ValueError: sec = True
+    res.append(('--package Z1a,Z1c iken Z1b hedefi istemek: hata (ValueError)', sec))
+    ok, warns, lines = run(merged, (), packages=PACKAGES); res.append(('--package all, --require yok: Z1b ayri paket olarak PASS (iki sistem)', sum(l.startswith('PASS') and 'Z1b/' in l for l in lines) == 2))
+    res.append(('parse_require Z1b:ieee14 ve Z1b kabul eder', parse_require(('Z1b:ieee14',)) == {('Z1b', 'ieee14')} and parse_require(('Z1b',)) == {('Z1b', 'ieee14'), ('Z1b', 'ieee39')}))
+    try: parse_require(('Z1d:ieee14',)); sec = False
+    except ValueError: sec = True
+    res.append(('parse_require bilinmeyen paketi reddeder', sec))
+    res.append(('CLI main(--package Z1b --require Z1b:ieee14,Z1b:ieee39) iki kilit varken cikis 0', main(['--root', merged, '--package', 'Z1b', '--require', 'Z1b:ieee14,Z1b:ieee39']) == 0))
+    res.append(('CLI main(--package Z1b --require Z1b) ieee39 kilidi yokken cikis 1', main(['--root', d, '--package', 'Z1b', '--require', 'Z1b']) == 1))
+    try: main(['--root', merged, '--package', 'Z1a', '--require', 'Z1b']); sec = False
+    except SystemExit as e: sec = bool(e.code)
+    res.append(('CLI main(--package Z1a --require Z1b) hata ile cikar', sec))
+    return res
+
+
 def selftest(work):
-    global N_GROUPS, CARD_DEF_SHA
-    orig = (N_GROUPS, CARD_DEF_SHA)
+    global N_GROUPS, CARD_DEF_SHA, ZB_CARD_DEF_SHA
+    orig = (N_GROUPS, CARD_DEF_SHA, ZB_CARD_DEF_SHA)
     res = _cases_z1a(os.path.join(work, 'z1a'))
     real_card = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', CARD_DEF)
     if os.path.isfile(real_card): res.append(('gercek Z1C_TANIM_KARTI.md SHA\'si CARD_DEF_SHA pini ile ayni', sha_of(real_card) == orig[1]))
+    real_card_b = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', ZB_CARD_DEF)
+    if os.path.isfile(real_card_b): res.append(('gercek Z1B_TANIM_KARTI.md SHA\'si ZB_CARD_DEF_SHA pini ile ayni', sha_of(real_card_b) == orig[2]))
     try:
         N_GROUPS = 6; CARD_DEF_SHA = hashlib.sha256(SYN_CARD_DEF).hexdigest()       # yalniz oz sinama: kucuk grup sayisi + sentetik kart pini
         res += _cases_z1c(os.path.join(work, 'z1c'))
-    finally: N_GROUPS, CARD_DEF_SHA = orig
-    print('== verify_lock_z1 oz sinama (sentetik kilitler; Z1a + Z1c; yazicinin yayimlanmis semalari) ==')
+    finally: N_GROUPS, CARD_DEF_SHA = orig[0], orig[1]
+    try:
+        ZB_CARD_DEF_SHA = hashlib.sha256(SYN_CARD_DEF_B).hexdigest()                # yalniz oz sinama: sentetik Z1b tanim karti pini
+        res += _cases_z1b(os.path.join(work, 'z1b'))
+    finally: ZB_CARD_DEF_SHA = orig[2]
+    print('== verify_lock_z1 oz sinama (sentetik kilitler; Z1a + Z1c + Z1b; yazicilarin yayimlanmis/sartname semalari) ==')
     fails = []
     for name, good in res:
         print(('PASS ' if good else 'FAIL ') + name)
@@ -1077,10 +1809,10 @@ def selftest(work):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description='Z1 ekleri (_ek_Z1a sizinti denetimi, _ek_Z1c yerellestirme etiketi) kilit dogrulayicisi',
-                                 epilog='--require belirtecleri: ieee14|ieee39 (= Z1a, geriye uyumlu), Z1a:ieee14|Z1c:ieee39 (paket:sistem), Z1a|Z1c (paketin iki sistemi). Virgulle ayrilir.')
+    ap = argparse.ArgumentParser(description='Z1 ekleri (_ek_Z1a sizinti denetimi, _ek_Z1c yerellestirme etiketi, _ek_Z1b degerlendirme katmanlari) kilit dogrulayicisi',
+                                 epilog='--require belirtecleri: ieee14|ieee39 (= Z1a, geriye uyumlu), Z1a:ieee14|Z1c:ieee39|Z1b:ieee14 (paket:sistem), Z1a|Z1c|Z1b (paketin iki sistemi). Virgulle ayrilir.')
     ap.add_argument('--root', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); ap.add_argument('--runs-root', default=None)
-    ap.add_argument('--package', default='all', choices=('Z1a', 'Z1c', 'all'), help='dogrulanacak paket (varsayilan all: VAR olan her kilit dogrulanir)')
+    ap.add_argument('--package', default='all', choices=('Z1a', 'Z1c', 'Z1b', 'all'), help='dogrulanacak paket (varsayilan all: VAR olan her kilit dogrulanir)')
     ap.add_argument('--require', default=''); ap.add_argument('--selftest', action='store_true'); ap.add_argument('--workdir', default=None)
     a = ap.parse_args(argv)
     if a.selftest:
