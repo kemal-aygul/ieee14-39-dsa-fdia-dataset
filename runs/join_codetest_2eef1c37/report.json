@@ -1,0 +1,3175 @@
+{
+ "all_pass": true,
+ "card_sha256": "4209f6c071ae59f8664a4e59f9c2eab7f93d66f523a769c8263425b73d772b8d",
+ "code": {
+  "file": "generator/join_table.py",
+  "sha256": "2eef1c37cb138ac132bc6c87b802c2533021519a400cfdbeb66c0e4456f0f0a9"
+ },
+ "crlf_equivalence": {
+  "ok": true,
+  "systems": {
+   "ieee14": {
+    "ok": true
+   },
+   "ieee39": {
+    "ok": true
+   }
+  }
+ },
+ "numpy": "2.3.5",
+ "real_train_only": {
+  "ok": true,
+  "systems": {
+   "ieee14": {
+    "checks": {
+     "access_log_train_only_and_roles": {
+      "ok": true
+     },
+     "counts_sanity": {
+      "ok": true,
+      "rows": {
+       "S-a": 360,
+       "S-b": 3240
+      },
+      "rows_in_row_set": {
+       "S-a": 360,
+       "S-b": 2881
+      }
+     },
+     "determinism_repeat": {
+      "bytes_equal": {
+       "access_log.jsonl": true,
+       "files.json": true,
+       "join_table.npz": true,
+       "manifest.json": true,
+       "report.json": true,
+       "schema.json": true
+      },
+      "ok": true
+     },
+     "files_json_sha_equals_lock_and_disk": {
+      "n_files": 28,
+      "ok": true
+     },
+     "fp_topology_proxy_ieee14": {
+      "n_ops": 90,
+      "ok": true
+     },
+     "group_ids_train_only": {
+      "ok": true
+     },
+     "manifest": {
+      "ok": true
+     },
+     "runtime_key_spy": {
+      "keys_seen": [
+       "feasible",
+       "group_id",
+       "noise_id",
+       "op_id",
+       "parent_record_id",
+       "pidx",
+       "record_id",
+       "se_code",
+       "split",
+       "topology_id"
+      ],
+      "ok": true
+     },
+     "table_equals_independent_recomputation": {
+      "groups": [
+       2,
+       3,
+       4
+      ],
+      "n_rows": 3600,
+      "ok": true
+     }
+    },
+    "ok": true
+   },
+   "ieee39": {
+    "checks": {
+     "access_log_train_only_and_roles": {
+      "ok": true
+     },
+     "counts_sanity": {
+      "ok": true,
+      "rows": {
+       "S-a": 360,
+       "S-b": 3240
+      },
+      "rows_in_row_set": {
+       "S-a": 360,
+       "S-b": 2930
+      }
+     },
+     "determinism_repeat": {
+      "bytes_equal": {
+       "access_log.jsonl": true,
+       "files.json": true,
+       "join_table.npz": true,
+       "manifest.json": true,
+       "report.json": true,
+       "schema.json": true
+      },
+      "ok": true
+     },
+     "files_json_sha_equals_lock_and_disk": {
+      "n_files": 28,
+      "ok": true
+     },
+     "fp_topology_proxy_ieee14": {
+      "note": "IEEE39: record_id esitligi tabloda",
+      "ok": true
+     },
+     "group_ids_train_only": {
+      "ok": true
+     },
+     "manifest": {
+      "ok": true
+     },
+     "runtime_key_spy": {
+      "keys_seen": [
+       "feasible",
+       "group_id",
+       "noise_id",
+       "op_id",
+       "parent_record_id",
+       "pidx",
+       "record_id",
+       "se_code",
+       "split"
+      ],
+      "ok": true
+     },
+     "table_equals_independent_recomputation": {
+      "groups": [
+       0,
+       1,
+       4
+      ],
+      "n_rows": 3600,
+      "ok": true
+     }
+    },
+    "ok": true
+   }
+  }
+ },
+ "scope": "yalniz egitim gruplari ve sentetik veri; gercek test/cal/val kayit/graf/yerellestirme/attack_log dosyasi acilmadi",
+ "stop_cases": {
+  "checks": {
+   "attack_log_blank_line": {
+    "expected": "SourceDataDefect",
+    "fragment": "JSON",
+    "message": "\\runs/static_b_0411896d\\attack_log_g0.jsonl: satir 1 JSON degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "attack_log_blank_line_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "JSON",
+    "message": "\\runs/ieee39_static_b_88d748d4\\attack_log_g0.jsonl: satir 1 JSON degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "attack_log_extra_line": {
+    "expected": "SourceDataDefect",
+    "fragment": "attack_log satir",
+    "message": "\\runs/static_b_0411896d\\attack_log_g3.jsonl: attack_log satir i record_id degeri kayit dosyasi satiri i ile ayni degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "attack_log_extra_line_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "attack_log satir",
+    "message": "\\runs/ieee39_static_b_88d748d4\\attack_log_g3.jsonl: attack_log satir i record_id degeri kayit dosyasi satiri i ile ayni degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "attack_log_line_missing": {
+    "expected": "SourceDataDefect",
+    "fragment": "attack_log satir",
+    "message": "\\runs/static_b_0411896d\\attack_log_g2.jsonl: attack_log satir i record_id degeri kayit dosyasi satiri i ile ayni degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "attack_log_line_missing_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "attack_log satir",
+    "message": "\\runs/ieee39_static_b_88d748d4\\attack_log_g2.jsonl: attack_log satir i record_id degeri kayit dosyasi satiri i ile ayni degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "attack_log_no_record_id": {
+    "expected": "SourceDataDefect",
+    "fragment": "record_id yok",
+    "message": "\\runs/static_b_0411896d\\attack_log_g1.jsonl: satir 0 record_id yok",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "attack_log_no_record_id_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "record_id yok",
+    "message": "\\runs/ieee39_static_b_88d748d4\\attack_log_g1.jsonl: satir 0 record_id yok",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "attack_log_not_json": {
+    "expected": "SourceDataDefect",
+    "fragment": "JSON",
+    "message": "\\runs/static_b_0411896d\\attack_log_g0.jsonl: satir 2 JSON degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "attack_log_not_json_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "JSON",
+    "message": "\\runs/ieee39_static_b_88d748d4\\attack_log_g0.jsonl: satir 2 JSON degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "attack_log_order_mismatch_test_group": {
+    "expected": "SourceDataDefect",
+    "fragment": "attack_log satir",
+    "message": "\\runs/static_b_0411896d\\attack_log_g1.jsonl: attack_log satir i record_id degeri kayit dosyasi satiri i ile ayni degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "attack_log_order_mismatch_test_group_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "attack_log satir",
+    "message": "\\runs/ieee39_static_b_88d748d4\\attack_log_g1.jsonl: attack_log satir i record_id degeri kayit dosyasi satiri i ile ayni degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "attack_log_order_mismatch_train_group": {
+    "expected": "SourceDataDefect",
+    "fragment": "attack_log satir",
+    "message": "\\runs/static_b_0411896d\\attack_log_g0.jsonl: attack_log satir i record_id degeri kayit dosyasi satiri i ile ayni degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "attack_log_order_mismatch_train_group_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "attack_log satir",
+    "message": "\\runs/ieee39_static_b_88d748d4\\attack_log_g0.jsonl: attack_log satir i record_id degeri kayit dosyasi satiri i ile ayni degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "attack_log_value_mismatch": {
+    "expected": "SourceDataDefect",
+    "fragment": "attack_log satir",
+    "message": "\\runs/static_b_0411896d\\attack_log_g4.jsonl: attack_log satir i record_id degeri kayit dosyasi satiri i ile ayni degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "attack_log_value_mismatch_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "attack_log satir",
+    "message": "\\runs/ieee39_static_b_88d748d4\\attack_log_g4.jsonl: attack_log satir i record_id degeri kayit dosyasi satiri i ile ayni degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "card_file_tampered": {
+    "expected": "LockMismatch",
+    "fragment": "kart SHA",
+    "message": "kart SHA beklenenle uyusmuyor: 0469abdacb0df5c12fc48c3edead2cc51078b8b590b1663734bc5f24162f1303 != 4209f6c071ae59f8664a4e59f9c2eab7f93d66f523a769c8263425b73d772b8d",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "card_file_tampered_39": {
+    "expected": "LockMismatch",
+    "fragment": "kart SHA",
+    "message": "kart SHA beklenenle uyusmuyor: 0469abdacb0df5c12fc48c3edead2cc51078b8b590b1663734bc5f24162f1303 != 4209f6c071ae59f8664a4e59f9c2eab7f93d66f523a769c8263425b73d772b8d",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "card_sha_mismatch": {
+    "expected": "LockMismatch",
+    "fragment": "kart SHA",
+    "message": "kart SHA beklenenle uyusmuyor: 4209f6c071ae59f8664a4e59f9c2eab7f93d66f523a769c8263425b73d772b8d != 0000000000000000000000000000000000000000000000000000000000000000",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "card_sha_mismatch_39": {
+    "expected": "LockMismatch",
+    "fragment": "kart SHA",
+    "message": "kart SHA beklenenle uyusmuyor: 4209f6c071ae59f8664a4e59f9c2eab7f93d66f523a769c8263425b73d772b8d != 0000000000000000000000000000000000000000000000000000000000000000",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "consistency_dtype_group_id": {
+    "expected": "ConsistencyDefect",
+    "fragment": "dtype",
+    "message": "group_id dtype int64 != int32",
+    "ok": true,
+    "out_exists": false,
+    "raised": "ConsistencyDefect"
+   },
+   "consistency_dtype_group_id_39": {
+    "expected": "ConsistencyDefect",
+    "fragment": "dtype",
+    "message": "group_id dtype int64 != int32",
+    "ok": true,
+    "out_exists": false,
+    "raised": "ConsistencyDefect"
+   },
+   "consistency_dtype_in_row_set": {
+    "expected": "ConsistencyDefect",
+    "fragment": "dtype",
+    "message": "in_row_set dtype bool != int8",
+    "ok": true,
+    "out_exists": false,
+    "raised": "ConsistencyDefect"
+   },
+   "consistency_dtype_in_row_set_39": {
+    "expected": "ConsistencyDefect",
+    "fragment": "dtype",
+    "message": "in_row_set dtype bool != int8",
+    "ok": true,
+    "out_exists": false,
+    "raised": "ConsistencyDefect"
+   },
+   "consistency_unknown_kind": {
+    "expected": "ConsistencyDefect",
+    "fragment": "dosya turu",
+    "message": "bilinmeyen dosya turu dsa_labels",
+    "ok": true,
+    "out_exists": false,
+    "raised": "ConsistencyDefect"
+   },
+   "consistency_unknown_kind_39": {
+    "expected": "ConsistencyDefect",
+    "fragment": "dosya turu",
+    "message": "bilinmeyen dosya turu dsa_labels",
+    "ok": true,
+    "out_exists": false,
+    "raised": "ConsistencyDefect"
+   },
+   "constants_bad_split_value": {
+    "expected": "SourceDataDefect",
+    "fragment": "bolme",
+    "message": "group_splits bos ya da gecersiz bolme degeri iceriyor",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "constants_bad_split_value_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "bolme",
+    "message": "group_splits bos ya da gecersiz bolme degeri iceriyor",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "constants_group_missing_for_points": {
+    "expected": "SourceDataDefect",
+    "fragment": "constants",
+    "message": "runs/full_v1_ext_1342feda/points.json: points split/group_id constants.json group_splits ile tutarsiz (g3_d0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "constants_group_missing_for_points_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "constants",
+    "message": "runs/ieee39_full_v1_ext_297bb456/points.json: points split/group_id constants.json group_splits ile tutarsiz (g3_d0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "constants_group_splits_missing": {
+    "expected": "SourceDataDefect",
+    "fragment": "group_splits",
+    "message": "constants.json group_splits yok",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "constants_group_splits_missing_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "group_splits",
+    "message": "constants.json group_splits yok",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "constants_key_not_int": {
+    "expected": "SourceDataDefect",
+    "fragment": "tamsayi",
+    "message": "group_splits anahtarlari tamsayi degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "constants_key_not_int_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "tamsayi",
+    "message": "group_splits anahtarlari tamsayi degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "design_dsa_ops_mismatch_all": {
+    "expected": "SourceDataDefect",
+    "fragment": "DSA anahtari",
+    "message": "DSA anahtari olan op_id 6, beklenen 7",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "design_dsa_ops_mismatch_all_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "DSA anahtari",
+    "message": "DSA anahtari olan op_id 6, beklenen 7",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "design_dsa_rows_mismatch_all": {
+    "expected": "SourceDataDefect",
+    "fragment": "dsa_file",
+    "message": "dsa_file satir sayilari beklenenle uyusmuyor: >=0 {'S-a': 12, 'S-b': 36}, -1 {'S-a': 8, 'S-b': 24}",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "design_dsa_rows_mismatch_all_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "dsa_file",
+    "message": "dsa_file satir sayilari beklenenle uyusmuyor: >=0 {'S-a': 12, 'S-b': 36}, -1 {'S-a': 8, 'S-b': 24}",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "duplicate_record_id_in_file": {
+    "expected": "SourceDataDefect",
+    "fragment": "tekil",
+    "message": "\\runs/static_b_0411896d\\records_g0.npz: record_id sistem icinde tekil degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "duplicate_record_id_in_file_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "tekil",
+    "message": "\\runs/ieee39_static_b_88d748d4\\records_g0.npz: record_id sistem icinde tekil degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "feasible_not_binary_g0": {
+    "expected": "SourceDataDefect",
+    "fragment": "feasible",
+    "message": "\\runs/static_b_0411896d\\records_g0.npz: feasible {0,1} disinda",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "feasible_not_binary_g0_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "feasible",
+    "message": "\\runs/ieee39_static_b_88d748d4\\records_g0.npz: feasible {0,1} disinda",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "feasible_not_binary_g1": {
+    "expected": "SourceDataDefect",
+    "fragment": "feasible",
+    "message": "\\runs/static_b_0411896d\\records_g1.npz: feasible {0,1} disinda",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "feasible_not_binary_g1_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "feasible",
+    "message": "\\runs/ieee39_static_b_88d748d4\\records_g1.npz: feasible {0,1} disinda",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "feasible_not_binary_g2": {
+    "expected": "SourceDataDefect",
+    "fragment": "feasible",
+    "message": "\\runs/static_b_0411896d\\records_g2.npz: feasible {0,1} disinda",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "feasible_not_binary_g2_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "feasible",
+    "message": "\\runs/ieee39_static_b_88d748d4\\records_g2.npz: feasible {0,1} disinda",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "feasible_not_binary_g3": {
+    "expected": "SourceDataDefect",
+    "fragment": "feasible",
+    "message": "\\runs/static_b_0411896d\\records_g3.npz: feasible {0,1} disinda",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "feasible_not_binary_g3_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "feasible",
+    "message": "\\runs/ieee39_static_b_88d748d4\\records_g3.npz: feasible {0,1} disinda",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "fp_key_missing": {
+    "expected": "SourceDataDefect",
+    "fragment": "eksik alanlar",
+    "message": "\\runs/static_a_0411896d\\features_primary.npz: eksik alanlar ['topology_id']",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "fp_key_missing_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "eksik alanlar",
+    "message": "\\runs/ieee39_static_a_88d748d4\\features_primary.npz: eksik alanlar ['record_id']",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "fp_record_id_mismatch_a_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "features_primary ",
+    "message": "features_primary record_id dizisi satir kumesiyle ayni degil (S-a g0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "fp_record_id_mismatch_b_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "features_primary ",
+    "message": "features_primary record_id dizisi satir kumesiyle ayni degil (S-b g4)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "fp_row_count_less_a": {
+    "expected": "SourceDataDefect",
+    "fragment": "features_primary ",
+    "message": "features_primary S-a satir sayisi 12 != satir kumesi toplami 13",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "fp_row_count_less_a_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "features_primary ",
+    "message": "features_primary S-a satir sayisi 12 != satir kumesi toplami 13",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "fp_row_count_more_b": {
+    "expected": "SourceDataDefect",
+    "fragment": "features_primary ",
+    "message": "features_primary S-b satir sayisi 46 != satir kumesi toplami 45",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "fp_row_count_more_b_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "features_primary ",
+    "message": "features_primary S-b satir sayisi 46 != satir kumesi toplami 45",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "fp_topology_base_for_n1_op_all": {
+    "expected": "SourceDataDefect",
+    "fragment": "sinifi",
+    "message": "features_primary topology_id sinifi op_id sonekiyle uyusmuyor (S-a g0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "fp_topology_class_swap": {
+    "expected": "SourceDataDefect",
+    "fragment": "sinifi",
+    "message": "features_primary topology_id sinifi op_id sonekiyle uyusmuyor (S-a g0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "fp_topology_line_change_across_stage": {
+    "expected": "SourceDataDefect",
+    "fragment": "sabit degil",
+    "message": "features_primary topology_id ayni op_id icinde ya da asamalar arasinda sabit degil (S-b g0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "fp_topology_line_change_within_op": {
+    "expected": "SourceDataDefect",
+    "fragment": "sabit degil",
+    "message": "features_primary topology_id ayni op_id icinde ya da asamalar arasinda sabit degil (S-a g0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "fp_topology_mismatch_a": {
+    "expected": "SourceDataDefect",
+    "fragment": "sinifi",
+    "message": "features_primary topology_id sinifi op_id sonekiyle uyusmuyor (S-a g0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "fp_topology_mismatch_b": {
+    "expected": "SourceDataDefect",
+    "fragment": "sinifi",
+    "message": "features_primary topology_id sinifi op_id sonekiyle uyusmuyor (S-b g0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "fp_topology_missing_n1_prefix": {
+    "expected": "SourceDataDefect",
+    "fragment": "sinifi",
+    "message": "features_primary topology_id sinifi op_id sonekiyle uyusmuyor (S-a g0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "fp_topology_n1_prefix_only": {
+    "expected": "SourceDataDefect",
+    "fragment": "sinifi",
+    "message": "features_primary topology_id sinifi op_id sonekiyle uyusmuyor (S-a g0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "graph_order_mismatch_g0": {
+    "expected": "SourceDataDefect",
+    "fragment": "record_id dizisi",
+    "message": "\\runs/ieee14_graph_v1\\graph_records_sb_g0.npz: record_id dizisi satir kumesinin kaynak siradaki dizisiyle ayni degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "graph_order_mismatch_g0_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "record_id dizisi",
+    "message": "\\runs/ieee39_graph_v1_88d748d4\\graph_records_sb_g0.npz: record_id dizisi satir kumesinin kaynak siradaki dizisiyle ayni degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "graph_order_mismatch_g1": {
+    "expected": "SourceDataDefect",
+    "fragment": "record_id dizisi",
+    "message": "\\runs/ieee14_graph_v1\\graph_records_sb_g1.npz: record_id dizisi satir kumesinin kaynak siradaki dizisiyle ayni degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "graph_order_mismatch_g1_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "record_id dizisi",
+    "message": "\\runs/ieee39_graph_v1_88d748d4\\graph_records_sb_g1.npz: record_id dizisi satir kumesinin kaynak siradaki dizisiyle ayni degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "graph_row_count_g0": {
+    "expected": "SourceDataDefect",
+    "fragment": "record_id dizisi",
+    "message": "\\runs/ieee14_graph_v1\\graph_records_sa_g0.npz: record_id dizisi satir kumesinin kaynak siradaki dizisiyle ayni degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "graph_row_count_g0_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "record_id dizisi",
+    "message": "\\runs/ieee39_graph_v1_88d748d4\\graph_records_sa_g0.npz: record_id dizisi satir kumesinin kaynak siradaki dizisiyle ayni degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "graph_row_count_g1": {
+    "expected": "SourceDataDefect",
+    "fragment": "record_id dizisi",
+    "message": "\\runs/ieee14_graph_v1\\graph_records_sa_g1.npz: record_id dizisi satir kumesinin kaynak siradaki dizisiyle ayni degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "graph_row_count_g1_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "record_id dizisi",
+    "message": "\\runs/ieee39_graph_v1_88d748d4\\graph_records_sa_g1.npz: record_id dizisi satir kumesinin kaynak siradaki dizisiyle ayni degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "group_id_field_mismatch_g0": {
+    "expected": "SourceDataDefect",
+    "fragment": "op_id/group_id",
+    "message": "\\runs/static_b_0411896d\\records_g0.npz: op_id/group_id record_id cozumuyle ya da dosyayla uyusmuyor (b:g0_d0:0:C2-F)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "group_id_field_mismatch_g0_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "op_id/group_id",
+    "message": "\\runs/ieee39_static_b_88d748d4\\records_g0.npz: op_id/group_id record_id cozumuyle ya da dosyayla uyusmuyor (b:g0_d0:0:C2-F)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "group_id_field_mismatch_g1": {
+    "expected": "SourceDataDefect",
+    "fragment": "op_id/group_id",
+    "message": "\\runs/static_b_0411896d\\records_g1.npz: op_id/group_id record_id cozumuyle ya da dosyayla uyusmuyor (b:g1_d0:0:C2-F)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "group_id_field_mismatch_g1_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "op_id/group_id",
+    "message": "\\runs/ieee39_static_b_88d748d4\\records_g1.npz: op_id/group_id record_id cozumuyle ya da dosyayla uyusmuyor (b:g1_d0:0:C2-F)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "group_id_field_mismatch_g2": {
+    "expected": "SourceDataDefect",
+    "fragment": "op_id/group_id",
+    "message": "\\runs/static_b_0411896d\\records_g2.npz: op_id/group_id record_id cozumuyle ya da dosyayla uyusmuyor (b:g2_d0:0:C2-F)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "group_id_field_mismatch_g2_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "op_id/group_id",
+    "message": "\\runs/ieee39_static_b_88d748d4\\records_g2.npz: op_id/group_id record_id cozumuyle ya da dosyayla uyusmuyor (b:g2_d0:0:C2-F)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "group_id_field_mismatch_g3": {
+    "expected": "SourceDataDefect",
+    "fragment": "op_id/group_id",
+    "message": "\\runs/static_b_0411896d\\records_g3.npz: op_id/group_id record_id cozumuyle ya da dosyayla uyusmuyor (b:g3_d0:0:C2-F)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "group_id_field_mismatch_g3_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "op_id/group_id",
+    "message": "\\runs/ieee39_static_b_88d748d4\\records_g3.npz: op_id/group_id record_id cozumuyle ya da dosyayla uyusmuyor (b:g3_d0:0:C2-F)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "groups_bad_spec": {
+    "expected": "SourceDataDefect",
+    "fragment": "gecersiz",
+    "message": "gecersiz --groups: x",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "groups_bad_spec_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "gecersiz",
+    "message": "gecersiz --groups: x",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "groups_empty_spec": {
+    "expected": "SourceDataDefect",
+    "fragment": "bos",
+    "message": "--groups bos",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "groups_empty_spec_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "bos",
+    "message": "--groups bos",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "groups_unknown_group": {
+    "expected": "SourceDataDefect",
+    "fragment": "grup",
+    "message": "constants.json grup listesinde olmayan grup: [77]",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "groups_unknown_group_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "grup",
+    "message": "constants.json grup listesinde olmayan grup: [77]",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "labels_files_overlap": {
+    "expected": "SourceDataDefect",
+    "fragment": "ayrik",
+    "message": "iki labels.json anahtar kumesi ayrik degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "labels_files_overlap_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "ayrik",
+    "message": "iki labels.json anahtar kumesi ayrik degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "labels_key_count_mismatch": {
+    "expected": "SourceDataDefect",
+    "fragment": "anahtar sayisi",
+    "message": "runs/full_v1_ext_1342feda/labels.json: anahtar sayisi 2, beklenen 3",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "labels_key_count_mismatch_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "anahtar sayisi",
+    "message": "runs/ieee39_full_v1_ext_297bb456/labels.json: anahtar sayisi 2, beklenen 3",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "labels_key_not_in_points": {
+    "expected": "SourceDataDefect",
+    "fragment": "points.json birlesiminde yok",
+    "message": "runs/full_v1/labels.json: labels anahtari points.json birlesiminde yok (1 adet)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "labels_key_not_in_points_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "points.json birlesiminde yok",
+    "message": "runs/ieee39_full_v1/labels.json: labels anahtari points.json birlesiminde yok (1 adet)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "loc_order_mismatch_g0": {
+    "expected": "SourceDataDefect",
+    "fragment": "record_id dizisi",
+    "message": "\\runs/ieee14_localization_v1\\labels_loc_sa_g0.npz: record_id dizisi satir kumesinin kaynak siradaki dizisiyle ayni degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "loc_order_mismatch_g0_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "record_id dizisi",
+    "message": "\\runs/ieee39_localization_v1\\labels_loc_sa_g0.npz: record_id dizisi satir kumesinin kaynak siradaki dizisiyle ayni degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "loc_order_mismatch_g1": {
+    "expected": "SourceDataDefect",
+    "fragment": "record_id dizisi",
+    "message": "\\runs/ieee14_localization_v1\\labels_loc_sa_g1.npz: record_id dizisi satir kumesinin kaynak siradaki dizisiyle ayni degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "loc_order_mismatch_g1_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "record_id dizisi",
+    "message": "\\runs/ieee39_localization_v1\\labels_loc_sa_g1.npz: record_id dizisi satir kumesinin kaynak siradaki dizisiyle ayni degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "loc_value_mismatch_g0": {
+    "expected": "SourceDataDefect",
+    "fragment": "record_id dizisi",
+    "message": "\\runs/ieee14_localization_v1\\labels_loc_sb_g0.npz: record_id dizisi satir kumesinin kaynak siradaki dizisiyle ayni degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "loc_value_mismatch_g0_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "record_id dizisi",
+    "message": "\\runs/ieee39_localization_v1\\labels_loc_sb_g0.npz: record_id dizisi satir kumesinin kaynak siradaki dizisiyle ayni degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "loc_value_mismatch_g1": {
+    "expected": "SourceDataDefect",
+    "fragment": "record_id dizisi",
+    "message": "\\runs/ieee14_localization_v1\\labels_loc_sb_g1.npz: record_id dizisi satir kumesinin kaynak siradaki dizisiyle ayni degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "loc_value_mismatch_g1_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "record_id dizisi",
+    "message": "\\runs/ieee39_localization_v1\\labels_loc_sb_g1.npz: record_id dizisi satir kumesinin kaynak siradaki dizisiyle ayni degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "lock_chain_unrefreshed_root_edit": {
+    "expected": "LockMismatch",
+    "fragment": "lock_files",
+    "message": "z1c_lock: lock_files on_kayit/analiz_kumesi_kilidi_ieee14.json diskle uyusmuyor ya da yok",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_chain_unrefreshed_root_edit_39": {
+    "expected": "LockMismatch",
+    "fragment": "lock_files",
+    "message": "z1c_lock: lock_files on_kayit/analiz_kumesi_kilidi_ieee39.json diskle uyusmuyor ya da yok",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_entry_missing_attack_log": {
+    "expected": "LockMismatch",
+    "fragment": "baglayan kilitte yok",
+    "message": "attack_log: baglayan kilitte yok: attack_log_g2.jsonl",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_entry_missing_attack_log_39": {
+    "expected": "LockMismatch",
+    "fragment": "baglayan kilitte yok",
+    "message": "attack_log: baglayan kilitte yok: attack_log_g2.jsonl",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_entry_missing_constants": {
+    "expected": "LockMismatch",
+    "fragment": "baglayan kilitte yok",
+    "message": "constants.json: baglayan kilitte yok: constants.json",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_entry_missing_constants_39": {
+    "expected": "LockMismatch",
+    "fragment": "baglayan kilitte yok",
+    "message": "constants.json: baglayan kilitte yok: constants.json",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_entry_missing_fp_a": {
+    "expected": "LockMismatch",
+    "fragment": "baglayan kilitte yok",
+    "message": "features_primary S-a: baglayan kilitte yok: features_primary.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_entry_missing_fp_a_39": {
+    "expected": "LockMismatch",
+    "fragment": "baglayan kilitte yok",
+    "message": "features_primary S-a: baglayan kilitte yok: features_primary.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_entry_missing_fp_b": {
+    "expected": "LockMismatch",
+    "fragment": "baglayan kilitte yok",
+    "message": "features_primary S-b: baglayan kilitte yok: features_primary.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_entry_missing_fp_b_39": {
+    "expected": "LockMismatch",
+    "fragment": "baglayan kilitte yok",
+    "message": "features_primary S-b: baglayan kilitte yok: features_primary.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_entry_missing_graph": {
+    "expected": "LockMismatch",
+    "fragment": "baglayan kilitte yok",
+    "message": "graph dosyasi: baglayan kilitte yok: graph_records_sa_g3.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_entry_missing_graph_39": {
+    "expected": "LockMismatch",
+    "fragment": "baglayan kilitte yok",
+    "message": "graph dosyasi: baglayan kilitte yok: graph_records_sa_g3.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_entry_missing_labels": {
+    "expected": "LockMismatch",
+    "fragment": "baglayan kilitte yok",
+    "message": "labels.json: baglayan kilitte yok: labels.json",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_entry_missing_labels_39": {
+    "expected": "LockMismatch",
+    "fragment": "baglayan kilitte yok",
+    "message": "labels.json: baglayan kilitte yok: labels.json",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_entry_missing_loc": {
+    "expected": "LockMismatch",
+    "fragment": "baglayan kilitte yok",
+    "message": "loc dosyasi: baglayan kilitte yok: labels_loc_sb_g4.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_entry_missing_loc_39": {
+    "expected": "LockMismatch",
+    "fragment": "baglayan kilitte yok",
+    "message": "loc dosyasi: baglayan kilitte yok: labels_loc_sb_g4.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_entry_missing_points": {
+    "expected": "LockMismatch",
+    "fragment": "baglayan kilitte yok",
+    "message": "points.json: baglayan kilitte yok: points.json",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_entry_missing_points_39": {
+    "expected": "LockMismatch",
+    "fragment": "baglayan kilitte yok",
+    "message": "points.json: baglayan kilitte yok: points.json",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_entry_missing_records_a": {
+    "expected": "LockMismatch",
+    "fragment": "baglayan kilitte yok",
+    "message": "kayit dosyasi S-a: baglayan kilitte yok: records_g1.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_entry_missing_records_a_39": {
+    "expected": "LockMismatch",
+    "fragment": "baglayan kilitte yok",
+    "message": "kayit dosyasi S-a: baglayan kilitte yok: records_g1.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_entry_missing_records_b": {
+    "expected": "LockMismatch",
+    "fragment": "baglayan kilitte yok",
+    "message": "kayit dosyasi S-b: baglayan kilitte yok: records_g0.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_entry_missing_records_b_39": {
+    "expected": "LockMismatch",
+    "fragment": "baglayan kilitte yok",
+    "message": "kayit dosyasi S-b: baglayan kilitte yok: records_g0.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_entry_missing_strata": {
+    "expected": "LockMismatch",
+    "fragment": "baglayan kilitte yok",
+    "message": "strata_ids.npz: baglayan kilitte yok: strata_ids.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_entry_missing_strata_39": {
+    "expected": "LockMismatch",
+    "fragment": "baglayan kilitte yok",
+    "message": "strata_ids.npz: baglayan kilitte yok: strata_ids.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_file_missing_g_lock": {
+    "expected": "LockMismatch",
+    "fragment": "kilit yok",
+    "message": "kilit yok: on_kayit/analiz_kumesi_kilidi_ieee14_ek_G.json",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_file_missing_g_lock_39": {
+    "expected": "LockMismatch",
+    "fragment": "kilit yok",
+    "message": "kilit yok: on_kayit/analiz_kumesi_kilidi_ieee39_ek_G_88d748d4.json",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_file_missing_root_lock": {
+    "expected": "LockMismatch",
+    "fragment": "kilit yok",
+    "message": "kilit yok: on_kayit/analiz_kumesi_kilidi_ieee14.json",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_file_missing_root_lock_39": {
+    "expected": "LockMismatch",
+    "fragment": "kilit yok",
+    "message": "kilit yok: on_kayit/analiz_kumesi_kilidi_ieee39.json",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_file_missing_sa_lock": {
+    "expected": "LockMismatch",
+    "fragment": "kilit yok",
+    "message": "kilit yok: on_kayit/analiz_kumesi_kilidi_ieee14_ek_Sa.json",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_file_missing_sa_lock_39": {
+    "expected": "LockMismatch",
+    "fragment": "kilit yok",
+    "message": "kilit yok: on_kayit/analiz_kumesi_kilidi_ieee39_ek_Sa39_88d748d4.json",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_file_missing_sb_lock": {
+    "expected": "LockMismatch",
+    "fragment": "kilit yok",
+    "message": "kilit yok: on_kayit/analiz_kumesi_kilidi_ieee14_ek_Sb.json",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_file_missing_sb_lock_39": {
+    "expected": "LockMismatch",
+    "fragment": "kilit yok",
+    "message": "kilit yok: on_kayit/analiz_kumesi_kilidi_ieee39_ek_Sb39_88d748d4.json",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_file_missing_z1b_lock": {
+    "expected": "LockMismatch",
+    "fragment": "kilit yok",
+    "message": "kilit yok: on_kayit/analiz_kumesi_kilidi_ieee14_ek_Z1b.json",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_file_missing_z1b_lock_39": {
+    "expected": "LockMismatch",
+    "fragment": "kilit yok",
+    "message": "kilit yok: on_kayit/analiz_kumesi_kilidi_ieee39_ek_Z1b_88d748d4.json",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_file_missing_z1c_lock": {
+    "expected": "LockMismatch",
+    "fragment": "kilit yok",
+    "message": "kilit yok: on_kayit/analiz_kumesi_kilidi_ieee14_ek_Z1c.json",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_file_missing_z1c_lock_39": {
+    "expected": "LockMismatch",
+    "fragment": "kilit yok",
+    "message": "kilit yok: on_kayit/analiz_kumesi_kilidi_ieee39_ek_Z1c_88d748d4.json",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_g_sb_lock_sha": {
+    "expected": "LockMismatch",
+    "fragment": "G kilidindeki",
+    "message": "G kilidindeki sb_lock_sha diskle uyusmuyor",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_g_sb_lock_sha_39": {
+    "expected": "LockMismatch",
+    "fragment": "G kilidindeki",
+    "message": "G kilidindeki sb_lock_sha diskle uyusmuyor",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_graph_dir": {
+    "expected": "LockMismatch",
+    "fragment": "graph_dir",
+    "message": "g_lock graph_dir (runs/baska) kaynak klasorle (\\runs/ieee14_graph_v1) uyusmuyor",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_graph_dir_39": {
+    "expected": "LockMismatch",
+    "fragment": "graph_dir",
+    "message": "g_lock graph_dir (runs/baska) kaynak klasorle (\\runs/ieee39_graph_v1_88d748d4) uyusmuyor",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_not_json": {
+    "expected": "LockMismatch",
+    "fragment": "JSON",
+    "message": "kilit JSON degil: on_kayit/analiz_kumesi_kilidi_ieee14_ek_Sa.json",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_not_json_39": {
+    "expected": "LockMismatch",
+    "fragment": "JSON",
+    "message": "kilit JSON degil: on_kayit/analiz_kumesi_kilidi_ieee39_ek_Sa39_88d748d4.json",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_run_dir_sa": {
+    "expected": "LockMismatch",
+    "fragment": "run_dir",
+    "message": "sa_lock run_dir (runs/baska) kaynak klasorle (\\runs/static_a_0411896d) uyusmuyor",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_run_dir_sa_39": {
+    "expected": "LockMismatch",
+    "fragment": "run_dir",
+    "message": "sa_lock run_dir (runs/baska) kaynak klasorle (\\runs/ieee39_static_a_88d748d4) uyusmuyor",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_run_dir_sb": {
+    "expected": "LockMismatch",
+    "fragment": "run_dir",
+    "message": "sb_lock run_dir (runs/baska) kaynak klasorle (\\runs/static_b_0411896d) uyusmuyor",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_run_dir_sb_39": {
+    "expected": "LockMismatch",
+    "fragment": "run_dir",
+    "message": "sb_lock run_dir (runs/baska) kaynak klasorle (\\runs/ieee39_static_b_88d748d4) uyusmuyor",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_wrong_value_loc": {
+    "expected": "LockMismatch",
+    "fragment": "SHA baglayan kilitle",
+    "message": "loc dosyasi: SHA baglayan kilitle uyusmuyor: labels_loc_sa_g2.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_wrong_value_loc_39": {
+    "expected": "LockMismatch",
+    "fragment": "SHA baglayan kilitle",
+    "message": "loc dosyasi: SHA baglayan kilitle uyusmuyor: labels_loc_sa_g2.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_wrong_value_records_a": {
+    "expected": "LockMismatch",
+    "fragment": "SHA baglayan kilitle",
+    "message": "kayit dosyasi S-a: SHA baglayan kilitle uyusmuyor: records_g0.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_wrong_value_records_a_39": {
+    "expected": "LockMismatch",
+    "fragment": "SHA baglayan kilitle",
+    "message": "kayit dosyasi S-a: SHA baglayan kilitle uyusmuyor: records_g0.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_wrong_value_strata": {
+    "expected": "LockMismatch",
+    "fragment": "SHA baglayan kilitle",
+    "message": "strata_ids.npz: SHA baglayan kilitle uyusmuyor: strata_ids.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_wrong_value_strata_39": {
+    "expected": "LockMismatch",
+    "fragment": "SHA baglayan kilitle",
+    "message": "strata_ids.npz: SHA baglayan kilitle uyusmuyor: strata_ids.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_z1b_dir": {
+    "expected": "LockMismatch",
+    "fragment": "dir",
+    "message": "z1b_lock dir (runs/baska) kaynak klasorle (\\runs/ieee14_strata_v1) uyusmuyor",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_z1b_dir_39": {
+    "expected": "LockMismatch",
+    "fragment": "dir",
+    "message": "z1b_lock dir (runs/baska) kaynak klasorle (\\runs/ieee39_strata_v1) uyusmuyor",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_z1b_lock_files_mismatch": {
+    "expected": "LockMismatch",
+    "fragment": [
+     "lock_files",
+     "Z1c kilidi SHA"
+    ],
+    "message": "z1b_lock: Z1c kilidi SHA diskle uyusmuyor ya da yok",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_z1b_lock_files_mismatch_39": {
+    "expected": "LockMismatch",
+    "fragment": [
+     "lock_files",
+     "Z1c kilidi SHA"
+    ],
+    "message": "z1b_lock: Z1c kilidi SHA diskle uyusmuyor ya da yok",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_z1b_lock_files_root_mismatch": {
+    "expected": "LockMismatch",
+    "fragment": [
+     "lock_files",
+     "Z1c kilidi SHA"
+    ],
+    "message": "z1b_lock: lock_files on_kayit/analiz_kumesi_kilidi_ieee14.json diskle uyusmuyor ya da yok",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_z1b_lock_files_root_mismatch_39": {
+    "expected": "LockMismatch",
+    "fragment": [
+     "lock_files",
+     "Z1c kilidi SHA"
+    ],
+    "message": "z1b_lock: lock_files on_kayit/analiz_kumesi_kilidi_ieee39.json diskle uyusmuyor ya da yok",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_z1b_package": {
+    "expected": "LockMismatch",
+    "fragment": "paket",
+    "message": "z1b_lock paket/sistem uyusmuyor",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_z1b_package_39": {
+    "expected": "LockMismatch",
+    "fragment": "paket",
+    "message": "z1b_lock paket/sistem uyusmuyor",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_z1b_system": {
+    "expected": "LockMismatch",
+    "fragment": "paket/sistem",
+    "message": "z1b_lock paket/sistem uyusmuyor",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_z1b_system_39": {
+    "expected": "LockMismatch",
+    "fragment": "paket/sistem",
+    "message": "z1b_lock paket/sistem uyusmuyor",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_z1c_dir": {
+    "expected": "LockMismatch",
+    "fragment": "dir",
+    "message": "z1c_lock dir (runs/baska) kaynak klasorle (\\runs/ieee14_localization_v1) uyusmuyor",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_z1c_dir_39": {
+    "expected": "LockMismatch",
+    "fragment": "dir",
+    "message": "z1c_lock dir (runs/baska) kaynak klasorle (\\runs/ieee39_localization_v1) uyusmuyor",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_z1c_lock_files_mismatch": {
+    "expected": "LockMismatch",
+    "fragment": "lock_files",
+    "message": "z1c_lock: lock_files on_kayit/analiz_kumesi_kilidi_ieee14_ek_Sb.json diskle uyusmuyor ya da yok",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_z1c_lock_files_mismatch_39": {
+    "expected": "LockMismatch",
+    "fragment": "lock_files",
+    "message": "z1c_lock: lock_files on_kayit/analiz_kumesi_kilidi_ieee39_ek_Sb39_88d748d4.json diskle uyusmuyor ya da yok",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_z1c_package": {
+    "expected": "LockMismatch",
+    "fragment": "paket",
+    "message": "z1c_lock paket/sistem uyusmuyor",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_z1c_package_39": {
+    "expected": "LockMismatch",
+    "fragment": "paket",
+    "message": "z1c_lock paket/sistem uyusmuyor",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_z1c_system": {
+    "expected": "LockMismatch",
+    "fragment": "paket/sistem",
+    "message": "z1c_lock paket/sistem uyusmuyor",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "lock_z1c_system_39": {
+    "expected": "LockMismatch",
+    "fragment": "paket/sistem",
+    "message": "z1c_lock paket/sistem uyusmuyor",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "op_id_field_mismatch_g0": {
+    "expected": "SourceDataDefect",
+    "fragment": "op_id/group_id",
+    "message": "\\runs/static_a_0411896d\\records_g0.npz: op_id/group_id record_id cozumuyle ya da dosyayla uyusmuyor (a:g0_d0:1)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "op_id_field_mismatch_g0_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "op_id/group_id",
+    "message": "\\runs/ieee39_static_a_88d748d4\\records_g0.npz: op_id/group_id record_id cozumuyle ya da dosyayla uyusmuyor (a:g0_d0:1)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "op_id_field_mismatch_g1": {
+    "expected": "SourceDataDefect",
+    "fragment": "op_id/group_id",
+    "message": "\\runs/static_a_0411896d\\records_g1.npz: op_id/group_id record_id cozumuyle ya da dosyayla uyusmuyor (a:g1_d0:1)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "op_id_field_mismatch_g1_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "op_id/group_id",
+    "message": "\\runs/ieee39_static_a_88d748d4\\records_g1.npz: op_id/group_id record_id cozumuyle ya da dosyayla uyusmuyor (a:g1_d0:1)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "op_id_field_mismatch_g2": {
+    "expected": "SourceDataDefect",
+    "fragment": "op_id/group_id",
+    "message": "\\runs/static_a_0411896d\\records_g2.npz: op_id/group_id record_id cozumuyle ya da dosyayla uyusmuyor (a:g2_d0:1)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "op_id_field_mismatch_g2_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "op_id/group_id",
+    "message": "\\runs/ieee39_static_a_88d748d4\\records_g2.npz: op_id/group_id record_id cozumuyle ya da dosyayla uyusmuyor (a:g2_d0:1)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "op_id_field_mismatch_g3": {
+    "expected": "SourceDataDefect",
+    "fragment": "op_id/group_id",
+    "message": "\\runs/static_a_0411896d\\records_g3.npz: op_id/group_id record_id cozumuyle ya da dosyayla uyusmuyor (a:g3_d0:1)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "op_id_field_mismatch_g3_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "op_id/group_id",
+    "message": "\\runs/ieee39_static_a_88d748d4\\records_g3.npz: op_id/group_id record_id cozumuyle ya da dosyayla uyusmuyor (a:g3_d0:1)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "op_not_in_points_g0": {
+    "expected": "SourceDataDefect",
+    "fragment": "points birlesiminde",
+    "message": "\\runs/static_a_0411896d\\records_g0.npz: op_id points birlesiminde yok ya da split/group_id tutarsiz (a:g0_d7:0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "op_not_in_points_g0_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "points birlesiminde",
+    "message": "\\runs/ieee39_static_a_88d748d4\\records_g0.npz: op_id points birlesiminde yok ya da split/group_id tutarsiz (a:g0_d7:0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "op_not_in_points_g1": {
+    "expected": "SourceDataDefect",
+    "fragment": "points birlesiminde",
+    "message": "\\runs/static_a_0411896d\\records_g1.npz: op_id points birlesiminde yok ya da split/group_id tutarsiz (a:g1_d7:0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "op_not_in_points_g1_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "points birlesiminde",
+    "message": "\\runs/ieee39_static_a_88d748d4\\records_g1.npz: op_id points birlesiminde yok ya da split/group_id tutarsiz (a:g1_d7:0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "op_not_in_points_g2": {
+    "expected": "SourceDataDefect",
+    "fragment": "points birlesiminde",
+    "message": "\\runs/static_a_0411896d\\records_g2.npz: op_id points birlesiminde yok ya da split/group_id tutarsiz (a:g2_d7:0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "op_not_in_points_g2_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "points birlesiminde",
+    "message": "\\runs/ieee39_static_a_88d748d4\\records_g2.npz: op_id points birlesiminde yok ya da split/group_id tutarsiz (a:g2_d7:0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "op_not_in_points_g3": {
+    "expected": "SourceDataDefect",
+    "fragment": "points birlesiminde",
+    "message": "\\runs/static_a_0411896d\\records_g3.npz: op_id points birlesiminde yok ya da split/group_id tutarsiz (a:g3_d7:0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "op_not_in_points_g3_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "points birlesiminde",
+    "message": "\\runs/ieee39_static_a_88d748d4\\records_g3.npz: op_id points birlesiminde yok ya da split/group_id tutarsiz (a:g3_d7:0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "parent_not_in_S_a_g0": {
+    "expected": "SourceDataDefect",
+    "fragment": "parent_record_id",
+    "message": "\\runs/static_b_0411896d\\records_g0.npz: parent_record_id var olan bir S-a kaydi degil (1 adet)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "parent_not_in_S_a_g0_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "parent_record_id",
+    "message": "\\runs/ieee39_static_b_88d748d4\\records_g0.npz: parent_record_id var olan bir S-a kaydi degil (1 adet)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "parent_not_in_S_a_g1": {
+    "expected": "SourceDataDefect",
+    "fragment": "parent_record_id",
+    "message": "\\runs/static_b_0411896d\\records_g1.npz: parent_record_id var olan bir S-a kaydi degil (1 adet)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "parent_not_in_S_a_g1_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "parent_record_id",
+    "message": "\\runs/ieee39_static_b_88d748d4\\records_g1.npz: parent_record_id var olan bir S-a kaydi degil (1 adet)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "parent_not_in_S_a_g2": {
+    "expected": "SourceDataDefect",
+    "fragment": "parent_record_id",
+    "message": "\\runs/static_b_0411896d\\records_g2.npz: parent_record_id var olan bir S-a kaydi degil (1 adet)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "parent_not_in_S_a_g2_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "parent_record_id",
+    "message": "\\runs/ieee39_static_b_88d748d4\\records_g2.npz: parent_record_id var olan bir S-a kaydi degil (1 adet)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "parent_not_in_S_a_g3": {
+    "expected": "SourceDataDefect",
+    "fragment": "parent_record_id",
+    "message": "\\runs/static_b_0411896d\\records_g3.npz: parent_record_id var olan bir S-a kaydi degil (1 adet)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "parent_not_in_S_a_g3_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "parent_record_id",
+    "message": "\\runs/ieee39_static_b_88d748d4\\records_g3.npz: parent_record_id var olan bir S-a kaydi degil (1 adet)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "parent_other_group_not_selected_g0": {
+    "expected": "SourceDataDefect",
+    "fragment": "parent_record_id",
+    "message": "\\runs/static_b_0411896d\\records_g0.npz: parent_record_id var olan bir S-a kaydi degil (1 adet)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "parent_other_group_not_selected_g0_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "parent_record_id",
+    "message": "\\runs/ieee39_static_b_88d748d4\\records_g0.npz: parent_record_id var olan bir S-a kaydi degil (1 adet)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "parent_other_group_not_selected_g1": {
+    "expected": "SourceDataDefect",
+    "fragment": "parent_record_id",
+    "message": "\\runs/static_b_0411896d\\records_g1.npz: parent_record_id var olan bir S-a kaydi degil (1 adet)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "parent_other_group_not_selected_g1_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "parent_record_id",
+    "message": "\\runs/ieee39_static_b_88d748d4\\records_g1.npz: parent_record_id var olan bir S-a kaydi degil (1 adet)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "parent_other_group_not_selected_g2": {
+    "expected": "SourceDataDefect",
+    "fragment": "parent_record_id",
+    "message": "\\runs/static_b_0411896d\\records_g2.npz: parent_record_id var olan bir S-a kaydi degil (1 adet)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "parent_other_group_not_selected_g2_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "parent_record_id",
+    "message": "\\runs/ieee39_static_b_88d748d4\\records_g2.npz: parent_record_id var olan bir S-a kaydi degil (1 adet)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "parent_other_group_not_selected_g3": {
+    "expected": "SourceDataDefect",
+    "fragment": "parent_record_id",
+    "message": "\\runs/static_b_0411896d\\records_g3.npz: parent_record_id var olan bir S-a kaydi degil (1 adet)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "parent_other_group_not_selected_g3_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "parent_record_id",
+    "message": "\\runs/ieee39_static_b_88d748d4\\records_g3.npz: parent_record_id var olan bir S-a kaydi degil (1 adet)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "points_duplicate_across_files": {
+    "expected": "SourceDataDefect",
+    "fragment": "birden fazla",
+    "message": "runs/full_v1_ext_1342feda/points.json: op_id points birlesiminde birden fazla (g0_d0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "points_duplicate_across_files_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "birden fazla",
+    "message": "runs/ieee39_full_v1_ext_297bb456/points.json: op_id points birlesiminde birden fazla (g0_d0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "points_duplicate_within_file": {
+    "expected": "SourceDataDefect",
+    "fragment": "birden fazla",
+    "message": "runs/full_v1/points.json: op_id points birlesiminde birden fazla (g0_d0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "points_duplicate_within_file_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "birden fazla",
+    "message": "runs/ieee39_full_v1/points.json: op_id points birlesiminde birden fazla (g0_d0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "points_group_id_not_int": {
+    "expected": "SourceDataDefect",
+    "fragment": "points ogesi",
+    "message": "\\runs/full_v1/points.json: points ogesi op_id/group_id/split biciminde degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "points_group_id_not_int_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "points ogesi",
+    "message": "\\runs/ieee39_full_v1/points.json: points ogesi op_id/group_id/split biciminde degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "points_group_id_vs_op_id": {
+    "expected": "SourceDataDefect",
+    "fragment": "group_id op_id",
+    "message": "runs/full_v1/points.json: points group_id op_id ile uyusmuyor (g0_d0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "points_group_id_vs_op_id_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "group_id op_id",
+    "message": "runs/ieee39_full_v1/points.json: points group_id op_id ile uyusmuyor (g0_d0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "points_item_not_dict": {
+    "expected": "SourceDataDefect",
+    "fragment": "points ogesi",
+    "message": "\\runs/full_v1/points.json: points ogesi op_id/group_id/split biciminde degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "points_item_not_dict_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "points ogesi",
+    "message": "\\runs/ieee39_full_v1/points.json: points ogesi op_id/group_id/split biciminde degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "points_missing_split": {
+    "expected": "SourceDataDefect",
+    "fragment": "points ogesi",
+    "message": "\\runs/full_v1/points.json: points ogesi op_id/group_id/split biciminde degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "points_missing_split_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "points ogesi",
+    "message": "\\runs/ieee39_full_v1/points.json: points ogesi op_id/group_id/split biciminde degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "points_split_vs_constants": {
+    "expected": "SourceDataDefect",
+    "fragment": "split",
+    "message": "runs/full_v1_ext_1342feda/points.json: points split/group_id constants.json group_splits ile tutarsiz (g3_d0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "points_split_vs_constants_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "split",
+    "message": "runs/ieee39_full_v1_ext_297bb456/points.json: points split/group_id constants.json group_splits ile tutarsiz (g3_d0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "points_split_vs_constants_test": {
+    "expected": "SourceDataDefect",
+    "fragment": "split",
+    "message": "runs/full_v1/points.json: points split/group_id constants.json group_splits ile tutarsiz (g1_d0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "points_split_vs_constants_test_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "split",
+    "message": "runs/ieee39_full_v1/points.json: points split/group_id constants.json group_splits ile tutarsiz (g1_d0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "record_id_collision_across_groups_any_check": {
+    "expected": "SourceDataDefect",
+    "fragment": null,
+    "message": "strata satir sirasi (asama, group_id artan) degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "record_id_collision_across_groups_any_check_39": {
+    "expected": "SourceDataDefect",
+    "fragment": null,
+    "message": "strata satir sirasi (asama, group_id artan) degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "record_split_vs_constants_g0": {
+    "expected": "SourceDataDefect",
+    "fragment": "split degeri",
+    "message": "\\runs/static_a_0411896d\\records_g0.npz: kayit split degeri constants.json group_splits ile uyusmuyor (a:g0_d0:0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "record_split_vs_constants_g0_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "split degeri",
+    "message": "\\runs/ieee39_static_a_88d748d4\\records_g0.npz: kayit split degeri constants.json group_splits ile uyusmuyor (a:g0_d0:0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "record_split_vs_constants_g1": {
+    "expected": "SourceDataDefect",
+    "fragment": "split degeri",
+    "message": "\\runs/static_a_0411896d\\records_g1.npz: kayit split degeri constants.json group_splits ile uyusmuyor (a:g1_d0:0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "record_split_vs_constants_g1_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "split degeri",
+    "message": "\\runs/ieee39_static_a_88d748d4\\records_g1.npz: kayit split degeri constants.json group_splits ile uyusmuyor (a:g1_d0:0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "record_split_vs_constants_g2": {
+    "expected": "SourceDataDefect",
+    "fragment": "split degeri",
+    "message": "\\runs/static_a_0411896d\\records_g2.npz: kayit split degeri constants.json group_splits ile uyusmuyor (a:g2_d0:0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "record_split_vs_constants_g2_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "split degeri",
+    "message": "\\runs/ieee39_static_a_88d748d4\\records_g2.npz: kayit split degeri constants.json group_splits ile uyusmuyor (a:g2_d0:0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "record_split_vs_constants_g3": {
+    "expected": "SourceDataDefect",
+    "fragment": "split degeri",
+    "message": "\\runs/static_a_0411896d\\records_g3.npz: kayit split degeri constants.json group_splits ile uyusmuyor (a:g3_d0:0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "record_split_vs_constants_g3_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "split degeri",
+    "message": "\\runs/ieee39_static_a_88d748d4\\records_g3.npz: kayit split degeri constants.json group_splits ile uyusmuyor (a:g3_d0:0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "rid_family_unknown_g0": {
+    "expected": "SourceDataDefect",
+    "fragment": "record_id",
+    "message": "record_id S-b bicimi b:{op_id}:{k}:{aile} degil (b:g0_d0:0:Z9)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "rid_family_unknown_g0_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "record_id",
+    "message": "record_id S-b bicimi b:{op_id}:{k}:{aile} degil (b:g0_d0:0:Z9)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "rid_family_unknown_g1": {
+    "expected": "SourceDataDefect",
+    "fragment": "record_id",
+    "message": "record_id S-b bicimi b:{op_id}:{k}:{aile} degil (b:g1_d0:0:Z9)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "rid_family_unknown_g1_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "record_id",
+    "message": "record_id S-b bicimi b:{op_id}:{k}:{aile} degil (b:g1_d0:0:Z9)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "rid_family_unknown_g2": {
+    "expected": "SourceDataDefect",
+    "fragment": "record_id",
+    "message": "record_id S-b bicimi b:{op_id}:{k}:{aile} degil (b:g2_d0:0:Z9)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "rid_family_unknown_g2_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "record_id",
+    "message": "record_id S-b bicimi b:{op_id}:{k}:{aile} degil (b:g2_d0:0:Z9)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "rid_family_unknown_g3": {
+    "expected": "SourceDataDefect",
+    "fragment": "record_id",
+    "message": "record_id S-b bicimi b:{op_id}:{k}:{aile} degil (b:g3_d0:0:Z9)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "rid_family_unknown_g3_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "record_id",
+    "message": "record_id S-b bicimi b:{op_id}:{k}:{aile} degil (b:g3_d0:0:Z9)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "rid_format_a_g0": {
+    "expected": "SourceDataDefect",
+    "fragment": "record_id",
+    "message": "record_id S-a bicimi a:{op_id}:{k} degil (a:g0_d0:0:C1)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "rid_format_a_g0_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "record_id",
+    "message": "record_id S-a bicimi a:{op_id}:{k} degil (a:g0_d0:0:C1)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "rid_format_a_g1": {
+    "expected": "SourceDataDefect",
+    "fragment": "record_id",
+    "message": "record_id S-a bicimi a:{op_id}:{k} degil (a:g1_d0:0:C1)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "rid_format_a_g1_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "record_id",
+    "message": "record_id S-a bicimi a:{op_id}:{k} degil (a:g1_d0:0:C1)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "rid_format_a_g2": {
+    "expected": "SourceDataDefect",
+    "fragment": "record_id",
+    "message": "record_id S-a bicimi a:{op_id}:{k} degil (a:g2_d0:0:C1)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "rid_format_a_g2_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "record_id",
+    "message": "record_id S-a bicimi a:{op_id}:{k} degil (a:g2_d0:0:C1)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "rid_format_a_g3": {
+    "expected": "SourceDataDefect",
+    "fragment": "record_id",
+    "message": "record_id S-a bicimi a:{op_id}:{k} degil (a:g3_d0:0:C1)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "rid_format_a_g3_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "record_id",
+    "message": "record_id S-a bicimi a:{op_id}:{k} degil (a:g3_d0:0:C1)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "rid_format_b_g0": {
+    "expected": "SourceDataDefect",
+    "fragment": "record_id",
+    "message": "record_id S-b bicimi b:{op_id}:{k}:{aile} degil (b:g0_d0:0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "rid_format_b_g0_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "record_id",
+    "message": "record_id S-b bicimi b:{op_id}:{k}:{aile} degil (b:g0_d0:0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "rid_format_b_g1": {
+    "expected": "SourceDataDefect",
+    "fragment": "record_id",
+    "message": "record_id S-b bicimi b:{op_id}:{k}:{aile} degil (b:g1_d0:0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "rid_format_b_g1_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "record_id",
+    "message": "record_id S-b bicimi b:{op_id}:{k}:{aile} degil (b:g1_d0:0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "rid_format_b_g2": {
+    "expected": "SourceDataDefect",
+    "fragment": "record_id",
+    "message": "record_id S-b bicimi b:{op_id}:{k}:{aile} degil (b:g2_d0:0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "rid_format_b_g2_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "record_id",
+    "message": "record_id S-b bicimi b:{op_id}:{k}:{aile} degil (b:g2_d0:0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "rid_format_b_g3": {
+    "expected": "SourceDataDefect",
+    "fragment": "record_id",
+    "message": "record_id S-b bicimi b:{op_id}:{k}:{aile} degil (b:g3_d0:0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "rid_format_b_g3_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "record_id",
+    "message": "record_id S-b bicimi b:{op_id}:{k}:{aile} degil (b:g3_d0:0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "rid_noise_k_g0": {
+    "expected": "SourceDataDefect",
+    "fragment": "gurultu",
+    "message": "record_id gurultu indeksi k 0..3 degil (a:g0_d1:7)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "rid_noise_k_g0_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "gurultu",
+    "message": "record_id gurultu indeksi k 0..3 degil (a:g0_d1:7)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "rid_noise_k_g1": {
+    "expected": "SourceDataDefect",
+    "fragment": "gurultu",
+    "message": "record_id gurultu indeksi k 0..3 degil (a:g1_d1:7)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "rid_noise_k_g1_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "gurultu",
+    "message": "record_id gurultu indeksi k 0..3 degil (a:g1_d1:7)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "rid_noise_k_g2": {
+    "expected": "SourceDataDefect",
+    "fragment": "gurultu",
+    "message": "record_id gurultu indeksi k 0..3 degil (a:g2_d1:7)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "rid_noise_k_g2_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "gurultu",
+    "message": "record_id gurultu indeksi k 0..3 degil (a:g2_d1:7)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "rid_noise_k_g3": {
+    "expected": "SourceDataDefect",
+    "fragment": "gurultu",
+    "message": "record_id gurultu indeksi k 0..3 degil (a:g3_d1:7)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "rid_noise_k_g3_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "gurultu",
+    "message": "record_id gurultu indeksi k 0..3 degil (a:g3_d1:7)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "rid_prefix_g0": {
+    "expected": "SourceDataDefect",
+    "fragment": [
+     "record_id",
+     "strata "
+    ],
+    "message": "strata satir sirasi (asama, group_id artan) degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "rid_prefix_g0_39": {
+    "expected": "SourceDataDefect",
+    "fragment": [
+     "record_id",
+     "strata "
+    ],
+    "message": "strata satir sirasi (asama, group_id artan) degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "rid_prefix_g1": {
+    "expected": "SourceDataDefect",
+    "fragment": [
+     "record_id",
+     "strata "
+    ],
+    "message": "strata satir sirasi (asama, group_id artan) degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "rid_prefix_g1_39": {
+    "expected": "SourceDataDefect",
+    "fragment": [
+     "record_id",
+     "strata "
+    ],
+    "message": "strata satir sirasi (asama, group_id artan) degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "rid_prefix_g2": {
+    "expected": "SourceDataDefect",
+    "fragment": [
+     "record_id",
+     "strata "
+    ],
+    "message": "strata satir sirasi (asama, group_id artan) degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "rid_prefix_g2_39": {
+    "expected": "SourceDataDefect",
+    "fragment": [
+     "record_id",
+     "strata "
+    ],
+    "message": "strata satir sirasi (asama, group_id artan) degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "rid_prefix_g3": {
+    "expected": "SourceDataDefect",
+    "fragment": [
+     "record_id",
+     "strata "
+    ],
+    "message": "strata satir sirasi (asama, group_id artan) degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "rid_prefix_g3_39": {
+    "expected": "SourceDataDefect",
+    "fragment": [
+     "record_id",
+     "strata "
+    ],
+    "message": "strata satir sirasi (asama, group_id artan) degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "rows_per_group_mismatch": {
+    "expected": "SourceDataDefect",
+    "fragment": "satir sayisi",
+    "message": "\\runs/static_a_0411896d\\records_g0.npz: satir sayisi 4, beklenen 5",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "rows_per_group_mismatch_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "satir sayisi",
+    "message": "\\runs/ieee39_static_a_88d748d4\\records_g0.npz: satir sayisi 4, beklenen 5",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "rows_per_group_mismatch_b": {
+    "expected": "SourceDataDefect",
+    "fragment": "satir sayisi",
+    "message": "\\runs/static_b_0411896d\\records_g0.npz: satir sayisi 12, beklenen 13",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "rows_per_group_mismatch_b_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "satir sayisi",
+    "message": "\\runs/ieee39_static_b_88d748d4\\records_g0.npz: satir sayisi 12, beklenen 13",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "rows_total_mismatch_all": {
+    "expected": "SourceDataDefect",
+    "fragment": "beklenen satir",
+    "message": "kart §3 beklenen satir sayilari {'a': 1, 'b': 1}, bulunan {'S-a': 20, 'S-b': 60}",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "rows_total_mismatch_all_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "beklenen satir",
+    "message": "kart §3 beklenen satir sayilari {'a': 1, 'b': 1}, bulunan {'S-a': 20, 'S-b': 60}",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "rowset_total_mismatch_all": {
+    "expected": "SourceDataDefect",
+    "fragment": "satir kumesi sayilari",
+    "message": "kart §5 beklenen satir kumesi sayilari {'a': 1, 'b': 1}, bulunan {'S-a': 13, 'S-b': 45}",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "rowset_total_mismatch_all_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "satir kumesi sayilari",
+    "message": "kart §5 beklenen satir kumesi sayilari {'a': 1, 'b': 1}, bulunan {'S-a': 13, 'S-b': 45}",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "sha_attack_log_g0": {
+    "expected": "LockMismatch",
+    "fragment": "SHA baglayan kilitle",
+    "message": "attack_log: SHA baglayan kilitle uyusmuyor: attack_log_g0.jsonl",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "sha_attack_log_g0_39": {
+    "expected": "LockMismatch",
+    "fragment": "SHA baglayan kilitle",
+    "message": "attack_log: SHA baglayan kilitle uyusmuyor: attack_log_g0.jsonl",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "sha_attack_log_g1": {
+    "expected": "LockMismatch",
+    "fragment": "SHA baglayan kilitle",
+    "message": "attack_log: SHA baglayan kilitle uyusmuyor: attack_log_g1.jsonl",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "sha_attack_log_g1_39": {
+    "expected": "LockMismatch",
+    "fragment": "SHA baglayan kilitle",
+    "message": "attack_log: SHA baglayan kilitle uyusmuyor: attack_log_g1.jsonl",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "sha_constants": {
+    "expected": "LockMismatch",
+    "fragment": "SHA baglayan kilitle",
+    "message": "constants.json: SHA baglayan kilitle uyusmuyor: constants.json",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "sha_constants_39": {
+    "expected": "LockMismatch",
+    "fragment": "SHA baglayan kilitle",
+    "message": "constants.json: SHA baglayan kilitle uyusmuyor: constants.json",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "sha_fp_a": {
+    "expected": "LockMismatch",
+    "fragment": "SHA baglayan kilitle",
+    "message": "features_primary S-a: SHA baglayan kilitle uyusmuyor: features_primary.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "sha_fp_a_39": {
+    "expected": "LockMismatch",
+    "fragment": "SHA baglayan kilitle",
+    "message": "features_primary S-a: SHA baglayan kilitle uyusmuyor: features_primary.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "sha_fp_b": {
+    "expected": "LockMismatch",
+    "fragment": "SHA baglayan kilitle",
+    "message": "features_primary S-b: SHA baglayan kilitle uyusmuyor: features_primary.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "sha_fp_b_39": {
+    "expected": "LockMismatch",
+    "fragment": "SHA baglayan kilitle",
+    "message": "features_primary S-b: SHA baglayan kilitle uyusmuyor: features_primary.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "sha_graph_g0": {
+    "expected": "LockMismatch",
+    "fragment": "SHA baglayan kilitle",
+    "message": "graph dosyasi: SHA baglayan kilitle uyusmuyor: graph_records_sb_g0.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "sha_graph_g0_39": {
+    "expected": "LockMismatch",
+    "fragment": "SHA baglayan kilitle",
+    "message": "graph dosyasi: SHA baglayan kilitle uyusmuyor: graph_records_sb_g0.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "sha_graph_g1": {
+    "expected": "LockMismatch",
+    "fragment": "SHA baglayan kilitle",
+    "message": "graph dosyasi: SHA baglayan kilitle uyusmuyor: graph_records_sb_g1.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "sha_graph_g1_39": {
+    "expected": "LockMismatch",
+    "fragment": "SHA baglayan kilitle",
+    "message": "graph dosyasi: SHA baglayan kilitle uyusmuyor: graph_records_sb_g1.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "sha_labels_ext": {
+    "expected": "LockMismatch",
+    "fragment": "SHA baglayan kilitle",
+    "message": "labels.json: SHA baglayan kilitle uyusmuyor: labels.json",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "sha_labels_ext_39": {
+    "expected": "LockMismatch",
+    "fragment": "SHA baglayan kilitle",
+    "message": "labels.json: SHA baglayan kilitle uyusmuyor: labels.json",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "sha_labels_main": {
+    "expected": "LockMismatch",
+    "fragment": "SHA baglayan kilitle",
+    "message": "labels.json: SHA baglayan kilitle uyusmuyor: labels.json",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "sha_labels_main_39": {
+    "expected": "LockMismatch",
+    "fragment": "SHA baglayan kilitle",
+    "message": "labels.json: SHA baglayan kilitle uyusmuyor: labels.json",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "sha_loc_g0": {
+    "expected": "LockMismatch",
+    "fragment": "SHA baglayan kilitle",
+    "message": "loc dosyasi: SHA baglayan kilitle uyusmuyor: labels_loc_sa_g0.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "sha_loc_g0_39": {
+    "expected": "LockMismatch",
+    "fragment": "SHA baglayan kilitle",
+    "message": "loc dosyasi: SHA baglayan kilitle uyusmuyor: labels_loc_sa_g0.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "sha_loc_g1": {
+    "expected": "LockMismatch",
+    "fragment": "SHA baglayan kilitle",
+    "message": "loc dosyasi: SHA baglayan kilitle uyusmuyor: labels_loc_sa_g1.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "sha_loc_g1_39": {
+    "expected": "LockMismatch",
+    "fragment": "SHA baglayan kilitle",
+    "message": "loc dosyasi: SHA baglayan kilitle uyusmuyor: labels_loc_sa_g1.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "sha_points_ext": {
+    "expected": "LockMismatch",
+    "fragment": "SHA baglayan kilitle",
+    "message": "points.json: SHA baglayan kilitle uyusmuyor: points.json",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "sha_points_ext_39": {
+    "expected": "LockMismatch",
+    "fragment": "SHA baglayan kilitle",
+    "message": "points.json: SHA baglayan kilitle uyusmuyor: points.json",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "sha_points_main": {
+    "expected": "LockMismatch",
+    "fragment": "SHA baglayan kilitle",
+    "message": "points.json: SHA baglayan kilitle uyusmuyor: points.json",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "sha_points_main_39": {
+    "expected": "LockMismatch",
+    "fragment": "SHA baglayan kilitle",
+    "message": "points.json: SHA baglayan kilitle uyusmuyor: points.json",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "sha_records_a_g0": {
+    "expected": "LockMismatch",
+    "fragment": "SHA baglayan kilitle",
+    "message": "kayit dosyasi S-a: SHA baglayan kilitle uyusmuyor: records_g0.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "sha_records_a_g0_39": {
+    "expected": "LockMismatch",
+    "fragment": "SHA baglayan kilitle",
+    "message": "kayit dosyasi S-a: SHA baglayan kilitle uyusmuyor: records_g0.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "sha_records_a_g1": {
+    "expected": "LockMismatch",
+    "fragment": "SHA baglayan kilitle",
+    "message": "kayit dosyasi S-a: SHA baglayan kilitle uyusmuyor: records_g1.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "sha_records_a_g1_39": {
+    "expected": "LockMismatch",
+    "fragment": "SHA baglayan kilitle",
+    "message": "kayit dosyasi S-a: SHA baglayan kilitle uyusmuyor: records_g1.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "sha_records_a_g2": {
+    "expected": "LockMismatch",
+    "fragment": "SHA baglayan kilitle",
+    "message": "kayit dosyasi S-a: SHA baglayan kilitle uyusmuyor: records_g2.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "sha_records_a_g2_39": {
+    "expected": "LockMismatch",
+    "fragment": "SHA baglayan kilitle",
+    "message": "kayit dosyasi S-a: SHA baglayan kilitle uyusmuyor: records_g2.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "sha_records_b_g0": {
+    "expected": "LockMismatch",
+    "fragment": "SHA baglayan kilitle",
+    "message": "kayit dosyasi S-b: SHA baglayan kilitle uyusmuyor: records_g0.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "sha_records_b_g0_39": {
+    "expected": "LockMismatch",
+    "fragment": "SHA baglayan kilitle",
+    "message": "kayit dosyasi S-b: SHA baglayan kilitle uyusmuyor: records_g0.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "sha_records_b_g1": {
+    "expected": "LockMismatch",
+    "fragment": "SHA baglayan kilitle",
+    "message": "kayit dosyasi S-b: SHA baglayan kilitle uyusmuyor: records_g1.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "sha_records_b_g1_39": {
+    "expected": "LockMismatch",
+    "fragment": "SHA baglayan kilitle",
+    "message": "kayit dosyasi S-b: SHA baglayan kilitle uyusmuyor: records_g1.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "sha_records_b_g2": {
+    "expected": "LockMismatch",
+    "fragment": "SHA baglayan kilitle",
+    "message": "kayit dosyasi S-b: SHA baglayan kilitle uyusmuyor: records_g2.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "sha_records_b_g2_39": {
+    "expected": "LockMismatch",
+    "fragment": "SHA baglayan kilitle",
+    "message": "kayit dosyasi S-b: SHA baglayan kilitle uyusmuyor: records_g2.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "sha_strata": {
+    "expected": "LockMismatch",
+    "fragment": "SHA baglayan kilitle",
+    "message": "strata_ids.npz: SHA baglayan kilitle uyusmuyor: strata_ids.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "sha_strata_39": {
+    "expected": "LockMismatch",
+    "fragment": "SHA baglayan kilitle",
+    "message": "strata_ids.npz: SHA baglayan kilitle uyusmuyor: strata_ids.npz",
+    "ok": true,
+    "out_exists": false,
+    "raised": "LockMismatch"
+   },
+   "strata_extra_row": {
+    "expected": "SourceDataDefect",
+    "fragment": [
+     "strata ",
+     "strata_ids.npz satir"
+    ],
+    "message": "strata satir sirasi (asama, group_id artan) degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "strata_extra_row_39": {
+    "expected": "SourceDataDefect",
+    "fragment": [
+     "strata ",
+     "strata_ids.npz satir"
+    ],
+    "message": "strata satir sirasi (asama, group_id artan) degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "strata_group_order_defect": {
+    "expected": "SourceDataDefect",
+    "fragment": [
+     "strata ",
+     "strata_ids.npz satir"
+    ],
+    "message": "strata satir sirasi (asama, group_id artan) degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "strata_group_order_defect_39": {
+    "expected": "SourceDataDefect",
+    "fragment": [
+     "strata ",
+     "strata_ids.npz satir"
+    ],
+    "message": "strata satir sirasi (asama, group_id artan) degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "strata_invalid_id": {
+    "expected": "SourceDataDefect",
+    "fragment": [
+     "strata ",
+     "strata_ids.npz satir"
+    ],
+    "message": "strata record_id biciminde degil (junk)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "strata_invalid_id_39": {
+    "expected": "SourceDataDefect",
+    "fragment": [
+     "strata ",
+     "strata_ids.npz satir"
+    ],
+    "message": "strata record_id biciminde degil (junk)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "strata_order_mismatch": {
+    "expected": "SourceDataDefect",
+    "fragment": [
+     "strata ",
+     "strata_ids.npz satir"
+    ],
+    "message": "strata satir sirasi (asama, group_id artan) degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "strata_order_mismatch_39": {
+    "expected": "SourceDataDefect",
+    "fragment": [
+     "strata ",
+     "strata_ids.npz satir"
+    ],
+    "message": "strata satir sirasi (asama, group_id artan) degil",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "strata_row_count_mismatch": {
+    "expected": "SourceDataDefect",
+    "fragment": [
+     "strata ",
+     "strata_ids.npz satir"
+    ],
+    "message": "strata sayimi satir kumesiyle uyusmuyor (S-b g4)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "strata_row_count_mismatch_39": {
+    "expected": "SourceDataDefect",
+    "fragment": [
+     "strata ",
+     "strata_ids.npz satir"
+    ],
+    "message": "strata sayimi satir kumesiyle uyusmuyor (S-b g4)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "strata_unknown_group": {
+    "expected": "SourceDataDefect",
+    "fragment": [
+     "strata ",
+     "strata_ids.npz satir"
+    ],
+    "message": "strata grubu constants.json grup listesinde yok (b:g77_d0:0:C1)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "strata_unknown_group_39": {
+    "expected": "SourceDataDefect",
+    "fragment": [
+     "strata ",
+     "strata_ids.npz satir"
+    ],
+    "message": "strata grubu constants.json grup listesinde yok (b:g77_d0:0:C1)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "strata_within_group_swap": {
+    "expected": "SourceDataDefect",
+    "fragment": "strata record_id dizisi",
+    "message": "strata record_id dizisi satir kumesiyle ayni degil (S-a g0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "strata_within_group_swap_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "strata record_id dizisi",
+    "message": "strata record_id dizisi satir kumesiyle ayni degil (S-a g0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "strata_within_group_value_mismatch": {
+    "expected": "SourceDataDefect",
+    "fragment": "strata record_id dizisi",
+    "message": "strata record_id dizisi satir kumesiyle ayni degil (S-a g0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   },
+   "strata_within_group_value_mismatch_39": {
+    "expected": "SourceDataDefect",
+    "fragment": "strata record_id dizisi",
+    "message": "strata record_id dizisi satir kumesiyle ayni degil (S-a g0)",
+    "ok": true,
+    "out_exists": false,
+    "raised": "SourceDataDefect"
+   }
+  },
+  "n": 332,
+  "ok": true
+ },
+ "subset": {
+  "ok": true,
+  "systems": {
+   "ieee14": {
+    "checks": {
+     "subset_equals_hand_computed": {
+      "ok": true
+     },
+     "subset_opens_only_train_group_files": {
+      "n": 14,
+      "ok": true
+     },
+     "subset_rows_equal_full_run_rows": {
+      "n": 32,
+      "ok": true
+     },
+     "subset_runs_without_nontrain_files": {
+      "ok": true
+     },
+     "subset_selected_group_strata_mismatch_defect": {
+      "ok": true
+     },
+     "subset_unselected_group_strata_count_vs_feature_rows_defect": {
+      "ok": true
+     }
+    },
+    "ok": true
+   },
+   "ieee39": {
+    "checks": {
+     "subset_equals_hand_computed": {
+      "ok": true
+     },
+     "subset_opens_only_train_group_files": {
+      "n": 14,
+      "ok": true
+     },
+     "subset_rows_equal_full_run_rows": {
+      "n": 32,
+      "ok": true
+     },
+     "subset_runs_without_nontrain_files": {
+      "ok": true
+     },
+     "subset_selected_group_strata_mismatch_defect": {
+      "ok": true
+     },
+     "subset_unselected_group_strata_count_vs_feature_rows_defect": {
+      "ok": true
+     }
+    },
+    "ok": true
+   }
+  }
+ },
+ "synthetic": {
+  "ok": true,
+  "systems": {
+   "ieee14": {
+    "checks": {
+     "access_log": {
+      "n_entries": 50,
+      "ok": true
+     },
+     "attack_log_only_record_id": {
+      "ok": true
+     },
+     "counts_equal_independent": {
+      "cells": 8,
+      "ok": true
+     },
+     "files_json": {
+      "n_files": 42,
+      "ok": true
+     },
+     "files_json_envelope": {
+      "ok": true
+     },
+     "key_spy": {
+      "keys_seen": [
+       "feasible",
+       "group_id",
+       "noise_id",
+       "op_id",
+       "parent_record_id",
+       "pidx",
+       "record_id",
+       "se_code",
+       "split",
+       "topology_id"
+      ],
+      "ok": true
+     },
+     "labels_values_discarded": {
+      "ok": true
+     },
+     "manifest_binds_files": {
+      "ok": true
+     },
+     "no_float_columns": {
+      "ok": true
+     },
+     "no_leak_in_outputs": {
+      "ok": true
+     },
+     "no_timestamps": {
+      "ok": true
+     },
+     "npz_allow_pickle_false": {
+      "ok": true
+     },
+     "points_hook_keeps_three_keys": {
+      "ok": true
+     },
+     "report_totals": {
+      "ok": true
+     },
+     "schema_content": {
+      "ok": true
+     },
+     "table_equals_hand_computed": {
+      "columns_in_order": true,
+      "n_rows": 80,
+      "ok": true
+     }
+    },
+    "ok": true
+   },
+   "ieee39": {
+    "checks": {
+     "access_log": {
+      "n_entries": 50,
+      "ok": true
+     },
+     "attack_log_only_record_id": {
+      "ok": true
+     },
+     "counts_equal_independent": {
+      "cells": 8,
+      "ok": true
+     },
+     "files_json": {
+      "n_files": 42,
+      "ok": true
+     },
+     "files_json_envelope": {
+      "ok": true
+     },
+     "key_spy": {
+      "keys_seen": [
+       "feasible",
+       "group_id",
+       "noise_id",
+       "op_id",
+       "parent_record_id",
+       "pidx",
+       "record_id",
+       "se_code",
+       "split"
+      ],
+      "ok": true
+     },
+     "labels_values_discarded": {
+      "ok": true
+     },
+     "manifest_binds_files": {
+      "ok": true
+     },
+     "no_float_columns": {
+      "ok": true
+     },
+     "no_leak_in_outputs": {
+      "ok": true
+     },
+     "no_timestamps": {
+      "ok": true
+     },
+     "npz_allow_pickle_false": {
+      "ok": true
+     },
+     "points_hook_keeps_three_keys": {
+      "ok": true
+     },
+     "report_totals": {
+      "ok": true
+     },
+     "schema_content": {
+      "ok": true
+     },
+     "table_equals_hand_computed": {
+      "columns_in_order": true,
+      "n_rows": 80,
+      "ok": true
+     }
+    },
+    "ok": true
+   }
+  }
+ },
+ "synthetic_determinism": {
+  "ok": true,
+  "systems": {
+   "ieee14": {
+    "bytes_equal": {
+     "access_log.jsonl": true,
+     "files.json": true,
+     "join_table.npz": true,
+     "manifest.json": true,
+     "report.json": true,
+     "schema.json": true
+    },
+    "npz_sha_equal": true,
+    "ok": true
+   },
+   "ieee39": {
+    "bytes_equal": {
+     "access_log.jsonl": true,
+     "files.json": true,
+     "join_table.npz": true,
+     "manifest.json": true,
+     "report.json": true,
+     "schema.json": true
+    },
+    "npz_sha_equal": true,
+    "ok": true
+   }
+  }
+ },
+ "test_code_sha256": "3c48bfececfa8b1263eb9006a3db5342d259f8d9d2d3cd50a7f248a3780d1a6e",
+ "unit": {
+  "checks": {
+   "attack_log_bad_json_defect": true,
+   "attack_log_blank_line_defect": true,
+   "attack_log_lf_crlf_cr": true,
+   "attack_log_nested_record_id_not_used": true,
+   "attack_log_no_record_id_defect": true,
+   "default_layout_ieee14": true,
+   "default_layout_ieee39": true,
+   "default_layout_ieee39_uses_88d748d4_locks": true,
+   "file_table": true,
+   "labels_dup_keys_listed": true,
+   "labels_keys_only": true,
+   "labels_list_toplevel_defect": true,
+   "literals_match_card": true,
+   "parse_rid_bad": true,
+   "parse_rid_good": true,
+   "points_bad_item": true,
+   "points_three_keys": true,
+   "role_and_key_guard": true,
+   "select_groups": true
+  },
+  "ok": true
+ },
+ "write_safety_and_cli": {
+  "checks": {
+   "cli_existing_out_refused": true,
+   "cli_exit_0": true,
+   "cli_exit_3_source_defect": true,
+   "cli_exit_4_consistency": true,
+   "cli_exit_5_lock_mismatch": true,
+   "equal_source_dir": true,
+   "error_message_has_no_label_value": true,
+   "existing_empty_out_refused": true,
+   "existing_out_refused_before_any_read": true,
+   "nonempty_out": true,
+   "on_kayit": true,
+   "out_is_file": true,
+   "repo_parent": true,
+   "repo_root": true,
+   "second_run_same_out_refused": true,
+   "sources_unchanged": true,
+   "under_graph_dir": true,
+   "under_labels_dir": true,
+   "under_loc_dir": true,
+   "under_sa_dir": true,
+   "under_sb_dir": true,
+   "under_strata_dir": true
+  },
+  "ok": true
+ }
+}

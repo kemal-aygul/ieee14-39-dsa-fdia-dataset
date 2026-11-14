@@ -31,3 +31,5 @@ runs/localization_codetest_*/
 runs/strata_codetest_*/
 runs/*_localization_v1*/labels_loc_*.npz
 runs/*_strata_v1*/strata_ids.npz
+runs/join_codetest_*/
+runs/*_join_v1*/join_table.npz
