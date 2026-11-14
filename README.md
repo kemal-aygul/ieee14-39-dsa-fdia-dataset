@@ -4,17 +4,25 @@ TÜBİTAK 1001 İP-2 (proje no. 126E431) ön analiz çalışması. ANDES 2.0.0 i
 
 > **Gizlilik:** Bu repo **özel (private)** tutulmalıdır. `kaynaklar/` altındaki üçüncü taraf belgeler (PJM, ENTSO-E, SEL, mevzuat, rehber metni) yalnız proje içi kullanım içindir; yeniden dağıtılmaz.
 
-## Durum (3 Kasım 2026)
+## Durum (14 Kasım 2026)
 
 | Bileşen | Durum |
 |---|---|
 | IEEE14 dinamik adım | **Bitti, kilitli** — 120 grup, 3.600 nokta, κ1 CCT etiketleri (θ = 250 / 200 ms) |
 | IEEE14 S-a (temiz ölçüm + WLS durum kestirimi) | **Bitti, kilitli** — 14.400 kayıt |
-| IEEE14 S-b (FDIA ve DoS türevleri) | **Bitti, kilitli** — 129.600 kayıt |
-| IEEE14 M1-a (temiz öğrenilmiş DSA) | Koşu kartı dondu, kod ve kod sınaması geçti; **gerçek koşu yapılmadı** |
-| IEEE39 sözleşmesi | Dondu (120 grup, 4 κ, birincil S* etiketi) |
-| IEEE39 kod (A10 düzeltmesi, D1) | Kod sınaması geçti (`runs/ieee39_codetest_v2/`) |
-| IEEE39 pilot / tam üretim / statik adım | **Yapılmadı** (sıradaki iş: pilot, kullanıcı onayıyla) |
+| IEEE14 S-b (FDIA ve DoS türevleri) | **Bitti, kilitli** — 129.600 kayıt (dışa aktarılan 115.262) |
+| IEEE14 M1-a (temiz öğrenilmiş DSA) | Koşu kartı dondu; 4 Kasım'da yalnız eğitim/doğrulama bölmeleriyle koşuldu (test ve kalibrasyon açılmadı); sonuçlar ön sonuçtur, kesin yargı M2-c'dedir (`docs/DURUM.md`, 4 Kasım) |
+| IEEE39 sözleşmesi ve pilot | Sözleşme dondu (120 grup); pilot yapıldı (7.045 TDS), κ kümesi (3 κ) ve S* dondu (sapma kaydı P1) |
+| IEEE39 dinamik adım | **Bitti, kilitli** — ana ve ek koşu (51.582 + 51.734 TDS), 120 grup, 3.600 nokta; L-val geçti |
+| IEEE39 statik zincir (S-a39, S-b39) | **Bitti, kilitli** (sürüm8 `88d748d4`) — 14.400 ve 129.600 kayıt (dışa aktarılan 116.800); veri yalnız yerel, git dışı |
+| Graf eki (G) | **Bitti, kilitli** — IEEE14 ve IEEE39 |
+| Z1-a sızıntı denetimi | **Bitti, kilitli, iki sistemde geçti** |
+| Z1-c yerelleştirme etiketleri | **Bitti, kilitli** — IEEE14 ve IEEE39 |
+| Z1-b değerlendirme katmanları | **Bitti, kilitli** — IEEE14 ve IEEE39 |
+| Z1-d A4 birleştirme tablosu | **Bitti, kilitli** — IEEE14 ve IEEE39 |
+| Z1-d A5 veri kartları | **Bitti**: olgu denetimi ve belge gate'i geçti; sürümlü, dondurulmaz: [`VERI_KARTI_IEEE14.md`](VERI_KARTI_IEEE14.md), [`VERI_KARTI_IEEE39.md`](VERI_KARTI_IEEE39.md) |
+| Z1-d A6 taban skor çerçevesi | Taban kartı gate'ten geçti ve donduruldu (`on_kayit/Z1D_TABAN_KARTI.md`, 14 Kasım); kod ve koşu henüz tamamlanmadı (koşular A5 kapandıktan sonra yapılır) |
+| IEEE39 öğrenilmiş DSA (M-39), IEEE14 M1-b ve M2 | Yapılmadı (IEEE39 için M-39 sözleşmesi yok) |
 
 **Başlangıç için:** [`TEKNIK_RAPOR.md`](TEKNIK_RAPOR.md) ([PDF](TEKNIK_RAPOR.pdf)) — dinamik benzetimlerden veri yapısına ve modelleme planına kadar bütün çalışmanın akıcı anlatımı.
 
