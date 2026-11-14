@@ -1,0 +1,93 @@
+{
+ "locked_at": "2026-11-14 08:29:19",
+ "scope": "Z1-b değerlendirme katmanları",
+ "package": "Z1b",
+ "system": "ieee14",
+ "source_v8": null,
+ "dir": "runs/ieee14_strata_v1",
+ "files": {
+  "access_log.jsonl": "5b05f6b9352fe55fc8e516ad3191f69309d410c704713f8d23e5c370c6481d92",
+  "audit.json": "af926cc20ab7944bf938219b01754775113faad1a7edcb3ee1450e3ab3c489bf",
+  "audit_access_log.jsonl": "bf09d6237f63b10a8672c5be4dea839e29650b2ab90e48b81724c5ac9d0ed703",
+  "manifest.json": "fc6b699c7772fc8989b3b53c2c2f6685e7d806a75b207a5fa63d891c73ef1ca4",
+  "report.json": "20529f2acb590c25967ea559477fd5cd56deb0fd4b8e16dd8c6732c7f016459c",
+  "strata_ids.npz": "6e1a2179b9ddb7869c5b3cdf21a821044b0e8d7ee8e714568e0764f425c1a5ba"
+ },
+ "n_files": 6,
+ "producer_code_file": "generator/strata_ids.py",
+ "producer_code_sha256": "4210c0f12fa8b63caec1c25ca249dd2920939683d7ebde48b3980b171a59f32d",
+ "auditor_code_file": "generator/audit_strata.py",
+ "auditor_code_sha256": "ca4e3563050eadece931a03cc0ab0801a7e6d35ce52a552297e1d01ffc5ac0c7",
+ "codetest_file": "generator/code_test_strata.py",
+ "codetest_sha256": "1311a0cbb9645adf514c21bdccf654c1dc2dafdde67f4386b91c8e542e65c5fd",
+ "codetest_report_file": "runs/strata_codetest_4210c0f1/report.json",
+ "codetest_report_sha256": "e9342d8d01d5363ad61ab21b49283494ccd939512ca1aca5b79c15c49d94ac64",
+ "selftest_file": "generator/selftest_audit_strata.py",
+ "selftest_sha256": "29b9803bfed094574b57371f448805b0f1903b7b422e93973330f03f6674e28b",
+ "audit_verdict": "PASS",
+ "audit_n_checks": 50,
+ "audit_failed": [],
+ "audit_warnings": [
+  "240 Z1c etiket dosyasi SHA'si uretici manifestinde yok (uretici etiket dosyalarini okumaz; labels_loc_sha ve order_vs_labels_loc kontrolleri bagimsiz dogrular)"
+ ],
+ "rows_total": {
+  "S-a": 14400,
+  "S-b": 115262
+ },
+ "k4": {
+  "K4_families": [
+   "C2-F",
+   "C2-R",
+   "C2-V",
+   "C2o",
+   "C3",
+   "D3"
+  ],
+  "assignment": "int(numpy.searchsorted(numpy.array([q1, q2]), m, side='left')); eşitlik alt dilime; tanımsız −1",
+  "n": 51840,
+  "numpy_version": "2.3.5",
+  "q1_hex": "0x1.4a5befe2e66a6p+1",
+  "q2_hex": "0x1.205a764bb7c51p+3",
+  "quantile": "numpy.quantile(x, [1/3, 2/3], method='linear'), x float64",
+  "source": "split = train S-b kayıtları; attack_family ∈ K4_families ∧ target_magnitude sonlu; feasible/se_code süzgeci yok; bütün K4 aileleri birlikte havuzlanır (kart §3)"
+ },
+ "points_files": {
+  "runs/full_v1/points.json": "2bf708d3d62c6ee62a3aa4eec1a961344c7f524bf95e52e7017fb3f25b5e9bb5",
+  "runs/full_v1_ext_1342feda/points.json": "7cd72fcac19cf0d4cdd54dfd3cf58b3f4479f558add3bd278f681450a4d13cf7"
+ },
+ "constants_file": "runs/static_b_0411896d/constants.json",
+ "constants_sha256": "ccb363d758f74175b7df9cce1a7e9b3edd955725332a4ed0933d08e14ab5aac9",
+ "lock_files": {
+  "on_kayit/analiz_kumesi_kilidi_ieee14.json": "e9f2826625a7233d9403f0666a7ec654088cc34947628d66b7227e2f57fc6cf7",
+  "on_kayit/analiz_kumesi_kilidi_ieee14_ek_G.json": "0bc7866b54a882c598ceebca425723f011162ef83989de9d74f4c3419eccbca3",
+  "on_kayit/analiz_kumesi_kilidi_ieee14_ek_Sa.json": "487ddb24149c45c00d0469e18ddeea821714486126407d58601f216143eb38fd",
+  "on_kayit/analiz_kumesi_kilidi_ieee14_ek_Sb.json": "8e7eff67044cfad3b7708b9c79efc009d7699f5676424487d23c2e47f047ab94",
+  "on_kayit/analiz_kumesi_kilidi_ieee14_ek_Z1c.json": "f220d5d98f338f3676d8d36316fc1d10ee66555578a70cdefb42a9251612e7a2"
+ },
+ "n_lock_files": 5,
+ "summary_file": "on_kayit/DEGERLENDIRME_KATMANLARI_ieee14.json",
+ "summary_sha256": "e4cbea37835a95c4710a6cb99c17e492c361a9d5983ccc6a66da03e01cadb24a",
+ "summary_writer_file": "generator/write_strata_summary.py",
+ "summary_writer_sha256": "3bfbb00e4111cfe5c440bce8f5ae83a4bed68bd09e5de1a470abd55d3f59a7d5",
+ "plan_file": "plan_taslak/ZENGINLESTIRME_PLANI_Z1.md",
+ "plan_sha256": "bb7017af35a6c761f9d76204830d3146f51cfcf3e1a249235aba78924e2717a2",
+ "card_file": "on_kayit/Z1B_KOSU_EKI.md",
+ "card_sha256": "04250449144fd2828e9e25a3d71e629f8aba0792afc52fc652f7924e631675df",
+ "card_def_file": "on_kayit/Z1B_TANIM_KARTI.md",
+ "card_def_sha256": "5427db95d04af43fea063ffad61cf731b429b023f29690f6aa3a7a629f693848",
+ "gate": "Z1-b ieee14 değerlendirme katmanları sonuç gate'i (Opus 5.5, gate-reviewer, 14 Kasım 2026, tur 1): PASS; üretici çıkış 0; audit_strata 50/50 PASS (audit.json SHA af926cc20ab7…); satır S-a 14400, S-b 115262; K4 n 51840, q1 0x1.4a5befe2e66a6p+1, q2 0x1.205a764bb7c51p+3; kullanıcı onayı 14 Kasım 2026 'Onaylıyorum'; ek on_kayit/Z1B_KOSU_EKI.md (042504491449…)",
+ "decisions": "Z1-b başlatma [K, 13 Kasım 2026] 'Evet, Z1-b'ye başla'; A-Z1…A-Z10 [K, 12 Kasım 2026] 'Hepsi öneriyle uygun'; U1–U5 [K, 13 Kasım 2026] 'Hepsi öneriyle uygun'; tanım kartı on_kayit/Z1B_TANIM_KARTI.md (5427db95…); veri yayımı kapsam dışı",
+ "open_items": [
+  "Doğrulama bölmesindeki alt kümeler M1-a açısından seçim sonrasıdır (tanım kartı §1).",
+  "Kesişimlerin ve dışarıda bırakma kolunun seçimi M2-c ya da M-39 ön kaydına bırakıldı (A-Z7).",
+  "Uygulanabilirlik süzgecinin büyüklüğe bağlı etkisi (aile × K4 sayımları) bulgudur.",
+  "Denetçi üreticinin .py SHA'larını kendisi doğrulamaz; bu denetimi kilit yazıcısı ve doğrulayıcı (P-3) yapar.",
+  "Audit-read bağı, audit_access_log.jsonl'ın kendisinin kasıtlı olarak düzenlenmesine karşı koruma sağlamaz. Bu konuda koruma sonuç gate'i ve DURUM'daki SHA kaydıdır.",
+  "Sonuç gate'i N-1 (yalnız yürütme hatası): adım 1'in ilk denemesi (00:14:31) kök betiğindeki tırnak hatası yüzünden git çıkış kodu korumasında durdu; üretici koşmadı, OUT oluşmadı; adım 1 kullanıcıya önceden bildirilmeden yeniden koşuldu; ilk deneme günlüğü runs/ieee14_strata_v1_adim1_deneme1.log (3d01ae47…), betik z1b_run.sh (f0d000c0…); kullanıcıya adım 5'te bildirildi.",
+  "Sonuç gate'i N-2: adım 1 günlüğü ilk üç doğrulayıcının yalnız özet satırını tutar ve verify_lock_z1 --require argümanını yazmaz; IEEE39'da tam komut satırları ve olumlu \"OUT yok\" satırı yazılır.",
+  "Sonuç gate'i N-3 (eğitim bulgusu): C3 yüksek dilim payı 0,324 → 0,304 (yüksek dilimde tutulma 0,908); C2-R 8.640 kayıttan 324'ü (%3,75) tutulur, dilimlerde tekdüze, hücre başına 99–119 satır (M2-c güç notu); C2-F, C2-V, C2o, D3 %100 tutulur.",
+  "Sonuç gate'i N-4: üretici bölme başına iki points.json satırı yazar (dosya başına bir); kart §2 K6 \"bölme başına bir satır\" dosya × bölme olarak okunur; denetçinin producer_access_log denetimi geçti."
+ ],
+ "writer": "generator/write_lock_z1.py",
+ "writer_sha256": "f7a697c048f55ccfedcf5019b6764d62e9bbe744f6ce4ea4540d1272a897f168"
+}
