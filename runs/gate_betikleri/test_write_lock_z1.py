@@ -1021,6 +1021,505 @@ if os.path.isdir(REAL_B) and all(os.path.exists(f'{REAL_B}/{f}') for f in Z1B_FO
     kl, ol, ldl = run(root_p, gp, 'ieee14', package='Z1b', card=ANNEX_B)
     res.append(dict(case='b_refuse_real_partial_train_output', ok=(kl != 0 and not wrote(ldl) and 'delivery_verdict' in ol), exit=kl, msg=ol.splitlines()[-1][:170]))
 
+# ====================================================================== Z1d (birleştirme tablosu; şartname plan_taslak/Z1D_KILIT_SPEC.md; Z1d kilit paketi)
+# Sentetik, tam ölçekli biçimli koşu klasörleri (geçici dizin, repoda değil): gerçek kod dosyaları kopyalanır; npz ve kaynak dosya içerikleri yapaydır (yazıcı yalnız SHA ve JSON alanlarına bakar).
+Z1D_PIN = '4209f6c071ae59f8664a4e59f9c2eab7f93d66f523a769c8263425b73d772b8d'
+Z1D_CARD = f'{REPO}/on_kayit/Z1D_BIRLESTIRME_KARTI.md'
+assert sha(Z1D_CARD) == Z1D_PIN, 'real Z1D_BIRLESTIRME_KARTI.md changed'
+Z1D_CODE = ['join_table.py', 'audit_join.py', 'code_test_join.py', 'selftest_audit_join.py']
+ANNEX_D = 'on_kayit/Z1D_KOSU_EKI.md'
+Z1D_FOLDER = ['join_table.npz', 'files.json', 'schema.json', 'report.json', 'manifest.json', 'access_log.jsonl', 'audit.json', 'audit_access_log.jsonl']
+Z1D_AUDIT_READ = ['join_table.npz', 'files.json', 'schema.json', 'report.json', 'manifest.json', 'access_log.jsonl']
+Z1D_MANIFEST_FILES_T = ['join_table.npz', 'files.json', 'schema.json', 'report.json', 'access_log.jsonl']
+CHECKS_D = ['card', 'constants', 'locks', 'source_files_sha', 'pre_source_files', 'pre_row_counts', 'pre_split_group', 'pre_record_id', 'pre_points_union', 'pre_alog_lines', 'pre_graph_order',
+            'pre_loc_order', 'pre_strata_order', 'pre_fp_rows', 'ext_fp_topology_proxy', 'pre_dsa_keys', 'producer_files', 'files_json_parse', 'files_json_set', 'files_json_sha', 'files_json_kinds',
+            'pre_design_counts', 'ext_noise_id_k', 'ext_parent_matches_id', 'layout_keys', 'layout_dtypes_shapes', 'row_set', 'row_order', 'col_record_id', 'col_stage', 'col_op_id', 'col_group_id',
+            'col_split', 'col_pidx', 'col_noise_id', 'col_parent_record_id', 'col_rec_file', 'col_rec_row', 'col_alog_file', 'col_alog_line', 'col_dsa_file', 'col_in_row_set', 'col_graph_file',
+            'col_graph_row', 'col_loc_file', 'col_loc_row', 'col_strata_row', 'col_fp_file', 'col_fp_row', 'ptr_records', 'ptr_attack_log', 'ptr_graph', 'ptr_loc', 'ptr_strata',
+            'ptr_features_primary', 'ptr_fp_stage_file', 'ptr_dsa', 'pre_in_row_set_iff', 'report_present', 'report_card_sha', 'report_counts_rows', 'report_counts_in_row_set',
+            'report_counts_dsa_rows', 'report_counts_dsa_ops', 'report_hygiene', 'manifest', 'schema_columns', 'schema_kinds', 'producer_access_log', 'own_access']
+assert len(CHECKS_D) == 70 and len(set(CHECKS_D)) == 70
+def checks_d(system): return [k for k in CHECKS_D if not (system == 'ieee39' and k == 'ext_fp_topology_proxy')]   # gerçek çıktı: ext_fp_topology_proxy yalnız IEEE14 denetiminde var (69 / 70)
+def _lkd(sys_, n): return f'on_kayit/analiz_kumesi_kilidi_{sys_}{n}.json'
+SYS_D = {
+    'ieee14': dict(v8=None, locks=[_lkd('ieee14', ''), _lkd('ieee14', '_ek_Sa'), _lkd('ieee14', '_ek_Sb'), _lkd('ieee14', '_ek_G'), _lkd('ieee14', '_ek_Z1c'), _lkd('ieee14', '_ek_Z1b')],
+                   lock_out='analiz_kumesi_kilidi_ieee14_ek_Z1d.json', rowset_b=115262, rowset_b_split=[69157, 15368, 15368, 15369]),
+    'ieee39': dict(v8='88d748d4', locks=[_lkd('ieee39', ''), _lkd('ieee39', '_ek_Sa39_88d748d4'), _lkd('ieee39', '_ek_Sb39_88d748d4'), _lkd('ieee39', '_ek_G_88d748d4'), _lkd('ieee39', '_ek_Z1c_88d748d4'),
+                                  _lkd('ieee39', '_ek_Z1b_88d748d4')],
+                   lock_out='analiz_kumesi_kilidi_ieee39_ek_Z1d_88d748d4.json', rowset_b=116800, rowset_b_split=[69157, 15881, 15881, 15881]),
+}
+DKEYS = {'locked_at', 'scope', 'package', 'system', 'source_v8', 'dir', 'files', 'n_files', 'producer_code_file', 'producer_code_sha256', 'auditor_code_file', 'auditor_code_sha256', 'codetest_file',
+         'codetest_sha256', 'codetest_report_file', 'codetest_report_sha256', 'selftest_file', 'selftest_sha256', 'audit_verdict', 'audit_n_checks', 'audit_failed', 'audit_warnings', 'n_table_rows',
+         'rows', 'rows_in_row_set', 'rows_dsa_file_ge0', 'n_dsa_op_ids', 'counts', 'lock_files', 'n_lock_files', 'files_json_sha256', 'plan_file', 'plan_sha256', 'card_file', 'card_sha256', 'card_def_file',
+         'card_def_sha256', 'gate', 'decisions', 'open_items', 'writer', 'writer_sha256'}
+assert len(DKEYS) == 42
+SPLITS_D = ('train', 'val', 'cal', 'test')
+KINDS_D = ['points', 'dsa_labels', 'records_a', 'records_b', 'attack_log', 'graph', 'loc', 'strata', 'features_primary']
+
+def counts_d(system):
+    S = SYS_D[system]
+    sa = [[8640, 8640, 7440, 1860], [1920, 1920, 1653, 413], [1920, 1920, 1653, 413], [1920, 1920, 1654, 414]]
+    sb = [[77760, S['rowset_b_split'][0], 66960, 1860], [17280, S['rowset_b_split'][1], 14880, 413], [17280, S['rowset_b_split'][2], 14880, 413], [17280, S['rowset_b_split'][3], 14880, 414]]
+    rows = [[sp, 'sa', *sa[i]] for i, sp in enumerate(SPLITS_D)] + [[sp, 'sb', *sb[i]] for i, sp in enumerate(SPLITS_D)]
+    return dict(columns=['split', 'stage', 'n_rows', 'n_in_row_set', 'n_dsa_file_ge0', 'n_dsa_distinct_op_id'], rows=rows, rule='x')
+
+def make_root_d(tag, system, pre_rep=None, pre_man=None, pre_aud=None, pre_files=None, pre_fj=None, abs_log=False, base=None):
+    root = f'{base or SC}/{tag}/root'; S = SYS_D[system]
+    for d in ('generator', 'on_kayit', 'plan_taslak'): os.makedirs(f'{root}/{d}')
+    for f in Z1D_CODE: shutil.copy(f'{REPO}/generator/{f}', f'{root}/generator/{f}')
+    shutil.copy(PLAN_SRC, f'{root}/plan_taslak/ZENGINLESTIRME_PLANI_Z1.md'); shutil.copy(Z1D_CARD, f'{root}/on_kayit/Z1D_BIRLESTIRME_KARTI.md'); wr(f'{root}/{ANNEX_D}', 'scratch Z1d run addendum')
+    for rel in S['locks']: wr(f'{root}/{rel}', json.dumps(dict(name=rel), indent=1))
+    g = f'{root}/runs/{system}_join_v1'; os.makedirs(g)
+    # files.json: sentetik kaynak dosyaları (her tür için 2 dosya)
+    ents = []
+    def add_ent(k, j):
+        rel = f'runs/src_{system}/{k}_{j}.dat'; body = f'source {k} {j} {system}'.encode(); wr(f'{root}/{rel}', body); ents.append(dict(index=len(ents), kind=k, path=rel, sha256=hashlib.sha256(body).hexdigest()))
+    for k, n in (('points', 2), ('dsa_labels', 2), ('strata', 1), ('features_primary', 2)):          # tam 120-grup koşu: 847 girdi (gerçek üretici sırası: önce tekil dosyalar, sonra grup grup)
+        for j in range(n): add_ent(k, j)
+    for gi in range(120):
+        for k in ('records_a', 'graph', 'loc', 'records_b', 'attack_log', 'graph', 'loc'): add_ent(k, f'{gi}_{len(ents)}')
+    assert len(ents) == 847
+    fj = dict(files=ents, schema='join_files/1', system=system)
+    if pre_fj: pre_fj(fj, root)
+    wr(f'{g}/files.json', json.dumps(fj, indent=1))
+    wr(f'{g}/join_table.npz', b'NPZ-scratch-' + system.encode() * 20)
+    wr(f'{g}/schema.json', json.dumps({k: ('join_table/1' if k == 'schema' else system if k == 'system' else 'x') for k in ('card_file', 'card_sha256', 'column_order', 'columns', 'dsa_key', 'features_primary_mapping',
+                                      'files_json', 'files_json_kinds', 'hygiene', 'order_and_row_set', 'record_id_resolution', 'schema', 'system', 'table_file', 'usage_notes')}, indent=1))
+    wr(f'{g}/access_log.jsonl', ''.join(json.dumps(dict(path=f'x{i}', role='structural-check', sha256='0' * 64)) + '\n' for i in range(7)))
+    if pre_files: pre_files(g, root)
+    rep = dict(schema='join_table/1', system=system, groups_spec='all', group_ids=list(range(120)), card_file='on_kayit/Z1D_BIRLESTIRME_KARTI.md', card_sha256=Z1D_PIN, n_table_rows=144000,
+               rows={'S-a': 14400, 'S-b': 129600}, rows_in_row_set={'S-a': 14400, 'S-b': S['rowset_b']}, rows_dsa_file_ge0={'S-a': 12400, 'S-b': 111600}, rows_dsa_file_neg={'S-a': 2000, 'S-b': 18000},
+               n_dsa_op_ids=3100, n_files=len(fj['files']) if isinstance(fj.get('files'), list) else 0, points_union_n=3600, counts=counts_d(system),
+               fp_mapping=dict(key='topology_id', evidence='x'), preconditions=dict(passed=True, expected_counts_checked=True, note='x'), hygiene=dict(statistics='yok'),
+               source_sha256=dict(card=Z1D_PIN, locks={}, constants='0' * 64, files={}))
+    if pre_rep: pre_rep(rep)
+    wr(f'{g}/report.json', json.dumps(rep, indent=1, ensure_ascii=False))
+    prod = sha(f'{root}/generator/join_table.py'); ct_rel = f'runs/join_codetest_{prod[:8]}/report.json'
+    wr(f'{root}/{ct_rel}', json.dumps(dict(all_pass=True, card_sha256=Z1D_PIN, code=dict(file='generator/join_table.py', sha256=prod), test_code_sha256=sha(f'{root}/generator/code_test_join.py'), numpy='2.3.5')))
+    m = dict(schema='join_table/1', system=system, code_file='generator/join_table.py', code_sha256=prod, card_file='on_kayit/Z1D_BIRLESTIRME_KARTI.md', card_sha256=Z1D_PIN, groups_spec='all',
+             group_ids=list(range(120)), columns=['record_id'], files={fn: sha(f'{g}/{fn}') for fn in Z1D_MANIFEST_FILES_T}, n_table_rows=144000,
+             input_files={k: {e['path']: e['sha256'] for e in sorted((x for x in fj['files'] if isinstance(x, dict) and x.get('kind') == k), key=lambda x: x['path'])} for k in sorted(KINDS_D)},
+             constants_sha256='1' * 64, locks={p: sha(f'{root}/{p}') for p in S['locks']}, numpy='2.3.5', python='3.12.10', blas_env=dict(OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='1', MKL_NUM_THREADS='1'),
+             access_log_entries=7)
+    if pre_man: pre_man(m, g, root)
+    wr(f'{g}/manifest.json', json.dumps(m, indent=1, sort_keys=True))
+    ch = {k: dict(pass_=True) for k in checks_d(system)}
+    aud = dict(tool='audit_join 1.0', system=system, run_dir=os.path.basename(g), t='x', checks=ch, warnings=['uyari metni'], format_assumptions=['J1'], groups_spec='all', delivery_verdict=True,
+               card_sha256_expected=Z1D_PIN, code_sha256=sha(f'{root}/generator/audit_join.py'), counts=[dict(split=r[0], stage=r[1], rows=r[2], in_row_set=r[3], dsa_rows=r[4], dsa_ops=r[5]) for r in counts_d(system)['rows']],
+               rows={'train/sa': 8640, 'val/sa': 1920, 'cal/sa': 1920, 'test/sa': 1920, 'train/sb': 77760, 'val/sb': 17280, 'cal/sb': 17280, 'test/sb': 17280},
+               totals=dict(rows={'sa': 14400, 'sb': 129600}, in_row_set={'sa': 14400, 'sb': S['rowset_b']}, dsa_op_ids=3100, dsa_rows={'sa': 12400, 'sb': 111600}, no_dsa_rows={'sa': 2000, 'sb': 18000}),
+               n_rows=144000, n_files_expected=len(fj['files']) if isinstance(fj.get('files'), list) else 0, n_groups=120,
+               pass_=True, n_checks=len(ch), failed_checks=[])
+    if pre_aud: pre_aud(aud)
+    jd(aud, f'{g}/audit.json')
+    ar = lambda fn: f'{g}/{fn}' if abs_log else f'runs/{system}_join_v1/{fn}'
+    rows = [dict(t='x', tool='audit_join 1.0', path=rel, sha256=sha(f'{root}/{rel}'), role='lock') for rel in S['locks']]
+    rows += [dict(t='x', tool='audit_join 1.0', path=f'y{i}', role='count', sha256='0' * 64) for i in range(3)]
+    rows += [dict(t='x', tool='audit_join 1.0', path=ar(fn), sha256=sha(f'{g}/{fn}'), role='audit-read') for fn in Z1D_AUDIT_READ]
+    rows += [dict(t='x', tool='audit_join 1.0', path='runs/other_dir/report.json', sha256='0' * 64, role='audit-read')]    # başka klasör: yok sayılmalı
+    wr(f'{g}/audit_access_log.jsonl', ''.join(json.dumps(r) + '\n' for r in rows))
+    return root, g
+
+def build_d(tag, system, post=None, **hooks):
+    root, g = make_root_d(tag, system, **hooks)
+    if post: post(g, root)
+    return root, g
+
+def case_d(name, system, expect, post=None, text=None, run_kw=None, **kw):
+    root, g = build_d(name, system, post, **kw)
+    code, out, ldir = run(root, g, system, **{**dict(package='Z1d', card=ANNEX_D), **(run_kw or {})})
+    w = wrote(ldir)
+    if expect == 'write': ok = code == 0 and w
+    elif expect == 'dry': ok = code == 0 and not w and 'DRY' in out
+    else: ok = code != 0 and not w and (text is None or text in out)
+    res.append(dict(case=name, system=system, expected=expect, exit=code, wrote=w, ok=bool(ok), msg=(out.splitlines()[-1][:170] if out else '')))
+    return root, g, ldir, out
+
+repd = jmut(lambda g, root: f'{g}/report.json'); mand = jmut(lambda g, root: f'{g}/manifest.json'); audd = jmut(lambda g, root: f'{g}/audit.json')
+fjd = jmut(lambda g, root: f'{g}/files.json'); schd = jmut(lambda g, root: f'{g}/schema.json')
+def aud_check_d(name, **kv): return audd(lambda a: a['checks'][name].update(kv))
+def _rm_both(a, b): return both(a, b)
+
+# ---- Z1d kilidi: pozitif yazımlar
+for s in ('ieee14', 'ieee39'):
+    root, g, ldir, out = case_d(f'd_positive_{s}', s, 'write')
+    names = os.listdir(ldir) if os.path.isdir(ldir) else []
+    if names:
+        L = jl(f'{ldir}/{names[0]}'); S = SYS_D[s]; rep = jl(f'{g}/report.json'); man_ = jl(f'{g}/manifest.json'); aud_ = jl(f'{g}/audit.json'); prod = sha(f'{root}/generator/join_table.py')
+        chk = dict(name_ok=names == [S['lock_out']], keys=set(L) == DKEYS, scope=L['scope'] == 'Z1-d birleştirme tablosu',
+                   head=L['package'] == 'Z1d' and L['system'] == s and L['source_v8'] == S['v8'] and L['dir'] == f'runs/{s}_join_v1',
+                   files=L['files'] == {f: sha(f'{g}/{f}') for f in Z1D_FOLDER} and sorted(L['files']) == sorted(Z1D_FOLDER) and L['n_files'] == 8 == len(os.listdir(g)),
+                   producer=L['producer_code_file'] == 'generator/join_table.py' and L['producer_code_sha256'] == prod == man_['code_sha256'],
+                   auditor=L['auditor_code_file'] == 'generator/audit_join.py' and L['auditor_code_sha256'] == sha(f'{root}/generator/audit_join.py') == aud_['code_sha256'],
+                   codetest=L['codetest_file'] == 'generator/code_test_join.py' and L['codetest_sha256'] == sha(f'{root}/generator/code_test_join.py')
+                            and L['codetest_report_file'] == f'runs/join_codetest_{prod[:8]}/report.json' and L['codetest_report_sha256'] == sha(f'{root}/{L["codetest_report_file"]}'),
+                   selftest=L['selftest_file'] == 'generator/selftest_audit_join.py' and L['selftest_sha256'] == sha(f'{root}/generator/selftest_audit_join.py'),
+                   audit=L['audit_verdict'] == 'PASS' and L['audit_n_checks'] == len(checks_d(s)) == aud_['n_checks'] and L['audit_failed'] == [] and L['audit_warnings'] == aud_['warnings'] == ['uyari metni'],
+                   counts=L['n_table_rows'] == rep['n_table_rows'] == 144000 and L['rows'] == rep['rows'] == {'S-a': 14400, 'S-b': 129600} and L['rows_in_row_set'] == rep['rows_in_row_set']
+                          == {'S-a': 14400, 'S-b': S['rowset_b']} and L['rows_dsa_file_ge0'] == rep['rows_dsa_file_ge0'] == {'S-a': 12400, 'S-b': 111600} and L['n_dsa_op_ids'] == rep['n_dsa_op_ids'] == 3100
+                          and L['counts'] == rep['counts'] == counts_d(s),
+                   locks=L['lock_files'] == man_['locks'] == {p: sha(f'{root}/{p}') for p in S['locks']} and L['n_lock_files'] == 6 and len(L['lock_files']) == 6,
+                   files_json=L['files_json_sha256'] == sha(f'{g}/files.json') == L['files']['files.json'],
+                   plan=L['plan_file'] == 'plan_taslak/ZENGINLESTIRME_PLANI_Z1.md' and L['plan_sha256'] == sha(f'{root}/plan_taslak/ZENGINLESTIRME_PLANI_Z1.md'),
+                   card=L['card_file'] == ANNEX_D and L['card_sha256'] == sha(f'{root}/{ANNEX_D}'),
+                   card_def=L['card_def_file'] == 'on_kayit/Z1D_BIRLESTIRME_KARTI.md' and L['card_def_sha256'] == Z1D_PIN == sha(f'{root}/on_kayit/Z1D_BIRLESTIRME_KARTI.md'),
+                   text=L['gate'] == 'scratch gate' and L['decisions'] == 'scratch decisions' and L['open_items'] == ['oi-1', 'oi-2'],
+                   writer=L['writer'] == 'generator/write_lock_z1.py' and L['writer_sha256'] == sha(W),
+                   printed_sha=sha(f'{ldir}/{names[0]}') in out, no_tmp=not any('.tmp' in x for x in os.listdir(ldir)))
+        res.append(dict(case=f'd_positive_content_{s}', ok=all(chk.values()), checks=chk, out_name=names[0]))
+case_d('d_dry_ieee14', 'ieee14', 'dry', run_kw=dict(extra=['--dry']))
+case_d('d_dry_ieee39', 'ieee39', 'dry', run_kw=dict(extra=['--dry']))
+
+# ---- Z1d kilidi: audit.json
+for s in ('ieee14', 'ieee39'):
+    case_d(f'd_refuse_pass_false_{s}', s, 'refuse', post=audd(lambda a: (a.__setitem__('pass_', False), a.__setitem__('failed_checks', ['row_set']))), text='pass_')
+case_d('d_refuse_pass_false_only', 'ieee14', 'refuse', post=audd(lambda a: a.__setitem__('pass_', False)), text='pass_')
+case_d('d_refuse_pass_missing', 'ieee14', 'refuse', post=audd(lambda a: a.pop('pass_')), text='pass_')
+case_d('d_refuse_delivery_verdict_false', 'ieee14', 'refuse', post=audd(lambda a: a.__setitem__('delivery_verdict', False)), text='delivery_verdict')
+case_d('d_refuse_delivery_verdict_missing', 'ieee14', 'refuse', post=audd(lambda a: a.pop('delivery_verdict')), text='delivery_verdict')
+case_d('d_refuse_groups_subset_run', 'ieee14', 'refuse', post=audd(lambda a: (a.__setitem__('groups_spec', [2, 3, 4]), a.__setitem__('delivery_verdict', False))), text='delivery_verdict')
+case_d('d_refuse_groups_list_with_delivery_true', 'ieee14', 'refuse', post=audd(lambda a: a.__setitem__('groups_spec', [2, 3, 4])), text='groups_spec')
+case_d('d_refuse_groups_train_with_delivery_true', 'ieee14', 'refuse', post=audd(lambda a: a.__setitem__('groups_spec', 'train')), text='groups_spec')
+case_d('d_refuse_failed_checks_nonempty', 'ieee14', 'refuse', post=audd(lambda a: a.__setitem__('failed_checks', ['row_set'])), text='failed_checks')
+case_d('d_refuse_failed_checks_missing', 'ieee14', 'refuse', post=audd(lambda a: a.pop('failed_checks')), text='failed_checks')
+case_d('d_refuse_check_failed', 'ieee14', 'refuse', post=aud_check_d('row_order', pass_=False), text='row_order')
+case_d('d_refuse_check_pass_missing', 'ieee14', 'refuse', post=audd(lambda a: a['checks']['row_order'].pop('pass_')), text='row_order')
+case_d('d_refuse_check_skipped', 'ieee14', 'refuse', post=aud_check_d('pre_design_counts', skipped=True), text='atlanmış')
+case_d('d_refuse_check_not_object', 'ieee14', 'refuse', post=audd(lambda a: a['checks'].__setitem__('row_set', True)), text='row_set')
+case_d('d_refuse_checks_empty', 'ieee14', 'refuse', post=audd(lambda a: (a.__setitem__('checks', {}), a.__setitem__('n_checks', 0))), text='checks')
+case_d('d_refuse_checks_is_list', 'ieee14', 'refuse', post=audd(lambda a: a.__setitem__('checks', [dict(pass_=True)])), text='checks')
+case_d('d_refuse_n_checks_mismatch', 'ieee14', 'refuse', post=audd(lambda a: a.__setitem__('n_checks', 69)), text='n_checks')
+case_d('d_refuse_n_checks_float', 'ieee14', 'refuse', post=audd(lambda a: a.__setitem__('n_checks', 70.0)), text='n_checks')
+case_d('d_refuse_auditor_code_sha_mismatch', 'ieee14', 'refuse', post=audd(lambda a: a.__setitem__('code_sha256', '0' * 64)), text='audit_join.py')
+case_d('d_refuse_auditor_code_sha_missing', 'ieee14', 'refuse', post=audd(lambda a: a.pop('code_sha256')), text='code_sha256')
+case_d('d_refuse_auditor_changed_on_disk', 'ieee14', 'refuse', post=append(lambda g, root: f'{root}/generator/audit_join.py'), text='audit_join.py')
+case_d('d_refuse_audit_system_mismatch', 'ieee14', 'refuse', post=audd(lambda a: a.__setitem__('system', 'ieee39')), text='sistemi')
+case_d('d_refuse_audit_run_dir_other', 'ieee14', 'refuse', post=audd(lambda a: a.__setitem__('run_dir', 'ieee14')), text='run_dir')
+case_d('d_refuse_audit_card_expected', 'ieee14', 'refuse', post=audd(lambda a: a.__setitem__('card_sha256_expected', '0' * 64)), text='card_sha256_expected')
+case_d('d_refuse_audit_warnings_not_text', 'ieee14', 'refuse', post=audd(lambda a: a.__setitem__('warnings', [1, 2])), text='warnings')
+case_d('d_refuse_audit_warnings_not_list', 'ieee14', 'refuse', post=audd(lambda a: a.__setitem__('warnings', 'x')), text='warnings')
+case_d('d_positive_audit_warnings_empty', 'ieee14', 'write', post=audd(lambda a: a.__setitem__('warnings', [])))
+case_d('d_refuse_audit_n_rows_vs_report', 'ieee14', 'refuse', post=audd(lambda a: a.__setitem__('n_rows', 143999)), text='n_rows')
+case_d('d_refuse_audit_rows_vs_report_sa', 'ieee14', 'refuse', post=audd(lambda a: a['rows'].__setitem__('train/sa', 8641)), text='satır sayıları')
+case_d('d_refuse_audit_rows_vs_report_sb', 'ieee14', 'refuse', post=audd(lambda a: a['rows'].__setitem__('train/sb', 77761)), text='satır sayıları')
+case_d('d_refuse_audit_rows_missing', 'ieee14', 'refuse', post=audd(lambda a: a.pop('rows')), text='audit.json rows')
+case_d('d_refuse_audit_unparsable', 'ieee14', 'refuse', post=lambda g, root: wr(f'{g}/audit.json', '{bad'), text='audit.json')
+case_d('d_refuse_audit_not_object', 'ieee14', 'refuse', post=lambda g, root: wr(f'{g}/audit.json', '[1]'), text='nesne')
+
+# ---- Z1d kilidi: klasör içeriği
+case_d('d_refuse_extra_file', 'ieee14', 'refuse', post=lambda g, root: wr(f'{g}/notes.txt', 'x'), text='beklenmeyen')
+case_d('d_refuse_extra_file_before_audit', 'ieee14', 'refuse', pre_files=lambda g, root: wr(f'{g}/notes.txt', 'x'), text='beklenmeyen')
+case_d('d_refuse_subfolder', 'ieee14', 'refuse', post=lambda g, root: os.makedirs(f'{g}/sub'), text='alt klasör')
+for fn in Z1D_FOLDER: case_d(f'd_refuse_missing_{fn.split(".")[0]}', 'ieee14', 'refuse', post=remove(lambda g, root, fn=fn: f'{g}/{fn}'), text='zorunlu dosya')
+case_d('d_refuse_lock_file_inside_dir', 'ieee14', 'refuse', post=lambda g, root: wr(f'{g}/analiz_kumesi_kilidi_ieee14_ek_Z1d.json', '{}'), text='beklenmeyen')
+case_d('d_refuse_constants_json_inside_dir', 'ieee14', 'refuse', post=lambda g, root: wr(f'{g}/constants.json', '{}'), text='beklenmeyen')
+
+# ---- Z1d kilidi: report.json
+case_d('d_refuse_report_system', 'ieee14', 'refuse', post=repd(lambda r: r.__setitem__('system', 'ieee39')), text='sistemi')
+case_d('d_refuse_report_groups_spec', 'ieee14', 'refuse', post=repd(lambda r: r.__setitem__('groups_spec', 'train')), text='groups_spec')
+case_d('d_refuse_report_schema', 'ieee14', 'refuse', post=repd(lambda r: r.__setitem__('schema', 'x/1')), text='schema')
+case_d('d_refuse_report_card_file', 'ieee14', 'refuse', post=repd(lambda r: r.__setitem__('card_file', ANNEX_D)), text='card_file')
+case_d('d_refuse_report_card_sha', 'ieee14', 'refuse', post=repd(lambda r: r.__setitem__('card_sha256', '9' * 64)), text='card_sha256')
+case_d('d_refuse_report_n_table_rows', 'ieee14', 'refuse', post=repd(lambda r: r.__setitem__('n_table_rows', 143999)), text='n_table_rows')
+case_d('d_refuse_report_n_table_rows_train_only', 'ieee14', 'refuse', post=repd(lambda r: r.__setitem__('n_table_rows', 86400)), text='n_table_rows')
+case_d('d_refuse_report_rows_sa_off_by_one', 'ieee14', 'refuse', post=repd(lambda r: r['rows'].__setitem__('S-a', 14401)), text='rows')
+case_d('d_refuse_report_rows_sb_off_by_one', 'ieee14', 'refuse', post=repd(lambda r: r['rows'].__setitem__('S-b', 129599)), text='rows')
+case_d('d_refuse_report_rows_float', 'ieee14', 'refuse', post=repd(lambda r: r['rows'].__setitem__('S-a', 14400.0)), text='rows')
+case_d('d_refuse_report_rows_missing_key', 'ieee14', 'refuse', post=repd(lambda r: r['rows'].pop('S-b')), text='rows')
+case_d('d_refuse_report_rows_extra_key', 'ieee14', 'refuse', post=repd(lambda r: r['rows'].__setitem__('S-c', 1)), text='rows')
+case_d('d_refuse_report_rows_missing', 'ieee14', 'refuse', post=repd(lambda r: r.pop('rows')), text='rows')
+case_d('d_refuse_report_rowset_ieee14_sb_off_by_one', 'ieee14', 'refuse', post=repd(lambda r: r['rows_in_row_set'].__setitem__('S-b', 115263)), text='rows_in_row_set')
+case_d('d_refuse_report_rowset_ieee14_sa_off_by_one', 'ieee14', 'refuse', post=repd(lambda r: r['rows_in_row_set'].__setitem__('S-a', 14399)), text='rows_in_row_set')
+case_d('d_refuse_report_rowset_ieee14_with_ieee39_counts', 'ieee14', 'refuse', post=repd(lambda r: r['rows_in_row_set'].__setitem__('S-b', 116800)), text='rows_in_row_set')
+case_d('d_refuse_report_rowset_ieee39_with_ieee14_counts', 'ieee39', 'refuse', post=repd(lambda r: r['rows_in_row_set'].__setitem__('S-b', 115262)), text='rows_in_row_set')
+case_d('d_refuse_report_rowset_missing', 'ieee39', 'refuse', post=repd(lambda r: r.pop('rows_in_row_set')), text='rows_in_row_set')
+case_d('d_refuse_report_dsa_ge0_sa', 'ieee14', 'refuse', post=repd(lambda r: r['rows_dsa_file_ge0'].__setitem__('S-a', 12401)), text='rows_dsa_file_ge0')
+case_d('d_refuse_report_dsa_ge0_sb', 'ieee14', 'refuse', post=repd(lambda r: r['rows_dsa_file_ge0'].__setitem__('S-b', 111599)), text='rows_dsa_file_ge0')
+case_d('d_refuse_report_dsa_ge0_missing', 'ieee14', 'refuse', post=repd(lambda r: r.pop('rows_dsa_file_ge0')), text='rows_dsa_file_ge0')
+case_d('d_refuse_report_dsa_neg_wrong', 'ieee14', 'refuse', post=repd(lambda r: r['rows_dsa_file_neg'].__setitem__('S-b', 17999)), text='rows_dsa_file_neg')
+case_d('d_refuse_report_dsa_neg_missing', 'ieee14', 'refuse', post=repd(lambda r: r.pop('rows_dsa_file_neg')), text='rows_dsa_file_neg')
+case_d('d_refuse_report_n_dsa_op_ids', 'ieee14', 'refuse', post=repd(lambda r: r.__setitem__('n_dsa_op_ids', 1860)), text='n_dsa_op_ids')
+case_d('d_refuse_report_n_dsa_op_ids_missing', 'ieee14', 'refuse', post=repd(lambda r: r.pop('n_dsa_op_ids')), text='n_dsa_op_ids')
+case_d('d_refuse_report_precond_expected_unchecked', 'ieee14', 'refuse', post=repd(lambda r: r['preconditions'].__setitem__('expected_counts_checked', False)), text='preconditions')
+case_d('d_refuse_report_precond_failed', 'ieee14', 'refuse', post=repd(lambda r: r['preconditions'].__setitem__('passed', False)), text='preconditions')
+case_d('d_refuse_report_group_ids_short', 'ieee14', 'refuse', post=repd(lambda r: r.__setitem__('group_ids', list(range(72)))), text='group_ids')
+case_d('d_refuse_report_n_files', 'ieee14', 'refuse', pre_rep=lambda r: r.__setitem__('n_files', 511), text='n_files')
+# counts düğümü (bölme × aşama): aşama toplamları
+for ci, cn in ((2, 'n_rows'), (3, 'n_in_row_set'), (4, 'n_dsa_file_ge0'), (5, 'n_dsa_distinct_op_id')):
+    dl = 1 if ci == 2 else -1
+    case_d(f'd_refuse_report_counts_sum_{cn}_sa', 'ieee14', 'refuse', post=repd(lambda r, ci=ci, dl=dl: r['counts']['rows'][0].__setitem__(ci, r['counts']['rows'][0][ci] + dl)), text='aşama toplamları')
+    case_d(f'd_refuse_report_counts_sum_{cn}_sb', 'ieee14', 'refuse', post=repd(lambda r, ci=ci, dl=dl: r['counts']['rows'][4].__setitem__(ci, r['counts']['rows'][4][ci] + dl)), text='aşama toplamları')
+case_d('d_refuse_report_counts_missing', 'ieee14', 'refuse', post=repd(lambda r: r.pop('counts')), text='counts')
+case_d('d_refuse_report_counts_columns', 'ieee14', 'refuse', post=repd(lambda r: r['counts'].__setitem__('columns', ['split', 'stage', 'n'])), text='counts')
+case_d('d_refuse_report_counts_row_short', 'ieee14', 'refuse', post=repd(lambda r: r['counts']['rows'][0].pop()), text='counts')
+case_d('d_refuse_report_counts_row_float', 'ieee14', 'refuse', post=repd(lambda r: r['counts']['rows'][0].__setitem__(2, 8640.0)), text='counts')
+case_d('d_refuse_report_counts_duplicate_cell', 'ieee14', 'refuse', post=repd(lambda r: r['counts']['rows'].append(list(r['counts']['rows'][0]))), text='counts')
+case_d('d_refuse_report_counts_unknown_split', 'ieee14', 'refuse', post=repd(lambda r: r['counts']['rows'][0].__setitem__(0, 'dev')), text='counts')
+case_d('d_refuse_report_counts_unknown_stage', 'ieee14', 'refuse', post=repd(lambda r: r['counts']['rows'][0].__setitem__(1, 'sc')), text='counts')
+case_d('d_refuse_report_counts_subset_exceeds', 'ieee14', 'refuse', post=repd(lambda r: (r['counts']['rows'][0].__setitem__(2, 8639), r['counts']['rows'][1].__setitem__(2, 1921))), text='counts')
+case_d('d_positive_counts_swap_rows_between_splits', 'ieee14', 'write', pre_rep=lambda r: (r['counts']['rows'].__setitem__(0, ['train', 'sa', *r['counts']['rows'][1][2:]]), r['counts']['rows'].__setitem__(1, ['val', 'sa', 8640, 8640, 7440, 1860])),
+       pre_aud=lambda a: (a['counts'].__setitem__(0, dict(a['counts'][0], rows=1920, in_row_set=1920, dsa_rows=1653, dsa_ops=413)), a['counts'].__setitem__(1, dict(a['counts'][1], rows=8640, in_row_set=8640, dsa_rows=7440, dsa_ops=1860))))
+case_d('d_refuse_tampered_report', 'ieee14', 'refuse', post=repd(lambda r: r.__setitem__('n_tamper', 1)), text='files SHA')
+case_d('d_refuse_tampered_access_log', 'ieee14', 'refuse', post=append(lambda g, root: f'{g}/access_log.jsonl', '\n'), text='files SHA')
+case_d('d_refuse_tampered_npz', 'ieee14', 'refuse', post=append(lambda g, root: f'{g}/join_table.npz', 'x'), text='files SHA')
+case_d('d_refuse_tampered_schema', 'ieee14', 'refuse', post=schd(lambda o: o.__setitem__('n_tamper', 1)), text='files SHA')
+case_d('d_refuse_tampered_files_json', 'ieee14', 'refuse', post=fjd(lambda o: o.__setitem__('n_tamper', 1)), text='files SHA')
+case_d('d_refuse_report_unparsable', 'ieee14', 'refuse', post=lambda g, root: wr(f'{g}/report.json', '{bad'), text='report.json')
+case_d('d_refuse_schema_unparsable', 'ieee14', 'refuse', post=lambda g, root: wr(f'{g}/schema.json', '{bad'), text='schema.json')
+case_d('d_refuse_files_json_unparsable', 'ieee14', 'refuse', post=lambda g, root: wr(f'{g}/files.json', '{bad'), text='files.json')
+
+# ---- Z1d kilidi: manifest.json (P-3 dahil)
+case_d('d_refuse_manifest_system', 'ieee14', 'refuse', post=mand(lambda m: m.__setitem__('system', 'ieee39')), text='sistemi')
+case_d('d_refuse_manifest_groups_spec_train', 'ieee14', 'refuse', post=mand(lambda m: m.__setitem__('groups_spec', 'train')), text='groups_spec')
+case_d('d_refuse_manifest_schema', 'ieee14', 'refuse', post=mand(lambda m: m.__setitem__('schema', 'x/1')), text='schema')
+case_d('d_refuse_manifest_code_sha_P3', 'ieee14', 'refuse', post=mand(lambda m: m.__setitem__('code_sha256', '0' * 64)), text='join_table.py')
+case_d('d_refuse_manifest_code_file', 'ieee14', 'refuse', post=mand(lambda m: m.__setitem__('code_file', 'generator/other.py')), text='code_file')
+case_d('d_refuse_producer_changed_on_disk_P3', 'ieee14', 'refuse', post=append(lambda g, root: f'{root}/generator/join_table.py'), text='join_table.py')
+case_d('d_refuse_manifest_card_sha', 'ieee14', 'refuse', post=mand(lambda m: m.__setitem__('card_sha256', '8' * 64)), text='card_sha256')
+case_d('d_refuse_manifest_card_file', 'ieee14', 'refuse', post=mand(lambda m: m.__setitem__('card_file', ANNEX_D)), text='card_file')
+case_d('d_refuse_manifest_python', 'ieee14', 'refuse', post=mand(lambda m: m.__setitem__('python', '3.12.9')), text='python')
+case_d('d_refuse_manifest_numpy', 'ieee14', 'refuse', post=mand(lambda m: m.__setitem__('numpy', '2.3.4')), text='numpy')
+case_d('d_refuse_manifest_python_missing', 'ieee14', 'refuse', post=mand(lambda m: m.pop('python')), text='python')
+case_d('d_refuse_manifest_group_ids', 'ieee14', 'refuse', post=mand(lambda m: m.__setitem__('group_ids', list(range(1, 121)))), text='group_ids')
+case_d('d_refuse_manifest_n_table_rows', 'ieee14', 'refuse', post=mand(lambda m: m.__setitem__('n_table_rows', 7)), text='n_table_rows')
+case_d('d_refuse_manifest_files_key_missing', 'ieee14', 'refuse', post=mand(lambda m: m['files'].pop('access_log.jsonl')), text='files anahtarları')
+case_d('d_refuse_manifest_files_key_files_json_missing', 'ieee14', 'refuse', post=mand(lambda m: m['files'].pop('files.json')), text='files anahtarları')
+case_d('d_refuse_manifest_files_extra_key', 'ieee14', 'refuse', post=mand(lambda m: m['files'].__setitem__('audit.json', '1' * 64)), text='files anahtarları')
+case_d('d_refuse_manifest_files_extra_key_manifest', 'ieee14', 'refuse', post=mand(lambda m: m['files'].__setitem__('manifest.json', '1' * 64)), text='files anahtarları')
+for fn in Z1D_MANIFEST_FILES_T: case_d(f'd_refuse_manifest_files_sha_{fn.split(".")[0]}', 'ieee14', 'refuse', post=mand(lambda m, fn=fn: m['files'].__setitem__(fn, '1' * 64)), text='files SHA')
+case_d('d_refuse_manifest_access_log_entries', 'ieee14', 'refuse', post=mand(lambda m: m.__setitem__('access_log_entries', 8)), text='access_log_entries')
+case_d('d_refuse_manifest_unparsable', 'ieee14', 'refuse', post=lambda g, root: wr(f'{g}/manifest.json', '{bad'), text='manifest.json')
+for s in ('ieee14', 'ieee39'):
+    S = SYS_D[s]
+    for i, nm in enumerate(('root', 'sa', 'sb', 'g', 'z1c', 'z1b')):
+        case_d(f'd_refuse_lock_missing_in_manifest_{nm}_{s}', s, 'refuse', post=mand(lambda m, S=S, i=i: m['locks'].pop(S['locks'][i])), text='locks anahtarları')
+        case_d(f'd_refuse_lock_sha_manifest_{nm}_{s}', s, 'refuse', post=mand(lambda m, S=S, i=i: m['locks'].__setitem__(S['locks'][i], '5' * 64)), text='lock_files SHA')
+        case_d(f'd_refuse_lock_changed_on_disk_{nm}_{s}', s, 'refuse', post=append(lambda g, root, S=S, i=i: f'{root}/{S["locks"][i]}', ' '), text='lock_files SHA')
+        case_d(f'd_refuse_lock_missing_on_disk_{nm}_{s}', s, 'refuse', post=remove(lambda g, root, S=S, i=i: f'{root}/{S["locks"][i]}'), text='kaynak kilit')
+case_d('d_refuse_lock_extra_in_manifest', 'ieee14', 'refuse', post=mand(lambda m: m['locks'].__setitem__('on_kayit/analiz_kumesi_kilidi_ieee14_ek_Z1a.json', '5' * 64)), text='locks anahtarları')
+case_d('d_refuse_lock_ieee39_name_in_ieee14_manifest', 'ieee14', 'refuse', post=mand(lambda m: m.__setitem__('locks', {k.replace('ieee14', 'ieee39'): v for k, v in m['locks'].items()})), text='locks anahtarları')
+case_d('d_refuse_manifest_locks_missing', 'ieee14', 'refuse', post=mand(lambda m: m.pop('locks')), text='locks anahtarları')
+
+# ---- Z1d kilidi: files.json (her girdinin SHA'sı diskle aynı; biçim)
+case_d('d_refuse_fj_entry_sha_wrong', 'ieee14', 'refuse', pre_fj=lambda fj, root: fj['files'][3].__setitem__('sha256', '2' * 64), text='files.json SHA')
+case_d('d_refuse_fj_entry_sha_malformed', 'ieee14', 'refuse', pre_fj=lambda fj, root: fj['files'][3].__setitem__('sha256', 'xyz'), text='biçimsiz')
+case_d('d_refuse_fj_entry_file_missing_on_disk', 'ieee14', 'refuse', pre_fj=lambda fj, root: os.remove(f"{root}/{fj['files'][4]['path']}"), text='diskte yok')
+case_d('d_refuse_fj_entry_changed_on_disk', 'ieee14', 'refuse', pre_fj=lambda fj, root: open(f"{root}/{fj['files'][5]['path']}", 'a').write('x'), text='files.json SHA')
+case_d('d_refuse_fj_entry_changed_on_disk_after_audit', 'ieee14', 'refuse', post=lambda g, root: open(f"{root}/{jl(f'{g}/files.json')['files'][0]['path']}", 'a').write('x'), text='files.json SHA')
+case_d('d_refuse_fj_duplicate_path', 'ieee14', 'refuse', pre_fj=lambda fj, root: fj['files'][1].__setitem__('path', fj['files'][0]['path']), text='yinelenen')
+case_d('d_refuse_fj_index_wrong', 'ieee14', 'refuse', pre_fj=lambda fj, root: fj['files'][2].__setitem__('index', 7), text='biçimsiz')
+case_d('d_refuse_fj_kind_unknown', 'ieee14', 'refuse', pre_fj=lambda fj, root: fj['files'][2].__setitem__('kind', 'labels'), text='biçimsiz')
+case_d('d_refuse_fj_path_traversal', 'ieee14', 'refuse', pre_fj=lambda fj, root: (wr(f'{os.path.dirname(root)}/outside.dat', 'o'), fj['files'][0].update(path='../outside.dat', sha256=sha(f'{os.path.dirname(root)}/outside.dat'))), text='kök dışına')
+case_d('d_refuse_fj_path_absolute', 'ieee14', 'refuse', pre_fj=lambda fj, root: fj['files'][0].update(path=f"{root}/{fj['files'][0]['path']}"), text='mutlak')
+case_d('d_refuse_fj_schema', 'ieee14', 'refuse', pre_fj=lambda fj, root: fj.__setitem__('schema', 'join_files/2'), text='files.json schema')
+case_d('d_refuse_fj_system', 'ieee14', 'refuse', pre_fj=lambda fj, root: fj.__setitem__('system', 'ieee39'), text='files.json sistemi')
+case_d('d_refuse_fj_files_empty', 'ieee14', 'refuse', pre_fj=lambda fj, root: fj.__setitem__('files', []), text='files.json files')
+case_d('d_refuse_fj_files_not_list', 'ieee14', 'refuse', pre_fj=lambda fj, root: fj.__setitem__('files', {'a': 1}), text='files.json files')
+case_d('d_refuse_fj_entry_not_object', 'ieee14', 'refuse', pre_fj=lambda fj, root: fj['files'].__setitem__(0, 'x'), text='biçimsiz')
+case_d('d_refuse_fj_n_entries_vs_report', 'ieee14', 'refuse', pre_fj=lambda fj, root: None, pre_rep=lambda r: r.__setitem__('n_files', 17), text='n_files')
+
+# files.json tam koşu tür sayıları, manifest.input_files bağı, audit.json totals/counts
+case_d('d_refuse_fj_kind_count_short', 'ieee14', 'refuse', pre_fj=lambda fj, root: fj['files'].pop(), text='tür sayıları')
+case_d('d_refuse_fj_kind_count_train_only_shape', 'ieee14', 'refuse', pre_fj=lambda fj, root: fj.__setitem__('files', [dict(e, index=i) for i, e in enumerate(e for e in fj['files'] if e['kind'] in ('points', 'dsa_labels', 'strata', 'features_primary'))]), text='tür sayıları')
+case_d('d_refuse_fj_kind_count_extra_strata', 'ieee14', 'refuse', pre_fj=lambda fj, root: (wr(f'{root}/runs/src_x/strata_extra.dat', 'e'), fj['files'].append(dict(index=len(fj['files']), kind='strata', path='runs/src_x/strata_extra.dat', sha256=sha(f'{root}/runs/src_x/strata_extra.dat')))), text='tür sayıları')
+case_d('d_refuse_input_files_sha_differs', 'ieee14', 'refuse', pre_man=lambda m, g, root: m['input_files']['graph'].__setitem__(sorted(m['input_files']['graph'])[0], '3' * 64), text='input_files')
+case_d('d_refuse_input_files_path_missing', 'ieee14', 'refuse', pre_man=lambda m, g, root: m['input_files']['loc'].pop(sorted(m['input_files']['loc'])[0]), text='input_files')
+case_d('d_refuse_input_files_extra_path', 'ieee14', 'refuse', pre_man=lambda m, g, root: m['input_files']['records_a'].__setitem__('runs/other.dat', '3' * 64), text='input_files')
+case_d('d_refuse_input_files_kind_missing', 'ieee14', 'refuse', pre_man=lambda m, g, root: m['input_files'].pop('attack_log'), text='input_files')
+case_d('d_refuse_input_files_kind_extra', 'ieee14', 'refuse', pre_man=lambda m, g, root: m['input_files'].__setitem__('other', {}), text='input_files')
+case_d('d_refuse_input_files_missing', 'ieee14', 'refuse', pre_man=lambda m, g, root: m.pop('input_files'), text='input_files')
+for tk, tv in (('rows', {'sa': 14400, 'sb': 129599}), ('in_row_set', {'sa': 14400, 'sb': 1}), ('dsa_rows', {'sa': 12399, 'sb': 111600}), ('no_dsa_rows', {'sa': 2000, 'sb': 17999})):
+    case_d(f'd_refuse_audit_totals_{tk}_wrong', 'ieee14', 'refuse', pre_aud=lambda a, tk=tk, tv=tv: a['totals'].__setitem__(tk, tv), text=f'totals.{tk}')
+    case_d(f'd_refuse_audit_totals_{tk}_missing', 'ieee14', 'refuse', pre_aud=lambda a, tk=tk: a['totals'].pop(tk), text=f'totals.{tk}')
+case_d('d_refuse_audit_totals_dsa_op_ids_wrong', 'ieee14', 'refuse', pre_aud=lambda a: a['totals'].__setitem__('dsa_op_ids', 1860), text='totals.dsa_op_ids')
+case_d('d_refuse_audit_totals_dsa_op_ids_missing', 'ieee14', 'refuse', pre_aud=lambda a: a['totals'].pop('dsa_op_ids'), text='totals.dsa_op_ids')
+case_d('d_refuse_audit_totals_missing', 'ieee14', 'refuse', pre_aud=lambda a: a.pop('totals'), text='audit.json totals')
+case_d('d_refuse_audit_totals_train_only_values', 'ieee14', 'refuse', pre_aud=lambda a: a.__setitem__('totals', dict(rows={'sa': 8640, 'sb': 77760}, in_row_set={'sa': 8640, 'sb': 69157}, dsa_op_ids=1860, dsa_rows={'sa': 7440, 'sb': 66960}, no_dsa_rows={'sa': 1200, 'sb': 10800})), text='totals')
+case_d('d_refuse_audit_counts_cell_wrong', 'ieee14', 'refuse', pre_aud=lambda a: a['counts'][0].__setitem__('rows', a['counts'][0]['rows'] + 1), text='audit.json counts')
+case_d('d_refuse_audit_counts_missing', 'ieee14', 'refuse', pre_aud=lambda a: a.__setitem__('counts', []), text='audit.json counts')
+case_d('d_refuse_audit_n_groups', 'ieee14', 'refuse', pre_aud=lambda a: a.__setitem__('n_groups', 72), text='n_groups')
+case_d('d_refuse_audit_n_files_expected', 'ieee14', 'refuse', pre_aud=lambda a: a.__setitem__('n_files_expected', 511), text='n_files_expected')
+
+# ---- Z1d kilidi: kod sınaması raporu ve kod dosyaları
+def ct_path_d(root): return f'{root}/runs/join_codetest_{sha(f"{root}/generator/join_table.py")[:8]}/report.json'
+case_d('d_refuse_codetest_report_missing', 'ieee14', 'refuse', post=lambda g, root: os.remove(ct_path_d(root)), text='kod sınaması raporu yok')
+case_d('d_refuse_codetest_report_unparsable', 'ieee14', 'refuse', post=lambda g, root: wr(ct_path_d(root), '{bad'), text='runs/join_codetest')
+case_d('d_refuse_codetest_all_pass_false', 'ieee14', 'refuse', post=lambda g, root: jd(dict(jl(ct_path_d(root)), all_pass=False), ct_path_d(root)), text='all_pass')
+case_d('d_refuse_codetest_all_pass_missing', 'ieee14', 'refuse', post=lambda g, root: jd({k: v for k, v in jl(ct_path_d(root)).items() if k != 'all_pass'}, ct_path_d(root)), text='all_pass')
+case_d('d_refuse_codetest_code_sha_mismatch', 'ieee14', 'refuse', post=lambda g, root: jd(dict(jl(ct_path_d(root)), code=dict(file='generator/join_table.py', sha256='0' * 64)), ct_path_d(root)), text='code.sha256')
+case_d('d_refuse_codetest_code_file_wrong', 'ieee14', 'refuse', post=lambda g, root: jd(dict(jl(ct_path_d(root)), code=dict(file='generator/other.py', sha256=sha(f'{root}/generator/join_table.py'))), ct_path_d(root)), text='code.sha256')
+case_d('d_refuse_codetest_test_code_sha', 'ieee14', 'refuse', post=append(lambda g, root: f'{root}/generator/code_test_join.py'), text='code_test_join.py')
+case_d('d_refuse_codetest_test_code_sha_missing', 'ieee14', 'refuse', post=lambda g, root: jd({k: v for k, v in jl(ct_path_d(root)).items() if k != 'test_code_sha256'}, ct_path_d(root)), text='test_code_sha256')
+case_d('d_refuse_codetest_card_sha', 'ieee14', 'refuse', post=lambda g, root: jd(dict(jl(ct_path_d(root)), card_sha256='0' * 64), ct_path_d(root)), text='card_sha256')
+case_d('d_refuse_codetest_report_wrong_producer_prefix', 'ieee14', 'refuse', post=lambda g, root: shutil.move(os.path.dirname(ct_path_d(root)), f'{root}/runs/join_codetest_deadbeef'), text='kod sınaması raporu yok')
+for f in ('selftest_audit_join.py', 'code_test_join.py', 'audit_join.py', 'join_table.py'):
+    case_d(f'd_refuse_code_file_missing_{f.split(".")[0]}', 'ieee14', 'refuse', post=remove(lambda g, root, f=f: f'{root}/generator/{f}'), text=f'{f} yok')
+case_d('d_positive_selftest_edit_recorded_in_lock', 'ieee14', 'write', post=append(lambda g, root: f'{root}/generator/selftest_audit_join.py'))   # öz-sınama SHA'sı yalnız kilide yazılır (kabul)
+case_d('d_refuse_card_def_changed_on_disk', 'ieee14', 'refuse', post=append(lambda g, root: f'{root}/on_kayit/Z1D_BIRLESTIRME_KARTI.md'), text='tanım kartı')
+case_d('d_refuse_card_def_missing_on_disk', 'ieee14', 'refuse', post=remove(lambda g, root: f'{root}/on_kayit/Z1D_BIRLESTIRME_KARTI.md'), text='tanım kartı')
+
+# ---- Z1d: denetimin okuduğu baytlara bağ (Z1b §6 emsali): audit_access_log.jsonl role == 'audit-read'
+def resync_d(system):
+    """Denetimden SONRA değiştirilmiş dosyalar için manifest.files'ı yeniden eşitler (yalnız audit-read bağı yakalayabilir)."""
+    def m_(g, root):
+        m = jl(f'{g}/manifest.json'); m['files'] = {fn: sha(f'{g}/{fn}') for fn in Z1D_MANIFEST_FILES_T}; jd(m, f'{g}/manifest.json')
+    return m_
+def swap_counts_d(r):
+    a, b = r['counts']['rows'][0], r['counts']['rows'][1]; r['counts']['rows'][0] = [a[0], a[1], *b[2:]]; r['counts']['rows'][1] = [b[0], b[1], *a[2:]]
+def drop_ar_d(name): return rewrite_log(lambda rows: [r for r in rows if not (r.get('role') == 'audit-read' and r['path'].endswith('/' + name))])
+def stale_ar_d(name, sh='6' * 64):
+    def f(rows):
+        for r in rows:
+            if r.get('role') == 'audit-read' and r['path'].endswith('/' + name): r['sha256'] = sh
+        return rows
+    return rewrite_log(f)
+def dup_ar_d(name, same=False):
+    def f(rows):
+        d = [r for r in rows if r.get('role') == 'audit-read' and r['path'].endswith('/' + name)][0]
+        return rows + [dict(d) if same else dict(d, sha256='7' * 64)]
+    return rewrite_log(f)
+for s in ('ieee14', 'ieee39'):
+    case_d(f'd_refuse_ar_report_changed_after_audit_resynced_{s}', s, 'refuse', post=both(repd(lambda r: r['hygiene'].__setitem__('note', 'edited after audit')), resync_d(s)), text='audit-read')
+    case_d(f'd_refuse_ar_npz_changed_after_audit_resynced_{s}', s, 'refuse', post=both(append(lambda g, root: f'{g}/join_table.npz', 'x'), resync_d(s)), text='audit-read')
+case_d('d_refuse_ar_access_log_changed_after_audit_resynced', 'ieee14', 'refuse', post=both(append(lambda g, root: f'{g}/access_log.jsonl', '\n'), resync_d('ieee14')), text='audit-read')
+case_d('d_refuse_ar_manifest_changed_after_audit_resynced', 'ieee14', 'refuse', post=both(mand(lambda m: m.__setitem__('note', 'edited after audit')), resync_d('ieee14')), text='audit-read')
+case_d('d_refuse_ar_schema_changed_after_audit_resynced', 'ieee14', 'refuse', post=both(schd(lambda o: o.__setitem__('note', 'edited after audit')), resync_d('ieee14')), text='audit-read')
+case_d('d_refuse_ar_files_json_changed_after_audit_resynced', 'ieee14', 'refuse', post=both(fjd(lambda o: o.__setitem__('note', 'edited after audit')), resync_d('ieee14')), text='audit-read')
+for fn in Z1D_AUDIT_READ:
+    tag = fn.split('.')[0]
+    case_d(f'd_refuse_ar_entry_missing_{tag}', 'ieee14', 'refuse', post=drop_ar_d(fn), text='audit-read kaydı yok')
+    case_d(f'd_refuse_ar_entry_stale_sha_{tag}', 'ieee14', 'refuse', post=stale_ar_d(fn), text='audit-read SHA')
+    case_d(f'd_refuse_ar_entry_conflicting_dup_{tag}', 'ieee14', 'refuse', post=dup_ar_d(fn), text='audit-read SHA')
+case_d('d_positive_ar_identical_duplicate_ok', 'ieee14', 'write', post=dup_ar_d('report.json', same=True))
+case_d('d_refuse_ar_extra_entry_audit_json', 'ieee14', 'refuse', post=rewrite_log(lambda rows: rows + [dict(role='audit-read', path='runs/ieee14_join_v1/audit.json', sha256='0' * 64)]), text='beklenmeyen audit-read')
+case_d('d_refuse_ar_extra_entry_unknown_file', 'ieee14', 'refuse', post=rewrite_log(lambda rows: rows + [dict(role='audit-read', path='runs/ieee14_join_v1/other.bin', sha256='0' * 64)]), text='beklenmeyen audit-read')
+case_d('d_refuse_ar_role_changed_to_stat', 'ieee14', 'refuse', post=rewrite_log(lambda rows: [dict(r, role='stat') if (r.get('role') == 'audit-read' and r['path'].endswith('/report.json')) else r for r in rows]), text='audit-read kaydı yok')
+case_d('d_refuse_ar_log_unparsable', 'ieee14', 'refuse', post=lambda g, root: open(f'{g}/audit_access_log.jsonl', 'a').write('{bad json\n'), text='çözümlenemedi')
+case_d('d_refuse_ar_log_empty', 'ieee14', 'refuse', post=lambda g, root: wr(f'{g}/audit_access_log.jsonl', ''), text='audit-read kaydı yok')
+case_d('d_refuse_ar_entry_without_sha', 'ieee14', 'refuse', post=rewrite_log(lambda rows: rows + [dict(role='audit-read', path='runs/ieee14_join_v1/report.json')]), text='path/sha256')
+case_d('d_refuse_ar_entries_point_to_other_folder', 'ieee14', 'refuse', post=rewrite_log(lambda rows: [dict(r, path=r['path'].replace('ieee14_join_v1', 'elsewhere')) if r.get('role') == 'audit-read' else r for r in rows]), text='audit-read kaydı yok')
+case_d('d_positive_ar_abs_logpaths_ieee14', 'ieee14', 'write', abs_log=True)
+case_d('d_positive_ar_abs_logpaths_ieee39', 'ieee39', 'write', abs_log=True)
+
+# B-1/S-1: lock counts = report counts; report.json counts ile audit.json counts hücre hücre eşit (aşama toplamları korunur)
+def move_cell(rows, col):
+    """sb/train ve sb/val hücrelerinde (col) 1 birim kaydır: aşama toplamı sabit, alt küme ≤ üst küme korunur."""
+    rows[4][col] -= 1; rows[5][col] += 1
+def resync_ar_d(g, root):
+    """audit_access_log.jsonl'daki audit-read SHA'larını bugünkü dosyalara eşitler (yalnız S-1 yakalayabilir)."""
+    rows = [json.loads(l) for l in open(f'{g}/audit_access_log.jsonl') if l.strip()]
+    for r in rows:
+        if r.get('role') == 'audit-read' and os.path.basename(r['path']) in Z1D_AUDIT_READ: r['sha256'] = sha(f"{g}/{os.path.basename(r['path'])}")
+    open(f'{g}/audit_access_log.jsonl', 'w').write(''.join(json.dumps(r) + '\n' for r in rows))
+for ci, cn in ((2, 'rows'), (3, 'in_row_set'), (4, 'dsa_rows'), (5, 'dsa_ops')):
+    case_d(f'd_refuse_s1_audit_counts_cell_moved_{cn}', 'ieee14', 'refuse', pre_aud=lambda a, cn=cn: (a['counts'][4].__setitem__(cn, a['counts'][4][cn] - 1), a['counts'][5].__setitem__(cn, a['counts'][5][cn] + 1)), text='audit.json counts hücresi')
+    case_d(f'd_refuse_s1_report_counts_cell_moved_resynced_{cn}', 'ieee14', 'refuse', post=both(repd(lambda r, ci=ci: move_cell(r['counts']['rows'], ci)), resync_d('ieee14'), resync_ar_d), text='audit.json counts hücresi')
+case_d('d_refuse_s1_audit_counts_duplicate_cell', 'ieee14', 'refuse', pre_aud=lambda a: a['counts'][3].__setitem__('split', 'train'), text='yinelenen')
+case_d('d_refuse_s1_audit_counts_cell_set_differs', 'ieee14', 'refuse', pre_aud=lambda a: a['counts'][3].__setitem__('split', 'dev'), text='kümesi')
+
+# ---- Z1d kilidi: argümanlar / kart / üzerine yazma / kilit klasörü
+case_d('d_refuse_empty_decisions', 'ieee14', 'refuse', run_kw=dict(decisions='   '), text='--decisions')
+case_d('d_refuse_empty_gate', 'ieee14', 'refuse', run_kw=dict(gate=''), text='--gate')
+case_d('d_refuse_missing_decisions_arg', 'ieee14', 'refuse', run_kw=dict(omit=('decisions',)))
+case_d('d_refuse_missing_gate_arg', 'ieee14', 'refuse', run_kw=dict(omit=('gate',)))
+case_d('d_refuse_missing_card_arg', 'ieee14', 'refuse', run_kw=dict(omit=('card',)))
+case_d('d_refuse_card_missing', 'ieee14', 'refuse', run_kw=dict(card='on_kayit/YOK.md'), text='kart dosyası yok')
+case_d('d_refuse_card_is_definition_card', 'ieee14', 'refuse', run_kw=dict(card='on_kayit/Z1D_BIRLESTIRME_KARTI.md'), text='yalnız on_kayit/Z1D_KOSU_EKI.md')
+case_d('d_refuse_card_is_definition_card_ieee39', 'ieee39', 'refuse', run_kw=dict(card='on_kayit/Z1D_BIRLESTIRME_KARTI.md'), text='yalnız on_kayit/Z1D_KOSU_EKI.md')
+case_d('d_refuse_card_is_z1b_eki', 'ieee14', 'refuse', pre_files=lambda g, root: wr(f'{root}/on_kayit/Z1B_KOSU_EKI.md', 'x'), run_kw=dict(card='on_kayit/Z1B_KOSU_EKI.md'), text='yalnız on_kayit/Z1D_KOSU_EKI.md')
+case_d('d_refuse_card_is_z1c_eki', 'ieee14', 'refuse', pre_files=lambda g, root: wr(f'{root}/on_kayit/Z1C_KOSU_EKI.md', 'x'), run_kw=dict(card='on_kayit/Z1C_KOSU_EKI.md'), text='yalnız on_kayit/Z1D_KOSU_EKI.md')
+case_d('d_refuse_card_is_z1a_card', 'ieee14', 'refuse', pre_files=lambda g, root: wr(f'{root}/on_kayit/Z1A_KOSU_KARTI.md', 'x'), run_kw=dict(card='on_kayit/Z1A_KOSU_KARTI.md'), text='yalnız on_kayit/Z1D_KOSU_EKI.md')
+case_d('d_refuse_card_other_file_in_on_kayit', 'ieee14', 'refuse', pre_files=lambda g, root: wr(f'{root}/on_kayit/BASKA.md', 'x'), run_kw=dict(card='on_kayit/BASKA.md'), text='yalnız on_kayit/Z1D_KOSU_EKI.md')
+case_d('d_refuse_card_outside_on_kayit', 'ieee14', 'refuse', pre_files=lambda g, root: wr(f'{root}/plan_taslak/Z1D_KOSU_EKI.md', 'x'), run_kw=dict(card='plan_taslak/Z1D_KOSU_EKI.md'), text='on_kayit')
+case_d('d_refuse_plan_missing', 'ieee14', 'refuse', post=remove(lambda g, root: f'{root}/plan_taslak/ZENGINLESTIRME_PLANI_Z1.md'), text='plan dosyası')
+root, g = build_d('d_overwrite', 'ieee14')
+k1, o1, ld = run(root, g, 'ieee14', package='Z1d', card=ANNEX_D); f = f'{ld}/{SYS_D["ieee14"]["lock_out"]}'; s1 = sha(f) if os.path.exists(f) else None
+k2, o2, _ = run(root, g, 'ieee14', package='Z1d', card=ANNEX_D, decisions='different')
+res.append(dict(case='d_refuse_overwrite_existing_lock', ok=(k1 == 0 and k2 != 0 and 'zaten var' in o2 and sha(f) == s1 and not any('.tmp' in x for x in os.listdir(ld))), exit=k2, msg=o2.splitlines()[-1][:170]))
+root, g = build_d('d_overwrite_dry', 'ieee14')
+os.makedirs(f'{root}/on_kayit_out'); open(f'{root}/on_kayit_out/{SYS_D["ieee14"]["lock_out"]}', 'w').write('{"pre": "existing"}')
+k3, o3, ld3 = run(root, g, 'ieee14', package='Z1d', card=ANNEX_D, extra=['--dry'])
+res.append(dict(case='d_refuse_overwrite_existing_lock_dry', ok=(k3 != 0 and 'zaten var' in o3 and open(f'{ld3}/{SYS_D["ieee14"]["lock_out"]}').read() == '{"pre": "existing"}'), exit=k3, msg=o3.splitlines()[-1][:170]))
+root, g = build_d('d_second_lock', 'ieee39')
+os.makedirs(f'{root}/on_kayit_out'); open(f'{root}/on_kayit_out/analiz_kumesi_kilidi_ieee39_ek_Z1d_deadbeef.json', 'w').write('{}')
+k4d, o4d, ld4 = run(root, g, 'ieee39', package='Z1d', card=ANNEX_D)
+res.append(dict(case='d_refuse_second_lock_same_package_system', ok=(k4d != 0 and 'ikinci kilit' in o4d and os.listdir(ld4) == ['analiz_kumesi_kilidi_ieee39_ek_Z1d_deadbeef.json']), exit=k4d, msg=o4d.splitlines()[-1][:170]))
+root, g = build_d('d_other_pkg_locks_ok', 'ieee14')
+os.makedirs(f'{root}/on_kayit_out')
+for nm in ('analiz_kumesi_kilidi_ieee14_ek_Z1a.json', 'analiz_kumesi_kilidi_ieee14_ek_Z1b.json', 'analiz_kumesi_kilidi_ieee14_ek_Z1c.json'): open(f'{root}/on_kayit_out/{nm}', 'w').write('{}')
+k5d, o5d, ld5 = run(root, g, 'ieee14', package='Z1d', card=ANNEX_D)
+res.append(dict(case='d_positive_with_existing_z1a_z1b_z1c_locks_in_dir', ok=(k5d == 0 and len(os.listdir(ld5)) == 4 and SYS_D['ieee14']['lock_out'] in os.listdir(ld5)), exit=k5d, msg=o5d.splitlines()[-1][:170]))
+root, g = build_d('d_lockdir_inside', 'ieee14')
+k6d, o6d, ld6 = run(root, g, 'ieee14', package='Z1d', card=ANNEX_D, ldir=f'{g}/sub_lock')
+res.append(dict(case='d_refuse_lock_dir_inside_package_dir', ok=(k6d != 0 and not os.path.exists(f'{g}/sub_lock')), exit=k6d, msg=o6d.splitlines()[-1][:170]))
+root, g = build_d('d_sys_mismatch', 'ieee14')
+k7d, o7d, ld7 = run(root, g, 'ieee39', package='Z1d', card=ANNEX_D)
+res.append(dict(case='d_refuse_cli_system_mismatch', ok=(k7d != 0 and not wrote(ld7)), exit=k7d, msg=o7d.splitlines()[-1][:170]))
+root, g = build_d('d_sys_mismatch_39', 'ieee39')
+k7e, o7e, ld7e = run(root, g, 'ieee14', package='Z1d', card=ANNEX_D)
+res.append(dict(case='d_refuse_cli_system_mismatch_39_as_14', ok=(k7e != 0 and not wrote(ld7e)), exit=k7e, msg=o7e.splitlines()[-1][:170]))
+root, g = build_d('d_dir_missing', 'ieee14')
+k8d, o8d, ld8 = run(root, g, 'ieee14', package='Z1d', card=ANNEX_D, dir_=f'{root}/runs/does_not_exist')
+res.append(dict(case='d_refuse_dir_missing', ok=(k8d != 0 and not wrote(ld8)), exit=k8d, msg=o8d.splitlines()[-1][:170]))
+root, g = build_d('d_dir_other_name', 'ieee14')
+shutil.copytree(g, f'{root}/runs/copy_join_v1')
+k9d, o9d, ld9 = run(root, g, 'ieee14', package='Z1d', card=ANNEX_D, dir_=f'{root}/runs/copy_join_v1')
+res.append(dict(case='d_refuse_dir_not_fixed_path', ok=(k9d != 0 and not wrote(ld9) and '--dir yalnız' in o9d), exit=k9d, msg=o9d.splitlines()[-1][:170]))
+root, g = build_d('d_dir_ieee39_name_for_ieee14', 'ieee14')
+shutil.copytree(g, f'{root}/runs/ieee39_join_v1')
+k9e, o9e, ld9e = run(root, g, 'ieee14', package='Z1d', card=ANNEX_D, dir_=f'{root}/runs/ieee39_join_v1')
+res.append(dict(case='d_refuse_dir_other_system_path', ok=(k9e != 0 and not wrote(ld9e) and '--dir yalnız' in o9e), exit=k9e, msg=o9e.splitlines()[-1][:170]))
+# Z1b-biçimli klasör Z1d'ye, Z1d-biçimli klasör Z1a/Z1b/Z1c'ye verilirse reddedilir
+root, g = build_b('d_z1b_folder_as_z1d', 'ieee14'); wr(f'{root}/{ANNEX_D}', 'x'); shutil.copy(Z1D_CARD, f'{root}/on_kayit/Z1D_BIRLESTIRME_KARTI.md')
+shutil.copytree(g, f'{root}/runs/ieee14_join_v1')
+k10d, o10d, ld10 = run(root, g, 'ieee14', package='Z1d', card=ANNEX_D, dir_=f'{root}/runs/ieee14_join_v1')
+res.append(dict(case='d_refuse_z1b_folder_given_to_z1d', ok=(k10d != 0 and not wrote(ld10)), exit=k10d, msg=o10d.splitlines()[-1][:170]))
+root, g = build_d('z1b_given_d_folder', 'ieee14'); wr(f'{root}/on_kayit/Z1B_KOSU_EKI.md', 'x')
+k11d, o11d, ld11 = run(root, g, 'ieee14', package='Z1b', card='on_kayit/Z1B_KOSU_EKI.md')
+res.append(dict(case='d_refuse_z1d_folder_given_to_z1b', ok=(k11d != 0 and not wrote(ld11)), exit=k11d, msg=o11d.splitlines()[-1][:170]))
+wr(f'{root}/on_kayit/Z1C_KOSU_EKI.md', 'x')
+k12d, o12d, ld12 = run(root, g, 'ieee14', package='Z1c', card='on_kayit/Z1C_KOSU_EKI.md', ldir=f'{root}/on_kayit_out2')
+res.append(dict(case='d_refuse_z1d_folder_given_to_z1c', ok=(k12d != 0 and not wrote(ld12)), exit=k12d, msg=o12d.splitlines()[-1][:170]))
+k13d, o13d, ld13 = run(root, g, 'ieee14', package='Z1a', card='on_kayit/Z1B_KOSU_EKI.md', ldir=f'{root}/on_kayit_out3')
+res.append(dict(case='d_refuse_z1d_folder_given_to_z1a', ok=(k13d != 0 and not wrote(ld13)), exit=k13d, msg=o13d.splitlines()[-1][:170]))
+# --card Z1d koşu eki başka paketlere verilirse reddedilir
+root, g = build_d('d_annex_given_to_z1b', 'ieee14')
+k14d, o14d, ld14 = run(root, g, 'ieee14', package='Z1b', card=ANNEX_D)
+res.append(dict(case='d_refuse_z1d_annex_given_to_z1b', ok=(k14d != 0 and not wrote(ld14) and 'yalnız on_kayit/Z1B_KOSU_EKI.md' in o14d), exit=k14d, msg=o14d.splitlines()[-1][:170]))
+k15d, o15d, ld15 = run(root, g, 'ieee14', package='Z1c', card=ANNEX_D, ldir=f'{root}/on_kayit_out2')
+res.append(dict(case='d_refuse_z1d_annex_given_to_z1c', ok=(k15d != 0 and not wrote(ld15) and 'yalnız on_kayit/Z1C_KOSU_EKI.md' in o15d), exit=k15d, msg=o15d.splitlines()[-1][:170]))
+
+# ---- Z1d: gerçek biçim uyumu: scratchpad'deki gerçek eğitim-yalnız (--groups train) üretici+denetçi çıktısı (varsa). Yazıcı bu klasörü reddetmelidir (delivery_verdict false); anahtar kümeleri sentetik klasörle karşılaştırılır.
+for s in ('ieee14', 'ieee39'):
+    REAL_D = f'{SCR}/z1d_integ2/{s}'
+    if os.path.isdir(REAL_D) and all(os.path.exists(f'{REAL_D}/{f}') for f in Z1D_FOLDER):
+        root_t, g_t = make_root_d(f'd_conf_template_{s}', s); rm = jl(f'{REAL_D}/manifest.json'); rr = jl(f'{REAL_D}/report.json'); ra_ = jl(f'{REAL_D}/audit.json')
+        sm = jl(f'{g_t}/manifest.json'); sr = jl(f'{g_t}/report.json'); sa_ = jl(f'{g_t}/audit.json'); rf = jl(f'{REAL_D}/files.json'); sf = jl(f'{g_t}/files.json'); rs = jl(f'{REAL_D}/schema.json'); ss = jl(f'{g_t}/schema.json')
+        ralog = [json.loads(l) for l in open(f'{REAL_D}/audit_access_log.jsonl', encoding='utf-8') if l.strip()]
+        conf = dict(manifest_keys=set(sm) == set(rm), report_keys=set(sr) == set(rr), audit_keys=set(sa_) == set(ra_), audit_checks=set(ra_['checks']) == set(sa_['checks']) == set(checks_d(s)),
+                    files_json_keys=set(rf) == set(sf) and set(rf['files'][0]) == set(sf['files'][0]) and rf['schema'] == sf['schema'] and {e['kind'] for e in rf['files']} == set(KINDS_D),
+                    schema_keys=set(rs) == set(ss), manifest_files=sorted(rm['files']) == sorted(sm['files']) == sorted(Z1D_MANIFEST_FILES_T), locks_keys=sorted(rm['locks']) == sorted(SYS_D[s]['locks']),
+                    counts_shape=rr['counts']['columns'] == sr['counts']['columns'] and all(len(r) == 6 for r in rr['counts']['rows']), rows_keys=all(set(rr[k]) == {'S-a', 'S-b'} for k in ('rows', 'rows_in_row_set', 'rows_dsa_file_ge0', 'rows_dsa_file_neg')),
+                    preconditions_keys=set(rr['preconditions']) == set(sr['preconditions']), audit_rows_keys=all(k.split('/')[1] in ('sa', 'sb') for k in ra_['rows']),
+                    audit_read_set={os.path.basename(e['path']) for e in ralog if e.get('role') == 'audit-read'} == set(Z1D_AUDIT_READ),
+                    manifest_versions=(rm['python'], rm['numpy']) == ('3.12.10', '2.3.5'), manifest_access_log_entries=rm['access_log_entries'] == sum(1 for l in open(f'{REAL_D}/access_log.jsonl', encoding='utf-8') if l.strip()))
+        res.append(dict(case=f'd_real_format_conformance_{s}', ok=all(conf.values()), checks=conf))
+        root_p = f'{SC}/d_real_partial_{s}/root'
+        for d in ('generator', 'on_kayit', 'plan_taslak'): os.makedirs(f'{root_p}/{d}')
+        for f in Z1D_CODE: shutil.copy(f'{REPO}/generator/{f}', f'{root_p}/generator/{f}')
+        shutil.copy(PLAN_SRC, f'{root_p}/plan_taslak/ZENGINLESTIRME_PLANI_Z1.md'); shutil.copy(Z1D_CARD, f'{root_p}/on_kayit/Z1D_BIRLESTIRME_KARTI.md'); wr(f'{root_p}/{ANNEX_D}', 'x')
+        for rel in SYS_D[s]['locks']: wr(f'{root_p}/{rel}', json.dumps(dict(name=rel)))
+        gp = f'{root_p}/runs/{s}_join_v1'; shutil.copytree(REAL_D, gp)
+        kl, ol, ldl = run(root_p, gp, s, package='Z1d', card=ANNEX_D)
+        res.append(dict(case=f'd_refuse_real_partial_train_output_{s}', ok=(kl != 0 and not wrote(ldl) and 'delivery_verdict' in ol), exit=kl, msg=ol.splitlines()[-1][:170]))
+
+# ---- Z1d: yazıcının pozitif sentetik kökleri (kilit yazılmamış; kök ajan çapraz denemeyi bunlarla yapar). Her çalıştırmada yeniden kurulur.
+POS_D = f'{SCR}/z1d_positive_roots'
+if os.path.isdir(POS_D): shutil.rmtree(POS_D)
+for s in ('ieee14', 'ieee39'):
+    pr, pg = make_root_d(s, s, base=POS_D)
+    res.append(dict(case=f'd_positive_root_left_{s}', ok=os.path.isdir(pg) and sorted(os.listdir(pg)) == sorted(Z1D_FOLDER), root=pr))
+
 # ------------------------------------------------------------------ hygiene
 onk_same = tree_sig(f'{REPO}/on_kayit') == REAL_ONK; gen_same = tree_sig(f'{REPO}/generator') == REAL_GEN
 def _diff(a, b): return sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k))

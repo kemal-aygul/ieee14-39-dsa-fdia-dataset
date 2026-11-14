@@ -25,6 +25,15 @@
 #     rows_total = kart §6; özet dosyası write_strata_summary.py çıktısıyla bayt düzeyinde aynı; points_files (manifest = ana kilit = disk), constants_sha256 (manifest = Sb kilidi = disk), 5 kaynak kilit (manifest.locks = disk);
 #     audit_access_log.jsonl role=='audit-read' girdileri TAM {strata_ids.npz, report.json, manifest.json, access_log.jsonl} ve SHA'ları diskle aynı (denetimden sonra değişen bayt reddedilir);
 #     kod sınaması raporu all_pass true ve code.sha256 = diskteki strata_ids.py SHA'sı.
+# Z1d (birleştirme tablosu; tanım kartı on_kayit/Z1D_BIRLESTIRME_KARTI.md SHA 4209f6c0…; --card YALNIZ koşu eki on_kayit/Z1D_KOSU_EKI.md; şartname plan_taslak/Z1D_KILIT_SPEC.md; tanım kartı yol+SHA card_def_* anahtarlarında):
+#   klasör runs/<sistem>_join_v1 (TAM 8 dosya: join_table.npz, files.json, schema.json, report.json, manifest.json, access_log.jsonl, audit.json, audit_access_log.jsonl; alt klasör yok); ayrı özet dosyası yok.
+#   Ön denetimler: audit.json pass_/delivery_verdict true, groups_spec 'all', failed_checks [], atlanmış denetim yok, n_checks == len(checks), code_sha256 = diskteki audit_join.py, card_sha256_expected = pin;
+#     manifest code_sha256 = diskteki join_table.py (P-3), card_sha256 = pin, groups_spec 'all', python 3.12.10, numpy 2.3.5, files TAM 5 üretici dosyası (diskle aynı), locks == 6 kaynak kilit (diskle aynı);
+#     report.json: card_sha256 pin, groups_spec 'all', n_table_rows 144000, rows / rows_in_row_set / rows_dsa_file_ge0 / n_dsa_op_ids kart §5 değerleri, counts aşama toplamları bunlarla aynı;
+#     files.json: her girdinin SHA'sı diskle aynı; audit_access_log.jsonl role=='audit-read' girdileri TAM {join_table.npz, files.json, schema.json, report.json, manifest.json, access_log.jsonl} ve SHA'ları diskle aynı;
+#     kod sınaması raporu (runs/join_codetest_<üretici SHA ilk 8>/report.json) all_pass true, code.sha256 = üretici, test_code_sha256 = diskteki code_test_join.py.
+#     kilit `counts` = report.json counts (bölme × aşama, aynen); report.json counts ile audit.json counts hücre hücre eşit (S-1).
+#     files.json tür sayıları tam koşu (dsa_labels 2, points 2, records_a/b 120, attack_log 120, graph/loc 240, strata 1, features_primary 2) ve girdiler manifest.input_files ile aynı; audit.json totals/counts report.json ile aynı.
 # Yazım atomiktir (geçici dosya + os.link/rename; hedef varsa reddedilir). Yazdıktan sonra yeniden okunur ve SHA-256 basılır. --dry: ön koşullar ve içerik denetlenir, dosya yazılmaz.
 # `on_kayit/` altındaki mevcut dosyalar değiştirilmez; --lock-dir yalnız çıktı klasörünü değiştirir (test için).
 import os, re, sys, json, time, hashlib, argparse
@@ -311,8 +320,8 @@ def _read_json_strict(p, what):
 
 Z1B_AUDIT_READ_FILES = {'strata_ids.npz', 'report.json', 'manifest.json', 'access_log.jsonl'}
 
-def z1b_check_audit_read(gdir, root, files):
-    """Kart B-1/R-1 (şartname §6): audit_access_log.jsonl içinde role == 'audit-read' olan ve koşu klasörüne çözülen girdiler TAM olarak Z1B_AUDIT_READ_FILES'i kapsar;
+def check_audit_read(gdir, root, files, expected):
+    """Kart B-1/R-1 (şartname §6): audit_access_log.jsonl içinde role == 'audit-read' olan ve koşu klasörüne çözülen girdiler TAM olarak `expected` kümesini kapsar (Z1b: Z1B_AUDIT_READ_FILES; Z1d: Z1D_AUDIT_READ_FILES);
     her dosya için kayıtlı SHA tek ve diskteki SHA'ya eşittir (denetimin okuduğu baytlar = bugünkü baytlar; çelişen yinelenen SHA reddedilir)."""
     got = {}
     with open(os.path.join(gdir, 'audit_access_log.jsonl'), encoding='utf-8') as f:
@@ -325,10 +334,12 @@ def z1b_check_audit_read(gdir, root, files):
             need(isinstance(pth, str) and isinstance(sh, str), f'audit_access_log.jsonl satır {ln}: audit-read girdisi path/sha256 içermiyor')
             full = pth if (os.path.isabs(pth) or re.match(r'^[A-Za-z]:', pth)) else os.path.join(root, *re.split(r'[\\/]', pth))
             if same_path(os.path.dirname(full), gdir): got.setdefault(os.path.basename(full), set()).add(sh)
-    miss = sorted(Z1B_AUDIT_READ_FILES - set(got)); extra = sorted(set(got) - Z1B_AUDIT_READ_FILES)
+    miss = sorted(expected - set(got)); extra = sorted(set(got) - expected)
     need(not miss, f'audit_access_log.jsonl audit-read kaydı yok (denetlenmemiş): {miss}')
     need(not extra, f'audit_access_log.jsonl beklenmeyen audit-read kaydı: {extra}')
-    for fn in sorted(Z1B_AUDIT_READ_FILES): need(got[fn] == {files[fn]}, f'audit-read SHA diskteki ile uyuşmuyor ya da çelişkili (denetimden sonra değişmiş): {fn}')
+    for fn in sorted(expected): need(got[fn] == {files[fn]}, f'audit-read SHA diskteki ile uyuşmuyor ya da çelişkili (denetimden sonra değişmiş): {fn}')
+
+def z1b_check_audit_read(gdir, root, files): return check_audit_read(gdir, root, files, Z1B_AUDIT_READ_FILES)
 
 def z1b_check(system, gdir, root, card_p):
     """Z1b ön denetimleri (hepsi yazmadan önce; biri tutmazsa Refuse). Kilit kurmak için gereken her şeyi döndürür."""
@@ -462,6 +473,207 @@ def z1b_build(system, gdir, root, pre, gate, decisions, open_items, card_p, plan
                 card_def_file=Z1B_CARD_DEF_REL, card_def_sha256=pre['card_def_sha'],
                 gate=gate, decisions=decisions, open_items=list(open_items), writer=WRITER_REL, writer_sha256=sha_file(os.path.abspath(__file__)))
 
+# ----------------------------------------------------------------------------- Z1d (birleştirme tablosu; on_kayit/Z1D_BIRLESTIRME_KARTI.md; şartname plan_taslak/Z1D_KILIT_SPEC.md)
+Z1D_CARD_DEF_REL = 'on_kayit/Z1D_BIRLESTIRME_KARTI.md'
+Z1D_CARD_DEF_PIN = '4209f6c071ae59f8664a4e59f9c2eab7f93d66f523a769c8263425b73d772b8d'
+Z1D_ANNEX_REL = 'on_kayit/Z1D_KOSU_EKI.md'
+Z1D_N_GROUPS = 120
+Z1D_PYTHON = '3.12.10'; Z1D_NUMPY = '2.3.5'
+Z1D_FOLDER_FILES = {'join_table.npz', 'files.json', 'schema.json', 'report.json', 'manifest.json', 'access_log.jsonl', 'audit.json', 'audit_access_log.jsonl'}
+Z1D_AUDIT_READ_FILES = {'join_table.npz', 'files.json', 'schema.json', 'report.json', 'manifest.json', 'access_log.jsonl'}
+Z1D_MANIFEST_FILES = {'join_table.npz', 'files.json', 'schema.json', 'report.json', 'access_log.jsonl'}
+Z1D_PRODUCER_REL = 'generator/join_table.py'; Z1D_AUDITOR_REL = 'generator/audit_join.py'; Z1D_CODETEST_REL = 'generator/code_test_join.py'; Z1D_SELFTEST_REL = 'generator/selftest_audit_join.py'
+Z1D_SCHEMA = 'join_table/1'; Z1D_FILES_SCHEMA = 'join_files/1'
+Z1D_KINDS = {'dsa_labels', 'points', 'records_a', 'records_b', 'attack_log', 'graph', 'loc', 'strata', 'features_primary'}
+Z1D_SPLITS = ('train', 'val', 'cal', 'test')
+Z1D_COUNT_COLUMNS = ['split', 'stage', 'n_rows', 'n_in_row_set', 'n_dsa_file_ge0', 'n_dsa_distinct_op_id']
+Z1D_N_TABLE_ROWS = 144000; Z1D_N_DSA_OP_IDS = 3100
+Z1D_ROWS = {'S-a': 14400, 'S-b': 129600}                                                                   # kart §3, §5
+Z1D_ROWS_DSA_GE0 = {'S-a': 12400, 'S-b': 111600}; Z1D_ROWS_DSA_NEG = {'S-a': 2000, 'S-b': 18000}          # kart §5 (her sistem)
+Z1D_ROWS_IN_ROW_SET = {'ieee14': {'S-a': 14400, 'S-b': 115262}, 'ieee39': {'S-a': 14400, 'S-b': 116800}}   # kart §5 (Z1c/Z1b ile aynı)
+Z1D_SCOPE = 'Z1-d birleştirme tablosu'
+Z1D_KIND_COUNTS = {'dsa_labels': 2, 'points': 2, 'records_a': 120, 'records_b': 120, 'attack_log': 120, 'graph': 240, 'loc': 240, 'strata': 1, 'features_primary': 2}   # kart §2 / audit_join J2 (tam koşu)
+def _z1d_sys(system):
+    if system == 'ieee14':
+        v8 = None; lk = lambda n: f'on_kayit/analiz_kumesi_kilidi_ieee14{n}.json'
+        return dict(v8=v8, run_dir='runs/ieee14_join_v1', locks=[lk(''), lk('_ek_Sa'), lk('_ek_Sb'), lk('_ek_G'), lk('_ek_Z1c'), lk('_ek_Z1b')])
+    v8 = '88d748d4'; lk = lambda n: f'on_kayit/analiz_kumesi_kilidi_ieee39{n}.json'
+    return dict(v8=v8, run_dir='runs/ieee39_join_v1', locks=[lk(''), lk(f'_ek_Sa39_{v8}'), lk(f'_ek_Sb39_{v8}'), lk(f'_ek_G_{v8}'), lk(f'_ek_Z1c_{v8}'), lk(f'_ek_Z1b_{v8}')])
+
+def _int_map(d, expect, what):
+    """{'S-a': int, 'S-b': int} düğümü: anahtarlar tam, değerler (bool/float olmayan) tamsayı ve beklenene eşit."""
+    need(isinstance(d, dict) and set(d) == set(expect) and all(_is_int(v) for v in d.values()), f'report.json {what} {d!r} biçimsiz (beklenen anahtarlar {sorted(expect)}, tamsayı değerler)')
+    need(d == expect, f'report.json {what} {d!r} ≠ {expect!r} (kart §5)')
+
+def z1d_counts(rep, rows, rowset, ge0, n_ops):
+    """counts düğümü (bölme × aşama): aşama toplamları rows / rows_in_row_set / rows_dsa_file_ge0 / n_dsa_op_ids ile aynı (şartname §2 son madde)."""
+    c = rep.get('counts')
+    need(isinstance(c, dict) and c.get('columns') == Z1D_COUNT_COLUMNS and isinstance(c.get('rows'), list) and c['rows'], f'report.json counts yok/biçimsiz (columns {Z1D_COUNT_COLUMNS})')
+    tot = {'sa': [0, 0, 0, 0], 'sb': [0, 0, 0, 0]}; seen = set()
+    for r in c['rows']:
+        need(isinstance(r, list) and len(r) == 6 and isinstance(r[0], str) and isinstance(r[1], str) and all(_is_int(x) and x >= 0 for x in r[2:]), f'report.json counts satırı biçimsiz: {r!r}')
+        need(r[0] in Z1D_SPLITS and r[1] in tot, f'report.json counts satırı bilinmeyen bölme/aşama: {r[:2]!r}')
+        need((r[0], r[1]) not in seen, f'report.json counts yinelenen bölme×aşama: {r[:2]!r}'); seen.add((r[0], r[1]))
+        need(r[3] <= r[2] and r[4] <= r[2] and r[5] <= r[4], f'report.json counts satırı tutarsız (alt küme sayısı üst kümeden büyük): {r!r}')
+        for i in range(4): tot[r[1]][i] += r[2 + i]
+    for st, lab in (('sa', 'S-a'), ('sb', 'S-b')):
+        want = [rows[lab], rowset[lab], ge0[lab], n_ops]
+        need(tot[st] == want, f'report.json counts aşama toplamları ({lab}) {tot[st]!r} ≠ rows/rows_in_row_set/rows_dsa_file_ge0/n_dsa_op_ids {want!r}')
+
+def z1d_check(system, gdir, root, card_p):
+    """Z1d ön denetimleri (şartname §2; hepsi yazmadan önce, biri tutmazsa Refuse). Kilit kurmak için gereken her şeyi döndürür."""
+    S = _z1d_sys(system); R = lambda rel: os.path.join(root, *rel.split('/'))
+    need(same_path(gdir, R(S['run_dir'])), f"--dir yalnız {S['run_dir']} olabilir: {gdir}")
+    need(os.path.isdir(gdir), f'klasör yok: {gdir}')
+    entries = sorted(os.listdir(gdir))
+    subs = [e for e in entries if os.path.isdir(os.path.join(gdir, e))]
+    need(not subs, f'klasörde alt klasör var: {subs}')
+    missing = sorted(Z1D_FOLDER_FILES - set(entries)); extra = sorted(set(entries) - Z1D_FOLDER_FILES)
+    need(not missing, f'klasörde zorunlu dosya(lar) yok: {missing}'); need(not extra, f'klasörde beklenmeyen dosya(lar) var: {extra}')
+    files_disk = {e: sha_file(os.path.join(gdir, e)) for e in entries}
+    J = lambda fn: _read_json_strict(os.path.join(gdir, fn), fn)
+    rep = J('report.json'); man = J('manifest.json'); aud = J('audit.json'); fj = J('files.json'); sch = J('schema.json')
+    need(all(isinstance(x, dict) for x in (rep, man, aud, fj, sch)), 'report.json/manifest.json/audit.json/files.json/schema.json nesne değil')
+    # kod dosyaları
+    code = {}
+    for k, rel in (('producer', Z1D_PRODUCER_REL), ('auditor', Z1D_AUDITOR_REL), ('codetest', Z1D_CODETEST_REL), ('selftest', Z1D_SELFTEST_REL)):
+        need(os.path.isfile(R(rel)), f'{rel} yok'); code[k] = sha_file(R(rel))
+    # tanım kartı (pin)
+    need(os.path.isfile(R(Z1D_CARD_DEF_REL)), f'tanım kartı diskte yok: {Z1D_CARD_DEF_REL}')
+    card_def_sha = sha_file(R(Z1D_CARD_DEF_REL)); need(card_def_sha == Z1D_CARD_DEF_PIN, f'diskteki tanım kartı SHA değeri pinle uyuşmuyor: {Z1D_CARD_DEF_REL}')
+    # kaynak kilitler (lock_files): 6, diskle aynı
+    locks = {}
+    for rel in sorted(S['locks']):
+        need(os.path.isfile(R(rel)), f'kaynak kilit diskte yok: {rel}'); locks[rel] = sha_file(R(rel))
+    need(len(locks) == 6, 'kaynak kilit sayısı 6 değil')
+    # --- audit.json
+    need(aud.get('pass_') is True, 'audit.json pass_ true değil')
+    need(aud.get('delivery_verdict') is True, 'audit.json delivery_verdict true değil (kısmi/--groups koşusu teslim edilemez)')
+    need(aud.get('groups_spec') == 'all', f"audit.json groups_spec {aud.get('groups_spec')!r} ≠ 'all'")
+    need(aud.get('failed_checks') == [], f"audit.json failed_checks boş değil: {aud.get('failed_checks')!r}")
+    need(aud.get('system') == system, f"audit.json sistemi ({aud.get('system')!r}) ≠ {system}")
+    need(aud.get('run_dir') == os.path.basename(gdir.rstrip('/\\')), f"audit.json run_dir ({aud.get('run_dir')!r}) başka bir klasörü denetlemiş")
+    need(isinstance(aud.get('code_sha256'), str) and HEX64.match(aud['code_sha256']), 'audit.json code_sha256 yok/biçimsiz')
+    need(aud['code_sha256'] == code['auditor'], f'audit.json code_sha256 diskteki {Z1D_AUDITOR_REL} SHA değeriyle uyuşmuyor (denetim koşusundan sonra denetçi değişmiş)')
+    need(aud.get('card_sha256_expected') == Z1D_CARD_DEF_PIN, 'audit.json card_sha256_expected pin değil')
+    ch = aud.get('checks'); need(isinstance(ch, dict) and ch, 'audit.json checks yok')
+    need(_is_int(aud.get('n_checks')) and aud['n_checks'] == len(ch), 'audit.json n_checks ≠ checks sayısı')
+    for k, v in ch.items():
+        need(isinstance(v, dict) and v.get('pass_') is True, f'audit.json {k} geçmedi')
+        need(not v.get('skipped'), f'audit.json {k} atlanmış (doğrulanmamış)')
+    w = aud.get('warnings'); need(isinstance(w, list) and all(isinstance(x, str) for x in w), 'audit.json warnings metin listesi değil')
+    # --- report.json
+    need(rep.get('system') == system, f"report.json sistemi ({rep.get('system')!r}) ≠ {system}")
+    need(rep.get('groups_spec') == 'all', f"report.json groups_spec {rep.get('groups_spec')!r} ≠ 'all'")
+    need(rep.get('schema') == Z1D_SCHEMA, f"report.json schema {rep.get('schema')!r} ≠ {Z1D_SCHEMA!r}")
+    need(rep.get('card_file') == Z1D_CARD_DEF_REL, f"report.json card_file {rep.get('card_file')!r} ≠ {Z1D_CARD_DEF_REL!r}")
+    need(rep.get('card_sha256') == Z1D_CARD_DEF_PIN, 'report.json card_sha256 pin değil')
+    need(_is_int(rep.get('n_table_rows')) and rep['n_table_rows'] == Z1D_N_TABLE_ROWS, f"report.json n_table_rows {rep.get('n_table_rows')!r} ≠ {Z1D_N_TABLE_ROWS}")
+    _int_map(rep.get('rows'), Z1D_ROWS, 'rows')
+    _int_map(rep.get('rows_in_row_set'), Z1D_ROWS_IN_ROW_SET[system], 'rows_in_row_set')
+    _int_map(rep.get('rows_dsa_file_ge0'), Z1D_ROWS_DSA_GE0, 'rows_dsa_file_ge0')
+    _int_map(rep.get('rows_dsa_file_neg'), Z1D_ROWS_DSA_NEG, 'rows_dsa_file_neg')
+    need(_is_int(rep.get('n_dsa_op_ids')) and rep['n_dsa_op_ids'] == Z1D_N_DSA_OP_IDS, f"report.json n_dsa_op_ids {rep.get('n_dsa_op_ids')!r} ≠ {Z1D_N_DSA_OP_IDS}")
+    z1d_counts(rep, Z1D_ROWS, Z1D_ROWS_IN_ROW_SET[system], Z1D_ROWS_DSA_GE0, Z1D_N_DSA_OP_IDS)
+    pc = rep.get('preconditions'); need(isinstance(pc, dict) and pc.get('passed') is True and pc.get('expected_counts_checked') is True, 'report.json preconditions geçmedi ya da beklenen sayılar denetlenmemiş (kısmi koşu)')
+    gid = rep.get('group_ids'); need(isinstance(gid, list) and all(_is_int(x) for x in gid) and gid == sorted(set(gid)) and len(gid) == Z1D_N_GROUPS, f'report.json group_ids {Z1D_N_GROUPS} grup (sıralı, tekil) değil')
+    # --- audit.json ile report.json tutarlılığı
+    need(_is_int(aud.get('n_rows')) and aud['n_rows'] == rep['n_table_rows'], 'audit.json n_rows report.json n_table_rows ile uyuşmuyor')
+    ar_rows = aud.get('rows'); need(isinstance(ar_rows, dict) and all(_is_int(v) for v in ar_rows.values()), 'audit.json rows yok/biçimsiz')
+    need(sum(v for k_, v in ar_rows.items() if k_.endswith('/sa')) == rep['rows']['S-a'] and sum(v for k_, v in ar_rows.items() if k_.endswith('/sb')) == rep['rows']['S-b'], 'audit.json satır sayıları report.json rows ile uyuşmuyor')
+    # audit.json totals / counts / n_groups / n_files_expected = report.json (gerçek denetçi biçimi)
+    tt = aud.get('totals'); need(isinstance(tt, dict), 'audit.json totals yok/biçimsiz')
+    for k_, rk in (('rows', 'rows'), ('in_row_set', 'rows_in_row_set'), ('dsa_rows', 'rows_dsa_file_ge0'), ('no_dsa_rows', 'rows_dsa_file_neg')):
+        need(isinstance(tt.get(k_), dict) and set(tt[k_]) == {'sa', 'sb'} and all(_is_int(v) for v in tt[k_].values()), f'audit.json totals.{k_} geçersiz/yok')
+        need(tt[k_] == {'sa': rep[rk]['S-a'], 'sb': rep[rk]['S-b']}, f'audit.json totals.{k_} {tt[k_]!r} report.json {rk} ile uyuşmuyor')
+    need(_is_int(tt.get('dsa_op_ids')) and tt['dsa_op_ids'] == rep['n_dsa_op_ids'], f"audit.json totals.dsa_op_ids {tt.get('dsa_op_ids')!r} ≠ report.json n_dsa_op_ids")
+    ac = aud.get('counts'); need(isinstance(ac, list) and ac, 'audit.json counts yok/biçimsiz')
+    atot = {'sa': [0, 0, 0, 0], 'sb': [0, 0, 0, 0]}
+    for r in ac:
+        need(isinstance(r, dict) and r.get('stage') in atot and all(_is_int(r.get(x)) for x in ('rows', 'in_row_set', 'dsa_rows', 'dsa_ops')), f'audit.json counts satırı biçimsiz: {r!r}')
+        for i, x in enumerate(('rows', 'in_row_set', 'dsa_rows', 'dsa_ops')): atot[r['stage']][i] += r[x]
+    for st, lab in (('sa', 'S-a'), ('sb', 'S-b')):
+        want = [rep['rows'][lab], rep['rows_in_row_set'][lab], rep['rows_dsa_file_ge0'][lab], rep['n_dsa_op_ids']]
+        need(atot[st] == want, f'audit.json counts aşama toplamları ({lab}) {atot[st]!r} ≠ report.json {want!r}')
+    # S-1: report.json counts ile audit.json counts (bölme, aşama) hücre hücre eşit: rows, in_row_set, dsa_rows (= n_dsa_file_ge0), dsa_ops (= n_dsa_distinct_op_id)
+    acell = {}
+    for r in ac:
+        key = (r.get('split'), r['stage']); need(key not in acell, f'audit.json counts yinelenen bölme×aşama: {key!r}')
+        acell[key] = [r['rows'], r['in_row_set'], r['dsa_rows'], r['dsa_ops']]
+    rcell = {(r[0], r[1]): list(r[2:]) for r in rep['counts']['rows']}
+    need(set(acell) == set(rcell), f'audit.json counts (bölme, aşama) kümesi report.json counts ile aynı değil: yalnız audit {sorted(set(acell) - set(rcell), key=str)}, yalnız report {sorted(set(rcell) - set(acell), key=str)}')
+    for key in sorted(rcell): need(acell[key] == rcell[key], f'audit.json counts hücresi {key!r} {acell[key]!r} ≠ report.json counts {rcell[key]!r} (rows, in_row_set, dsa_rows, dsa_ops)')
+    need(_is_int(aud.get('n_groups')) and aud['n_groups'] == Z1D_N_GROUPS, f"audit.json n_groups {aud.get('n_groups')!r} ≠ {Z1D_N_GROUPS}")
+    need(_is_int(aud.get('n_files_expected')) and aud['n_files_expected'] == rep.get('n_files'), 'audit.json n_files_expected ≠ report.json n_files')
+    # --- manifest.json (P-3 dahil)
+    need(man.get('system') == system, f"manifest.json sistemi ({man.get('system')!r}) ≠ {system}")
+    need(man.get('schema') == Z1D_SCHEMA, f"manifest.json schema {man.get('schema')!r} ≠ {Z1D_SCHEMA!r}")
+    need(man.get('groups_spec') == 'all', f"manifest.json groups_spec {man.get('groups_spec')!r} ≠ 'all'")
+    need(man.get('code_file') == Z1D_PRODUCER_REL, f"manifest.json code_file {man.get('code_file')!r} ≠ {Z1D_PRODUCER_REL!r}")
+    need(isinstance(man.get('code_sha256'), str) and HEX64.match(man['code_sha256']), 'manifest.json code_sha256 yok/biçimsiz')
+    need(man['code_sha256'] == code['producer'], f'manifest.json code_sha256 diskteki {Z1D_PRODUCER_REL} SHA değeriyle uyuşmuyor (koşudan sonra üretici değişmiş)')
+    need(man.get('card_file') == Z1D_CARD_DEF_REL, f"manifest.json card_file {man.get('card_file')!r} ≠ {Z1D_CARD_DEF_REL!r}")
+    need(man.get('card_sha256') == Z1D_CARD_DEF_PIN, 'manifest.json card_sha256 pin değil')
+    need(man.get('python') == Z1D_PYTHON, f"manifest.json python {man.get('python')!r} ≠ {Z1D_PYTHON!r}")
+    need(man.get('numpy') == Z1D_NUMPY, f"manifest.json numpy {man.get('numpy')!r} ≠ {Z1D_NUMPY!r}")
+    need(man.get('group_ids') == gid, 'manifest.json group_ids report.json ile uyuşmuyor')
+    need(_is_int(man.get('n_table_rows')) and man['n_table_rows'] == Z1D_N_TABLE_ROWS, 'manifest.json n_table_rows beklenen toplam değil')
+    mf = man.get('files')
+    need(isinstance(mf, dict) and set(mf) == Z1D_MANIFEST_FILES, f"manifest.json files anahtarları {sorted(mf) if isinstance(mf, dict) else mf!r} ≠ {sorted(Z1D_MANIFEST_FILES)}")
+    for fn, sh in mf.items(): need(files_disk.get(fn) == sh, f'manifest.json files SHA diskteki ile uyuşmuyor: {fn}')
+    with open(os.path.join(gdir, 'access_log.jsonl'), encoding='utf-8') as f: nl = sum(1 for l in f if l.strip())
+    need(_is_int(man.get('access_log_entries')) and man['access_log_entries'] == nl, f"manifest.json access_log_entries ({man.get('access_log_entries')!r}) ≠ access_log.jsonl satır sayısı ({nl})")
+    ml = man.get('locks'); need(isinstance(ml, dict) and sorted(ml) == sorted(locks), f"manifest.json locks anahtarları {sorted(ml) if isinstance(ml, dict) else ml!r} ≠ lock_files {sorted(locks)}")
+    for rel in locks: need(ml[rel] == locks[rel], f'lock_files SHA manifest ile diskte uyuşmuyor: {rel}')
+    # --- files.json: her girdinin SHA'sı diskle aynı
+    need(fj.get('schema') == Z1D_FILES_SCHEMA, f"files.json schema {fj.get('schema')!r} ≠ {Z1D_FILES_SCHEMA!r}")
+    need(fj.get('system') == system, f"files.json sistemi ({fj.get('system')!r}) ≠ {system}")
+    ents = fj.get('files'); need(isinstance(ents, list) and ents, 'files.json files yok/boş')
+    need(_is_int(rep.get('n_files')) and rep['n_files'] == len(ents), f"report.json n_files ({rep.get('n_files')!r}) ≠ files.json girdi sayısı ({len(ents)})")
+    seen = set()
+    for i, e in enumerate(ents):
+        need(isinstance(e, dict) and _is_int(e.get('index')) and e['index'] == i and e.get('kind') in Z1D_KINDS and isinstance(e.get('path'), str) and isinstance(e.get('sha256'), str) and HEX64.match(e['sha256']),
+             f'files.json girdi {i} biçimsiz (index/kind/path/sha256)')
+        need(e['path'] not in seen, f"files.json yinelenen yol: {e['path']}"); seen.add(e['path'])
+        p = resolve_rel(root, e['path'], 'files.json'); need(os.path.isfile(p), f"files.json dosyası diskte yok: {e['path']}")
+        need(sha_file(p) == e['sha256'], f"files.json SHA diskteki ile uyuşmuyor: {e['path']}")
+    kc = {}
+    for e in ents: kc[e['kind']] = kc.get(e['kind'], 0) + 1
+    need(kc == Z1D_KIND_COUNTS, f'files.json tür sayıları {dict(sorted(kc.items()))!r} ≠ beklenen tam koşu {Z1D_KIND_COUNTS!r}')
+    inp = man.get('input_files'); need(isinstance(inp, dict) and set(inp) == set(Z1D_KIND_COUNTS), 'manifest.json input_files yok/biçimsiz (9 tür)')
+    byk = {k_: {} for k_ in Z1D_KIND_COUNTS}
+    for e in ents: byk[e['kind']][e['path']] = e['sha256']
+    need(byk == inp, 'files.json girdileri manifest.json input_files ile aynı değil')
+    # --- kod sınaması raporu
+    ct_rel = f"runs/join_codetest_{code['producer'][:8]}/report.json"
+    need(os.path.isfile(R(ct_rel)), f'kod sınaması raporu yok: {ct_rel}')
+    ct = _read_json_strict(R(ct_rel), ct_rel); need(isinstance(ct, dict), 'kod sınaması raporu nesne değil')
+    need(ct.get('all_pass') is True, 'kod sınaması raporu all_pass true değil')
+    cc = ct.get('code'); need(isinstance(cc, dict) and cc.get('file') == Z1D_PRODUCER_REL and cc.get('sha256') == code['producer'], 'kod sınaması raporu code.sha256 diskteki üretici SHA değeriyle uyuşmuyor')
+    need(ct.get('test_code_sha256') == code['codetest'], f'kod sınaması raporu test_code_sha256 diskteki {Z1D_CODETEST_REL} SHA değeriyle uyuşmuyor')
+    need(ct.get('card_sha256') == Z1D_CARD_DEF_PIN, 'kod sınaması raporu card_sha256 pin değil')
+    check_audit_read(gdir, root, files_disk, Z1D_AUDIT_READ_FILES)
+    # --- --card = koşu eki
+    need(same_path(card_p, R(Z1D_ANNEX_REL)), f'Z1d için --card yalnız {Z1D_ANNEX_REL} olabilir')
+    return dict(S=S, files_disk=files_disk, code=code, rep=rep, aud=aud, locks=locks, ct_rel=ct_rel, ct_sha=sha_file(R(ct_rel)), card_def_sha=card_def_sha)
+
+def z1d_build(system, gdir, root, pre, gate, decisions, open_items, card_p, plan_p):
+    S = pre['S']; code = pre['code']; R = lambda rel: os.path.join(root, *rel.split('/'))
+    for k, rel in (('producer', Z1D_PRODUCER_REL), ('auditor', Z1D_AUDITOR_REL), ('codetest', Z1D_CODETEST_REL), ('selftest', Z1D_SELFTEST_REL)):
+        need(sha_file(R(rel)) == code[k], f'{rel} SHA denetim sırasında değişti')
+    aud = pre['aud']; rep = pre['rep']
+    return dict(locked_at=time.strftime('%Y-%m-%d %H:%M:%S'), scope=Z1D_SCOPE,
+                package='Z1d', system=system, source_v8=S['v8'], dir=rel_to_root(gdir, root), files=pre['files_disk'], n_files=len(pre['files_disk']),
+                producer_code_file=Z1D_PRODUCER_REL, producer_code_sha256=code['producer'], auditor_code_file=Z1D_AUDITOR_REL, auditor_code_sha256=code['auditor'],
+                codetest_file=Z1D_CODETEST_REL, codetest_sha256=code['codetest'], codetest_report_file=pre['ct_rel'], codetest_report_sha256=pre['ct_sha'],
+                selftest_file=Z1D_SELFTEST_REL, selftest_sha256=code['selftest'],
+                audit_verdict='PASS', audit_n_checks=aud['n_checks'], audit_failed=[], audit_warnings=list(aud['warnings']),
+                n_table_rows=rep['n_table_rows'], rows=rep['rows'], rows_in_row_set=rep['rows_in_row_set'], rows_dsa_file_ge0=rep['rows_dsa_file_ge0'], n_dsa_op_ids=rep['n_dsa_op_ids'], counts=rep['counts'],
+                lock_files=pre['locks'], n_lock_files=len(pre['locks']), files_json_sha256=pre['files_disk']['files.json'],
+                plan_file=PLAN_REL, plan_sha256=sha_file(plan_p), card_file=rel_to_root(card_p, root), card_sha256=sha_file(card_p),
+                card_def_file=Z1D_CARD_DEF_REL, card_def_sha256=pre['card_def_sha'],
+                gate=gate, decisions=decisions, open_items=list(open_items), writer=WRITER_REL, writer_sha256=sha_file(os.path.abspath(__file__)))
+
 # ----------------------------------------------------------------------------- paket tablosu (Z1c, Z1d buraya eklenir)
 PACKAGES = {
     'Z1a': dict(
@@ -489,6 +701,10 @@ PACKAGES = {
         lock_name={'ieee14': 'analiz_kumesi_kilidi_ieee14_ek_Z1b.json', 'ieee39': 'analiz_kumesi_kilidi_ieee39_ek_Z1b_{v8}.json'},
         lock_glob=lambda system: re.compile(r'^analiz_kumesi_kilidi_%s_ek_Z1b(_[0-9a-f]{8})?\.json$' % system),
         needs_v8={'ieee14': False, 'ieee39': True}, card_role='koşu eki', card_rel='on_kayit/Z1B_KOSU_EKI.md'),
+    'Z1d': dict(     # Z1b gibi kendi ön denetim/kilit kurma yolu var (z1d_check / z1d_build)
+        lock_name={'ieee14': 'analiz_kumesi_kilidi_ieee14_ek_Z1d.json', 'ieee39': 'analiz_kumesi_kilidi_ieee39_ek_Z1d_{v8}.json'},
+        lock_glob=lambda system: re.compile(r'^analiz_kumesi_kilidi_%s_ek_Z1d(_[0-9a-f]{8})?\.json$' % system),
+        needs_v8={'ieee14': False, 'ieee39': True}, card_role='koşu eki', card_rel='on_kayit/Z1D_KOSU_EKI.md'),
 }
 
 def audited_shas(gdir, root):
@@ -595,6 +811,7 @@ def run(argv=None):
     plan_p = os.path.join(root, *PLAN_REL.split('/')); need(os.path.isfile(plan_p), f'plan dosyası yok: {PLAN_REL}')
     P = PACKAGES[a.package]
     if a.package == 'Z1b': pre = z1b_check(a.system, gdir, root, card_p); pre['v8'] = pre['S']['v8']
+    elif a.package == 'Z1d': pre = z1d_check(a.system, gdir, root, card_p); pre['v8'] = pre['S']['v8']
     else: pre = check_preconditions(a.package, a.system, gdir, root)
     out = os.path.join(ldir, P['lock_name'][a.system].format(v8=pre['v8']))
     need(not os.path.exists(out), f'çıktı kilit dosyası zaten var, üzerine yazılmaz: {out}')
@@ -602,6 +819,7 @@ def run(argv=None):
         pat = P['lock_glob'](a.system); other = [f for f in os.listdir(ldir) if pat.match(f)]
         need(not other, f'aynı paket ve sistem için kilit zaten var, ikinci kilit yazılmaz: {other}')
     if a.package == 'Z1b': L = z1b_build(a.system, gdir, root, pre, a.gate, a.decisions, a.open_item, card_p, plan_p)
+    elif a.package == 'Z1d': L = z1d_build(a.system, gdir, root, pre, a.gate, a.decisions, a.open_item, card_p, plan_p)
     else: L = build_lock(a.package, a.system, gdir, root, pre, a.gate, a.decisions, a.open_item, card_p, plan_p)
     text = json.dumps(L, indent=1, ensure_ascii=False) + '\n'
     if a.dry:
