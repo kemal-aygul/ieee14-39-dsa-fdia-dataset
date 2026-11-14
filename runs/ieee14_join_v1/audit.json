@@ -1,0 +1,769 @@
+{
+ "tool": "audit_join 1.0",
+ "system": "ieee14",
+ "run_dir": "ieee14_join_v1",
+ "t": "2026-11-14 16:37:32",
+ "checks": {
+  "card": {
+   "pass_": true,
+   "sha256": "4209f6c071ae59f8664a4e59f9c2eab7f93d66f523a769c8263425b73d772b8d",
+   "expected": "4209f6c071ae59f8664a4e59f9c2eab7f93d66f523a769c8263425b73d772b8d"
+  },
+  "constants": {
+   "pass_": true,
+   "note": "S-a constants.json Sa kilidinde listeli degil: karsilastirma atlandi",
+   "n_groups": 120,
+   "split_group_counts": {
+    "train": 72,
+    "val": 18,
+    "cal": 12,
+    "test": 18
+   }
+  },
+  "locks": {
+   "pass_": true,
+   "problems": [],
+   "n_problems": 0,
+   "locks": {
+    "root": "on_kayit/analiz_kumesi_kilidi_ieee14.json",
+    "Sa": "on_kayit/analiz_kumesi_kilidi_ieee14_ek_Sa.json",
+    "Sb": "on_kayit/analiz_kumesi_kilidi_ieee14_ek_Sb.json",
+    "G": "on_kayit/analiz_kumesi_kilidi_ieee14_ek_G.json",
+    "Z1c": "on_kayit/analiz_kumesi_kilidi_ieee14_ek_Z1c.json",
+    "Z1b": "on_kayit/analiz_kumesi_kilidi_ieee14_ek_Z1b.json"
+   }
+  },
+  "source_files_sha": {
+   "pass_": true,
+   "n_expected_files": 847,
+   "lock_entry_missing": [],
+   "disk_mismatch": [],
+   "file_missing": [],
+   "note": "her beklenen kaynak dosyanin diskteki SHA-256 degeri bagli kilitteki degerle esit (kart §5 son madde)"
+  },
+  "pre_source_files": {
+   "pass_": true,
+   "counts": {},
+   "groups": [],
+   "missing": [],
+   "note": "kayit/attack_log/graf/yerellestirme dosyalari mevcut ve izin listesi alanlari tam"
+  },
+  "pre_row_counts": {
+   "pass_": true,
+   "rows": {
+    "a": 14400,
+    "b": 129600
+   },
+   "rowset": {
+    "a": 14400,
+    "b": 115262
+   },
+   "expected": {
+    "rows_a": 14400,
+    "rows_b": 129600,
+    "rowset_a": 14400,
+    "rowset_b": 115262
+   },
+   "files_with_wrong_row_count": 0,
+   "note": "grup basina S-a 120, S-b 1080; toplam ve satir kumesi sayilari"
+  },
+  "pre_split_group": {
+   "pass_": true,
+   "counts": {},
+   "groups": [],
+   "note": "kayit split/group_id = constants group_splits / dosya grubu; op_id cozumu group_id ile esit"
+  },
+  "pre_record_id": {
+   "pass_": true,
+   "counts": {},
+   "groups": [],
+   "note": "a:/b: oneki, k 0..3, S-b ailesi 9 aileden biri, op_id cozumu = kayit op_id, sistem icinde tekillik, S-b parent_record_id var olan S-a kaydi"
+  },
+  "pre_points_union": {
+   "pass_": true,
+   "union_size": 3600,
+   "entries": 3600,
+   "duplicate_op_ids": 0,
+   "inconsistent_points": 0,
+   "record_op_not_in_union_or_inconsistent": 0,
+   "expected": 3600,
+   "note": "her op_id iki points.json dosyasinin birlesiminde tam bir kez; points split/group_id = constants; kayit op_id'leri birlesimde"
+  },
+  "pre_alog_lines": {
+   "pass_": true,
+   "files_mismatched": 0,
+   "groups": [],
+   "malformed_lines": 0,
+   "files_with_CR": 120,
+   "note": "attack_log satir i (evrensel satir sonu, CRLF dahil) record_id = kayit dosyasi satir i; satir sayisi esit"
+  },
+  "pre_graph_order": {
+   "pass_": true,
+   "files_mismatched": 0,
+   "mismatched": [],
+   "n_files": 240,
+   "note": "dosyadaki record_id dizisi = satir kumesinin kaynak siradaki record_id dizisi (bit duzeyinde)"
+  },
+  "pre_loc_order": {
+   "pass_": true,
+   "files_mismatched": 0,
+   "mismatched": [],
+   "n_files": 240,
+   "note": "dosyadaki record_id dizisi = satir kumesinin kaynak siradaki record_id dizisi (bit duzeyinde)"
+  },
+  "pre_strata_order": {
+   "pass_": true,
+   "rows_file": 129662,
+   "rows_expected": 129662,
+   "note": "strata_ids.npz record_id dizisi = satir kumesinin kaynak siradaki dizisi (bit duzeyinde)"
+  },
+  "pre_fp_rows": {
+   "pass_": true,
+   "detail": {
+    "sa": {
+     "rows_file": 14400,
+     "rows_expected": 14400
+    },
+    "sb": {
+     "rows_file": 115262,
+     "rows_expected": 115262
+    }
+   },
+   "mode": "topology_id",
+   "problems": [],
+   "note": "IEEE39: fp record_id dizisi = satir kumesi dizisi; IEEE14: kimlik yok, yalniz satir sayisi esitligi (kod ve yapiyla dogrulanmis esleme, kart §5)"
+  },
+  "ext_fp_topology_proxy": {
+   "pass_": true,
+   "violations": 0,
+   "skipped": false,
+   "note": "KART DISI YORUM (J4): fp topology_id == base <=> op_id N-1 soneki yok"
+  },
+  "pre_dsa_keys": {
+   "pass_": true,
+   "problems": [],
+   "n_keys": [
+    1550,
+    1550
+   ],
+   "note": "her anahtar points.json'da; kumeler ayrik; dosya basina 1.550"
+  },
+  "producer_files": {
+   "pass_": true,
+   "missing": []
+  },
+  "files_json_parse": {
+   "pass_": true,
+   "problems": [],
+   "n_entries": 847
+  },
+  "files_json_set": {
+   "pass_": true,
+   "problems": [],
+   "n_expected": 847,
+   "n_entries": 847,
+   "order": "sira kart sirasindan farkli (bilgi; denetci yol -> dizin eslemesini kullanir)"
+  },
+  "files_json_sha": {
+   "pass_": true,
+   "n_mismatch": 0,
+   "mismatched": [],
+   "note": "files.json SHA = bagli kilitteki deger = diskteki SHA-256"
+  },
+  "files_json_kinds": {
+   "pass_": true,
+   "n_mismatch": 0,
+   "mismatched": [],
+   "kinds": [
+    "dsa_labels",
+    "points",
+    "records_a",
+    "records_b",
+    "attack_log",
+    "graph",
+    "loc",
+    "strata",
+    "features_primary"
+   ]
+  },
+  "pre_design_counts": {
+   "pass_": true,
+   "dsa_op_ids": 3100,
+   "dsa_rows": {
+    "sa": 12400,
+    "sb": 111600
+   },
+   "no_dsa_rows": {
+    "sa": 2000,
+    "sb": 18000
+   },
+   "expected": {
+    "dsa_op_ids": 3100,
+    "dsa_rows": {
+     "sa": 12400,
+     "sb": 111600
+    },
+    "no_dsa_rows": {
+     "sa": 2000,
+     "sb": 18000
+    }
+   }
+  },
+  "ext_noise_id_k": {
+   "pass_": true,
+   "violations": 0,
+   "note": "KART DISI YORUM (J5): record_id k parcasi = noise_id"
+  },
+  "ext_parent_matches_id": {
+   "pass_": true,
+   "violations": 0,
+   "note": "KART DISI YORUM (J5): parent_record_id = a:{op_id}:{k}"
+  },
+  "layout_keys": {
+   "pass_": true,
+   "problems": [],
+   "n_columns_expected": 21
+  },
+  "layout_dtypes_shapes": {
+   "pass_": true,
+   "problems": [],
+   "n_expected_rows": 144000
+  },
+  "row_set": {
+   "pass_": true,
+   "rows": 144000
+  },
+  "row_order": {
+   "pass_": true,
+   "note": "once sa sonra sb, group_id artan, grup icinde kaynak sirasi"
+  },
+  "col_record_id": {
+   "pass_": true,
+   "n_rows": 144000,
+   "n_mismatch_by_split": {
+    "train": 0,
+    "val": 0,
+    "cal": 0,
+    "test": 0
+   }
+  },
+  "col_stage": {
+   "pass_": true,
+   "n_rows": 144000,
+   "n_mismatch_by_split": {
+    "train": 0,
+    "val": 0,
+    "cal": 0,
+    "test": 0
+   }
+  },
+  "col_op_id": {
+   "pass_": true,
+   "n_rows": 144000,
+   "n_mismatch_by_split": {
+    "train": 0,
+    "val": 0,
+    "cal": 0,
+    "test": 0
+   }
+  },
+  "col_group_id": {
+   "pass_": true,
+   "n_rows": 144000,
+   "n_mismatch_by_split": {
+    "train": 0,
+    "val": 0,
+    "cal": 0,
+    "test": 0
+   }
+  },
+  "col_split": {
+   "pass_": true,
+   "n_rows": 144000,
+   "n_mismatch_by_split": {
+    "train": 0,
+    "val": 0,
+    "cal": 0,
+    "test": 0
+   }
+  },
+  "col_pidx": {
+   "pass_": true,
+   "n_rows": 144000,
+   "n_mismatch_by_split": {
+    "train": 0,
+    "val": 0,
+    "cal": 0,
+    "test": 0
+   }
+  },
+  "col_noise_id": {
+   "pass_": true,
+   "n_rows": 144000,
+   "n_mismatch_by_split": {
+    "train": 0,
+    "val": 0,
+    "cal": 0,
+    "test": 0
+   }
+  },
+  "col_parent_record_id": {
+   "pass_": true,
+   "n_rows": 144000,
+   "n_mismatch_by_split": {
+    "train": 0,
+    "val": 0,
+    "cal": 0,
+    "test": 0
+   }
+  },
+  "col_rec_file": {
+   "pass_": true,
+   "n_rows": 144000,
+   "n_mismatch_by_split": {
+    "train": 0,
+    "val": 0,
+    "cal": 0,
+    "test": 0
+   }
+  },
+  "col_rec_row": {
+   "pass_": true,
+   "n_rows": 144000,
+   "n_mismatch_by_split": {
+    "train": 0,
+    "val": 0,
+    "cal": 0,
+    "test": 0
+   }
+  },
+  "col_alog_file": {
+   "pass_": true,
+   "n_rows": 144000,
+   "n_mismatch_by_split": {
+    "train": 0,
+    "val": 0,
+    "cal": 0,
+    "test": 0
+   }
+  },
+  "col_alog_line": {
+   "pass_": true,
+   "n_rows": 144000,
+   "n_mismatch_by_split": {
+    "train": 0,
+    "val": 0,
+    "cal": 0,
+    "test": 0
+   }
+  },
+  "col_dsa_file": {
+   "pass_": true,
+   "n_rows": 144000,
+   "n_mismatch_by_split": {
+    "train": 0,
+    "val": 0,
+    "cal": 0,
+    "test": 0
+   }
+  },
+  "col_in_row_set": {
+   "pass_": true,
+   "n_rows": 144000,
+   "n_mismatch_by_split": {
+    "train": 0,
+    "val": 0,
+    "cal": 0,
+    "test": 0
+   }
+  },
+  "col_graph_file": {
+   "pass_": true,
+   "n_rows": 144000,
+   "n_mismatch_by_split": {
+    "train": 0,
+    "val": 0,
+    "cal": 0,
+    "test": 0
+   }
+  },
+  "col_graph_row": {
+   "pass_": true,
+   "n_rows": 144000,
+   "n_mismatch_by_split": {
+    "train": 0,
+    "val": 0,
+    "cal": 0,
+    "test": 0
+   }
+  },
+  "col_loc_file": {
+   "pass_": true,
+   "n_rows": 144000,
+   "n_mismatch_by_split": {
+    "train": 0,
+    "val": 0,
+    "cal": 0,
+    "test": 0
+   }
+  },
+  "col_loc_row": {
+   "pass_": true,
+   "n_rows": 144000,
+   "n_mismatch_by_split": {
+    "train": 0,
+    "val": 0,
+    "cal": 0,
+    "test": 0
+   }
+  },
+  "col_strata_row": {
+   "pass_": true,
+   "n_rows": 144000,
+   "n_mismatch_by_split": {
+    "train": 0,
+    "val": 0,
+    "cal": 0,
+    "test": 0
+   }
+  },
+  "col_fp_file": {
+   "pass_": true,
+   "n_rows": 144000,
+   "n_mismatch_by_split": {
+    "train": 0,
+    "val": 0,
+    "cal": 0,
+    "test": 0
+   }
+  },
+  "col_fp_row": {
+   "pass_": true,
+   "n_rows": 144000,
+   "n_mismatch_by_split": {
+    "train": 0,
+    "val": 0,
+    "cal": 0,
+    "test": 0
+   }
+  },
+  "ptr_records": {
+   "pass_": true,
+   "n_rows": 144000,
+   "n_bad_by_split": {
+    "train": 0,
+    "val": 0,
+    "cal": 0,
+    "test": 0
+   },
+   "reasons": {},
+   "note": "rec_file/rec_row -> kayit dosyasi satiri: record_id, op_id, group_id, split, pidx, noise_id, parent_record_id esit; in_row_set = feasible/se_code kurali"
+  },
+  "ptr_attack_log": {
+   "pass_": true,
+   "n_rows": 144000,
+   "n_bad_by_split": {
+    "train": 0,
+    "val": 0,
+    "cal": 0,
+    "test": 0
+   },
+   "reasons": {},
+   "note": "alog_file/alog_line -> attack_log satirindaki record_id = tablo record_id (S-b); S-a -1"
+  },
+  "ptr_graph": {
+   "pass_": true,
+   "n_rows": 144000,
+   "n_bad_by_split": {
+    "train": 0,
+    "val": 0,
+    "cal": 0,
+    "test": 0
+   },
+   "reasons": {},
+   "note": "graph_file/graph_row -> graf dosyasi satirindaki record_id = tablo record_id; satir kumesi disi -1"
+  },
+  "ptr_loc": {
+   "pass_": true,
+   "n_rows": 144000,
+   "n_bad_by_split": {
+    "train": 0,
+    "val": 0,
+    "cal": 0,
+    "test": 0
+   },
+   "reasons": {},
+   "note": "loc_file/loc_row -> yerellestirme dosyasi satirindaki record_id = tablo record_id; satir kumesi disi -1"
+  },
+  "ptr_strata": {
+   "pass_": true,
+   "n_rows": 144000,
+   "n_bad_by_split": {
+    "train": 0,
+    "val": 0,
+    "cal": 0,
+    "test": 0
+   },
+   "reasons": {},
+   "note": "strata_row -> strata_ids.npz satirindaki record_id = tablo record_id; satir kumesi disi -1"
+  },
+  "ptr_features_primary": {
+   "pass_": true,
+   "n_rows": 144000,
+   "n_bad_by_split": {
+    "train": 0,
+    "val": 0,
+    "cal": 0,
+    "test": 0
+   },
+   "reasons": {},
+   "note": "IEEE14: fp_file/fp_row -> satir araligi ve topology_id uyumu (kimlik yok; kart §5; J4 vekili); satir kumesi disi -1"
+  },
+  "ptr_fp_stage_file": {
+   "pass_": true,
+   "n_bad": 0,
+   "note": "fp_file: S-a satiri icin S-a, S-b satiri icin S-b features_primary.npz"
+  },
+  "ptr_dsa": {
+   "pass_": true,
+   "n_rows": 144000,
+   "n_bad_by_split": {
+    "train": 0,
+    "val": 0,
+    "cal": 0,
+    "test": 0
+   },
+   "reasons": {},
+   "note": "dsa_file >= 0 <=> op_id o dosyanin labels.json ust duzey anahtari; aksi -1"
+  },
+  "pre_in_row_set_iff": {
+   "pass_": true,
+   "n_bad_by_split": {
+    "train": 0,
+    "val": 0,
+    "cal": 0,
+    "test": 0
+   },
+   "note": "in_row_set <=> graph/loc/strata/fp gostergeleri >= 0; S-a'da attack_log gostergeleri -1 ve S-b'de >= 0 (kart §3, §5)"
+  },
+  "report_present": {
+   "pass_": true
+  },
+  "report_card_sha": {
+   "pass_": true,
+   "card_sha256": "4209f6c071ae59f8664a4e59f9c2eab7f93d66f523a769c8263425b73d772b8d",
+   "note": "rapor, dondurulmus kartin tam SHA-256 degerini tasimali"
+  },
+  "report_counts_rows": {
+   "pass_": true,
+   "n_cells_mine": 8,
+   "n_cells_found_in_report": 8,
+   "n_different": 0,
+   "different": [],
+   "conflicts": [],
+   "note": "bolme x asama basina sayim (J6); uyusmazlikta degerler yazilmaz"
+  },
+  "report_counts_in_row_set": {
+   "pass_": true,
+   "n_cells_mine": 8,
+   "n_cells_found_in_report": 8,
+   "n_different": 0,
+   "different": [],
+   "conflicts": [],
+   "note": "bolme x asama basina sayim (J6); uyusmazlikta degerler yazilmaz"
+  },
+  "report_counts_dsa_rows": {
+   "pass_": true,
+   "n_cells_mine": 8,
+   "n_cells_found_in_report": 8,
+   "n_different": 0,
+   "different": [],
+   "conflicts": [],
+   "note": "bolme x asama basina sayim (J6); uyusmazlikta degerler yazilmaz"
+  },
+  "report_counts_dsa_ops": {
+   "pass_": true,
+   "n_cells_mine": 8,
+   "n_cells_found_in_report": 8,
+   "n_different": 0,
+   "different": [],
+   "conflicts": [],
+   "note": "bolme x asama basina sayim (J6); uyusmazlikta degerler yazilmaz"
+  },
+  "report_hygiene": {
+   "pass_": true,
+   "n_violations": 0,
+   "examples": []
+  },
+  "manifest": {
+   "pass_": true,
+   "problems": [],
+   "n_problems": 0,
+   "covered": {
+    "outputs": 5,
+    "locks": 6,
+    "card": 1,
+    "source_sha_in_manifest": 847
+   },
+   "code_entries_not_verified": [],
+   "note": "kod (.py) SHA'lari bu denetcide diskten dogrulanmaz (J7)"
+  },
+  "schema_columns": {
+   "pass_": true,
+   "missing": [],
+   "n_columns": 21,
+   "note": "sutun adlari (J9)"
+  },
+  "schema_kinds": {
+   "pass_": true,
+   "missing": [],
+   "kinds": [
+    "dsa_labels",
+    "points",
+    "records_a",
+    "records_b",
+    "attack_log",
+    "graph",
+    "loc",
+    "strata",
+    "features_primary"
+   ]
+  },
+  "producer_access_log": {
+   "pass_": true,
+   "n_entries": 855,
+   "problems": [],
+   "n_problems": 0,
+   "note": "J8"
+  },
+  "own_access": {
+   "pass_": true,
+   "n_entries": 861,
+   "roles": {
+    "train": "structural-check",
+    "val": "structural-check",
+    "cal": "count",
+    "test": "count"
+   }
+  }
+ },
+ "warnings": [],
+ "format_assumptions": [
+  "J1 files.json bicimi kartta sabit degildir: (a) giris listesi ya da {\"files\"|\"entries\"|...: liste}, her oge {path|rel_path|yol|file|name, sha256|sha, kind|type|tur}; (b) yol -> {sha256, kind} sozlugu (ekleme sirasi dizindir). Tablodaki tamsayi dizin = listedeki konum. Yollar depo kokune goreli, \"/\" ayiracli kabul edilir (\"./\" onegi ve depo icindeki mutlak yollar normalize edilir). Dizin siralamasi kartta sabit degildir: denetci beklenen tabloyu uretici files.json'u yol -> dizin eslemesiyle kurar; sira bilgi olarak yazilir. files.json kumesi beklenen dosya kumesine (9 tur) esit olmali: eksik ya da fazla oge hatadir.",
+  "J2 beklenen dosya kumesi: labels.json x2 (dsa_labels), points.json x2, records_a x120, records_b x120, attack_log x120, graph x240, loc x240, strata x1, features_primary x2 (S-a ve S-b); --groups kipinde yalniz secilen gruplarin dosyalari (+ tam dosyalar). Yollar kart §2 klasorleri + kilitteki dosya adlari; SHA kart §2 bagli kilitlerden (labels/points: kok kilit sha256; records_a/fp_a: Sa kilidi static_a_files; records_b/attack_log/fp_b: Sb kilidi static_b_files; graph: G kilidi graph_files; loc: Z1c kilidi files; strata: Z1b kilidi files).",
+  "J3 tablo satirlari: sistemin BUTUN kayitlari (S-a 14.400 + S-b 129.600), suzulmez; sira sa/sb, group_id artan, kaynak records_g<N>.npz sirasi. rec_row = kayit dosyasindaki 0 tabanli satir; alog_line = S-b'de kayit satiri ile ayni 0 tabanli satir (attack_log satir i = kayit satir i, kart §5); graph_row/loc_row = o dosyanin satir kumesi icindeki sirasi; strata_row = strata_ids.npz'deki genel sira (sa grup grup, sonra sb); fp_row = asamanin features_primary.npz'sindeki satir (asama icinde satir kumesi sirasi). --groups kipinde strata_row ve fp_row, tam dosyadaki gercek konumdur (strata/fp record_id aramasindan; IEEE14 fp_row = strata_row - n_sa_satir_kumesi).",
+  "J4 IEEE14 features_primary dosyasinda kimlik yoktur (kart §5): sinanan (i) asama basina satir sayisi = satir kumesi sayisi, (ii) fp topology_id dizisi satir kumesinin kaynak sirasiyla uyumu. Kayit dosyalarinin topology_id alani kart §4 izin listesinde olmadigi icin okunmaz; (ii) yalniz izin listesindeki alanlarla ve egitim verisinde gozlenen kurala dayanir: topology_id == \"base\" <=> op_id N-1 soneki (_n<sayi>) tasimiyor (ext_fp_topology_proxy; kart disi yorum, kok uzlastirir).",
+  "J5 ext_noise_id_k ve ext_parent_matches_id kartta acik degildir: record_id'nin k parcasi == kayittaki noise_id; S-b parent_record_id == \"a:{op_id}:{k}\" (egitim verisinde gozlenen kural; kart §2 \"k = 0...3 (gurultu ornegi)\"). Kart disi yorum; kok uzlastirir.",
+  "J6 report.json anahtar adlari kartta sabit degildir. Sayimlar (bolme x asama: satir, satir kumesi, dsa_file>=0 satir, DSA anahtarli farkli op_id) su bicimlerde aranir: {split, stage, <metrik adi>: sayi} satir listeleri, {columns, rows} tablolari ya da bolme ve asama adlariyla (ornek train/sa ya da ic ice sozluk) anahtarlanmis sozlukler. Metrik adi belirteclerle sinif: \"dsa\" + (op|ops|distinct) -> dsa_ops; \"dsa\" -> dsa_rows; row+set -> in_row_set; n|rows|count|satir|total -> rows. Bulunamayan metrik ilgili report_counts_* kontrolunu kaldirir. Kart SHA'si deger olarak (anahtardan bagimsiz) aranir.",
+  "J7 manifest.json: (yol, sha256) ciftleri ve her hex-64 degeri genel olarak taranir; .py (kod) girdileri bu denetcide DISKTEN DOGRULANMAZ (uretici kodu bu is paketinde acilmaz). Cikti dosyalari (join_table.npz, files.json, report.json, access_log.jsonl, schema.json) manifestte listelenmeli ve diskle eslesmeli; kart ve kart-adli kilit dosyalarinin SHA'lari hex kumesinde bulunmali; python ve numpy surumu anahtar adinda \"python\"/\"numpy\" gecen yaprak olarak aranir. Kaynak dosya SHA'larinin manifestte tek tek bulunmamasi uyaridir (files.json bunlari tasir).",
+  "J8 uretici access_log.jsonl: satirlar {path, sha256|sha, role, [split], [fields|keys]}. Veri dosyalari (kayit, attack_log, graf, yerellestirme, katman, labels, points, features_primary, constants) yalniz structural-check; labels/points/strata icin split = mixed zorunlu (features_primary icin mixed degilse uyari); kayit/attack_log/graf/yerellestirme icin split verilmisse constants group_splits ile esit; her beklenen dosya SHA'si eslesen en az bir satirla bulunmali; fields/keys varsa kart §4 izin listesinin altkumesi. Kilit, kart ve cikti dosyalari satirlari rol denetimi disindadir. Listede olmayan baska veri dosyasi satiri hatadir.",
+  "J9 schema.json: sutun adlari (sozluk anahtari ya da name|ad|column alani olarak) 21 sutunun hepsini kapsamali; files.json dokuz turunun adi metinde gecmeli. Kullanim notlari (i)-(iii) ve cozum kurali makine ile sinanmaz.",
+  "J10 denetci erisim gunlugu: karma bolmeli dosyalar split = mixed ve rol = count ile yazilir (test/kalibrasyon verisi icerdikleri icin en kisitli rol); constants.json ve kilitler/kart rol lock/structural-check.",
+  "J11 labels.json ust duzey bicimi: {op_id: deger}; object_pairs_hook ile yalniz ust duzey anahtarlar (tekrarlar dahil) tutulur. points.json: {\"points\": [...]} ya da liste; her ogeden yalniz op_id, group_id, split."
+ ],
+ "groups_spec": "all",
+ "delivery_verdict": true,
+ "card_sha256_expected": "4209f6c071ae59f8664a4e59f9c2eab7f93d66f523a769c8263425b73d772b8d",
+ "code_sha256": "60670b60235d7d2dfee5799bdb00352db83db26b489d839ea2fd2152fc362a78",
+ "counts": [
+  {
+   "split": "train",
+   "stage": "sa",
+   "rows": 8640,
+   "in_row_set": 8640,
+   "dsa_rows": 7440,
+   "dsa_ops": 1860
+  },
+  {
+   "split": "train",
+   "stage": "sb",
+   "rows": 77760,
+   "in_row_set": 69157,
+   "dsa_rows": 66960,
+   "dsa_ops": 1860
+  },
+  {
+   "split": "val",
+   "stage": "sa",
+   "rows": 2160,
+   "in_row_set": 2160,
+   "dsa_rows": 1864,
+   "dsa_ops": 466
+  },
+  {
+   "split": "val",
+   "stage": "sb",
+   "rows": 19440,
+   "in_row_set": 17286,
+   "dsa_rows": 16776,
+   "dsa_ops": 466
+  },
+  {
+   "split": "cal",
+   "stage": "sa",
+   "rows": 1440,
+   "in_row_set": 1440,
+   "dsa_rows": 1240,
+   "dsa_ops": 310
+  },
+  {
+   "split": "cal",
+   "stage": "sb",
+   "rows": 12960,
+   "in_row_set": 11519,
+   "dsa_rows": 11160,
+   "dsa_ops": 310
+  },
+  {
+   "split": "test",
+   "stage": "sa",
+   "rows": 2160,
+   "in_row_set": 2160,
+   "dsa_rows": 1856,
+   "dsa_ops": 464
+  },
+  {
+   "split": "test",
+   "stage": "sb",
+   "rows": 19440,
+   "in_row_set": 17300,
+   "dsa_rows": 16704,
+   "dsa_ops": 464
+  }
+ ],
+ "rows": {
+  "train/sa": 8640,
+  "train/sb": 77760,
+  "val/sa": 2160,
+  "val/sb": 19440,
+  "cal/sa": 1440,
+  "cal/sb": 12960,
+  "test/sa": 2160,
+  "test/sb": 19440
+ },
+ "totals": {
+  "rows": {
+   "sa": 14400,
+   "sb": 129600
+  },
+  "in_row_set": {
+   "sa": 14400,
+   "sb": 115262
+  },
+  "dsa_op_ids": 3100,
+  "dsa_rows": {
+   "sa": 12400,
+   "sb": 111600
+  },
+  "no_dsa_rows": {
+   "sa": 2000,
+   "sb": 18000
+  }
+ },
+ "n_rows": 144000,
+ "n_files_expected": 847,
+ "n_groups": 120,
+ "pass_": true,
+ "n_checks": 70,
+ "failed_checks": []
+}

@@ -1,0 +1,192 @@
+{
+ "card_file": "on_kayit/Z1D_BIRLESTIRME_KARTI.md",
+ "card_sha256": "4209f6c071ae59f8664a4e59f9c2eab7f93d66f523a769c8263425b73d772b8d",
+ "column_order": [
+  "record_id",
+  "stage",
+  "op_id",
+  "group_id",
+  "split",
+  "pidx",
+  "noise_id",
+  "parent_record_id",
+  "rec_file",
+  "rec_row",
+  "alog_file",
+  "alog_line",
+  "dsa_file",
+  "in_row_set",
+  "graph_file",
+  "graph_row",
+  "loc_file",
+  "loc_row",
+  "strata_row",
+  "fp_file",
+  "fp_row"
+ ],
+ "columns": [
+  {
+   "dtype": "<U",
+   "missing": "",
+   "name": "record_id",
+   "value": "kaynak deger"
+  },
+  {
+   "dtype": "<U2",
+   "missing": "",
+   "name": "stage",
+   "value": "'sa' / 'sb'"
+  },
+  {
+   "dtype": "<U",
+   "missing": "",
+   "name": "op_id",
+   "value": "record_id'den cozulur; kayittaki op_id ile esit"
+  },
+  {
+   "dtype": "int64",
+   "missing": "",
+   "name": "group_id",
+   "value": "op_id'den cozulur; kayittaki group_id ile esit"
+  },
+  {
+   "dtype": "<U5",
+   "missing": "",
+   "name": "split",
+   "value": "kayittaki deger; constants.json group_splits ile esit"
+  },
+  {
+   "dtype": "int64",
+   "missing": "",
+   "name": "pidx",
+   "value": "kayittaki deger"
+  },
+  {
+   "dtype": "int64",
+   "missing": "",
+   "name": "noise_id",
+   "value": "kayittaki deger"
+  },
+  {
+   "dtype": "<U",
+   "missing": "S-a'da ''",
+   "name": "parent_record_id",
+   "value": "S-b'de kayittaki deger"
+  },
+  {
+   "dtype": "int32",
+   "missing": "",
+   "name": "rec_file",
+   "value": "kayit dosyasi dizini (files.json)"
+  },
+  {
+   "dtype": "int64",
+   "missing": "",
+   "name": "rec_row",
+   "value": "kayit dosyasi satiri (0 tabanli)"
+  },
+  {
+   "dtype": "int32",
+   "missing": "S-a'da -1",
+   "name": "alog_file",
+   "value": "S-b'de attack_log dosyasi dizini"
+  },
+  {
+   "dtype": "int64",
+   "missing": "S-a'da -1",
+   "name": "alog_line",
+   "value": "S-b'de attack_log 0 tabanli satir"
+  },
+  {
+   "dtype": "int32",
+   "missing": "degilse -1",
+   "name": "dsa_file",
+   "value": "op_id bir labels.json anahtariysa o dosyanin dizini"
+  },
+  {
+   "dtype": "bool",
+   "missing": "",
+   "name": "in_row_set",
+   "value": "S-a'da se_code = ok; S-b'de feasible = 1 ve se_code = ok"
+  },
+  {
+   "dtype": "int32",
+   "missing": "satir kumesinde degilse -1",
+   "name": "graph_file",
+   "value": "satir kumesindeyse graf dosyasi dizini"
+  },
+  {
+   "dtype": "int64",
+   "missing": "satir kumesinde degilse -1",
+   "name": "graph_row",
+   "value": "graf dosyasi satiri"
+  },
+  {
+   "dtype": "int32",
+   "missing": "satir kumesinde degilse -1",
+   "name": "loc_file",
+   "value": "satir kumesindeyse yerellestirme dosyasi dizini"
+  },
+  {
+   "dtype": "int64",
+   "missing": "satir kumesinde degilse -1",
+   "name": "loc_row",
+   "value": "yerellestirme dosyasi satiri"
+  },
+  {
+   "dtype": "int64",
+   "missing": "satir kumesinde degilse -1",
+   "name": "strata_row",
+   "value": "satir kumesindeyse strata_ids.npz satiri"
+  },
+  {
+   "dtype": "int32",
+   "missing": "satir kumesinde degilse -1",
+   "name": "fp_file",
+   "value": "satir kumesindeyse asamanin features_primary.npz dosyasi dizini"
+  },
+  {
+   "dtype": "int64",
+   "missing": "satir kumesinde degilse -1",
+   "name": "fp_row",
+   "value": "satir kumesindeyse asamanin features_primary.npz satiri"
+  }
+ ],
+ "dsa_key": "DSA etiketinin anahtari op_id seklindedir; ayri anahtar sutunu yoktur; dsa_file >= 0 anahtarin var oldugunu gosterir.",
+ "features_primary_mapping": {
+  "evidence": "kod ve yapi (static.py:90, 326-332, 538-546): satir sayisi + topoloji sinifi (base/n1) op_id sonekinden + op_id ici/asamalar arasi sabitlik; hat kimligi ve satir kimligi dogrulanmadi",
+  "key": "topology_id",
+  "note": "IEEE14: features_primary.npz'de kimlik yoktur; esleme uretim kodunun sirasindan gelir (static.py:90, 326-332, 538-546: gruplar artan, grup icinde kayit sirasi, satir kumesi suzgeci); sinanan: asama basina satir sayisi esitligi; topoloji sinifi (base/n1) op_id sonekinden (g<N>_d<M>_n1<j> = N-1; features_primary topology_id 'base' <=> N-1 degil, N-1 icin 'n1:' + hat adi); features_primary topology_id degerinin ayni op_id'nin butun satirlarinda ve S-a/S-b asamalari arasinda sabit olmasi. Kayit dosyalarindan topology_id okunmaz (kart §4); hat kimligi ve satir kimligi dogrulanmamistir. Esleme kimlikle degil kod ve yapiyla dogrulanmistir.",
+  "system": "ieee14"
+ },
+ "files_json": "files.json",
+ "files_json_kinds": [
+  "dsa_labels",
+  "points",
+  "records_a",
+  "records_b",
+  "attack_log",
+  "graph",
+  "loc",
+  "strata",
+  "features_primary"
+ ],
+ "hygiene": "tabloda etiket ya da olcum degeri yoktur (y*, CCT, marj, G, c, a, z, x_hat, J, y_target ve benzerleri kopyalanmaz); yalniz kimlik, bolme ve dosya/satir gostergeleri.",
+ "order_and_row_set": {
+  "order": "once 'sa' sonra 'sb'; group_id artan; grup icinde kaynak records_g<N>.npz sirasi",
+  "row_set": "S-a'da se_code = ok; S-b'de feasible = 1 ve se_code = ok; graf, yerellestirme, katman ve features_primary satirlari yalniz satir kumesi icin vardir; bu dosyalarin satir sirasi satir kumesinin kaynak siradaki sirasidir (graf/yerellestirme/katman: record_id dizisi bit duzeyinde ayni; strata_ids.npz: once sa sonra sb)",
+  "rows": "sistemin butun kayitlari (S-a 14.400, S-b 129.600; toplam 144.000); kayitlar suzulmez, satir kumesi suzgeci in_row_set sutunuyla gosterilir"
+ },
+ "record_id_resolution": {
+  "attack_family_note": "record_id'nin dorduncu parcasi attack_family'dir ve c_A'yi belirler; ayri aile sutunu bu yuzden yoktur.",
+  "rule": "S-a: record_id = a:{op_id}:{k}, k = 0..3 (gurultu ornegi). S-b: record_id = b:{op_id}:{k}:{aile}; parent_record_id S-a kaydidir. op_id = record_id.split(\":\")[1]; group_id = int(op_id.split(\"_\")[0][1:]). Ayni kural generator/export_graph.py:203-207 ile belgelidir."
+ },
+ "schema": "join_schema/1",
+ "system": "ieee14",
+ "table_file": "join_table.npz",
+ "usage_notes": [
+  "(i) Tablonun hicbir sutunu model girdisi degildir; kimlikler, bolme ve in_row_set (feasible'dan turer) meta alandir (on_kayit/M1_MODELLEME_5_9.md §1.2). record_id'nin dorduncu parcasi attack_family'dir ve c_A'yi belirler; ayri aile sutunu bu yuzden yoktur.",
+  "(ii) dsa_file >= 0 yalniz anahtarin varligini gosterir, DSA kapsamini gostermez: her dosyadaki 50 N-1 noktasi G = 0'dir; kapsam suzgeci ilgili on kayitta etiket dosyasindaki G ile uygulanir.",
+  "(iii) Test ve kalibrasyon satirlarinin gostergeleri on kayitli tek acilistan (IEEE14 M2-c, IEEE39 M-39) once izlenmez."
+ ]
+}

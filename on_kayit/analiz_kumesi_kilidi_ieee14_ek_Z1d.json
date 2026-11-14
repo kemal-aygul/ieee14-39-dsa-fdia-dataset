@@ -1,0 +1,158 @@
+{
+ "locked_at": "2026-11-14 18:21:43",
+ "scope": "Z1-d birleştirme tablosu",
+ "package": "Z1d",
+ "system": "ieee14",
+ "source_v8": null,
+ "dir": "runs/ieee14_join_v1",
+ "files": {
+  "access_log.jsonl": "768fc55994ada2cce02ab5366291186c5a666295581f2a88d3671f533803b896",
+  "audit.json": "292f51356153c82e217c048cf6cf209a7141fc39f32d979c58ed6f48fc123d54",
+  "audit_access_log.jsonl": "c2614014e72e59a001decae243cfa17c2c10f271893b9e0ff6313e8c959d16a4",
+  "files.json": "5a6c539175b6f02e4533da926336477d86e708c15a3b1728fc22967aa5141266",
+  "join_table.npz": "0a631debf51355deb13508db348d9313b21928ae2733bda2ca95c4e3e5628b27",
+  "manifest.json": "c06b0ae0b1c6cca2ac870e0545c8196c89d1739cca1754839fb87c3c8dc90681",
+  "report.json": "908549e53833abef8d9c89743fa41e8a806982bd8e8ea7cf03451a979e692ed6",
+  "schema.json": "00e3f5c059c19b067b00e84c9b32f87db12ff1ed58dc1f054663f4a238c456cd"
+ },
+ "n_files": 8,
+ "producer_code_file": "generator/join_table.py",
+ "producer_code_sha256": "2eef1c37cb138ac132bc6c87b802c2533021519a400cfdbeb66c0e4456f0f0a9",
+ "auditor_code_file": "generator/audit_join.py",
+ "auditor_code_sha256": "60670b60235d7d2dfee5799bdb00352db83db26b489d839ea2fd2152fc362a78",
+ "codetest_file": "generator/code_test_join.py",
+ "codetest_sha256": "3c48bfececfa8b1263eb9006a3db5342d259f8d9d2d3cd50a7f248a3780d1a6e",
+ "codetest_report_file": "runs/join_codetest_2eef1c37/report.json",
+ "codetest_report_sha256": "f9cabaa9cec133017179525be25cd4dde90e57d046b03f3b186a760d8349f395",
+ "selftest_file": "generator/selftest_audit_join.py",
+ "selftest_sha256": "a9928b3c735a665fe09c9e1a0474e5235dd0f239dfdfc7a7b3d098e47fb13c42",
+ "audit_verdict": "PASS",
+ "audit_n_checks": 70,
+ "audit_failed": [],
+ "audit_warnings": [],
+ "n_table_rows": 144000,
+ "rows": {
+  "S-a": 14400,
+  "S-b": 129600
+ },
+ "rows_in_row_set": {
+  "S-a": 14400,
+  "S-b": 115262
+ },
+ "rows_dsa_file_ge0": {
+  "S-a": 12400,
+  "S-b": 111600
+ },
+ "n_dsa_op_ids": 3100,
+ "counts": {
+  "columns": [
+   "split",
+   "stage",
+   "n_rows",
+   "n_in_row_set",
+   "n_dsa_file_ge0",
+   "n_dsa_distinct_op_id"
+  ],
+  "rows": [
+   [
+    "train",
+    "sa",
+    8640,
+    8640,
+    7440,
+    1860
+   ],
+   [
+    "train",
+    "sb",
+    77760,
+    69157,
+    66960,
+    1860
+   ],
+   [
+    "val",
+    "sa",
+    2160,
+    2160,
+    1864,
+    466
+   ],
+   [
+    "val",
+    "sb",
+    19440,
+    17286,
+    16776,
+    466
+   ],
+   [
+    "cal",
+    "sa",
+    1440,
+    1440,
+    1240,
+    310
+   ],
+   [
+    "cal",
+    "sb",
+    12960,
+    11519,
+    11160,
+    310
+   ],
+   [
+    "test",
+    "sa",
+    2160,
+    2160,
+    1856,
+    464
+   ],
+   [
+    "test",
+    "sb",
+    19440,
+    17300,
+    16704,
+    464
+   ]
+  ],
+  "rule": "bolme x asama basina: satir sayisi; satir kumesindeki satir sayisi; dsa_file >= 0 olan satir sayisi; DSA anahtari olan farkli op_id sayisi; yalniz sayim; kart §6"
+ },
+ "lock_files": {
+  "on_kayit/analiz_kumesi_kilidi_ieee14.json": "e9f2826625a7233d9403f0666a7ec654088cc34947628d66b7227e2f57fc6cf7",
+  "on_kayit/analiz_kumesi_kilidi_ieee14_ek_G.json": "0bc7866b54a882c598ceebca425723f011162ef83989de9d74f4c3419eccbca3",
+  "on_kayit/analiz_kumesi_kilidi_ieee14_ek_Sa.json": "487ddb24149c45c00d0469e18ddeea821714486126407d58601f216143eb38fd",
+  "on_kayit/analiz_kumesi_kilidi_ieee14_ek_Sb.json": "8e7eff67044cfad3b7708b9c79efc009d7699f5676424487d23c2e47f047ab94",
+  "on_kayit/analiz_kumesi_kilidi_ieee14_ek_Z1b.json": "c3d1fb5bce7071b6b2dca728fc1b72624a0b04e07a0a249f7080dbe4f8442f4a",
+  "on_kayit/analiz_kumesi_kilidi_ieee14_ek_Z1c.json": "f220d5d98f338f3676d8d36316fc1d10ee66555578a70cdefb42a9251612e7a2"
+ },
+ "n_lock_files": 6,
+ "files_json_sha256": "5a6c539175b6f02e4533da926336477d86e708c15a3b1728fc22967aa5141266",
+ "plan_file": "plan_taslak/ZENGINLESTIRME_PLANI_Z1.md",
+ "plan_sha256": "bb7017af35a6c761f9d76204830d3146f51cfcf3e1a249235aba78924e2717a2",
+ "card_file": "on_kayit/Z1D_KOSU_EKI.md",
+ "card_sha256": "9d2780579bff28e359f27426de968c336fff40cee1b79138c7948885f23228ff",
+ "card_def_file": "on_kayit/Z1D_BIRLESTIRME_KARTI.md",
+ "card_def_sha256": "4209f6c071ae59f8664a4e59f9c2eab7f93d66f523a769c8263425b73d772b8d",
+ "gate": "Z1-d ieee14 birleştirme tablosu sonuç gate'i (Opus 5.5, gate-reviewer, 14 Kasım 2026, tur 1): PASS; üretici çıkış 0; audit_join 70/70 PASS (audit.json SHA 292f51356153…); satır 144000 (S-a 14400, S-b 129600); satır kümesi S-b 115262; DSA op 3100; kullanıcı onayı 14 Kasım 2026 'Onaylıyorum'; ek on_kayit/Z1D_KOSU_EKI.md (9d2780579bff…)",
+ "decisions": "Z1-d başlatma [K, 14 Kasım 2026] 'Evet, Z1-d'ye başla'; A-Z1…A-Z10 [K, 12 Kasım 2026] 'Hepsi öneriyle uygun'; tanım kartı on_kayit/Z1D_BIRLESTIRME_KARTI.md (4209f6c0…); veri yayımı kapsam dışı",
+ "open_items": [
+  "IEEE14 features_primary eşlemesi kimlikle değil, satır sayısı, op_id sonekinden temel/N-1 sınıfı ve op içi/aşamalar arası sabitlikle doğrulanmıştır; hat kimliği doğrulanmaz (kod gate'i B-1).",
+  "dsa_file ≥ 0 yalnız anahtarın varlığını gösterir; her dosyadaki 50 N-1 noktası G = 0'dır. DSA kapsamı ön kayıtta G ile süzülür.",
+  "Test ve kalibrasyon göstergeleri ön kayıtlı tek açılıştan (M2-c, M-39) önce izlenmez.",
+  "Kilit araçları tümüyle tutarlı bir sahteciliği ya da düşürülmüş tek bir denetimi yakalamaz; savunma sonuç gate'i ve DURUM'daki SHA kaydıdır.",
+  "Denetçi uzantı denetimleri (ext_noise_id_k, ext_parent_matches_id, ext_fp_topology_proxy) kartta yoktur, verideki örüntüden gelir.",
+  "Denetçi üreticinin .py SHA'sını diskten doğrulamaz (J7); P-3 bağını yazıcı ve doğrulayıcı kurar.",
+  "Kod aşamasındaki üç hijyen olayı (DURUM 14 Kasım Z1-d A4 kodu girdisi): features_primary dizilerinin belleğe alınması, cal g0 geliştirme koşusu, eğitimde kayıt topology_id okuması; AGENTS kural 1 ihlali yok, kart §4/§7 ihlali var.",
+  "Sonuç gate'i notu 1: konsol günlüğü (runs/ieee14_join_v1_konsol.log) test ve kalibrasyon dahil her grubun satır sayısını tutar; yalnız sayımdır ve git dışıdır.",
+  "Sonuç gate'i notu 2: IEEE14 S-a constants.json (runs/static_a_0411896d/constants.json) Sa kilidinde yer almaz.",
+  "Sonuç gate'i notu 3: gate fp_row değerlerini üreticiyle aynı yapısal yolla yeniden türetti; bu denetim madde 1'deki sınırı paylaşır.",
+  "Sonuç gate'i notu 4: adım 1 günlüğü yalnız özet satırlarını tutar; adım betiği z1d_run.sh (7318c779…) DURUM'a yazılıdır.",
+  "Sonuç gate'i notu 5: E: sürücüsü exFAT'tir, zaman damgası çözünürlüğü 2 sn'dir; dosya zamanları sıralama kanıtı sayılmaz."
+ ],
+ "writer": "generator/write_lock_z1.py",
+ "writer_sha256": "61952a555f00f1cc76849a5f7bb59d6545f2944841319ade3331ac929a988a95"
+}
