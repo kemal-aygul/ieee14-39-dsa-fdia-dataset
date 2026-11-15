@@ -1,0 +1,833 @@
+{
+ "tool": "audit_baseline_z1 1.0",
+ "system": "ieee14",
+ "run_dir": "ieee14_baseline_v1",
+ "t": "2026-11-15 15:41:57",
+ "checks": {
+  "environment": {
+   "pass_": true,
+   "versions": {
+    "python": "3.12.10",
+    "numpy": "2.3.5",
+    "sklearn": "1.7.2",
+    "scipy": "1.17.0"
+   },
+   "expected": {
+    "python": "3.12.10",
+    "numpy": "2.3.5",
+    "sklearn": "1.7.2",
+    "scipy": "1.17.0"
+   }
+  },
+  "card": {
+   "pass_": true,
+   "sha256": "5a4cc30bc54a5325d9ada011481a1c9ee3f1ec6d69f06def6598a2214e79072a",
+   "expected": "5a4cc30bc54a5325d9ada011481a1c9ee3f1ec6d69f06def6598a2214e79072a"
+  },
+  "constants": {
+   "pass_": true,
+   "n_train": 72,
+   "band_counts": {
+    "0": 24,
+    "1": 24,
+    "2": 24
+   },
+   "NB": 14,
+   "REF": 0,
+   "train_groups_head": [
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    11,
+    12
+   ]
+  },
+  "outputs_present": {
+   "pass_": true,
+   "files": {
+    "oof_t1.npz": "395855fc413221fd38c49c949b078ba0c3168aa0772cf485531feced6a389fa3",
+    "oof_t2.npz": "acff48d752aa00f215885491b4ee284abe815bdf193d958cc22a55d827431c33",
+    "folds.json": "0ec4264fbe13d930b8e342354b9e8eee63e7bcc2d5ae17f97c5d391cbe42d901",
+    "hp_trials.jsonl": "455da13f6b5bdfbad0b73456a7afe2bdada07977004baea2435432b1846f64f2",
+    "report.json": "af33dc7bf314de8c3c79a5fc3e61982c49f8355a51f72dd7ee91a60094dd5862",
+    "manifest.json": "344487314ae50187124e35a1cb591bec78f5603652706b2902673597c9f43b48",
+    "access_log.jsonl": "03309be31b0a12cbcddb247b806c82e8652c8d195426802a08b46ee91eaa4816"
+   }
+  },
+  "locks_chain": {
+   "pass_": true,
+   "note": "constants.json/join/localization/strata raporlari kilit SHA ile eslesti; kayit ve etiket dosyalari acilirken ayri ayri sinanir"
+  },
+  "rowset_counts": {
+   "pass_": true,
+   "skipped_report_equality": false,
+   "n_sa": 8640,
+   "n_sb": 69157,
+   "n_t2": 69157,
+   "n_excluded": {
+    "a": 0,
+    "b": 8603
+   },
+   "excluded_by_family": {
+    "a": {},
+    "b": {
+     "C2-R": 8316,
+     "C3": 258,
+     "D2": 9,
+     "D1": 20
+    }
+   },
+   "by_family": {
+    "a/clean": {
+     "n": 8640,
+     "bld": 8640,
+     "empty": 0
+    },
+    "b/C1": {
+     "n": 8640,
+     "bld": 0,
+     "empty": 0
+    },
+    "b/C2-F": {
+     "n": 8640,
+     "bld": 8640,
+     "empty": 0
+    },
+    "b/C2-R": {
+     "n": 324,
+     "bld": 324,
+     "empty": 0
+    },
+    "b/C2-V": {
+     "n": 8640,
+     "bld": 8640,
+     "empty": 0
+    },
+    "b/C2o": {
+     "n": 8640,
+     "bld": 8640,
+     "empty": 0
+    },
+    "b/C3": {
+     "n": 8382,
+     "bld": 8382,
+     "empty": 0
+    },
+    "b/D1": {
+     "n": 8620,
+     "bld": 8620,
+     "empty": 0
+    },
+    "b/D2": {
+     "n": 8631,
+     "bld": 8631,
+     "empty": 0
+    },
+    "b/D3": {
+     "n": 8640,
+     "bld": 8640,
+     "empty": 0
+    }
+   },
+   "problems": [],
+   "cA_family_violations": 0,
+   "record_id_group_violations": 0
+  },
+  "k6_preconditions": {
+   "pass_": true,
+   "unparsable_record_op_id": 0,
+   "n1_vs_topology_mismatch": 0
+  },
+  "strata_k3k6": {
+   "pass_": true,
+   "skipped": false,
+   "mine_cells": 40,
+   "report_cells": 40,
+   "diff": null
+  },
+  "folds": {
+   "pass_": true,
+   "outer_equal": true,
+   "inner_equal": true,
+   "pseudo_groups": false,
+   "producer_pseudo_flag": false,
+   "fallback_to_folds_json_used": false,
+   "groups_disjoint_cover": true,
+   "per_outer_fold": {
+    "0": {
+     "n_groups_test": 14,
+     "n_groups_train": 58,
+     "n_rows_test": 15125,
+     "n_rows_train": 62672,
+     "band_groups_test": {
+      "0": 6,
+      "1": 2,
+      "2": 6
+     },
+     "n_pos": 10091
+    },
+    "1": {
+     "n_groups_test": 14,
+     "n_groups_train": 58,
+     "n_rows_test": 15128,
+     "n_rows_train": 62669,
+     "band_groups_test": {
+      "0": 5,
+      "1": 3,
+      "2": 6
+     },
+     "n_pos": 10094
+    },
+    "2": {
+     "n_groups_test": 15,
+     "n_groups_train": 57,
+     "n_rows_test": 16203,
+     "n_rows_train": 61594,
+     "band_groups_test": {
+      "0": 4,
+      "1": 8,
+      "2": 3
+     },
+     "n_pos": 10811
+    },
+    "3": {
+     "n_groups_test": 15,
+     "n_groups_train": 57,
+     "n_rows_test": 16209,
+     "n_rows_train": 61588,
+     "band_groups_test": {
+      "0": 8,
+      "1": 4,
+      "2": 3
+     },
+     "n_pos": 10812
+    },
+    "4": {
+     "n_groups_test": 14,
+     "n_groups_train": 58,
+     "n_rows_test": 15132,
+     "n_rows_train": 62665,
+     "band_groups_test": {
+      "0": 1,
+      "1": 7,
+      "2": 6
+     },
+     "n_pos": 10098
+    }
+   },
+   "problems": [],
+   "inner_sizes": {
+    "0": {
+     "0": 19,
+     "1": 19,
+     "2": 20
+    },
+    "1": {
+     "0": 19,
+     "1": 20,
+     "2": 19
+    },
+    "2": {
+     "0": 18,
+     "1": 19,
+     "2": 20
+    },
+    "3": {
+     "0": 18,
+     "1": 20,
+     "2": 19
+    },
+    "4": {
+     "0": 20,
+     "1": 19,
+     "2": 19
+    }
+   }
+  },
+  "oof_integrity": {
+   "pass_": true,
+   "problems": [],
+   "n_t1": 77797,
+   "n_t2": 69157,
+   "mlp_seeds": [
+    20261110,
+    20261111,
+    20261112,
+    20261113,
+    20261114
+   ]
+  },
+  "features_integrity": {
+   "pass_": true,
+   "structure_problems": [],
+   "h_consistency_max_abs": 5.551115123125783e-17,
+   "h_channels_checked": 6162655,
+   "canon_xhat_vs_independent_max_abs": 0.0,
+   "nan_inf": {
+    "V-mask": null,
+    "V-res": null,
+    "V-full": null,
+    "V-full-topo": null
+   },
+   "input_members_only": [
+    "J",
+    "iters",
+    "mask_avail",
+    "r",
+    "r_N",
+    "sigma",
+    "topology_id",
+    "x_hat",
+    "z"
+   ],
+   "non_input_fields_never_passed": [
+    "c_A",
+    "y_target",
+    "bus_label_defined",
+    "record_id",
+    "group_id",
+    "split",
+    "feasible",
+    "attack_family",
+    "stealth_pass",
+    "stealth_pass_cal",
+    "target_magnitude",
+    "dos_rate",
+    "rtu_lost",
+    "se_code"
+   ]
+  },
+  "param_free_arms": {
+   "pass_": true,
+   "max_abs_score_diff": {
+    "b_j": 0.0,
+    "b_lnr": 0.0,
+    "l_lnr": 0.0
+   },
+   "problems": [],
+   "thresholds": {
+    "b_j": {
+     "0": 2.9532901299257444,
+     "1": 2.986681862912684,
+     "2": 2.9734771305200662,
+     "3": 2.9790525266557637,
+     "4": 2.988501145482168
+    },
+    "b_lnr": {
+     "0": 3.3755849344530033,
+     "1": 3.3641590010528746,
+     "2": 3.3811087411719813,
+     "3": 3.382966633350569,
+     "4": 3.389733465965681
+    }
+   },
+   "note": "B-J, B-LNR (T1) ve L-LNR (T2) parametresiz: tum satirlarda kaynaktan yeniden hesaplandi"
+  },
+  "decision_threshold_consistency": {
+   "pass_": true,
+   "problems": [],
+   "n_checked": 45
+  },
+  "report_header_counts": {
+   "pass_": true,
+   "problems": [],
+   "note": "report.json basligi, full_run/pseudo bayraklari ve counts blogu denetcinin sayimiyla karsilastirildi"
+  },
+  "decision_vs_report_thresholds": {
+   "pass_": true,
+   "problems": [],
+   "n_arms_checked": 11
+  },
+  "hp_trials": {
+   "pass_": true,
+   "problems": [],
+   "n_trials": 230,
+   "selected": {
+    "M-MASK/0": {
+     "C": 100.0
+    },
+    "M-MASK/1": {
+     "C": 100.0
+    },
+    "M-MASK/2": {
+     "C": 1.0
+    },
+    "M-MASK/3": {
+     "C": 0.01
+    },
+    "M-MASK/4": {
+     "C": 10.0
+    },
+    "M-LR-res/0": {
+     "C": 10.0
+    },
+    "M-LR-res/1": {
+     "C": 1.0
+    },
+    "M-LR-res/2": {
+     "C": 0.1
+    },
+    "M-LR-res/3": {
+     "C": 0.1
+    },
+    "M-LR-res/4": {
+     "C": 0.1
+    },
+    "M-LR-full/0": {
+     "C": 100.0
+    },
+    "M-LR-full/1": {
+     "C": 100.0
+    },
+    "M-LR-full/2": {
+     "C": 100.0
+    },
+    "M-LR-full/3": {
+     "C": 100.0
+    },
+    "M-LR-full/4": {
+     "C": 100.0
+    },
+    "M-LR-full-topo/0": {
+     "C": 100.0
+    },
+    "M-LR-full-topo/1": {
+     "C": 100.0
+    },
+    "M-LR-full-topo/2": {
+     "C": 100.0
+    },
+    "M-LR-full-topo/3": {
+     "C": 100.0
+    },
+    "M-LR-full-topo/4": {
+     "C": 100.0
+    },
+    "M-MLP/0": {
+     "alpha": 0.01,
+     "h": [
+      128,
+      64
+     ]
+    },
+    "M-MLP/1": {
+     "alpha": 0.001,
+     "h": [
+      128,
+      64
+     ]
+    },
+    "M-MLP/2": {
+     "alpha": 0.01,
+     "h": [
+      128,
+      64
+     ]
+    },
+    "M-MLP/3": {
+     "alpha": 0.01,
+     "h": [
+      128,
+      64
+     ]
+    },
+    "M-MLP/4": {
+     "alpha": 0.001,
+     "h": [
+      128,
+      64
+     ]
+    },
+    "L-LR/0": {
+     "C": 100.0
+    },
+    "L-LR/1": {
+     "C": 100.0
+    },
+    "L-LR/2": {
+     "C": 100.0
+    },
+    "L-LR/3": {
+     "C": 100.0
+    },
+    "L-LR/4": {
+     "C": 100.0
+    }
+   }
+  },
+  "refit_fold0_b_j": {
+   "pass_": true,
+   "max_abs_score_diff": 0.0,
+   "threshold": 2.9532901299257444,
+   "decision_equal": true,
+   "tol": 1e-06
+  },
+  "refit_fold0_m_lr_full": {
+   "pass_": true,
+   "selected_C": 100.0,
+   "max_abs_score_diff_decision_function": 0.0,
+   "max_abs_diff_vs_predict_proba": 24.870423489424137,
+   "tol": 1e-06,
+   "threshold_recomputed": 1.0030718121304538,
+   "report_threshold": 1.0030718121304538,
+   "threshold_equal": true,
+   "decision_equal": true,
+   "n_decision_diff": 0,
+   "note": "skor turu LR decision_function (kok karari)"
+  },
+  "refit_fold0_kshuf": {
+   "pass_": true,
+   "max_abs_score_diff": 0.0,
+   "tol": 1e-06,
+   "auc_fold0_true_labels": 0.5327355589365224
+  },
+  "metrics_core": {
+   "pass_": true,
+   "tol": 1e-12,
+   "n": 64,
+   "ok": 64,
+   "missing": 0,
+   "ambiguous": 0,
+   "mismatch": 0,
+   "max_abs": 0.0,
+   "fails": [],
+   "optional_missing": 0
+  },
+  "metrics_fold": {
+   "pass_": true,
+   "tol": 1e-12,
+   "n": 50,
+   "ok": 50,
+   "missing": 0,
+   "ambiguous": 0,
+   "mismatch": 0,
+   "max_abs": 0.0,
+   "fails": [],
+   "optional_missing": 0
+  },
+  "metrics_secondary": {
+   "pass_": true,
+   "tol": 1e-12,
+   "n": 39,
+   "ok": 39,
+   "missing": 0,
+   "ambiguous": 0,
+   "mismatch": 0,
+   "max_abs": 0.0,
+   "fails": [],
+   "optional_missing": 0
+  },
+  "metrics_strata": {
+   "pass_": true,
+   "tol": 1e-12,
+   "n": 861,
+   "ok": 861,
+   "missing": 0,
+   "ambiguous": 0,
+   "mismatch": 0,
+   "max_abs": 0.0,
+   "fails": [],
+   "optional_missing": 0
+  },
+  "metrics_bootstrap": {
+   "pass_": true,
+   "tol": 1e-12,
+   "n": 1185,
+   "ok": 1185,
+   "missing": 0,
+   "ambiguous": 0,
+   "mismatch": 0,
+   "max_abs": 0.0,
+   "fails": [],
+   "optional_missing": 0
+  },
+  "metrics_t2": {
+   "pass_": true,
+   "tol": 1e-12,
+   "n": 181,
+   "ok": 181,
+   "missing": 0,
+   "ambiguous": 0,
+   "mismatch": 0,
+   "max_abs": 0.0,
+   "fails": [],
+   "optional_missing": 0
+  },
+  "kshuf_auc": {
+   "pass_": true,
+   "auc": 0.5140361899095744,
+   "limit": 0.55
+  },
+  "allowlist": {
+   "pass_": true,
+   "sources": [
+    "J",
+    "iters",
+    "mask_avail",
+    "r_N",
+    "sigma",
+    "topology_id",
+    "x_hat",
+    "z"
+   ],
+   "forbid_intersection": [],
+   "unknown_sources": [],
+   "banned_by_card": [],
+   "allow_used": [
+    "J",
+    "iters",
+    "mask_avail",
+    "r_N",
+    "sigma",
+    "topology_id",
+    "x_hat",
+    "z"
+   ]
+  },
+  "seeds": {
+   "pass_": true,
+   "outer": {
+    "found": [
+     "seeds.outer_fold"
+    ],
+    "expected": 20261110
+   },
+   "inner": {
+    "found": [
+     "seeds.inner_fold"
+    ],
+    "expected": 20261111
+   },
+   "bootstrap": {
+    "found": [
+     "seeds.bootstrap"
+    ],
+    "expected": 20261112
+   },
+   "kshuf": {
+    "found": [
+     "seeds.k_shuf"
+    ],
+    "expected": 20261115
+   },
+   "model": {
+    "found": [
+     "seeds.model"
+    ],
+    "expected": [
+     20261110,
+     20261111,
+     20261112,
+     20261113,
+     20261114
+    ]
+   },
+   "oof_mlp_seeds": [
+    20261110,
+    20261111,
+    20261112,
+    20261113,
+    20261114
+   ]
+  },
+  "manifest": {
+   "pass_": true,
+   "problems": []
+  },
+  "access_log": {
+   "pass_": true,
+   "n_entries": 296,
+   "problems": [],
+   "n_unrecognised_paths": 7
+  }
+ },
+ "warnings": [
+  "manifest.json oof_t1.npz SHA girdisi yok (dogrulanamadi)",
+  "manifest.json oof_t2.npz SHA girdisi yok (dogrulanamadi)",
+  "manifest.json folds.json SHA girdisi yok (dogrulanamadi)",
+  "manifest.json hp_trials.jsonl SHA girdisi yok (dogrulanamadi)",
+  "manifest.json report.json SHA girdisi yok (dogrulanamadi)",
+  "manifest.json access_log.jsonl SHA girdisi yok (dogrulanamadi)",
+  "access_log.jsonl: 7 tanimlanamayan yol (kilit/sema/kod olabilir): ['feature_schema_1.3.0.json', 'on_kayit/Z1D_TABAN_KARTI.md', 'on_kayit/analiz_kumesi_kilidi_ieee14_ek_Sa.json', 'on_kayit/analiz_kumesi_kilidi_ieee14_ek_Sb.json']"
+ ],
+ "info": {
+  "producer_extra_fields": {
+   "layer_notes": {
+    "stealth_pass": "gizlilik katmani (kart §5)"
+   },
+   "constant_bus_models_inner": {
+    "count": 0,
+    "per_outer_fold": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   "nonconverged_fits": {
+    "outer": 2,
+    "search": 6
+   }
+  },
+  "m_lr_full_fold0_threshold": 1.0030718121304538,
+  "metrics_summary": {
+   "n_strata_cells": 30,
+   "t1_primary_pooled": {
+    "B-J": {
+     "roc_auc": 0.5794958616234402,
+     "pr_auc": 0.770195026901845,
+     "capture": 0.19982275652140408,
+     "false_alarm": 0.04986288671739214
+    },
+    "B-LNR": {
+     "roc_auc": 0.6020005940985506,
+     "pr_auc": 0.7807109012716003,
+     "capture": 0.2056217007667707,
+     "false_alarm": 0.049940133637171216
+    },
+    "M-MASK": {
+     "roc_auc": 0.7970903185478224,
+     "pr_auc": 0.8400377601938501,
+     "capture": 0.03712480252764613,
+     "false_alarm": 0.006836352400448032
+    },
+    "M-LR-res": {
+     "roc_auc": 0.8249069423965897,
+     "pr_auc": 0.8892112362738059,
+     "capture": 0.27630717065464494,
+     "false_alarm": 0.04754547912401993
+    },
+    "M-LR-full": {
+     "roc_auc": 0.8444031126445865,
+     "pr_auc": 0.9061509246456101,
+     "capture": 0.3413092898701499,
+     "false_alarm": 0.04576879996910123
+    },
+    "M-LR-full-topo": {
+     "roc_auc": 0.8438616758191677,
+     "pr_auc": 0.9057023810997887,
+     "capture": 0.34075058760066274,
+     "false_alarm": 0.04565292958943262
+    },
+    "K-SHUF": {
+     "roc_auc": 0.5140361899095744,
+     "pr_auc": 0.6665393729539025
+    },
+    "M-MLP/s20261110": {
+     "roc_auc": 0.9036950659134948,
+     "pr_auc": 0.9474436580415959,
+     "capture": 0.5896235502639386,
+     "false_alarm": 0.053338998107450464
+    },
+    "M-MLP/s20261111": {
+     "roc_auc": 0.9046890407207213,
+     "pr_auc": 0.947963885712608,
+     "capture": 0.5694524717759026,
+     "false_alarm": 0.0414429724614731
+    },
+    "M-MLP/s20261112": {
+     "roc_auc": 0.904517873743843,
+     "pr_auc": 0.947886147850805,
+     "capture": 0.5858667591415251,
+     "false_alarm": 0.04932215827893863
+    },
+    "M-MLP/s20261113": {
+     "roc_auc": 0.9041436125216878,
+     "pr_auc": 0.9477720252608364,
+     "capture": 0.5948830578353177,
+     "false_alarm": 0.054111467305241204
+    },
+    "M-MLP/s20261114": {
+     "roc_auc": 0.9051317699241942,
+     "pr_auc": 0.9482501606100089,
+     "capture": 0.5702808923823836,
+     "false_alarm": 0.04233131203893245
+    }
+   },
+   "t2_point": {
+    "L-LNR": {
+     "attack": {
+      "macro_auc": 0.5045635107719063,
+      "n_undefined": 0.0,
+      "n_rows": 43266.0
+     },
+     "all": {
+      "macro_auc": 0.5158444974769851,
+      "n_undefined": 0.0,
+      "n_rows": 69157.0
+     }
+    },
+    "L-LR": {
+     "attack": {
+      "macro_auc": 0.6243098192293043,
+      "n_undefined": 0.0,
+      "n_rows": 43266.0
+     },
+     "all": {
+      "macro_auc": 0.7089830078352463,
+      "n_undefined": 0.0,
+      "n_rows": 69157.0
+     }
+    }
+   },
+   "n_leaves": 2380,
+   "n_groups_bootstrap": 72,
+   "fast_vs_sklearn_max_abs": 2.220446049250313e-16
+  },
+  "seconds": 161.7,
+  "t1_rows": 77797,
+  "t2_rows": 69157,
+  "k4_cuts": [
+   "0x1.4a5befe2e66a6p+1",
+   "0x1.205a764bb7c51p+3"
+  ],
+  "assumptions": [
+   "F1 (kok karari) LR skoru = decision_function, MLP skoru = cikis logiti; p >= 0.5 <=> skor >= 0; manifest.score_type.",
+   "F2 StandardScaler: ddof=0; NaN (eksik telemetri z/sigma) fit sirasinda yok sayilir, donusumde 0 yapilir (kart §3 \"olcekleme sonrasi 0\" okumasi).",
+   "F3 T1 satir sirasi: once S-a (artan group_id, grup ici kayit sirasi) sonra S-b; dis kat y = group_band, groups = group_id (kart §4.2).",
+   "F4 K-SHUF: grup basina T1 c_A dizisi = grubun T1 satirlari (S-a sonra S-b) T1 sirasiyla; rng.permutation her grupta artan group_id sirasiyla; kat 0 icin yeniden uydurma denetlenir.",
+   "F5 K3/K6/K1/K2/K4/K5/stealth katman hucreleri: n, capture (c_A=1 satirlarda decision ortalamasi), false_alarm (c_A=0 satirlarda); bos hucre yaprak uretmez; M-MLP katmanlari tohum ortalamasi.",
+   "F6 T2 \"all\" kumesi yalniz bara basina AUC icin (kart §2.2 (ii)); kayit duzeyi metrikler ve Jaccard yalniz saldiri kumesinde, bos y_target cikarilarak.",
+   "F7 report.json baseline_z1/1 sozlesmesi kesin yollarla okunur (getp); eksik zorunlu yaprak FAIL. ci95 ve n_boot_undefined bootstrap ile yeniden hesaplanir (grup yeterli istatistikleri, Ranker).",
+   "F8 (kok karari) sahte grup: grup sayisi < 8 ise grup anahtari op_id (record_id ikinci parca); bootstrap grup sirasi np.unique (sozluksel). Yeniden uretilemezse folds.json atamasi kullanilir (yalniz alt kume).",
+   "F9 Olcekleyici: NaN yok sayilarak ddof=0; std < 10*eps -> 1; tumu NaN sutun ortalama 0 std 1; donusumden sonra NaN -> 0."
+  ]
+ },
+ "card_sha256_expected": "5a4cc30bc54a5325d9ada011481a1c9ee3f1ec6d69f06def6598a2214e79072a",
+ "mode": {
+  "code_test": false,
+  "groups": "all",
+  "skip_refit": false,
+  "skip_bootstrap": false,
+  "n_boot": 1000
+ },
+ "delivery_verdict": true,
+ "code_sha256": "79a1ae7b22aa5cf7166f3d5c2760940984cb52563698ec4269bc52893103ceda",
+ "pass_": true,
+ "n_checks": 30,
+ "failed_checks": []
+}

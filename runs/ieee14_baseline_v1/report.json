@@ -1,0 +1,5719 @@
+{
+ "card_file": "on_kayit/Z1D_TABAN_KARTI.md",
+ "card_sha256": "5a4cc30bc54a5325d9ada011481a1c9ee3f1ec6d69f06def6598a2214e79072a",
+ "checks": {
+  "K4_cuts": {
+   "q1_hex": "0x1.4a5befe2e66a6p+1",
+   "q2_hex": "0x1.205a764bb7c51p+3",
+   "source": "runs/ieee14_strata_v1/report.json"
+  },
+  "b_j_threshold_below_700": "passed",
+  "c_A_family_equality": "passed",
+  "dof_min": 16,
+  "h_x_hat_equals_z_minus_r_max_abs_diff": 5.551115123125783e-17,
+  "k6_precondition": "passed",
+  "kind_order": [
+   "V",
+   "P",
+   "Q",
+   "Pf",
+   "Qf"
+  ],
+  "n_nan_after_missing_rule": 0,
+  "record_id_group_equality": "passed",
+  "virtual_channels": 2
+ },
+ "counts": {
+  "empty_y_target_attack_rows_by_family": {
+   "C2-F": 0,
+   "C2-R": 0,
+   "C2-V": 0,
+   "C2o": 0,
+   "C3": 0,
+   "D3": 0
+  },
+  "excluded_by_family_and_reason": {
+   "a": {},
+   "b": {
+    "C2-R": {
+     "feasible=0": 8316
+    },
+    "C3": {
+     "feasible=0": 258
+    },
+    "D1": {
+     "se_code:nonconv": 11,
+     "se_code:unobservable": 9
+    },
+    "D2": {
+     "se_code:unobservable": 9
+    }
+   }
+  },
+  "expected": {
+   "excl_sb": 8603,
+   "sa": 8640,
+   "sb": 69157,
+   "t2": 69157
+  },
+  "expected_counts_checked": true,
+  "expected_counts_note": null,
+  "family_in_row_set": {
+   "a": {
+    "clean": 8640
+   },
+   "b": {
+    "C1": 8640,
+    "C2-F": 8640,
+    "C2-R": 324,
+    "C2-V": 8640,
+    "C2o": 8640,
+    "C3": 8382,
+    "D1": 8620,
+    "D2": 8631,
+    "D3": 8640
+   }
+  },
+  "n_S_a": 8640,
+  "n_S_b": 69157,
+  "n_T2": 69157,
+  "n_c_A0": 25891,
+  "n_c_A1": 51906,
+  "n_excluded_S_b": 8603,
+  "n_rows_T1": 77797
+ },
+ "dev_pseudo_groups": false,
+ "full_run": true,
+ "group_ids": [
+  2,
+  3,
+  4,
+  5,
+  7,
+  10,
+  11,
+  12,
+  14,
+  16,
+  18,
+  19,
+  21,
+  24,
+  25,
+  26,
+  29,
+  31,
+  32,
+  33,
+  35,
+  36,
+  37,
+  38,
+  40,
+  41,
+  42,
+  47,
+  48,
+  50,
+  51,
+  52,
+  53,
+  54,
+  58,
+  59,
+  62,
+  65,
+  66,
+  67,
+  68,
+  71,
+  72,
+  73,
+  74,
+  77,
+  78,
+  79,
+  80,
+  81,
+  84,
+  89,
+  90,
+  91,
+  92,
+  93,
+  95,
+  97,
+  98,
+  99,
+  102,
+  103,
+  104,
+  106,
+  108,
+  110,
+  113,
+  114,
+  115,
+  116,
+  117,
+  119
+ ],
+ "groups_spec": "all",
+ "hygiene": {
+  "loc_members_allowed": [
+   "record_id",
+   "y_target",
+   "bus_label_defined"
+  ],
+  "not_opened": [
+   "features_primary.npz",
+   "join_table.npz",
+   "strata_ids.npz",
+   "labels.json",
+   "points.json",
+   "val/cal/test group files"
+  ],
+  "opened_splits": [
+   "train"
+  ],
+  "record_members_allowed": {
+   "S_a": [
+    "record_id",
+    "group_id",
+    "split",
+    "se_code",
+    "c_A",
+    "attack_family",
+    "topology_id",
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "r",
+    "r_N",
+    "J",
+    "iters"
+   ],
+   "S_b": [
+    "record_id",
+    "group_id",
+    "split",
+    "se_code",
+    "c_A",
+    "attack_family",
+    "topology_id",
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "r",
+    "r_N",
+    "J",
+    "iters",
+    "feasible",
+    "stealth_pass",
+    "target_magnitude",
+    "dos_rate",
+    "rtu_lost"
+   ]
+  },
+  "test_cal_values": "uretilmedi"
+ },
+ "layer_notes": {
+  "stealth_pass": "gizlilik katmani (kart §5)"
+ },
+ "n_bootstrap_groups": 72,
+ "note_evidence": "kapsam: yalniz egitim, kat disi; hipotez/kabul esigi yoktur; bütün sonuclar [E] (kart §1)",
+ "schema": "baseline_z1/1",
+ "synthetic": false,
+ "system": "ieee14",
+ "t1": {
+  "B-J": {
+   "chi2_info": {
+    "alpha": 0.05,
+    "dof_max": 55,
+    "dof_min": 16,
+    "label": "bilgi; birincil B-J esigi §4.4",
+    "rate_J_ge_chi2_0_95_attack": 0.19868608638693022,
+    "rate_J_ge_chi2_0_95_clean": 0.04882005330037465
+   },
+   "clipped_at_700": {
+    "attack": 0,
+    "clean": 0,
+    "clean_clipped_zero_implies_unclipped_equals_clipped_ranking": true
+   },
+   "layers": {
+    "K1_band": {
+     "0": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.045226694983801496,
+         0.05890550787753965
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.05190592051905921
+       },
+       "n": 8631
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.1936344248905805,
+         0.20605436551177714
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.19952549042300793
+       },
+       "n": 17281
+      }
+     },
+     "1": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.04277207099926487,
+         0.0541431517558509
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.048678720445062586
+       },
+       "n": 8628
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.19215926052951884,
+         0.20467710098549077
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.19899491682070242
+       },
+       "n": 17312
+      }
+     },
+     "2": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.04285658087401614,
+         0.055428019172132706
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.04900370713623726
+       },
+       "n": 8632
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.1962911470493568,
+         0.2057877813504823
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.20094726506093688
+       },
+       "n": 17313
+      }
+     }
+    },
+    "K2_topo": {
+     "base": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.045393329749477386,
+         0.05322900633675843
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.049291207263967386
+       },
+       "n": 21586
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.19659778354020097,
+         0.20391659695928482
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.20025914528332447
+       },
+       "n": 43219
+      }
+     },
+     "n1": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.04385638953205269,
+         0.06126747088267027
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.05272938443670151
+       },
+       "n": 4305
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.18883681931774682,
+         0.20656372925655223
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.19765166340508805
+       },
+       "n": 8687
+      }
+     }
+    },
+    "K3_family": {
+     "C1": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.9534722222222223,
+         0.9612268518518519
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.9572916666666667
+       },
+       "n": 8640
+      }
+     },
+     "C2-F": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.043978587962962966,
+         0.05219907407407407
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.04814814814814815
+       },
+       "n": 8640
+      }
+     },
+     "C2-R": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.014122310036183585,
+         0.055195303163094574
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.033950617283950615
+       },
+       "n": 324
+      }
+     },
+     "C2-V": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.043978587962962966,
+         0.05219907407407407
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.04814814814814815
+       },
+       "n": 8640
+      }
+     },
+     "C2o": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.04421296296296296,
+         0.05231770833333333
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.04837962962962963
+       },
+       "n": 8640
+      }
+     },
+     "C3": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.04433773539126713,
+         0.05261442542261111
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.048437127177284656
+       },
+       "n": 8382
+      }
+     },
+     "D1": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.046762589928057555,
+         0.05540792361234619
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.0511600928074246
+       },
+       "n": 8620
+      }
+     },
+     "D2": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.045996854386342996,
+         0.054456134987662025
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.050283860502838604
+       },
+       "n": 8631
+      }
+     },
+     "D3": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.04629340277777778,
+         0.05405381944444444
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.05023148148148148
+       },
+       "n": 8640
+      }
+     },
+     "clean": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.043978587962962966,
+         0.05219907407407407
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.04814814814814815
+       },
+       "n": 8640
+      }
+     }
+    },
+    "K4_mag": {
+     "0": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.04437696092171724,
+         0.05267212315825833
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.0485356799120033
+       },
+       "n": 14546
+      }
+     },
+     "1": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.04320916681548174,
+         0.052108056823305
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.04767481915260076
+       },
+       "n": 14515
+      }
+     },
+     "2": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.043974669514016594,
+         0.055363283697136806
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.049489616332277366
+       },
+       "n": 14205
+      }
+     }
+    },
+    "K5_dos": {
+     "D1:p=0.05": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.038766750305044735,
+         0.05753306437916337
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.04784240150093809
+       },
+       "n": 2132
+      }
+     },
+     "D1:p=0.1": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.044330500658217815,
+         0.06032343010429721
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.051906293063849335
+       },
+       "n": 2177
+      }
+     },
+     "D1:p=0.2": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.040784919525660684,
+         0.05941215891561086
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.04953703703703704
+       },
+       "n": 2160
+      }
+     },
+     "D1:p=0.3": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.044894910954133914,
+         0.066029366577411
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.055323105532310554
+       },
+       "n": 2151
+      }
+     },
+     "D2:k=1": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.04687716421119349,
+         0.05645625950044656
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.05162855162855163
+       },
+       "n": 5772
+      }
+     },
+     "D2:k=2": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.04018546843661991,
+         0.05534060459811579
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.04756908009793634
+       },
+       "n": 2859
+      }
+     }
+    },
+    "K6_event": {
+     "drift": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.03962001853568119,
+         0.05888181405501468
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.049351251158480075
+       },
+       "n": 4316
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.19160287636279286,
+         0.2093834831726645
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.20046430644225188
+       },
+       "n": 8615
+      }
+     },
+     "loadstep": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.04446494429983434,
+         0.05557345866634133
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.04987646695491044
+       },
+       "n": 12952
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.1952085549649618,
+         0.2058122230740959
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.20021565833557978
+       },
+       "n": 25967
+      }
+     },
+     "n1": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.04385638953205269,
+         0.06126747088267027
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.05272938443670151
+       },
+       "n": 4305
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.18883681931774682,
+         0.20656372925655223
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.19765166340508805
+       },
+       "n": 8687
+      }
+     },
+     "none": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.038421245332818335,
+         0.05674436145849415
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.04747568318666049
+       },
+       "n": 4318
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.19133504111262947,
+         0.21019926182927268
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.20018524950793098
+       },
+       "n": 8637
+      }
+     }
+    },
+    "stealth_pass": {
+     "0": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.19025251106370464,
+         0.22544724643662425
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.20803870487532564
+       },
+       "n": 2687
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.5886470417200994,
+         0.613041778461361
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.6003627947707513
+       },
+       "n": 15987
+      }
+     },
+     "1": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.018814932907693486,
+         0.02439390503941958
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.021697335896731666
+       },
+       "n": 14564
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.018282231581976838,
+         0.024838350649279545
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.021548484089200702
+       },
+       "n": 35919
+      }
+     }
+    }
+   },
+   "pr_auc": {
+    "ci95": [
+     0.7695279197466128,
+     0.7708770885485012
+    ],
+    "n_boot_undefined": 0,
+    "value": 0.770195026901845
+   },
+   "primary": {
+    "capture_at_fpr5": {
+     "ci95": [
+      0.19644771921392348,
+      0.2032230891817857
+     ],
+     "n_boot_undefined": 0,
+     "value": 0.19982275652140408
+    },
+    "outer_fold_thresholds": [
+     2.9532901299257444,
+     2.986681862912684,
+     2.9734771305200662,
+     2.9790525266557637,
+     2.988501145482168
+    ],
+    "realized_oof_false_alarm": {
+     "ci95": [
+      0.046230495906071374,
+      0.05338393463114005
+     ],
+     "n_boot_undefined": 0,
+     "value": 0.04986288671739214
+    }
+   },
+   "roc_auc": {
+    "ci95": [
+     0.5783322622432,
+     0.5806882475365361
+    ],
+    "n_boot_undefined": 0,
+    "value": 0.5794958616234402
+   },
+   "roc_auc_per_fold": [
+    0.5794260902781116,
+    0.5792562920072967,
+    0.5799770562156854,
+    0.5795927907907896,
+    0.5790164119086272
+   ],
+   "secondary": {
+    "capture_pooled_thr": {
+     "ci95": [
+      0.19639307325218247,
+      0.20304618424817245
+     ],
+     "n_boot_undefined": 0,
+     "value": 0.19970716294840674
+    },
+    "label": "iyimser referans (birlesik kat disi skorlarin tek esigi)",
+    "pooled_threshold": 2.9743691654204008,
+    "realized_false_alarm_pooled_thr": {
+     "ci95": [
+      0.04647001186113809,
+      0.05350845913322437
+     ],
+     "n_boot_undefined": 0,
+     "value": 0.05001738055695029
+    }
+   }
+  },
+  "B-LNR": {
+   "layers": {
+    "K1_band": {
+     "0": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.0438588941235504,
+         0.05859033993600716
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.051094890510948905
+       },
+       "n": 8631
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.20100753974034996,
+         0.21548601631486267
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.20791620855274578
+       },
+       "n": 17281
+      }
+     },
+     "1": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.04130173483577901,
+         0.053403571877379756
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.047171998145572554
+       },
+       "n": 8628
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.1955906169556476,
+         0.20897275680224975
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.20194085027726433
+       },
+       "n": 17312
+      }
+     },
+     "2": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.044018496029076426,
+         0.05949218430362832
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.05155236329935125
+       },
+       "n": 8632
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.1993553145472755,
+         0.21494725244725243
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.20701207185352047
+       },
+       "n": 17313
+      }
+     }
+    },
+    "K2_topo": {
+     "base": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.04443407051118919,
+         0.05359614130029061
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.048735291392569255
+       },
+       "n": 21586
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.20043819555406112,
+         0.2094496435405883
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.2046784978828756
+       },
+       "n": 43219
+      }
+     },
+     "n1": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.0465213659176423,
+         0.0668682777073281
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.055981416957026714
+       },
+       "n": 4305
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.200366917862968,
+         0.22049627992596602
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.21031426269137793
+       },
+       "n": 8687
+      }
+     }
+    },
+    "K3_family": {
+     "C1": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.9557841435185185,
+         0.9634259259259259
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.9596064814814815
+       },
+       "n": 8640
+      }
+     },
+     "C2-F": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.051041666666666666,
+         0.06157696759259259
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.05613425925925926
+       },
+       "n": 8640
+      }
+     },
+     "C2-R": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.015242744087775224,
+         0.06040319146779132
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.037037037037037035
+       },
+       "n": 324
+      }
+     },
+     "C2-V": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.05115740740740741,
+         0.061689814814814815
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.05625
+       },
+       "n": 8640
+      }
+     },
+     "C2o": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.05115451388888889,
+         0.06157696759259259
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.05613425925925926
+       },
+       "n": 8640
+      }
+     },
+     "C3": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.051208612591796765,
+         0.061621752610692894
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.05619183965640658
+       },
+       "n": 8382
+      }
+     },
+     "D1": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.04063577595049065,
+         0.04917110740014751
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.04477958236658933
+       },
+       "n": 8620
+      }
+     },
+     "D2": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.04425368255509878,
+         0.05339974516390594
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.048777661916348046
+       },
+       "n": 8631
+      }
+     },
+     "D3": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.04664351851851852,
+         0.05648148148148148
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.05127314814814815
+       },
+       "n": 8640
+      }
+     },
+     "clean": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.05115740740740741,
+         0.061689814814814815
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.05625
+       },
+       "n": 8640
+      }
+     }
+    },
+    "K4_mag": {
+     "0": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.04999982760998483,
+         0.06228917381962904
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.055960401484944314
+       },
+       "n": 14546
+      }
+     },
+     "1": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.04767450342093855,
+         0.05812083379154108
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.052704099207716154
+       },
+       "n": 14515
+      }
+     },
+     "2": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.05088782019976558,
+         0.06281232850607907
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.056529391059486095
+       },
+       "n": 14205
+      }
+     }
+    },
+    "K5_dos": {
+     "D1:p=0.05": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.04136563557903862,
+         0.05824383198548939
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.04971857410881801
+       },
+       "n": 2132
+      }
+     },
+     "D1:p=0.1": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.03923221483821767,
+         0.05709577791643642
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.04823151125401929
+       },
+       "n": 2177
+      }
+     },
+     "D1:p=0.2": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.03488306294545569,
+         0.05361177676762685
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.044444444444444446
+       },
+       "n": 2160
+      }
+     },
+     "D1:p=0.3": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.028931259954570524,
+         0.044603175098734016
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.03672710367271037
+       },
+       "n": 2151
+      }
+     },
+     "D2:k=1": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.04477688961692135,
+         0.05464068765402797
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.04972279972279972
+       },
+       "n": 5772
+      }
+     },
+     "D2:k=2": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.03994410803428854,
+         0.055460981489824264
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.04686953480237845
+       },
+       "n": 2859
+      }
+     }
+    },
+    "K6_event": {
+     "drift": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.038684047513825315,
+         0.057035567342255684
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.04772937905468026
+       },
+       "n": 4316
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.19561675590777924,
+         0.21368173164464768
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.20452698781195588
+       },
+       "n": 8615
+      }
+     },
+     "loadstep": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.04222758791565058,
+         0.053909245132451995
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.04786905497220507
+       },
+       "n": 12952
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.19812759895843216,
+         0.21011961523835093
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.2039126583740902
+       },
+       "n": 25967
+      }
+     },
+     "n1": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.0465213659176423,
+         0.0668682777073281
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.055981416957026714
+       },
+       "n": 4305
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.200366917862968,
+         0.22049627992596602
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.21031426269137793
+       },
+       "n": 8687
+      }
+     },
+     "none": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.042612320518758684,
+         0.06230387399170916
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.0523390458545623
+       },
+       "n": 4318
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.19775532413102845,
+         0.2164463433100035
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.2071321060553433
+       },
+       "n": 8637
+      }
+     }
+    },
+    "stealth_pass": {
+     "0": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.2808586020736897,
+         0.3202588921137302
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.30033494603647193
+       },
+       "n": 2687
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.6540272795612792,
+         0.6800834357946435
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.6676049290048164
+       },
+       "n": 15987
+      }
+     },
+     "1": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.0
+       },
+       "n": 14564
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.0
+       },
+       "n": 35919
+      }
+     }
+    }
+   },
+   "pr_auc": {
+    "ci95": [
+     0.7798603501820376,
+     0.7816491497168214
+    ],
+    "n_boot_undefined": 0,
+    "value": 0.7807109012716003
+   },
+   "primary": {
+    "capture_at_fpr5": {
+     "ci95": [
+      0.20156064981879152,
+      0.2099860631949955
+     ],
+     "n_boot_undefined": 0,
+     "value": 0.2056217007667707
+    },
+    "outer_fold_thresholds": [
+     3.3755849344530033,
+     3.3641590010528746,
+     3.3811087411719813,
+     3.382966633350569,
+     3.389733465965681
+    ],
+    "realized_oof_false_alarm": {
+     "ci95": [
+      0.04587564171034028,
+      0.05429812705155435
+     ],
+     "n_boot_undefined": 0,
+     "value": 0.049940133637171216
+    }
+   },
+   "roc_auc": {
+    "ci95": [
+     0.6005016414077985,
+     0.6036472405854183
+    ],
+    "n_boot_undefined": 0,
+    "value": 0.6020005940985506
+   },
+   "roc_auc_per_fold": [
+    0.6013617558170588,
+    0.6038424054255512,
+    0.6013521849791961,
+    0.602150154533585,
+    0.6013013469193795
+   ],
+   "secondary": {
+    "capture_pooled_thr": {
+     "ci95": [
+      0.20188173572992751,
+      0.21017419894463213
+     ],
+     "n_boot_undefined": 0,
+     "value": 0.20587215350826493
+    },
+    "label": "iyimser referans (birlesik kat disi skorlarin tek esigi)",
+    "pooled_threshold": 3.377704569281182,
+    "realized_false_alarm_pooled_thr": {
+     "ci95": [
+      0.046072164315667526,
+      0.054377893581921265
+     ],
+     "n_boot_undefined": 0,
+     "value": 0.05001738055695029
+    }
+   }
+  },
+  "K-SHUF": {
+   "alarm_if_auc_gt_0.55": false,
+   "chosen_C_per_outer_fold": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ],
+   "pr_auc": {
+    "ci95": [
+     0.6623339347344036,
+     0.670397487812443
+    ],
+    "n_boot_undefined": 0,
+    "value": 0.6665393729539025
+   },
+   "roc_auc": {
+    "ci95": [
+     0.5089421422020233,
+     0.5190717541064882
+    ],
+    "n_boot_undefined": 0,
+    "value": 0.5140361899095744
+   },
+   "roc_auc_per_fold": [
+    0.5327355589365224,
+    0.5180249240768088,
+    0.48131342280516026,
+    0.5133619779311769,
+    0.5279931482752301
+   ]
+  },
+  "M-LR-full": {
+   "chosen_C_per_outer_fold": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ],
+   "layers": {
+    "K1_band": {
+     "0": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.042795812791124044,
+         0.05972810186078654
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.05086316765148882
+       },
+       "n": 8631
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.33171131559008316,
+         0.36325574350066386
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.3466813263121347
+       },
+       "n": 17281
+      }
+     },
+     "1": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.034384265169267916,
+         0.0449500524040048
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.039406583217431616
+       },
+       "n": 8628
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.32027271155964865,
+         0.3424855145465687
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.33098428835489835
+       },
+       "n": 17312
+      }
+     },
+     "2": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.03960783111575432,
+         0.054539554658245455
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.04703429101019462
+       },
+       "n": 8632
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.33163115178629515,
+         0.3609224074002632
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.3462715878241784
+       },
+       "n": 17313
+      }
+     }
+    },
+    "K2_topo": {
+     "base": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.03502910984629519,
+         0.044512454196848225
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.03960900583711665
+       },
+       "n": 21586
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.3218195165475725,
+         0.3396042349607283
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.33043337421041674
+       },
+       "n": 43219
+      }
+     },
+     "n1": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.06781156780222022,
+         0.08624046314166668
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.07665505226480836
+       },
+       "n": 4305
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.3796130105807775,
+         0.4124354122394403
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.3954184413491424
+       },
+       "n": 8687
+      }
+     }
+    },
+    "K3_family": {
+     "C1": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.9649305555555555,
+         0.9715306712962963
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.9681712962962963
+       },
+       "n": 8640
+      }
+     },
+     "C2-F": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.225,
+         0.25324074074074077
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.23796296296296296
+       },
+       "n": 8640
+      }
+     },
+     "C2-R": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.2068464620900559,
+         0.31611331343611526
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.25925925925925924
+       },
+       "n": 324
+      }
+     },
+     "C2-V": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.19687210648148148,
+         0.221875
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.20879629629629629
+       },
+       "n": 8640
+      }
+     },
+     "C2o": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.215390625,
+         0.24097511574074074
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.228125
+       },
+       "n": 8640
+      }
+     },
+     "C3": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.20324586435509076,
+         0.2325456989496762
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.21689334287759485
+       },
+       "n": 8382
+      }
+     },
+     "D1": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.011480856556529806,
+         0.016817492517381412
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.014037122969837588
+       },
+       "n": 8620
+      }
+     },
+     "D2": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.0,
+         0.0005793742757821553
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.00023172285946008574
+       },
+       "n": 8631
+      }
+     },
+     "D3": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.1804398148148148,
+         0.19479166666666667
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.18726851851851853
+       },
+       "n": 8640
+      }
+     },
+     "clean": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.11052951388888889,
+         0.13530092592592594
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.12291666666666666
+       },
+       "n": 8640
+      }
+     }
+    },
+    "K4_mag": {
+     "0": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.12143908843680894,
+         0.14223587617492123
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.13130757596590129
+       },
+       "n": 14546
+      }
+     },
+     "1": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.1469439415473388,
+         0.16838130437897816
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.15735446090251465
+       },
+       "n": 14515
+      }
+     },
+     "2": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.3514583274580761,
+         0.37592855176882245
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.3630411826821542
+       },
+       "n": 14205
+      }
+     }
+    },
+    "K5_dos": {
+     "D1:p=0.05": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.03419833473885998,
+         0.0528070951690396
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.043151969981238276
+       },
+       "n": 2132
+      }
+     },
+     "D1:p=0.1": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.007488678002387911,
+         0.01721786457660355
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.011943040881947635
+       },
+       "n": 2177
+      }
+     },
+     "D1:p=0.2": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.0
+       },
+       "n": 2160
+      }
+     },
+     "D1:p=0.3": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.0,
+         0.0031848585313739267
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.001394700139470014
+       },
+       "n": 2151
+      }
+     },
+     "D2:k=1": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.0,
+         0.0008679124128301147
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.0003465003465003465
+       },
+       "n": 5772
+      }
+     },
+     "D2:k=2": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.0
+       },
+       "n": 2859
+      }
+     }
+    },
+    "K6_event": {
+     "drift": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.02478558732921742,
+         0.03614478772564185
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.030120481927710843
+       },
+       "n": 4316
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.3017766087447576,
+         0.3252429860628527
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.31363900174114917
+       },
+       "n": 8615
+      }
+     },
+     "loadstep": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.040605140107140385,
+         0.05235846542083035
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.04617047560222359
+       },
+       "n": 12952
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.3297903291500152,
+         0.35225712413371546
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.34077868063311123
+       },
+       "n": 25967
+      }
+     },
+     "n1": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.06781156780222022,
+         0.08624046314166668
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.07665505226480836
+       },
+       "n": 4305
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.3796130105807775,
+         0.4124354122394403
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.3954184413491424
+       },
+       "n": 8687
+      }
+     },
+     "none": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.02476874917907487,
+         0.034953906028916154
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.029411764705882353
+       },
+       "n": 4318
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.3057941854666042,
+         0.32773576762682327
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.3160819729072595
+       },
+       "n": 8637
+      }
+     }
+    },
+    "stealth_pass": {
+     "0": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.008591626928475161,
+         0.018684505150022387
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.01339784145887607
+       },
+       "n": 2687
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.7114497780603837,
+         0.7358272611933859
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.7228373053105648
+       },
+       "n": 15987
+      }
+     },
+     "1": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.004724094896837704,
+         0.007164014603568231
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.005973633617138149
+       },
+       "n": 14564
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.16348645959664118,
+         0.18052297457855107
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.1714969793145689
+       },
+       "n": 35919
+      }
+     }
+    }
+   },
+   "pr_auc": {
+    "ci95": [
+     0.9051798982575898,
+     0.9071776097850778
+    ],
+    "n_boot_undefined": 0,
+    "value": 0.9061509246456101
+   },
+   "primary": {
+    "capture_at_fpr5": {
+     "ci95": [
+      0.3332811634380682,
+      0.35013962832823486
+     ],
+     "n_boot_undefined": 0,
+     "value": 0.3413092898701499
+    },
+    "outer_fold_thresholds": [
+     1.0030718121304538,
+     0.9885332548824624,
+     1.0009922191802374,
+     1.0154992067556021,
+     1.009953917935307
+    ],
+    "realized_oof_false_alarm": {
+     "ci95": [
+      0.04155305584766422,
+      0.05040520521559343
+     ],
+     "n_boot_undefined": 0,
+     "value": 0.04576879996910123
+    }
+   },
+   "roc_auc": {
+    "ci95": [
+     0.8430952746973889,
+     0.845820316810009
+    ],
+    "n_boot_undefined": 0,
+    "value": 0.8444031126445865
+   },
+   "roc_auc_per_fold": [
+    0.8408277286939151,
+    0.8422454080628977,
+    0.8438264672727278,
+    0.8440631642618626,
+    0.8510938452745926
+   ],
+   "secondary": {
+    "capture_pooled_thr": {
+     "ci95": [
+      0.34593657904654596,
+      0.3636314127884566
+     ],
+     "n_boot_undefined": 0,
+     "value": 0.3544291604053481
+    },
+    "label": "iyimser referans (birlesik kat disi skorlarin tek esigi)",
+    "pooled_threshold": 0.9808775228420263,
+    "realized_false_alarm_pooled_thr": {
+     "ci95": [
+      0.04596476845854181,
+      0.05457500152278473
+     ],
+     "n_boot_undefined": 0,
+     "value": 0.05001738055695029
+    }
+   },
+   "seed_note": "LR belirlenimci (lbfgs); tohum etkisi yoktur, tek uydurma"
+  },
+  "M-LR-full-topo": {
+   "chosen_C_per_outer_fold": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ],
+   "layers": {
+    "K1_band": {
+     "0": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.041688462779936444,
+         0.05838996034170785
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.04970455335418839
+       },
+       "n": 8631
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.32871809923019857,
+         0.35926179010409337
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.34390370927608355
+       },
+       "n": 17281
+      }
+     },
+     "1": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.03401643831383914,
+         0.044302247100042075
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.03894297635605007
+       },
+       "n": 8628
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.31909080299927195,
+         0.34045697565025274
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.3295402033271719
+       },
+       "n": 17312
+      }
+     },
+     "2": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.040833277954472356,
+         0.05574943890096933
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.048308619091751624
+       },
+       "n": 8632
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.3337480711518973,
+         0.36339561936771386
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.3488130306705943
+       },
+       "n": 17313
+      }
+     }
+    },
+    "K2_topo": {
+     "base": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.03557997569943929,
+         0.04432407522356177
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.0398406374501992
+       },
+       "n": 21586
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.323007542133247,
+         0.3403215063151988
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.3314514449663343
+       },
+       "n": 43219
+      }
+     },
+     "n1": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.06471498571994008,
+         0.08478661168859147
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.07479674796747968
+       },
+       "n": 4305
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.36986562096800873,
+         0.4042351281517878
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.3870150800046046
+       },
+       "n": 8687
+      }
+     }
+    },
+    "K3_family": {
+     "C1": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.9650462962962963,
+         0.9722222222222222
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.9685185185185186
+       },
+       "n": 8640
+      }
+     },
+     "C2-F": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.22291377314814817,
+         0.2502372685185185
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.23564814814814813
+       },
+       "n": 8640
+      }
+     },
+     "C2-R": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.191040162092762,
+         0.30392231360629357
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.24691358024691357
+       },
+       "n": 324
+      }
+     },
+     "C2-V": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.19849247685185187,
+         0.222109375
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.21006944444444445
+       },
+       "n": 8640
+      }
+     },
+     "C2o": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.2143460648148148,
+         0.2394704861111111
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.22650462962962964
+       },
+       "n": 8640
+      }
+     },
+     "C3": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.20121085753087062,
+         0.23076003930701927
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.2151037938439513
+       },
+       "n": 8382
+      }
+     },
+     "D1": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.011700900534675655,
+         0.01727997112776563
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.014385150812064965
+       },
+       "n": 8620
+      }
+     },
+     "D2": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.0,
+         0.0005793742757821553
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.00023172285946008574
+       },
+       "n": 8631
+      }
+     },
+     "D3": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.18101851851851852,
+         0.1960648148148148
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.1884259259259259
+       },
+       "n": 8640
+      }
+     },
+     "clean": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.11064525462962962,
+         0.1343778935185185
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.12222222222222222
+       },
+       "n": 8640
+      }
+     }
+    },
+    "K4_mag": {
+     "0": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.12259983468458416,
+         0.14288044804837952
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.1320637976075897
+       },
+       "n": 14546
+      }
+     },
+     "1": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.14672211799358606,
+         0.16868440691872494
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.15742335514984498
+       },
+       "n": 14515
+      }
+     },
+     "2": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.3492494991577003,
+         0.37181974365809245
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.35994368180218234
+       },
+       "n": 14205
+      }
+     }
+    },
+    "K5_dos": {
+     "D1:p=0.05": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.03418194051374455,
+         0.05339932205211332
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.04362101313320826
+       },
+       "n": 2132
+      }
+     },
+     "D1:p=0.1": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.008163020603925025,
+         0.01810811444731842
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.012861736334405145
+       },
+       "n": 2177
+      }
+     },
+     "D1:p=0.2": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.0
+       },
+       "n": 2160
+      }
+     },
+     "D1:p=0.3": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.0,
+         0.0031848585313739267
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.001394700139470014
+       },
+       "n": 2151
+      }
+     },
+     "D2:k=1": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.0,
+         0.0008679124128301147
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.0003465003465003465
+       },
+       "n": 5772
+      }
+     },
+     "D2:k=2": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.0
+       },
+       "n": 2859
+      }
+     }
+    },
+    "K6_event": {
+     "drift": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.02546885853206761,
+         0.03659143825810957
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.030815569972196477
+       },
+       "n": 4316
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.3047712208704113,
+         0.32815043852287457
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.31607661056297154
+       },
+       "n": 8615
+      }
+     },
+     "loadstep": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.040930558733312125,
+         0.05164660905860535
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.046093267449042616
+       },
+       "n": 12952
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.3307890541605402,
+         0.3525105395067057
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.3417029306427389
+       },
+       "n": 25967
+      }
+     },
+     "n1": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.06471498571994008,
+         0.08478661168859147
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.07479674796747968
+       },
+       "n": 4305
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.36986562096800873,
+         0.4042351281517878
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.3870150800046046
+       },
+       "n": 8687
+      }
+     },
+     "none": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.025023169601482854,
+         0.03543307086614173
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.030106530801296896
+       },
+       "n": 4318
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.3054779287684178,
+         0.32751120841840375
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.3159661919648026
+       },
+       "n": 8637
+      }
+     }
+    },
+    "stealth_pass": {
+     "0": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.009219072859746328,
+         0.019458203527663698
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.014142165984369185
+       },
+       "n": 2687
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.7127671898700595,
+         0.7391546292371286
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.7250265840995809
+       },
+       "n": 15987
+      }
+     },
+     "1": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.004791932508153338,
+         0.007327516679988458
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.006042296072507553
+       },
+       "n": 14564
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.1617250210168661,
+         0.1782474021464309
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.16971519251649544
+       },
+       "n": 35919
+      }
+     }
+    }
+   },
+   "pr_auc": {
+    "ci95": [
+     0.9046980737289181,
+     0.9067486788215802
+    ],
+    "n_boot_undefined": 0,
+    "value": 0.9057023810997887
+   },
+   "primary": {
+    "capture_at_fpr5": {
+     "ci95": [
+      0.33284300325111227,
+      0.34950787871877104
+     ],
+     "n_boot_undefined": 0,
+     "value": 0.34075058760066274
+    },
+    "outer_fold_thresholds": [
+     1.0032524203566542,
+     0.9887591854812238,
+     0.9950311577335604,
+     1.001778679138338,
+     1.0076351050633443
+    ],
+    "realized_oof_false_alarm": {
+     "ci95": [
+      0.04162925474855438,
+      0.050171673723855954
+     ],
+     "n_boot_undefined": 0,
+     "value": 0.04565292958943262
+    }
+   },
+   "roc_auc": {
+    "ci95": [
+     0.8424981462687786,
+     0.8452729442025413
+    ],
+    "n_boot_undefined": 0,
+    "value": 0.8438616758191677
+   },
+   "roc_auc_per_fold": [
+    0.8402921574183471,
+    0.8415704259184957,
+    0.8434009095308191,
+    0.8434939156878032,
+    0.850604343622409
+   ],
+   "secondary": {
+    "capture_pooled_thr": {
+     "ci95": [
+      0.3444359657331789,
+      0.3624208258185754
+     ],
+     "n_boot_undefined": 0,
+     "value": 0.35294570955188226
+    },
+    "label": "iyimser referans (birlesik kat disi skorlarin tek esigi)",
+    "pooled_threshold": 0.9773553221872773,
+    "realized_false_alarm_pooled_thr": {
+     "ci95": [
+      0.04558087612514866,
+      0.05476876715795302
+     ],
+     "n_boot_undefined": 0,
+     "value": 0.05001738055695029
+    }
+   },
+   "seed_note": "LR belirlenimci (lbfgs); tohum etkisi yoktur, tek uydurma"
+  },
+  "M-LR-res": {
+   "chosen_C_per_outer_fold": [
+    10.0,
+    1.0,
+    0.1,
+    0.1,
+    0.1
+   ],
+   "layers": {
+    "K1_band": {
+     "0": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.040912549739178496,
+         0.05155551807047474
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.046228710462287104
+       },
+       "n": 8631
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.2651508849230238,
+         0.28571765030883434
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.2750998206122331
+       },
+       "n": 17281
+      }
+     },
+     "1": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.04128159525694647,
+         0.050531814577200004
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.04601298099211868
+       },
+       "n": 8628
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.2650794378242103,
+         0.2839635123407414
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.2740873382624769
+       },
+       "n": 17312
+      }
+     },
+     "2": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.04414513311183926,
+         0.05688547301856749
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.050393883225208526
+       },
+       "n": 8632
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.27022487624602554,
+         0.2898635621615504
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.2797319932998325
+       },
+       "n": 17313
+      }
+     }
+    },
+    "K2_topo": {
+     "base": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.04360099760765042,
+         0.050031326815623695
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.046743259520059297
+       },
+       "n": 21586
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.27009079059490354,
+         0.2819325785415614
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.2759203128253777
+       },
+       "n": 43219
+      }
+     },
+     "n1": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.044345898237408185,
+         0.058563792702765516
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.05156794425087108
+       },
+       "n": 4305
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.2645692791445082,
+         0.2922880581716437
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.27823184068147805
+       },
+       "n": 8687
+      }
+     }
+    },
+    "K3_family": {
+     "C1": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.9584461805555555,
+         0.965625
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.9619212962962963
+       },
+       "n": 8640
+      }
+     },
+     "C2-F": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.11712962962962963,
+         0.13403067129629628
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.12546296296296297
+       },
+       "n": 8640
+      }
+     },
+     "C2-R": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.07236643944197844,
+         0.13677885805372117
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.10493827160493827
+       },
+       "n": 324
+      }
+     },
+     "C2-V": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.11724247685185185,
+         0.13449074074074074
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.12569444444444444
+       },
+       "n": 8640
+      }
+     },
+     "C2o": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.11724537037037037,
+         0.134375
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.12569444444444444
+       },
+       "n": 8640
+      }
+     },
+     "C3": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.11810977304661292,
+         0.13515552894145377
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.1264614650441422
+       },
+       "n": 8382
+      }
+     },
+     "D1": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.014158059649529998,
+         0.020058553079815286
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.01705336426914153
+       },
+       "n": 8620
+      }
+     },
+     "D2": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.0
+       },
+       "n": 8631
+      }
+     },
+     "D3": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.18645543981481483,
+         0.20300925925925925
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.1945601851851852
+       },
+       "n": 8640
+      }
+     },
+     "clean": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.1171267361111111,
+         0.13414641203703703
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.12546296296296297
+       },
+       "n": 8640
+      }
+     }
+    },
+    "K4_mag": {
+     "0": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.13128522076742155,
+         0.14649428945734602
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.13880104496081397
+       },
+       "n": 14546
+      }
+     },
+     "1": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.12972390447288534,
+         0.14551677857378376
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.13723734068205304
+       },
+       "n": 14515
+      }
+     },
+     "2": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.13396708856504125,
+         0.15086226393588173
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.14220344948961633
+       },
+       "n": 14205
+      }
+     }
+    },
+    "K5_dos": {
+     "D1:p=0.05": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.04359899948562655,
+         0.06343431058635181
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.05347091932457786
+       },
+       "n": 2132
+      }
+     },
+     "D1:p=0.1": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.00993091552720377,
+         0.018957013398506938
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.01423977951309141
+       },
+       "n": 2177
+      }
+     },
+     "D1:p=0.2": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.0,
+         0.0023279642875789694
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.000925925925925926
+       },
+       "n": 2160
+      }
+     },
+     "D1:p=0.3": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.0
+       },
+       "n": 2151
+      }
+     },
+     "D2:k=1": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.0
+       },
+       "n": 5772
+      }
+     },
+     "D2:k=2": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.0
+       },
+       "n": 2859
+      }
+     }
+    },
+    "K6_event": {
+     "drift": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.03985148376689524,
+         0.05216786459540923
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.0458758109360519
+       },
+       "n": 4316
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.2647737902747131,
+         0.2907097961844564
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.27777132907719093
+       },
+       "n": 8615
+      }
+     },
+     "loadstep": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.04221528386845997,
+         0.05065830115830116
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.046402100061766524
+       },
+       "n": 12952
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.26610322340452625,
+         0.28148245096087343
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.2736550236839065
+       },
+       "n": 25967
+      }
+     },
+     "n1": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.044345898237408185,
+         0.058563792702765516
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.05156794425087108
+       },
+       "n": 4305
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.2645692791445082,
+         0.2922880581716437
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.27823184068147805
+       },
+       "n": 8687
+      }
+     },
+     "none": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.043060480384858935,
+         0.05464227830516323
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.04863362667901806
+       },
+       "n": 4318
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.26908252833745355,
+         0.29379949109927594
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.2808845664003705
+       },
+       "n": 8637
+      }
+     }
+    },
+    "stealth_pass": {
+     "0": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.00977467376255769,
+         0.020462262808822747
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.0148864905098623
+       },
+       "n": 2687
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.7755405453962309,
+         0.7958483312410184
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.785513229498968
+       },
+       "n": 15987
+      }
+     },
+     "1": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.005984306572662392,
+         0.008592851779452373
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.007346882724526229
+       },
+       "n": 14564
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.046858815078980695,
+         0.05297920672986586
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.04966730699629723
+       },
+       "n": 35919
+      }
+     }
+    }
+   },
+   "pr_auc": {
+    "ci95": [
+     0.8884075873986653,
+     0.8900294425067712
+    ],
+    "n_boot_undefined": 0,
+    "value": 0.8892112362738059
+   },
+   "primary": {
+    "capture_at_fpr5": {
+     "ci95": [
+      0.27057211370779394,
+      0.28203254827678553
+     ],
+     "n_boot_undefined": 0,
+     "value": 0.27630717065464494
+    },
+    "outer_fold_thresholds": [
+     0.9139031599790715,
+     0.9113461328541086,
+     0.9064745676178203,
+     0.9072521139095042,
+     0.9036316540357561
+    ],
+    "realized_oof_false_alarm": {
+     "ci95": [
+      0.044451460378338255,
+      0.05071456160679799
+     ],
+     "n_boot_undefined": 0,
+     "value": 0.04754547912401993
+    }
+   },
+   "roc_auc": {
+    "ci95": [
+     0.8237341378915528,
+     0.8260741708152802
+    ],
+    "n_boot_undefined": 0,
+    "value": 0.8249069423965897
+   },
+   "roc_auc_per_fold": [
+    0.8229891853816405,
+    0.8232880982333801,
+    0.8246271605028068,
+    0.8263365045501843,
+    0.827319316782146
+   ],
+   "secondary": {
+    "capture_pooled_thr": {
+     "ci95": [
+      0.2752521454970927,
+      0.28717042662449754
+     ],
+     "n_boot_undefined": 0,
+     "value": 0.2810657727430355
+    },
+    "label": "iyimser referans (birlesik kat disi skorlarin tek esigi)",
+    "pooled_threshold": 0.9032095603987192,
+    "realized_false_alarm_pooled_thr": {
+     "ci95": [
+      0.046655073458452684,
+      0.05349555813055234
+     ],
+     "n_boot_undefined": 0,
+     "value": 0.05001738055695029
+    }
+   },
+   "seed_note": "LR belirlenimci (lbfgs); tohum etkisi yoktur, tek uydurma"
+  },
+  "M-MASK": {
+   "chosen_C_per_outer_fold": [
+    100.0,
+    100.0,
+    1.0,
+    0.01,
+    10.0
+   ],
+   "layers": {
+    "K1_band": {
+     "0": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.004547527590209647,
+         0.007572333206895098
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.006024794345962229
+       },
+       "n": 8631
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.03530713962500434,
+         0.040505417400985774
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.03796076615936578
+       },
+       "n": 17281
+      }
+     },
+     "1": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.004901295202469693,
+         0.008224784536256455
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.006606397774687065
+       },
+       "n": 8628
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.034070920333092364,
+         0.03968302126675913
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.03691081330868762
+       },
+       "n": 17312
+      }
+     },
+     "2": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.006450510404171301,
+         0.009401664620999877
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.007877664504170528
+       },
+       "n": 8632
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.03435555185073922,
+         0.038725219403085556
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.03650436088488419
+       },
+       "n": 17313
+      }
+     }
+    },
+    "K2_topo": {
+     "base": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.005977743333634789,
+         0.007875119140541582
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.006995274715093116
+       },
+       "n": 21586
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.036522303831427565,
+         0.03972066697969109
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.03810823943173142
+       },
+       "n": 43219
+      }
+     },
+     "n1": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.003945230912044558,
+         0.008389013088397571
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.006039488966318235
+       },
+       "n": 4305
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.028765058656582534,
+         0.03576418678005469
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.032232070910556
+       },
+       "n": 8687
+      }
+     }
+    },
+    "K3_family": {
+     "C1": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.0
+       },
+       "n": 8640
+      }
+     },
+     "C2-F": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.0
+       },
+       "n": 8640
+      }
+     },
+     "C2-R": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.0
+       },
+       "n": 324
+      }
+     },
+     "C2-V": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.0
+       },
+       "n": 8640
+      }
+     },
+     "C2o": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.0
+       },
+       "n": 8640
+      }
+     },
+     "C3": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.0
+       },
+       "n": 8382
+      }
+     },
+     "D1": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.01775559939654172,
+         0.023196474135931337
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.02053364269141531
+       },
+       "n": 8620
+      }
+     },
+     "D2": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.0
+       },
+       "n": 8631
+      }
+     },
+     "D3": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.21435185185185185,
+         0.2318287037037037
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.2230324074074074
+       },
+       "n": 8640
+      }
+     },
+     "clean": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.0
+       },
+       "n": 8640
+      }
+     }
+    },
+    "K4_mag": {
+     "0": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.03909686625283036,
+         0.04609149371139398
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.04262340162243916
+       },
+       "n": 14546
+      }
+     },
+     "1": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.042340452351887076,
+         0.04810485079490827
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.045194626248708236
+       },
+       "n": 14515
+      }
+     },
+     "2": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.04260911101322845,
+         0.049126530630596216
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.04582893347412883
+       },
+       "n": 14205
+      }
+     }
+    },
+    "K5_dos": {
+     "D1:p=0.05": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.05776139645958146,
+         0.07667099170088314
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.0675422138836773
+       },
+       "n": 2132
+      }
+     },
+     "D1:p=0.1": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.010993041328233833,
+         0.019697717480892347
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.01515847496554892
+       },
+       "n": 2177
+      }
+     },
+     "D1:p=0.2": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.0
+       },
+       "n": 2160
+      }
+     },
+     "D1:p=0.3": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.0
+       },
+       "n": 2151
+      }
+     },
+     "D2:k=1": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.0
+       },
+       "n": 5772
+      }
+     },
+     "D2:k=2": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.0,
+         0.0
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.0
+       },
+       "n": 2859
+      }
+     }
+    },
+    "K6_event": {
+     "drift": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.004865588134330233,
+         0.0090459141504882
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.006950880444856348
+       },
+       "n": 4316
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.03673478954871257,
+         0.043524561610557844
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.03993035403366222
+       },
+       "n": 8615
+      }
+     },
+     "loadstep": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.005710215795071,
+         0.008568814922437096
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.007025941939468808
+       },
+       "n": 12952
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.034313999132131213,
+         0.038657643962830404
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.03650787538029037
+       },
+       "n": 25967
+      }
+     },
+     "n1": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.003945230912044558,
+         0.008389013088397571
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.006039488966318235
+       },
+       "n": 4305
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.028765058656582534,
+         0.03576418678005469
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.032232070910556
+       },
+       "n": 8687
+      }
+     },
+     "none": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.004862236628849271,
+         0.009273413096831766
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.006947660954145438
+       },
+       "n": 4318
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.03705741124447125,
+         0.04561782338477943
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.041102234572189415
+       },
+       "n": 8637
+      }
+     }
+    },
+    "stealth_pass": {
+     "0": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.007343848336092795,
+         0.016755940409545984
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.01190919240788984
+       },
+       "n": 2687
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.01854331300377875,
+         0.022206404250572895
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.020329017326577846
+       },
+       "n": 15987
+      }
+     },
+     "1": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.008462274096978832,
+         0.011346016081693992
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.009956056028563582
+       },
+       "n": 14564
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.04268072318536285,
+         0.046513534320618256
+        ],
+        "n_boot_undefined": 0,
+        "value": 0.04460035078927587
+       },
+       "n": 35919
+      }
+     }
+    }
+   },
+   "pr_auc": {
+    "ci95": [
+     0.8386461331011963,
+     0.8414436714523801
+    ],
+    "n_boot_undefined": 0,
+    "value": 0.8400377601938501
+   },
+   "primary": {
+    "capture_at_fpr5": {
+     "ci95": [
+      0.03568151570277007,
+      0.03859571709074451
+     ],
+     "n_boot_undefined": 0,
+     "value": 0.03712480252764613
+    },
+    "outer_fold_thresholds": [
+     0.9212494797375428,
+     0.9198945447253369,
+     0.9188852125184539,
+     0.9167272903381403,
+     0.917567378109097
+    ],
+    "realized_oof_false_alarm": {
+     "ci95": [
+      0.005910285347034381,
+      0.007724393635099644
+     ],
+     "n_boot_undefined": 0,
+     "value": 0.006836352400448032
+    }
+   },
+   "roc_auc": {
+    "ci95": [
+     0.7959105117910841,
+     0.7982977941073202
+    ],
+    "n_boot_undefined": 0,
+    "value": 0.7970903185478224
+   },
+   "roc_auc_per_fold": [
+    0.7945334228485029,
+    0.7965834406479766,
+    0.7965651467197247,
+    0.7985550508287891,
+    0.7991604603058481
+   ],
+   "secondary": {
+    "capture_pooled_thr": {
+     "ci95": [
+      0.11912272502671188,
+      0.2797860863272747
+     ],
+     "n_boot_undefined": 0,
+     "value": 0.19922552306091781
+    },
+    "label": "iyimser referans (birlesik kat disi skorlarin tek esigi)",
+    "pooled_threshold": 0.9182925299961022,
+    "realized_false_alarm_pooled_thr": {
+     "ci95": [
+      0.03980993741831509,
+      0.10414141765022566
+     ],
+     "n_boot_undefined": 0,
+     "value": 0.07172376501487003
+    }
+   },
+   "seed_note": "LR belirlenimci (lbfgs); tohum etkisi yoktur, tek uydurma"
+  },
+  "M-MLP": {
+   "chosen_configs_per_outer_fold": [
+    {
+     "alpha": 0.01,
+     "hidden_layer_sizes": [
+      128,
+      64
+     ]
+    },
+    {
+     "alpha": 0.001,
+     "hidden_layer_sizes": [
+      128,
+      64
+     ]
+    },
+    {
+     "alpha": 0.01,
+     "hidden_layer_sizes": [
+      128,
+      64
+     ]
+    },
+    {
+     "alpha": 0.01,
+     "hidden_layer_sizes": [
+      128,
+      64
+     ]
+    },
+    {
+     "alpha": 0.001,
+     "hidden_layer_sizes": [
+      128,
+      64
+     ]
+    }
+   ],
+   "layers": {
+    "K1_band": {
+     "0": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.04340208034536027,
+         0.0496880852321808
+        ],
+        "max": 0.056887961997451046,
+        "min": 0.038118410381184104,
+        "n_boot_undefined": 0,
+        "per_seed": [
+         0.056887961997451046,
+         0.038118410381184104,
+         0.04228942185146565,
+         0.051674197659599116,
+         0.04275286757038582
+        ],
+        "value": 0.04634457189201715
+       },
+       "n": 8631
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.5715843885192713,
+         0.5908999376269997
+        ],
+        "max": 0.5990972744632834,
+        "min": 0.5622359817140212,
+        "n_boot_undefined": 0,
+        "per_seed": [
+         0.5990972744632834,
+         0.5622359817140212,
+         0.5780915456281466,
+         0.5930791042185058,
+         0.5719576413402002
+        ],
+        "value": 0.5808923094728315
+       },
+       "n": 17281
+      }
+     },
+     "1": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.04360483126600131,
+         0.05134953490103503
+        ],
+        "max": 0.05516921650440427,
+        "min": 0.04102920723226704,
+        "n_boot_undefined": 0,
+        "per_seed": [
+         0.04833101529902643,
+         0.04102920723226704,
+         0.050417246175243395,
+         0.05516921650440427,
+         0.04195642095503013
+        ],
+        "value": 0.04738062123319425
+       },
+       "n": 8628
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.5774717526019455,
+         0.5993623437043614
+        ],
+        "max": 0.6019524029574861,
+        "min": 0.577518484288355,
+        "n_boot_undefined": 0,
+        "per_seed": [
+         0.5863562846580407,
+         0.5813886321626618,
+         0.5941543438077634,
+         0.6019524029574861,
+         0.577518484288355
+        ],
+        "value": 0.5882740295748613
+       },
+       "n": 17312
+      }
+     },
+     "2": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.04607583037597281,
+         0.05595732002922839
+        ],
+        "max": 0.055491195551436515,
+        "min": 0.04228452270620945,
+        "n_boot_undefined": 0,
+        "per_seed": [
+         0.05479610750695088,
+         0.045180722891566265,
+         0.05525949953660797,
+         0.055491195551436515,
+         0.04228452270620945
+        ],
+        "value": 0.050602409638554224
+       },
+       "n": 8632
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.5666829444573717,
+         0.5872773614835006
+        ],
+        "max": 0.5896147403685092,
+        "min": 0.561370068734477,
+        "n_boot_undefined": 0,
+        "per_seed": [
+         0.583434413446543,
+         0.5647201524865708,
+         0.585340495581355,
+         0.5896147403685092,
+         0.561370068734477
+        ],
+        "value": 0.576895974123491
+       },
+       "n": 17313
+      }
+     }
+    },
+    "K2_topo": {
+     "base": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.04454396720522957,
+         0.04991770529023721
+        ],
+        "max": 0.053182618363754285,
+        "min": 0.03965533215973316,
+        "n_boot_undefined": 0,
+        "per_seed": [
+         0.05299731307328824,
+         0.03965533215973316,
+         0.04822570184378764,
+         0.053182618363754285,
+         0.04174001667747614
+        ],
+        "value": 0.0471601964236079
+       },
+       "n": 21586
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.5762762816139374,
+         0.5885122569706112
+        ],
+        "max": 0.5958259099007381,
+        "min": 0.5691941044448043,
+        "n_boot_undefined": 0,
+        "per_seed": [
+         0.5899257271107615,
+         0.5691941044448043,
+         0.5859691339457184,
+         0.5958259099007381,
+         0.5712996598718156
+        ],
+        "value": 0.5824429070547676
+       },
+       "n": 43219
+      }
+     },
+     "n1": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.04782952707221851,
+         0.05765586375966133
+        ],
+        "max": 0.05876887340301974,
+        "min": 0.04529616724738676,
+        "n_boot_undefined": 0,
+        "per_seed": [
+         0.05505226480836237,
+         0.05040650406504065,
+         0.05481997677119629,
+         0.05876887340301974,
+         0.04529616724738676
+        ],
+        "value": 0.05286875725900116
+       },
+       "n": 4305
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.5700256648714673,
+         0.5901063471149744
+        ],
+        "max": 0.5901922412800736,
+        "min": 0.5652123863243927,
+        "n_boot_undefined": 0,
+        "per_seed": [
+         0.5881201795786808,
+         0.5707378841947738,
+         0.5853574306434902,
+         0.5901922412800736,
+         0.5652123863243927
+        ],
+        "value": 0.5799240244042823
+       },
+       "n": 8687
+      }
+     }
+    },
+    "K3_family": {
+     "C1": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.9457170138888888,
+         0.9511128472222222
+        ],
+        "max": 0.9515046296296297,
+        "min": 0.9443287037037037,
+        "n_boot_undefined": 0,
+        "per_seed": [
+         0.9505787037037037,
+         0.9443287037037037,
+         0.95,
+         0.9515046296296297,
+         0.9449074074074074
+        ],
+        "value": 0.9482638888888889
+       },
+       "n": 8640
+      }
+     },
+     "C2-F": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.4929369212962963,
+         0.5143605324074075
+        ],
+        "max": 0.521875,
+        "min": 0.4841435185185185,
+        "n_boot_undefined": 0,
+        "per_seed": [
+         0.5108796296296296,
+         0.4841435185185185,
+         0.5082175925925926,
+         0.521875,
+         0.4913194444444444
+        ],
+        "value": 0.503287037037037
+       },
+       "n": 8640
+      }
+     },
+     "C2-R": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.39827292160201366,
+         0.49903757527344234
+        ],
+        "max": 0.4691358024691358,
+        "min": 0.41975308641975306,
+        "n_boot_undefined": 0,
+        "per_seed": [
+         0.4660493827160494,
+         0.43209876543209874,
+         0.4506172839506173,
+         0.4691358024691358,
+         0.41975308641975306
+        ],
+        "value": 0.44753086419753085
+       },
+       "n": 324
+      }
+     },
+     "C2-V": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.4584247685185185,
+         0.47898148148148145
+        ],
+        "max": 0.4840277777777778,
+        "min": 0.45567129629629627,
+        "n_boot_undefined": 0,
+        "per_seed": [
+         0.47627314814814814,
+         0.45567129629629627,
+         0.4708333333333333,
+         0.4840277777777778,
+         0.45636574074074077
+        ],
+        "value": 0.4686342592592593
+       },
+       "n": 8640
+      }
+     },
+     "C2o": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.4899293981481481,
+         0.5125237268518518
+        ],
+        "max": 0.5118055555555555,
+        "min": 0.4875,
+        "n_boot_undefined": 0,
+        "per_seed": [
+         0.5114583333333333,
+         0.4875,
+         0.5047453703703704,
+         0.5118055555555555,
+         0.49050925925925926
+        ],
+        "value": 0.5012037037037037
+       },
+       "n": 8640
+      }
+     },
+     "C3": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.4422154663334862,
+         0.4642973245352136
+        ],
+        "max": 0.4708900023860654,
+        "min": 0.43688857074683846,
+        "n_boot_undefined": 0,
+        "per_seed": [
+         0.4644476258649487,
+         0.43832020997375326,
+         0.45776664280601287,
+         0.4708900023860654,
+         0.43688857074683846
+        ],
+        "value": 0.45366261035552374
+       },
+       "n": 8382
+      }
+     },
+     "D1": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.06996700973950626,
+         0.07686464619060794
+        ],
+        "max": 0.0814385150812065,
+        "min": 0.06531322505800465,
+        "n_boot_undefined": 0,
+        "per_seed": [
+         0.0814385150812065,
+         0.06531322505800465,
+         0.07470997679814385,
+         0.07911832946635732,
+         0.06635730858468677
+        ],
+        "value": 0.07338747099767981
+       },
+       "n": 8620
+      }
+     },
+     "D2": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.0018991298203428226,
+         0.0033847321928676516
+        ],
+        "max": 0.0040551500405515,
+        "min": 0.0016220600162206002,
+        "n_boot_undefined": 0,
+        "per_seed": [
+         0.0016220600162206002,
+         0.001853782875680686,
+         0.0040551500405515,
+         0.0030123971729811147,
+         0.002548951454060943
+        ],
+        "value": 0.0026184683118989686
+       },
+       "n": 8631
+      }
+     },
+     "D3": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.6086788194444445,
+         0.6268142361111112
+        ],
+        "max": 0.6302083333333334,
+        "min": 0.6033564814814815,
+        "n_boot_undefined": 0,
+        "per_seed": [
+         0.625,
+         0.6079861111111111,
+         0.6248842592592593,
+         0.6302083333333334,
+         0.6033564814814815
+        ],
+        "value": 0.6182870370370371
+       },
+       "n": 8640
+      }
+     },
+     "clean": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.0635630787037037,
+         0.0731724537037037
+        ],
+        "max": 0.08020833333333334,
+        "min": 0.05717592592592593,
+        "n_boot_undefined": 0,
+        "per_seed": [
+         0.07696759259259259,
+         0.05717592592592593,
+         0.06921296296296296,
+         0.08020833333333334,
+         0.05810185185185185
+        ],
+        "value": 0.06833333333333333
+       },
+       "n": 8640
+      }
+     }
+    },
+    "K4_mag": {
+     "0": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.1580823861235872,
+         0.17099598640261293
+        ],
+        "max": 0.17798707548466933,
+        "min": 0.14691324075347176,
+        "n_boot_undefined": 0,
+        "per_seed": [
+         0.17709335899903753,
+         0.15255052935514918,
+         0.16980613227003988,
+         0.17798707548466933,
+         0.14691324075347176
+        ],
+        "value": 0.16487006737247353
+       },
+       "n": 14546
+      }
+     },
+     "1": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.45496428829097657,
+         0.47311179633481315
+        ],
+        "max": 0.4889424733034792,
+        "min": 0.4398897692042714,
+        "n_boot_undefined": 0,
+        "per_seed": [
+         0.4741991043747847,
+         0.4398897692042714,
+         0.47082328625559766,
+         0.4889424733034792,
+         0.4464347227006545
+        ],
+        "value": 0.46405787116775754
+       },
+       "n": 14515
+      }
+     },
+     "2": {
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.9015854805905648,
+         0.9123521155309656
+        ],
+        "max": 0.9131291798662443,
+        "min": 0.9007391763463569,
+        "n_boot_undefined": 0,
+        "per_seed": [
+         0.9104540654699049,
+         0.9007391763463569,
+         0.9079901443153819,
+         0.9131291798662443,
+         0.9024991200281591
+        ],
+        "value": 0.9069623372052096
+       },
+       "n": 14205
+      }
+     }
+    },
+    "K5_dos": {
+     "D1:p=0.05": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.1568470719135744,
+         0.1784501562138394
+        ],
+        "max": 0.18714821763602252,
+        "min": 0.15103189493433397,
+        "n_boot_undefined": 0,
+        "per_seed": [
+         0.18714821763602252,
+         0.15431519699812382,
+         0.1651031894934334,
+         0.17870544090056284,
+         0.15103189493433397
+        ],
+        "value": 0.1672607879924953
+       },
+       "n": 2132
+      }
+     },
+     "D1:p=0.1": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.10151630778538624,
+         0.11812925661203764
+        ],
+        "max": 0.1189710610932476,
+        "min": 0.0932475884244373,
+        "n_boot_undefined": 0,
+        "per_seed": [
+         0.1189710610932476,
+         0.0932475884244373,
+         0.11851171336701884,
+         0.11851171336701884,
+         0.0983004134129536
+        ],
+        "value": 0.10950849793293523
+       },
+       "n": 2177
+      }
+     },
+     "D1:p=0.2": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.00925763114966536,
+         0.01529990259404112
+        ],
+        "max": 0.01574074074074074,
+        "min": 0.008333333333333333,
+        "n_boot_undefined": 0,
+        "per_seed": [
+         0.013888888888888888,
+         0.008333333333333333,
+         0.010648148148148148,
+         0.01574074074074074,
+         0.012037037037037037
+        ],
+        "value": 0.012129629629629629
+       },
+       "n": 2160
+      }
+     },
+     "D1:p=0.3": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.002198695561829804,
+         0.008926203565827392
+        ],
+        "max": 0.006508600650860065,
+        "min": 0.0041841004184100415,
+        "n_boot_undefined": 0,
+        "per_seed": [
+         0.006508600650860065,
+         0.00604370060437006,
+         0.005113900511390051,
+         0.0041841004184100415,
+         0.004649000464900047
+        ],
+        "value": 0.005299860529986053
+       },
+       "n": 2151
+      }
+     },
+     "D2:k=1": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.0016305007910059103,
+         0.0030110748177439193
+        ],
+        "max": 0.004331254331254331,
+        "min": 0.0008662508662508662,
+        "n_boot_undefined": 0,
+        "per_seed": [
+         0.0008662508662508662,
+         0.0017325017325017325,
+         0.004331254331254331,
+         0.0024255024255024253,
+         0.0022522522522522522
+        ],
+        "value": 0.0023215523215523214
+       },
+       "n": 5772
+      }
+     },
+     "D2:k=2": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.0014825012092925965,
+         0.005247539785174444
+        ],
+        "max": 0.004197271773347324,
+        "min": 0.002098635886673662,
+        "n_boot_undefined": 0,
+        "per_seed": [
+         0.0031479538300104933,
+         0.002098635886673662,
+         0.003497726477789437,
+         0.004197271773347324,
+         0.0031479538300104933
+        ],
+        "value": 0.0032179083595662824
+       },
+       "n": 2859
+      }
+     }
+    },
+    "K6_event": {
+     "drift": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.032537470856775885,
+         0.04077942067086972
+        ],
+        "max": 0.04170528266913809,
+        "min": 0.031742354031510656,
+        "n_boot_undefined": 0,
+        "per_seed": [
+         0.041010194624652455,
+         0.03266913809082484,
+         0.03614457831325301,
+         0.04170528266913809,
+         0.031742354031510656
+        ],
+        "value": 0.03665430954587581
+       },
+       "n": 4316
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.5595583386843795,
+         0.5809897730441398
+        ],
+        "max": 0.5853743470690655,
+        "min": 0.5582124201973302,
+        "n_boot_undefined": 0,
+        "per_seed": [
+         0.5753917585606501,
+         0.5582124201973302,
+         0.5723737666860128,
+         0.5853743470690655,
+         0.5607661056297156
+        ],
+        "value": 0.5704236796285549
+       },
+       "n": 8615
+      }
+     },
+     "loadstep": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.05030863667782085,
+         0.05865827225306721
+        ],
+        "max": 0.06145768993205682,
+        "min": 0.04470352069178505,
+        "n_boot_undefined": 0,
+        "per_seed": [
+         0.06145768993205682,
+         0.04470352069178505,
+         0.05667078443483632,
+         0.06022235948116121,
+         0.049258801729462634
+        ],
+        "value": 0.0544626312538604
+       },
+       "n": 12952
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.5850447031123456,
+         0.6002240672905645
+        ],
+        "max": 0.6062309854815727,
+        "min": 0.5783879539415412,
+        "n_boot_undefined": 0,
+        "per_seed": [
+         0.601763777101706,
+         0.5783879539415412,
+         0.596718912465822,
+         0.6062309854815727,
+         0.5806600685485424
+        ],
+        "value": 0.5927523395078369
+       },
+       "n": 25967
+      }
+     },
+     "n1": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.04782952707221851,
+         0.05765586375966133
+        ],
+        "max": 0.05876887340301974,
+        "min": 0.04529616724738676,
+        "n_boot_undefined": 0,
+        "per_seed": [
+         0.05505226480836237,
+         0.05040650406504065,
+         0.05481997677119629,
+         0.05876887340301974,
+         0.04529616724738676
+        ],
+        "value": 0.05286875725900116
+       },
+       "n": 4305
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.5700256648714673,
+         0.5901063471149744
+        ],
+        "max": 0.5901922412800736,
+        "min": 0.5652123863243927,
+        "n_boot_undefined": 0,
+        "per_seed": [
+         0.5881201795786808,
+         0.5707378841947738,
+         0.5853574306434902,
+         0.5901922412800736,
+         0.5652123863243927
+        ],
+        "value": 0.5799240244042823
+       },
+       "n": 8687
+      }
+     },
+     "none": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.032413753183607306,
+         0.039676845201318096
+        ],
+        "max": 0.04353867531264474,
+        "min": 0.029180176007410838,
+        "n_boot_undefined": 0,
+        "per_seed": [
+         0.039601667438628994,
+         0.031496062992125984,
+         0.0349698934691987,
+         0.04353867531264474,
+         0.029180176007410838
+        ],
+        "value": 0.03575729504400186
+       },
+       "n": 4318
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.5545832444878777,
+         0.5735192279991075
+        ],
+        "max": 0.5749681602408243,
+        "min": 0.5525066574041912,
+        "n_boot_undefined": 0,
+        "per_seed": [
+         0.5688317702906102,
+         0.5525066574041912,
+         0.567210837096214,
+         0.5749681602408243,
+         0.55366446682876
+        ],
+        "value": 0.5634363783721199
+       },
+       "n": 8637
+      }
+     }
+    },
+    "stealth_pass": {
+     "0": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.04358511085624815,
+         0.05409981146834072
+        ],
+        "max": 0.05842947525120953,
+        "min": 0.04168217342761444,
+        "n_boot_undefined": 0,
+        "per_seed": [
+         0.04800893189430592,
+         0.04168217342761444,
+         0.05024190547078526,
+         0.05842947525120953,
+         0.04614812058057313
+        ],
+        "value": 0.04890212132489766
+       },
+       "n": 2687
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.758247423355662,
+         0.7739528418361951
+        ],
+        "max": 0.774066428973541,
+        "min": 0.7583036216926252,
+        "n_boot_undefined": 0,
+        "per_seed": [
+         0.7717520485394382,
+         0.7596797397885782,
+         0.7668105335585162,
+         0.774066428973541,
+         0.7583036216926252
+        ],
+        "value": 0.7661224745105397
+       },
+       "n": 15987
+      }
+     },
+     "1": {
+      "c_A=0": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.03383441401669311,
+         0.03805888765694754
+        ],
+        "max": 0.040304861301840154,
+        "min": 0.032065366657511675,
+        "n_boot_undefined": 0,
+        "per_seed": [
+         0.040304861301840154,
+         0.032065366657511675,
+         0.03735237572095578,
+         0.03783301290854161,
+         0.032271354023619886
+        ],
+        "value": 0.03596539412249382
+       },
+       "n": 14564
+      },
+      "c_A=1": {
+       "decision_rate_primary": {
+        "ci95": [
+         0.4925255484169542,
+         0.5073317516045044
+        ],
+        "max": 0.5151312675742643,
+        "min": 0.484785211169576,
+        "n_boot_undefined": 0,
+        "per_seed": [
+         0.5085609287563685,
+         0.484785211169576,
+         0.5053314401848604,
+         0.5151312675742643,
+         0.48659483838636935
+        ],
+        "value": 0.5000807372142877
+       },
+       "n": 35919
+      }
+     }
+    }
+   },
+   "pr_auc": {
+    "ci95": [
+     0.9467964605729308,
+     0.9491195703540091
+    ],
+    "max": 0.9482501606100089,
+    "min": 0.9474436580415959,
+    "n_boot_undefined": 0,
+    "per_seed": [
+     0.9474436580415959,
+     0.947963885712608,
+     0.947886147850805,
+     0.9477720252608364,
+     0.9482501606100089
+    ],
+    "value": 0.9478631754951709
+   },
+   "primary": {
+    "capture_at_fpr5": {
+     "ci95": [
+      0.5760370043824373,
+      0.5877651106055006
+     ],
+     "max": 0.5948830578353177,
+     "min": 0.5694524717759026,
+     "n_boot_undefined": 0,
+     "per_seed": [
+      0.5896235502639386,
+      0.5694524717759026,
+      0.5858667591415251,
+      0.5948830578353177,
+      0.5702808923823836
+     ],
+     "value": 0.5820213462798135
+    },
+    "outer_fold_thresholds": [
+     [
+      13.147754783234745,
+      18.387049378485695,
+      13.795351688483748,
+      12.424701035561988,
+      15.241697804158779
+     ],
+     [
+      14.190420009466987,
+      18.432472583963712,
+      12.999002276089955,
+      14.05796979305935,
+      16.97168606723643
+     ],
+     [
+      13.496281323886684,
+      15.575180492390535,
+      13.390430487678334,
+      12.733251712764035,
+      15.155713426583022
+     ],
+     [
+      14.750793040810002,
+      16.743394287550203,
+      13.56721248336245,
+      12.940571169981727,
+      15.532588714552345
+     ],
+     [
+      14.04031377359413,
+      16.429508375244517,
+      12.242491080048973,
+      14.146024972508444,
+      16.829574865479128
+     ]
+    ],
+    "realized_oof_false_alarm": {
+     "ci95": [
+      0.045665429383672136,
+      0.05063798635709183
+     ],
+     "max": 0.054111467305241204,
+     "min": 0.0414429724614731,
+     "n_boot_undefined": 0,
+     "per_seed": [
+      0.053338998107450464,
+      0.0414429724614731,
+      0.04932215827893863,
+      0.054111467305241204,
+      0.04233131203893245
+     ],
+     "value": 0.048109381638407174
+    }
+   },
+   "roc_auc": {
+    "ci95": [
+     0.90290335183761,
+     0.9059132513292119
+    ],
+    "max": 0.9051317699241942,
+    "min": 0.9036950659134948,
+    "n_boot_undefined": 0,
+    "per_seed": [
+     0.9036950659134948,
+     0.9046890407207213,
+     0.904517873743843,
+     0.9041436125216878,
+     0.9051317699241942
+    ],
+    "value": 0.9044354725647883
+   },
+   "roc_auc_per_fold": [
+    0.9014161003757346,
+    0.9032178845825796,
+    0.9047241352430635,
+    0.903909342901686,
+    0.9109812671732792
+   ],
+   "secondary": {
+    "capture_pooled_thr": {
+     "ci95": [
+      0.5780418704322019,
+      0.593399472114066
+     ],
+     "max": 0.5891997071629484,
+     "min": 0.582302623974107,
+     "n_boot_undefined": 0,
+     "per_seed": [
+      0.582302623974107,
+      0.5865988517705082,
+      0.5852309944900397,
+      0.5843255115015605,
+      0.5891997071629484
+     ],
+     "value": 0.5855315377798328
+    },
+    "label": "iyimser referans (birlesik kat disi skorlarin tek esigi)",
+    "pooled_threshold": [
+     14.96244865874201,
+     13.684995894486905,
+     13.969962122574794,
+     15.478157570772616,
+     13.21809553185012
+    ],
+    "realized_false_alarm_pooled_thr": {
+     "ci95": [
+      0.046862363643897675,
+      0.053177360874400975
+     ],
+     "max": 0.05001738055695029,
+     "min": 0.05001738055695029,
+     "n_boot_undefined": 0,
+     "per_seed": [
+      0.05001738055695029,
+      0.05001738055695029,
+      0.05001738055695029,
+      0.05001738055695029,
+      0.05001738055695029
+     ],
+     "value": 0.050017380556950285
+    }
+   },
+   "seeds": [
+    20261110,
+    20261111,
+    20261112,
+    20261113,
+    20261114
+   ]
+  }
+ },
+ "t2": {
+  "L-LNR": {
+   "all_t2_rows": {
+    "macro_auc": {
+     "ci95": [
+      0.514114679959054,
+      0.5174687863704555
+     ],
+     "n_boot_undefined": 0,
+     "value": 0.5158444974769851
+    },
+    "n_rows": 69157,
+    "n_undefined_buses": 0,
+    "per_bus_auc": {
+     "1": {
+      "ci95": [
+       0.5165327050464371,
+       0.530707573127487
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 7395,
+      "value": 0.5237308119398947
+     },
+     "10": {
+      "ci95": [
+       0.5123268064990861,
+       0.5240235559886623
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 6371,
+      "value": 0.518145695481123
+     },
+     "11": {
+      "ci95": [
+       0.5092311700617829,
+       0.5239218434379462
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 6396,
+      "value": 0.5162926647712522
+     },
+     "12": {
+      "ci95": [
+       0.5085688303098762,
+       0.5217140212078974
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 6663,
+      "value": 0.5150738733262682
+     },
+     "13": {
+      "ci95": [
+       0.5032270905626018,
+       0.5177591178870454
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 6719,
+      "value": 0.5104868953353415
+     },
+     "2": {
+      "ci95": [
+       0.5081253717636811,
+       0.5186786703412838
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 7242,
+      "value": 0.5133359930808206
+     },
+     "3": {
+      "ci95": [
+       0.5132962311978311,
+       0.52635629742424
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 6426,
+      "value": 0.5201609299585532
+     },
+     "4": {
+      "ci95": [
+       0.506086824722984,
+       0.521099859904219
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 6026,
+      "value": 0.513684238879467
+     },
+     "5": {
+      "ci95": [
+       0.5058713145955076,
+       0.5191058711950075
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 6787,
+      "value": 0.5126270233067541
+     },
+     "6": {
+      "ci95": [
+       0.5098066233404128,
+       0.5236911041326545
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 6569,
+      "value": 0.5163920151864749
+     },
+     "7": {
+      "ci95": [
+       0.5087660619894121,
+       0.5229137429684639
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 6766,
+      "value": 0.5157660380928104
+     },
+     "8": {
+      "ci95": [
+       0.5076697926011626,
+       0.5205821851543407
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 6514,
+      "value": 0.5143591180909549
+     },
+     "9": {
+      "ci95": [
+       0.5083293294361786,
+       0.5226090132526594
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 6426,
+      "value": 0.5159231697510923
+     }
+    }
+   },
+   "attack_set": {
+    "macro_auc": {
+     "ci95": [
+      0.5027013634863554,
+      0.5063577356440632
+     ],
+     "n_boot_undefined": 0,
+     "value": 0.5045635107719063
+    },
+    "n_rows": 43266,
+    "n_undefined_buses": 0,
+    "per_bus_auc": {
+     "1": {
+      "ci95": [
+       0.5051016030431348,
+       0.5206678440897513
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 7395,
+      "value": 0.5130723741894669
+     },
+     "10": {
+      "ci95": [
+       0.5007897988796014,
+       0.5134360068116582
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 6371,
+      "value": 0.5071503317404005
+     },
+     "11": {
+      "ci95": [
+       0.4969425266163122,
+       0.5124059557422972
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 6396,
+      "value": 0.50453351769388
+     },
+     "12": {
+      "ci95": [
+       0.4972906147217273,
+       0.5115298545482607
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 6663,
+      "value": 0.5044107572007814
+     },
+     "13": {
+      "ci95": [
+       0.49159496310064793,
+       0.5076288678796005
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 6719,
+      "value": 0.4995736202905585
+     },
+     "2": {
+      "ci95": [
+       0.4957187669100045,
+       0.5071175745288328
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 7242,
+      "value": 0.5012191310920217
+     },
+     "3": {
+      "ci95": [
+       0.5025675564483489,
+       0.516495994908693
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 6426,
+      "value": 0.5098165940281287
+     },
+     "4": {
+      "ci95": [
+       0.49617309252165015,
+       0.511886175997966
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 6026,
+      "value": 0.5040920533934048
+     },
+     "5": {
+      "ci95": [
+       0.49138267824809856,
+       0.5059156407819707
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 6787,
+      "value": 0.49869027342199335
+     },
+     "6": {
+      "ci95": [
+       0.4996307627060473,
+       0.5145032874771441
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 6569,
+      "value": 0.5066590008015055
+     },
+     "7": {
+      "ci95": [
+       0.49463520342344863,
+       0.5102591076455164
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 6766,
+      "value": 0.5024631133103066
+     },
+     "8": {
+      "ci95": [
+       0.49577766580380955,
+       0.509863891316238
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 6514,
+      "value": 0.5030375932371107
+     },
+     "9": {
+      "ci95": [
+       0.49611046972287076,
+       0.5119953773170729
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 6426,
+      "value": 0.5046072796352224
+     }
+    }
+   },
+   "record_level": {
+    "label_oracle_k": "kahin-k: k = gercek |y_target| (kahin etiketi)",
+    "n_attack_rows_empty_y_target_excluded": 0,
+    "n_attack_rows_with_target": 43266,
+    "oracle_k": {
+     "ci95": [
+      0.15148018964604712,
+      0.1566925843769736
+     ],
+     "n_boot_undefined": 0,
+     "value": 0.15412024838595353
+    },
+    "top1": {
+     "ci95": [
+      0.15194471211610477,
+      0.15788248183360132
+     ],
+     "n_boot_undefined": 0,
+     "value": 0.1550409097212592
+    },
+    "top3": {
+     "ci95": [
+      0.40944256216469704,
+      0.4184617180562513
+     ],
+     "n_boot_undefined": 0,
+     "value": 0.41427448805066336
+    }
+   }
+  },
+  "L-LR": {
+   "all_t2_rows": {
+    "macro_auc": {
+     "ci95": [
+      0.706749021871516,
+      0.7113538033606771
+     ],
+     "n_boot_undefined": 0,
+     "value": 0.7089830078352463
+    },
+    "n_rows": 69157,
+    "n_undefined_buses": 0,
+    "per_bus_auc": {
+     "1": {
+      "ci95": [
+       0.7423691697580346,
+       0.755948688720914
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 7395,
+      "value": 0.7492170571063222
+     },
+     "10": {
+      "ci95": [
+       0.6938483517456836,
+       0.7062884266816037
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 6371,
+      "value": 0.6999298411848639
+     },
+     "11": {
+      "ci95": [
+       0.7386380789807245,
+       0.7495821773682202
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 6396,
+      "value": 0.7440566044852107
+     },
+     "12": {
+      "ci95": [
+       0.7400905252153663,
+       0.7512922023505136
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 6663,
+      "value": 0.7454926472881365
+     },
+     "13": {
+      "ci95": [
+       0.7039694581016324,
+       0.715477440539908
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 6719,
+      "value": 0.7098687869493192
+     },
+     "2": {
+      "ci95": [
+       0.6715425280759124,
+       0.6822464349246213
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 7242,
+      "value": 0.6768950238078177
+     },
+     "3": {
+      "ci95": [
+       0.6904634297299408,
+       0.7017698861792955
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 6426,
+      "value": 0.6959486378246407
+     },
+     "4": {
+      "ci95": [
+       0.7184830581192895,
+       0.7289454287218672
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 6026,
+      "value": 0.723704682306721
+     },
+     "5": {
+      "ci95": [
+       0.736646669939544,
+       0.7490620976407576
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 6787,
+      "value": 0.7425046666685093
+     },
+     "6": {
+      "ci95": [
+       0.6656986199860692,
+       0.6767923141093546
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 6569,
+      "value": 0.6711036049246923
+     },
+     "7": {
+      "ci95": [
+       0.6962152381339057,
+       0.7078534366986676
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 6766,
+      "value": 0.7018741708300137
+     },
+     "8": {
+      "ci95": [
+       0.6924138814267164,
+       0.7039516184834265
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 6514,
+      "value": 0.6979906743404863
+     },
+     "9": {
+      "ci95": [
+       0.6498538101920941,
+       0.6668038602761344
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 6426,
+      "value": 0.6581927041414658
+     }
+    }
+   },
+   "attack_set": {
+    "macro_auc": {
+     "ci95": [
+      0.6213102239238916,
+      0.6273935342179865
+     ],
+     "n_boot_undefined": 0,
+     "value": 0.6243098192293043
+    },
+    "n_rows": 43266,
+    "n_undefined_buses": 0,
+    "per_bus_auc": {
+     "1": {
+      "ci95": [
+       0.672915115882194,
+       0.6903278101089045
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 7395,
+      "value": 0.6818352985961698
+     },
+     "10": {
+      "ci95": [
+       0.6128249468521952,
+       0.6286902990679718
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 6371,
+      "value": 0.6206030046748666
+     },
+     "11": {
+      "ci95": [
+       0.6635010745092156,
+       0.6772016583991616
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 6396,
+      "value": 0.6702435691346962
+     },
+     "12": {
+      "ci95": [
+       0.6656588135736748,
+       0.6799071986531258
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 6663,
+      "value": 0.672718847919425
+     },
+     "13": {
+      "ci95": [
+       0.6217337186424241,
+       0.6365007578249802
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 6719,
+      "value": 0.6291641505907088
+     },
+     "2": {
+      "ci95": [
+       0.5775027745113234,
+       0.5916329875747872
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 7242,
+      "value": 0.5846467700535094
+     },
+     "3": {
+      "ci95": [
+       0.5983900640017178,
+       0.6132371465787735
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 6426,
+      "value": 0.6054358008132678
+     },
+     "4": {
+      "ci95": [
+       0.6459688618972168,
+       0.6593164644323153
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 6026,
+      "value": 0.6524994714989075
+     },
+     "5": {
+      "ci95": [
+       0.6586799572584878,
+       0.674297724037141
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 6787,
+      "value": 0.6659355043773547
+     },
+     "6": {
+      "ci95": [
+       0.5527690285396538,
+       0.5681461421763233
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 6569,
+      "value": 0.5602332129564375
+     },
+     "7": {
+      "ci95": [
+       0.5937007035200518,
+       0.609704217033785
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 6766,
+      "value": 0.6015664219566811
+     },
+     "8": {
+      "ci95": [
+       0.595714990249645,
+       0.6109376454437766
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 6514,
+      "value": 0.6030051194781034
+     },
+     "9": {
+      "ci95": [
+       0.5575875574112595,
+       0.5788468521674438
+      ],
+      "defined": true,
+      "n_boot_undefined": 0,
+      "n_pos": 6426,
+      "value": 0.5681404779308273
+     }
+    }
+   },
+   "chosen_C_per_outer_fold": [
+    100.0,
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ],
+   "constant_bus_models_inner": {
+    "count": 0,
+    "per_outer_fold": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   "constant_bus_models_outer": {
+    "count": 0,
+    "fold_bus": []
+   },
+   "false_bus_selection_rate": {
+    "ci95": [
+     0.527382466241882,
+     0.5346233241144939
+    ],
+    "n_boot_undefined": 0,
+    "n_rows": 25891,
+    "value": 0.5309953265613534
+   },
+   "nonconverged_fits": {
+    "outer": 2,
+    "search": 6
+   },
+   "record_level": {
+    "jaccard": {
+     "ci95": [
+      0.18955197925792475,
+      0.19271759257771034
+     ],
+     "n_boot_undefined": 0,
+     "value": 0.19113298038551124
+    },
+    "label_oracle_k": "kahin-k: k = gercek |y_target| (kahin etiketi)",
+    "n_attack_rows_empty_y_target_excluded": 0,
+    "n_attack_rows_with_target": 43266,
+    "oracle_k": {
+     "ci95": [
+      0.2835176522676524,
+      0.2923286037473119
+     ],
+     "n_boot_undefined": 0,
+     "value": 0.28777793186335693
+    },
+    "top1": {
+     "ci95": [
+      0.3179514355795083,
+      0.3280552852482239
+     ],
+     "n_boot_undefined": 0,
+     "value": 0.3230712337632321
+    },
+    "top3": {
+     "ci95": [
+      0.5934026439252615,
+      0.6044429564829253
+     ],
+     "n_boot_undefined": 0,
+     "value": 0.5989229418018768
+    }
+   },
+   "score_definition": "logit (decision_function); p >= 0.5 <=> logit >= 0",
+   "seed_note": "LR belirlenimci; tohum etkisi yoktur"
+  },
+  "bus_ids_non_ref": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13
+  ],
+  "n_t2_rows": 69157
+ },
+ "timing_s": {
+  "evaluation": 53.783682107925415,
+  "features": 5.59391713142395,
+  "t1_learned": 11206.101670503616,
+  "t2_llr": 6622.961491346359
+ },
+ "train_only": true
+}
