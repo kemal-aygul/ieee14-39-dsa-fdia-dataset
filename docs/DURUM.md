@@ -990,7 +990,11 @@ Bu dosya, `E:\1001 projesi 2026\docs\PROJECT_STATE.md` içindeki bu faaliyete ai
       - R-6 kod sınaması 2 (`runs/baseline_codetest_c39bdae5/`): aynı komutlar; rc 0, iki AUDIT PASS, öz-sınama 193/193, pycache yok. a859ab55 ile karşılaştırma: oof npz, folds, hp_trials ve report sayısal yaprakları bit düzeyinde aynı; farklar yalnız yeni alanlar ve süre ölçümleri.
       - Kod SHA'ları: üretici `c39bdae505f0fd0c…`, denetçi `79a1ae7b22aa5cf7…`, öz-sınama `e47b197410235eec…`.
     - Süre: kod gate'inin bağımsız kestirimi IEEE14 ≈ 5–9 sa, IEEE39 ≈ 14–26 sa (plan [Ö] "dakikalar–~1 sa" çok aşıldı). Kullanıcı kararı [K, 15 Kasım 2026]: "Önce IEEE14, sonra karar" — yalnız IEEE14 koşulur; IEEE39 gerçek süre ve sonuç görülünce ayrıca sorulur.
-    - Sırada: B7 koşu eki (IEEE14), ek gate'i, dondurma; ardından IEEE14 tam koşusu.
+    - B7 koşu eki (yalnız IEEE14) [S]: ek gate'i (Opus 5.5, tur 1) koşullu PASS, ölçüt/tanım bulgusu yok; R-1…R-6 aynen uygulandı (ön commit adımı, kabuk tırnak ve BASLA/BITIS günlük biçimi, `audit_static39.py` sabiti, durdurma tablosu çıkış kodları, §5 makinece sınanabilir alanları — denetim adı kümesi 30, `mode`, `counts`, `seeds`, tepe bellek, 9 dosya —, zaman bütçesi gerekçesi 2 × 9,0 sa = 64.800 s).
+      - Bellek ölçer `runs/gate_betikleri/z1d_peak_run.py` `a46e443b3ee307cb…` (gate scratch'te altı durumla sınadı).
+      - Dondurma (U-0 (a)): `on_kayit/Z1D_TABAN_KOSU_EKI.md` `8824e18433d69805…` (taslak `8e8153729459d757…`, yalnız Durum satırı farklı).
+      - Git okuması (ek R-1): `folds.json` ve `hp_trials.jsonl` plan §3 A6 madde 4'ün parantez listesinde yok; planın "yalnız JSON/JSONL/MD" kuralı ve U-0 (c)/U-A6-4 "IEEE14 küçük dosyalar" kapsamında commit edilir.
+    - Sırada: ek adım 0 (bu commit), adım 1–3 IEEE14 koşusu (bütçe 18 sa), sonuç gate'i.
 
 - 9 Kasım 2026 [K]: kullanıcının isteğiyle graf (GNN) veri eki planı taslağı yazıldı (`plan_taslak/GRAF_VERI_EKI_PLANI.md` v0.1, commit `efc2453`).
   - Süreç notu [S]: bu satır `3f1e264`'te dosya yolu ve commit kimliği eksik yazılmıştı.
