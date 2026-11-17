@@ -1,7 +1,8 @@
 # Veri kartı: IEEE14 DSA–FDIA–DoS veri kümesi
 
-**Sürüm:** v1.0, 14 Kasım 2026. Dayanak commit (bu sürümün üzerine commit edildiği HEAD): `9ef41bb`. Bu sürümü içeren commit'in kimliği `docs/DURUM.md`'deki Z1-d A5-5 girdisine yazılır.
-**Durum:** A5-3 bağımsız olgu denetiminden (`runs/z1d_a5_olgu/`) ve A5-4 belge gate'inden (koşullu PASS; R-1…R-9 uygulandı, `docs/DURUM.md` Z1-d A5 girdisi) geçmiştir. `on_kayit/` altına dondurulmaz (karar U-A5-1); sürümlü bir belge olarak kökte tutulur.
+**Sürüm:** v1.1, 17 Kasım 2026. Dayanak commit (bu sürümün üzerine commit edildiği HEAD): `642854f` (`verify_lock_graph.py` düzeltmesi). Bu sürümü içeren commit'in kimliği `docs/DURUM.md`'nin 17 Kasım kart v1.1 girdisine yazılır.
+**Sürüm geçmişi:** v1.0, 14 Kasım 2026, dayanak `9ef41bb` (Z1-d A5). v1.1, 17 Kasım 2026: yalnız dağıtım ve doğrulayıcı satırları (başlık, §7, §8 yayın listesi, §9 arşiv ve doğrulayıcı satırları, §10 durum sözlüğü ve `_ek_G` madde 10–11, §11); bilimsel içerik ve sayılar değişmedi.
+**Durum:** A5-3 bağımsız olgu denetiminden (`runs/z1d_a5_olgu/`) ve A5-4 belge gate'inden (koşullu PASS; R-1…R-9 uygulandı, `docs/DURUM.md` Z1-d A5 girdisi) geçmiştir. v1.1 değişiklikleri ayrı belge gate'inden geçmiştir (`docs/DURUM.md`, 17 Kasım). `on_kayit/` altına dondurulmaz (karar U-A5-1); sürümlü bir belge olarak kökte tutulur.
 **Kapsam sınırı:** Bu kart var olan kilitli rapor, kart ve kilitleri özetler. Yeni ölçüm ya da istatistik üretmez. Test ve kalibrasyon bölmeleri için yalnız sayım verilir. Kitap bölümü ve proje iş paketleri ayrı kapsamdır; bu kart onların tamamlandığını göstermez.
 
 **Kanıt etiketleri** (`AGENTS.md` kural 4): [R] rehber; [K] karar; [Ö] öneri; [S] ölçülmüş (dosya yolu verilir); [E] keşif (kanıt değil); [A] açık karar.
@@ -250,24 +251,26 @@ Tanım kartı `on_kayit/Z1B_TANIM_KARTI.md`, koşu eki `on_kayit/Z1B_KOSU_EKI.md
 
 ## 7. Dağıtım durumu
 
-- **Statik v1 arşivi [S].** IEEE14 S-a ve S-b kayıt dosyaları (365 dosya, 607,2 MB; `runs/static_a_0411896d/`, `runs/static_b_0411896d/`) GitHub'ın dosya başına 100 MB sınırı nedeniyle repoda değildir. `data_release/ieee14_static_v1.zip` (537,9 MB; SHA-256 `7040166fff256d4171fac438138ef94e70e31c65d9a7c6e7770232e859091b1a`) **özel GitHub Release** `data-ieee14-static-v1` olarak 3 Kasım 2026'da yüklenmiştir (`DATA_MANIFEST.md`; `DURUM`, 3 Kasım). Depo özeldir (`README.md`). İndirme için erişim yetkisi gerekir.
-- **Z1 ve graf dosyaları [S].** `runs/ieee14_graph_v1/`, `runs/ieee14_localization_v1/`, `runs/ieee14_leakage_v1/`, `runs/ieee14_strata_v1/`, `runs/ieee14_join_v1/` klasörlerinin küçük dosyaları (manifest, report, audit, erişim günlükleri, şema, `graph_static.npz`) git'te izlenir; büyük npz dosyaları (`graph_records_*`, `labels_loc_*`, `strata_ids.npz`, `join_table.npz`) git dışındadır ve yalnız E: sürücüsündedir. SHA'ları ilgili `_ek_*` kilitlerindedir. Bu npz dosyaları GitHub Release arşivine girmemiştir.
-- **Yerel kopya.** IEEE14 kaynaklarının tam kopyası yalnız E:'dedir (`kilit_G` açık madde 13). `runs/static_a_0411896d/constants.json` `kilit_Sa`'da yoktur; git'te izlenir ve `kilit_Sb`'deki S-b kopyasıyla bayt eşittir (SHA `ccb363d758f74175b7df9cce1a7e9b3edd955725332a4ed0933d08e14ab5aac9`), graf yapısı S-a kopyasından kurulur (madde 13; `kilit_Z1d` madde 9).
-- **Mutlak yol.** `audit_access_log.jsonl` graf dosyalarını mutlak E: yoluyla kaydeder; `verify_lock_graph.py` 4b denetimi yalnız bu klasör yerinde geçer; klasör taşıma ayrı karar ve yeniden doğrulama ister (`kilit_G` madde 11).
+- **Özel GitHub Release `data-ieee14-v2` [S, 17 Kasım 2026].** IEEE14'ün kilitli git dışı veri dosyaları `ieee14_v2.zip` arşivindedir (847 dosya; 710,2 MB = bayt/1e6; SHA-256 `15cbd95972e9eee12fa05b0339d8a758f4691bf93bb6ab64785d4503bc2b2076`). Arşivde S-a ve S-b kayıt dosyaları (`runs/static_a_0411896d/`, `runs/static_b_0411896d/`; eski arşivin 365 dosyası aynı SHA'larla), graf kayıtları ve Z1 büyük npz dosyaları vardır; A6 taban koşu çıktıları yoktur. Dosya başına SHA'lar `release_sha256_ieee14_v2.json`'dadır (`DATA_MANIFEST.md`, 17 Kasım eki). Depo özeldir (`README.md`); indirme için erişim yetkisi gerekir.
+- **Eski release [S].** `data-ieee14-static-v1` (`ieee14_static_v1.zip`, 537,9 MB, SHA-256 `7040166fff256d4171fac438138ef94e70e31c65d9a7c6e7770232e859091b1a`; 3 Kasım 2026) yeni release doğrulandıktan sonra 17 Kasım 2026'da silindi; git etiketi uzak depoda durur. Eski arşivin dosya SHA'ları `data_release_sha256.json`'da tarihsel kayıt olarak kalır.
+- **Z1 ve graf dosyaları [S].** `runs/ieee14_graph_v1/`, `runs/ieee14_localization_v1/`, `runs/ieee14_leakage_v1/`, `runs/ieee14_strata_v1/`, `runs/ieee14_join_v1/` klasörlerinin küçük dosyaları (manifest, report, audit, erişim günlükleri, şema, `graph_static.npz`) git'te izlenir; büyük npz dosyaları (`graph_records_*`, `labels_loc_*`, `strata_ids.npz`, `join_table.npz`) git dışındadır; 17 Kasım 2026'dan beri `data-ieee14-v2` arşivindedir. SHA'ları ilgili `_ek_*` kilitlerindedir.
+- **Yerel kopya.** IEEE14 kaynaklarının tam kopyası yalnız E:'dedir (yerel diskler arasında; S-a/S-b ve graf/Z1 büyük dosyaları 17 Kasım'dan beri `data-ieee14-v2` arşivindedir) (`kilit_G` açık madde 13). `runs/static_a_0411896d/constants.json` `kilit_Sa`'da yoktur; git'te izlenir ve `kilit_Sb`'deki S-b kopyasıyla bayt eşittir (SHA `ccb363d758f74175b7df9cce1a7e9b3edd955725332a4ed0933d08e14ab5aac9`), graf yapısı S-a kopyasından kurulur (madde 13; `kilit_Z1d` madde 9).
+- **Mutlak yol.** `audit_access_log.jsonl` graf dosyalarını mutlak E: yoluyla kaydeder (`kilit_G` madde 11; günlükler ve kilit değişmedi). `verify_lock_graph.py` `abe386ba…` sürümünde 4b denetimi yalnız bu klasör yerinde geçiyordu; `a5e3f12f1575…` sürümünden itibaren bu yollar dosya adı + SHA ile depo köküne eşlenir ve denetim arşivler açılmış başka bir çalışma ağacında da geçer (temiz ağaç [S, 17 Kasım]; `DATA_MANIFEST.md`). POSIX yol sınıflaması yalnız öz sınamada saf işlevle sınandı [S]; POSIX ana makinede koşulmadı [A].
 - **Birleşik npz SHA'sı.** Z1-c için 240 npz'nin birleşik SHA'sı `6e0f8db8d5be…`; `manifest.json` `c01cabe913b5…` bütün kümeyi bağlar (`kilit_Z1c` madde 11).
-- **Yayın [K].** Kamuya açık yayın yoktur. IEEE14 statik v1 arşivi özel depoda bir GitHub Release'tir (yukarıda); IEEE14 küçük dosyaları özel depoda git'te izlenir. Bunlar kamuya açık yayım sayılmaz. Kamuya açık yayın, DOI ve lisans ayrı kullanıcı onayı ister (`AGENTS.md` kural 6).
+- **Yayın [K].** Kamuya açık yayın yoktur. IEEE14 verisi özel depoda `data-ieee14-v2` GitHub Release'idir (yukarıda); IEEE14 küçük dosyaları özel depoda git'te izlenir. Bunlar kamuya açık yayım sayılmaz. Kamuya açık yayın, DOI ve lisans ayrı kullanıcı onayı ister (`AGENTS.md` kural 6).
+- **Bölüm notu.** §3–§4'teki "(yerel, git dışı)" notları git durumunu anlatır; dağıtım için bu bölüm esastır.
 
 ## 8. Etik ve lisans
 
 - **Lisans [A, K, U-A5-2].** Lisans seçilmedi [A]; yayın kararıyla birlikte verilir.
 - **Üçüncü taraf belgeler.** `kaynaklar/` altındaki belgeler (PJM, ENTSO-E, SEL, mevzuat, rehber metni, `kaynaklar/case39/case39.m`) yalnız proje içi kullanım içindir ve yeniden dağıtılmaz (`README.md`). IEEE14 vakası ANDES'in yerleşik modelidir; ANDES ve vaka dosyasının lisans koşulları bu çalışmada doğrulanmamıştır [A].
 - **Etik.** Veri tümüyle benzetimdir; gerçek kişi, tesis ya da işletmeci verisi içermez [S, üretim süreci §2]. Saldırı kayıtları sentetik FDIA/DoS senaryolarıdır ve savunma araştırması amacıyla üretilmiştir [K]. Bu kayıtların gerçek sistemlere karşı kullanılabilirliği için ayrı bir etik inceleme yapılmamıştır [A].
-- **Veri yayımı kapsam dışıdır [K, U-A5-4].** Yayın için gerekenler (kontrol listesi, hiçbiri yapılmadı):
+- **Veri yayımı kapsam dışıdır [K, U-A5-4].** Yayın için gerekenler (kontrol listesi, 17 Kasım durumu maddelerde):
   1. Lisans seçimi ve ANDES ile vaka dosyası lisanslarının doğrulanması [A].
-  2. Veri paketinin kapsamı: S-a/S-b statik v1 arşivi dışında graf ve Z1 npz dosyalarının dahil edilip edilmeyeceği [A].
+  2. Veri paketinin kapsamı özel release için karara bağlandı [K, 17 Kasım 2026]: veri ve kilitler, graf ve Z1 npz dosyaları dahil, A6 taban koşu çıktıları hariç (`data-ieee14-v2`; `DATA_MANIFEST.md`). Kamuya açık yayın paketi için kapsam yeniden onaylanır [A].
   3. Üçüncü taraf belgelerin (`kaynaklar/`) paketten çıkarılması.
-  4. Mutlak yol kayıtlarının (`audit_access_log.jsonl`, `static_a_dir`) gözden geçirilmesi.
-  5. Depo ve release erişim kararı (özel/herkese açık) ve DOI [A].
+  4. Mutlak yol kayıtları — kısmen: `audit_access_log.jsonl` mutlak yolları `verify_lock_graph.py` `a5e3f12f1575…` sürümünden itibaren dosya adı + SHA ile depo köküne eşlenir (temiz ağaç [S, 17 Kasım, K4-3]); günlükler ve kilit metni (madde 11) değişmedi. Diğer mutlak yol kayıtları açık [A]: ör. `runs/static_b_0411896d/manifest.json` `static_a_dir` (§5.2, README "Bilinen sınır") ve S-a/S-b `audit.json`/`report.json` içindeki eski çalışma klasörü yolları.
+  5. Depo ve release erişimi: özel depo ve özel release seçildi [K, 17 Kasım 2026]; herkese açık erişim ve DOI açık [A].
   6. Bu kartın İngilizce sürümü (yayın kararına kalır, U-A5-1).
   7. Kullanıcı onayı (`AGENTS.md` kural 6).
 
@@ -301,13 +304,13 @@ Kilitlerin bağladığı dondurulmuş kart ve ek SHA'ları (kilitlerden alınmı
 | `on_kayit/DEGERLENDIRME_KATMANLARI_ieee14.json` | `e4cbea37835a95c4710a6cb99c17e492c361a9d5983ccc6a66da03e01cadb24a` |
 | `plan_taslak/ZENGINLESTIRME_PLANI_Z1.md` (Z1 kilitlerinin bağladığı plan) | `bb7017af35a6c761f9d76204830d3146f51cfcf3e1a249235aba78924e2717a2` |
 
-Diğer kilit belirteçleri: Z1-d A4 `files.json` SHA `5a6c539175b6f02e4533da926336477d86e708c15a3b1728fc22967aa5141266`; graf kodu `generator/export_graph.py` `ca53d953002fdbeabf35938494971643a8b5dcf12d0adcf30c5ddefc36bf7bcc`; graf denetçisi `generator/audit_graph.py` `9f2c83fe9c41d9a80cfcda83847a2445edb0e5bbe0716ffb203de9b19ca89b32`. Statik arşiv: `data_release/ieee14_static_v1.zip` `7040166fff256d4171fac438138ef94e70e31c65d9a7c6e7770232e859091b1a`. Kilit doğrulayıcıları: `verify_locks.py`, `generator/verify_locks39.py --require sb`, `generator/verify_lock_graph.py`, `generator/verify_lock_z1.py`.
+Diğer kilit belirteçleri: Z1-d A4 `files.json` SHA `5a6c539175b6f02e4533da926336477d86e708c15a3b1728fc22967aa5141266`; graf kodu `generator/export_graph.py` `ca53d953002fdbeabf35938494971643a8b5dcf12d0adcf30c5ddefc36bf7bcc`; graf denetçisi `generator/audit_graph.py` `9f2c83fe9c41d9a80cfcda83847a2445edb0e5bbe0716ffb203de9b19ca89b32`. Release arşivi: `data_release/ieee14_v2.zip` `15cbd95972e9eee12fa05b0339d8a758f4691bf93bb6ab64785d4503bc2b2076` (`data-ieee14-v2`); eski statik arşiv `ieee14_static_v1.zip` `7040166fff256d4171fac438138ef94e70e31c65d9a7c6e7770232e859091b1a` (release 17 Kasım'da silindi; tarihsel). Kilit doğrulayıcıları: `verify_locks.py`, `generator/verify_locks39.py --require sb`, `generator/verify_lock_graph.py` (v1.1 itibarıyla `a5e3f12f1575bb4683071e19ccb7a754b854ca23d7f7d78c2c21c69bfa7d7778`; kullanıcı kararıyla [K, 17 Kasım 2026] değiştirildi, `on_kayit/GRAF_URETIM_KARTI_G1b.md`'deki `abe386ba…` tarihsel kayıttır), `generator/verify_lock_z1.py`.
 
 ## 10. Açık madde eşleme tablosu
 
 [S] (kilitlerin `open_items` dizileri). Her satır, bu sistemin bir kilidindeki `open_items` maddesidir. Madde sayıları kilitlerle birebirdir: `_ek_G` 15, `_ek_Z1a` 9, `_ek_Z1c` 11, `_ek_Z1b` 9, `_ek_Z1d` 12 (toplam 56). `_ek_G` madde 1–13 `on_kayit/GRAF_URETIM_KARTI_G1b.md` §8a listesidir; 14–15 sonuç gate'inin notlarıdır. Kilitler değişmez.
 
-**Durum sözlüğü:** *Kartta* = veri kartının ilgili bölümünde yazılıdır; *Sınır* = bilinen sınır olarak yazılıdır; *Bilgi* = karar gerektirmeyen kayıt; *Ertelendi* ve *Kapsam dışı* = karar numarasıyla.
+**Durum sözlüğü:** *Kartta* = veri kartının ilgili bölümünde yazılıdır; *Sınır* = bilinen sınır olarak yazılıdır; *Bilgi* = karar gerektirmeyen kayıt; *Ertelendi* ve *Kapsam dışı* = karar numarasıyla; *Kodda çözüldü* = madde doğrulayıcı kodunda giderildi, kilit metni değişmedi (v1.1).
 
 | Kilit | No | Madde özeti | Hedef bölüm | Durum |
 |---|---|---|---|---|
@@ -320,8 +323,8 @@ Diğer kilit belirteçleri: Z1-d A4 `files.json` SHA `5a6c539175b6f02e4533da9263
 | `_ek_G` | 7 | G-T3 (h(x) tutarlılığı < 1e-9) yalnız kod sınamasında (`graph_codetest_ca53d953`, `5d25f45a…`) | §3.2 | Kartta |
 | `_ek_G` | 8 | Sapma R2-3: kod sınaması kurcalama vakası grup 0'ı (cal) yalnız SHA ve npz dizini için açtı; değer okunmadı | §4.4 | Kartta |
 | `_ek_G` | 9 | Test hijyeni: dönüştürücü test/cal dosyalarını yalnız export rolüyle açtı; `features_primary` yalnız yapısal açıldı | §4.4 | Kartta |
-| `_ek_G` | 10 | `verify_lock_graph.py` boş `decisions` alanında yalnız uyarı verir; sonraki düzenlemede hataya çevrilecek | Ayrı kod paketi, A6 sonrasına ertelendi (U-A5-3) | Ertelendi |
-| `_ek_G` | 11 | `audit_access_log.jsonl` mutlak E: yolu kaydeder; `verify_lock_graph` 4b yalnız yerinde geçer | §7 | Kartta |
+| `_ek_G` | 10 | `verify_lock_graph.py` boş `decisions` alanında yalnız uyarı verir; sonraki düzenlemede hataya çevrilecek | §9 (kod) | Kodda çözüldü (`verify_lock_graph.py` `a5e3f12f1575…`) |
+| `_ek_G` | 11 | `audit_access_log.jsonl` mutlak E: yolu kaydeder; `verify_lock_graph` 4b yalnız yerinde geçer | §7 | Kodda çözüldü (4b konumdan bağımsız) |
 | `_ek_G` | 12 | Veri yayımı kapsam dışı; G4'te kullanıcıya ayrıca sorulur | Yayın kapsam dışı (U-A5-4); §8 kontrol listesi | Kapsam dışı |
 | `_ek_G` | 13 | IEEE14 S-a `constants.json` `_ek_Sa`'da yok; git'te izlenir, S-b kopyasıyla bayt eşit; tam kopya yalnız E:'de | §7 | Kartta |
 | `_ek_G` | 14 | Gate notu (bilgi): bağımsız yalnız-eğitim noktasal denetim (g2, g119) ve `norm_train` yeniden hesabı kaynakla bit düzeyinde aynı; `graph_records_sa_g2.npz` kod sınaması çıktısıyla bayt eşit | §3.2 | Bilgi |
@@ -372,4 +375,5 @@ Diğer kilit belirteçleri: Z1-d A4 `files.json` SHA `5a6c539175b6f02e4533da9263
 
 - Bu kart mevcut kilitli kanıtı özetler; yeni bulgu üretmez. Hedefler bulguya dönüştürülmemiştir.
 - Sayıların kaynakları `runs/z1d_a5_taslak/kaynak_dokumu.md` içindedir (A5 commit'iyle izlenir).
-- Bu sürüm A5-3 bağımsız olgu denetiminden ve A5-4 belge gate'inden geçmiştir.
+- v1.0, A5-3 bağımsız olgu denetiminden ve A5-4 belge gate'inden geçmiştir.
+- v1.1 (17 Kasım 2026) yalnız dağıtım ve doğrulayıcı satırlarını günceller; ayrı belge gate'inden geçmiştir (`docs/DURUM.md`).

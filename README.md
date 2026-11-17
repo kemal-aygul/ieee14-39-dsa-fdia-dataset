@@ -20,7 +20,7 @@ TÜBİTAK 1001 İP-2 (proje no. 126E431) ön analiz çalışması. ANDES 2.0.0 i
 | Z1-c yerelleştirme etiketleri | **Bitti, kilitli** — IEEE14 ve IEEE39 |
 | Z1-b değerlendirme katmanları | **Bitti, kilitli** — IEEE14 ve IEEE39 |
 | Z1-d A4 birleştirme tablosu | **Bitti, kilitli** — IEEE14 ve IEEE39 |
-| Z1-d A5 veri kartları | **Bitti**: olgu denetimi ve belge gate'i geçti; sürümlü, dondurulmaz: [`VERI_KARTI_IEEE14.md`](VERI_KARTI_IEEE14.md), [`VERI_KARTI_IEEE39.md`](VERI_KARTI_IEEE39.md) |
+| Z1-d A5 veri kartları | **Bitti**: olgu denetimi ve belge gate'i geçti; sürümlü, dondurulmaz; v1.1 (17 Kasım) dağıtım ve doğrulayıcı satırlarını günceller: [`VERI_KARTI_IEEE14.md`](VERI_KARTI_IEEE14.md), [`VERI_KARTI_IEEE39.md`](VERI_KARTI_IEEE39.md) |
 | Z1-d A6 taban skor çerçevesi | Taban kartı gate'ten geçti ve donduruldu (`on_kayit/Z1D_TABAN_KARTI.md`, 14 Kasım); kod ve koşu henüz tamamlanmadı (koşular A5 kapandıktan sonra yapılır) |
 | IEEE39 öğrenilmiş DSA (M-39), IEEE14 M1-b ve M2 | Yapılmadı (IEEE39 için M-39 sözleşmesi yok) |
 
@@ -84,7 +84,7 @@ unzip -n data_release/ieee14_v2.zip; unzip -n data_release/ieee39_v1_core.zip; u
 "$ANDES_PY" verify_locks.py      # yalnız standart kütüphane; çıkış 0 = her şey eşleşti
 ```
 
-Arşivleri repo köküne `unzip -n` ile açın (`-n`: repodaki dosyaların üzerine yazmaz). IEEE39 kilitleri de arşivdedir; `generator/verify_locks39.py`, `verify_lock_graph.py` ve `verify_lock_z1.py` arşivler açıldıktan sonra çalışır. `verify_lock_graph.py`'nin denetim günlüğü kontrolü özgün klasör yoluna bağlıdır; başka bir yolda bu kontrol hata verir (`DATA_MANIFEST.md`). Özgün yol dışında beklenen çıktı: çıkış 1, `494 hata, 0 uyari`; bütün FAIL satırları `audit_access_log.jsonl graf dosyasini kaydetmemis` biçimindedir (247 ieee14 + 247 ieee39). Başka her FAIL satırı (ör. `SHA uyusmuyor`, `diskte yok`, `fazladan dosya`) gerçek hatadır.
+Arşivleri repo köküne `unzip -n` ile açın (`-n`: repodaki dosyaların üzerine yazmaz). IEEE39 kilitleri de arşivdedir; `generator/verify_locks39.py`, `verify_lock_graph.py` ve `verify_lock_z1.py` arşivler açıldıktan sonra çalışır. `verify_lock_graph.py` `a5e3f12f1575…` sürümünden itibaren denetim günlüğündeki mutlak yolları depo köküne eşler: temiz ağaçta ölçülen sonuç çıkış 0, `0 hata, 0 uyari` ve iki `NOT … depo kokune eslendi` satırıdır [S, 17 Kasım; `DATA_MANIFEST.md`]. Eski `abe386ba…` sürümü özgün yol dışında 494 `kaydetmemis` bulgusu veriyordu.
 
 **Test hijyeni.** Arşivler val, cal ve test gruplarının kayıtlarını ve karma bölmeli dosyaları (`features_primary.npz`, `strata_ids.npz`, `join_table.npz`) içerir. Dağıtım test açılışı değildir: test ve cal dosyaları yalnız SHA doğrulaması için okunur; test bölmesinde sayım dışında istatistik hesaplanmaz, cal M1'de açılmaz; test yalnız ön kayıtlı tek açılışta (IEEE14 M2-c, IEEE39 M-39) açılır (`AGENTS.md` kural 1; `on_kayit/EK_S_STATIK_TEMIZ.md` §7).
 

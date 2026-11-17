@@ -1,8 +1,9 @@
 # Veri kartı: IEEE39 DSA–FDIA–DoS veri kümesi
 
-**Sürüm:** v1.0, 14 Kasım 2026. Dayanak commit (bu sürümün üzerine commit edildiği HEAD): `9ef41bb`. Bu sürümü içeren commit'in kimliği `docs/DURUM.md`'deki Z1-d A5-5 girdisine yazılır.
-**Durum:** A5-3 bağımsız olgu denetiminden (`runs/z1d_a5_olgu/`) ve A5-4 belge gate'inden (koşullu PASS; R-1…R-9 uygulandı, `docs/DURUM.md` Z1-d A5 girdisi) geçmiştir. `on_kayit/` altına dondurulmaz (karar U-A5-1); sürümlü bir belge olarak kökte tutulur.
-**Önemli:** IEEE39'un ana verisi (dinamik koşular, S-a39, S-b39, graf, Z1 dosyaları) yalnız yerel E: ve C: klonundadır ve git dışıdır (bkz. §7). Pilot klasörü `runs/ieee39_pilot_v1/` (6 eğitim grubu) istisnadır: 23 dosyası özel depoda git'te izlenir. Bu kartı okuyan kişi veriye bu karttan erişemez.
+**Sürüm:** v1.1, 17 Kasım 2026. Dayanak commit (bu sürümün üzerine commit edildiği HEAD): `642854f` (`verify_lock_graph.py` düzeltmesi). Bu sürümü içeren commit'in kimliği `docs/DURUM.md`'nin 17 Kasım kart v1.1 girdisine yazılır.
+**Sürüm geçmişi:** v1.0, 14 Kasım 2026, dayanak `9ef41bb` (Z1-d A5). v1.1, 17 Kasım 2026: yalnız dağıtım ve doğrulayıcı satırları (başlık, §5.2 mutlak yol satırı, §7, §8 yayın listesi, §9 arşiv ve doğrulayıcı satırları, §10 `_ek_G` madde 10–11, §11); bilimsel içerik ve sayılar değişmedi.
+**Durum:** A5-3 bağımsız olgu denetiminden (`runs/z1d_a5_olgu/`) ve A5-4 belge gate'inden (koşullu PASS; R-1…R-9 uygulandı, `docs/DURUM.md` Z1-d A5 girdisi) geçmiştir. v1.1 değişiklikleri ayrı belge gate'inden geçmiştir (`docs/DURUM.md`, 17 Kasım). `on_kayit/` altına dondurulmaz (karar U-A5-1); sürümlü bir belge olarak kökte tutulur.
+**Önemli:** IEEE39'un ana verisi (dinamik koşular, S-a39, S-b39, graf, Z1 dosyaları) git dışıdır; 17 Kasım 2026'dan beri özel GitHub Release `data-ieee39-v1` arşivlerindedir (bkz. §7). Pilot klasörü `runs/ieee39_pilot_v1/` (6 eğitim grubu) istisnadır: 23 dosyası özel depoda git'te izlenir. Erişim özel depo yetkisi ister.
 **Kapsam sınırı:** Bu kart var olan kilitli rapor, kart ve kilitleri özetler. Yeni ölçüm ya da istatistik üretmez. Test ve kalibrasyon bölmeleri için yalnız sayım verilir. Kitap bölümü ve proje iş paketleri ayrı kapsamdır; bu kart onların tamamlandığını göstermez.
 
 **Kanıt etiketleri** (`AGENTS.md` kural 4): [R] rehber; [K] karar; [Ö] öneri; [S] ölçülmüş (dosya yolu verilir); [E] keşif (kanıt değil); [A] açık karar.
@@ -194,7 +195,7 @@ Tanım kartı `on_kayit/Z1B_TANIM_KARTI.md`, koşu eki `on_kayit/Z1B_KOSU_EKI.md
 
 - **CCT değeri ve marj.** "CCT değeri ve marj iddiası (`cct_lo`, `cct_hi`, cct − θ) 5 s penceresi ve h = 1/120 ile elde edildi; L-val'de 2 birimde sınır yeniden üretilemedi." θ = 250 ms'deki y* etiketi örnek kapsamında doğrulanmıştır; `cct_lo` ve marj regresyon hedefleri doğrulanmamıştır (`DURUM`, 10 Kasım; ayrıntı §6).
 - **Analiz kümesi kilidi.** Kilitten sonra bulunan hata yeni sürüm klasörüyle ele alınır (`kilit_kök` `note`). Ana kilidin `writer_sha256`'sı (`e9a0435a…`) güncel `write_lock39.py` ile (`dffc6ef0…`) uyuşmaz; `write_lock39 main --dry` kilidi bayt eşit yeniden üretemez, kilit kendi SHA'ları ve B2 gate'iyle geçerlidir (`DURUM`, 11 Kasım).
-- **Mutlak yol.** `audit_access_log.jsonl` graf dosyalarını mutlak E: yoluyla kaydeder (`kilit_G` madde 11).
+- **Mutlak yol.** `audit_access_log.jsonl` graf dosyalarını mutlak E: yoluyla kaydeder (`kilit_G` madde 11). `verify_lock_graph.py` `a5e3f12f1575…` sürümünden itibaren bu yollar depo köküne eşlenir; günlükler değişmedi (§7, §8). POSIX yol sınıflaması yalnız öz sınamada saf işlevle sınandı [S]; POSIX ana makinede koşulmadı [A].
 - **κ sayısı (şema).** Dinamik şemanın `kappa_order` 4 κ'sı ile statik şemanın 3 κ'sı ve "κ ekli etiket 52 = 4 × 13" farkı §3.1'de yazılıdır; hangi şemanın okunduğuna dikkat edilmelidir [S].
 - **Süre kestirimi.** S-a39 ve S-b39 başlamama kestirimleri döngüyü %18–22 büyük/küçük kestirmiştir (S-a39 P döngüyü %21,8 küçük, S-b39 %18,4 büyük); kural değişmemiştir (`kilit_Sa` madde 6; `kilit_Sb` madde 9). Denetim gözlemlenebilirlik örneklemi önerilenden küçüktür (rastgele 1.655, toplam 8.345; 0 uyuşmazlık; `kilit_Sb` madde 8).
 - **Dinamik koşu notları [S].** "A10'da 20 olaydan 19'u oturdu (yalnız rapor)." T15 `by_kappa` alanında dondurulmamış Line_30@25 sıfırlarla listelenir (kozmetik) (`DURUM`, 9 Kasım ek koşu (A8) girdisi, "Veri kartı notları").
@@ -217,24 +218,25 @@ L-val, IEEE39'a eklenmiş etiket doğrulama koşusudur (D5–D7 kabulü, 8 Kası
 
 ## 7. Dağıtım durumu
 
-- **IEEE39'un ana verisi kamuya açık yayımlanmamıştır ve yalnız yerel kopyadadır [S].** Kaynak, graf ve Z1 klasörleri E: sürücüsündeki çalışma klasöründe (`E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\`) ve bir kısmı C: üretim klonunda (`C:\ieee39\ieee14-39-dsa-fdia-dataset\runs\`) bulunur. `.git/info/exclude` bunları git dışında tutar (`runs/ieee39_full_v1*/`, `runs/ieee39_static_*/`, `runs/ieee39_graph_v1*/`, `runs/ieee39_leakage_v1*/`, `runs/ieee39_localization_v1*/`, `runs/ieee39_strata_v1*/`, `runs/ieee39_join_v1*/`, `runs/ieee39_labelval_v1/`, `runs/ieee39_combined_v1/` ve IEEE39 kilitleri ile `DEGERLENDIRME_KATMANLARI_ieee39*.json`).
+- **IEEE39'un ana verisi kamuya açık yayımlanmamıştır ve git dışıdır [S].** Kaynak, graf ve Z1 klasörleri E: sürücüsündeki çalışma klasöründe (`E:\1001 projesi 2026\ieee14-39-dsa-fdia-dataset\runs\`) ve bir kısmı C: üretim klonunda (`C:\ieee39\ieee14-39-dsa-fdia-dataset\runs\`) bulunur. `.git/info/exclude` bunları git dışında tutar (`runs/ieee39_full_v1*/`, `runs/ieee39_static_*/`, `runs/ieee39_graph_v1*/`, `runs/ieee39_leakage_v1*/`, `runs/ieee39_localization_v1*/`, `runs/ieee39_strata_v1*/`, `runs/ieee39_join_v1*/`, `runs/ieee39_labelval_v1/`, `runs/ieee39_combined_v1/` ve IEEE39 kilitleri ile `DEGERLENDIRME_KATMANLARI_ieee39*.json`).
 - **Hangi klasör nerede [S, disk listesi, 14 Kasım].** Graf (249 dosya), yerelleştirme (246) ve sızıntı (5) klasörleri yalnız E:'dedir; C: klonunda yoktur. Ana ve ek dinamik koşu, S-a39, S-b39, L-val, katman ve birleştirme klasörleri hem E:'de hem C:'dedir. IEEE39 kilitleri C: klonuna kopyalanmıştır (SHA'lar eşit); bu yüzden `verify_lock_z1` orada K1'de başarısız olur ve doğrulama E:'de yapılır (`kilit_Z1a` madde 7 notu; `kilit_Z1c` madde 11; `DURUM`).
 - **Bağ.** IEEE39 klasör ve günlüklerinin kilide bağı DURUM'daki SHA'lar, kilit ve C: kopyasıdır (`kilit_Z1b` madde 9; `kilit_Z1c` madde 11). Birleşik npz SHA'sı Z1-c için `17c5ba50b619…`, manifest `420e48a1cc90…`.
 - **Pilot istisnası [S].** `runs/ieee39_pilot_v1/` klasörünün 23 dosyasının tamamı özel GitHub deposunda git'te izlenir (`labels.json`, `points.json`, `s4_cct.jsonl` dahil; bayt toplamı yaklaşık 5,1 MB, `os.stat`; commit `56ab700`, `origin/main`). Pilot 6 eğitim grubudur (`DURUM`, 5 Kasım kuru pilot). Bu kamuya açık yayım değildir ama "git dışı" de değildir.
-- **GitHub Release yoktur.** IEEE14 statik v1 arşivinin (özel depoda Release) karşılığı IEEE39 için üretilmemiştir; yeni arşiv ya da yükleme bu çalışmada yapılmamıştır.
-- **Yayın [K].** Kamuya açık yayın yoktur. Kamuya açık yayın, DOI ve lisans ayrı kullanıcı onayı ister (`AGENTS.md` kural 6).
+- **Özel GitHub Release `data-ieee39-v1` [S, 17 Kasım 2026].** İki arşiv: `ieee39_v1_core.zip` (840 dosya; 777,4 MB = bayt/1e6; SHA-256 `6e0e93cb5f4abbb139756b20c952dadad579640f9f577c74e37bd1c63bbb29ae`) IEEE39 kilitlerini ve statik koşu onaylarını, dinamik ana ve ek koşuları, S-a39, L-val, graf, Z1-a/b/c/d, katman, birleştirme (`ieee39_join_v1`) ve `ieee39_combined_v1` klasörlerini ve geçersiz kılınmış eski S-a39 klasörünü (kanıt) içerir; `ieee39_v1_static_b.zip` (252 dosya; 1.150,8 MB; SHA-256 `d788b0db063528c7a1dae766779a3bab6880f2326a2f77ffc5b3617aee98ad19`) S-b39'u içerir. Tek arşiv GitHub'ın varlık başına 2 GiB sınırına yaklaşacağı için bölündü. A6 taban koşu çıktıları arşivde yoktur. Dosya başına SHA'lar `release_sha256_ieee39_v1.json`'dadır (1.092 dosya; `DATA_MANIFEST.md`, 17 Kasım eki). Depo özeldir; indirme için erişim yetkisi gerekir.
+- **Yayın [K].** Kamuya açık yayın yoktur; `data-ieee39-v1` özel depoda bir Release'tir ve kamuya açık yayım sayılmaz. Kamuya açık yayın, DOI ve lisans ayrı kullanıcı onayı ister (`AGENTS.md` kural 6).
+- **Bölüm notu.** §3.4'teki "(git dışı)" notu git durumunu anlatır; dağıtım için bu bölüm esastır. Yukarıdaki "Hangi klasör nerede" maddesi 14 Kasım disk durumudur; 17 Kasım'dan beri bu klasörlerin hepsi release arşivlerindedir.
 
 ## 8. Etik ve lisans
 
 - **Lisans [A, K, U-A5-2].** Lisans seçilmedi [A]; yayın kararıyla birlikte verilir.
 - **Üçüncü taraf belgeler.** `kaynaklar/` altındaki belgeler (σ, θ kaynakları; `kaynaklar/case39/case39.m`) yalnız proje içi kullanım içindir ve yeniden dağıtılmaz. ANDES `ieee39_full` vakası ve ANDES paketinin lisans koşulları bu çalışmada doğrulanmamıştır [A].
 - **Etik.** Veri tümüyle benzetimdir; gerçek kişi, tesis ya da işletmeci verisi içermez [S]. Saldırı kayıtları sentetik FDIA/DoS senaryolarıdır ve savunma araştırması amacıyla üretilmiştir [K]. Gerçek sistemlere karşı kullanılabilirliği için ayrı bir etik inceleme yapılmamıştır [A].
-- **Veri yayımı kapsam dışıdır [K, U-A5-4].** Yayın için gerekenler (kontrol listesi, hiçbiri yapılmadı):
+- **Veri yayımı kapsam dışıdır [K, U-A5-4].** Yayın için gerekenler (kontrol listesi, 17 Kasım durumu maddelerde):
   1. Lisans seçimi ve ANDES ile vaka lisanslarının doğrulanması [A].
-  2. IEEE39 verisi için bir dağıtım biçiminin belirlenmesi (arşiv, boyut, depo); şu an yalnız yerel [A]. Boyutlar (bayt toplamı, MB = bayt/1e6; `os.stat`): S-b39 1.219,9; S-a39 180,7; graf 397,8; yerelleştirme 3,0. Disk tahsisi (`du`, exFAT büyük küme) küçük dosyalı klasörlerde bayt toplamından çok büyüktür ve dağıtım boyutu için kullanılmamalıdır.
+  2. IEEE39 dağıtım biçimi özel release için karara bağlandı [K, 17 Kasım 2026]: `data-ieee39-v1`, iki arşiv (§7). Kamuya açık yayın paketi için kapsam yeniden onaylanır [A]. Boyutlar (bayt toplamı, MB = bayt/1e6; `os.stat`): S-b39 1.219,9; S-a39 180,7; graf 397,8; yerelleştirme 3,0. Disk tahsisi (`du`, exFAT büyük küme) küçük dosyalı klasörlerde bayt toplamından çok büyüktür ve dağıtım boyutu için kullanılmamalıdır.
   3. Üçüncü taraf belgelerin paketten çıkarılması.
-  4. Mutlak yol kayıtlarının gözden geçirilmesi.
-  5. Depo erişim kararı ve DOI [A].
+  4. Mutlak yol kayıtları — kısmen: `audit_access_log.jsonl` mutlak yolları `verify_lock_graph.py` `a5e3f12f1575…` sürümünden itibaren dosya adı + SHA ile depo köküne eşlenir (temiz ağaç [S, 17 Kasım, K4-3]); günlükler ve kilit metni (madde 11) değişmedi. Diğer mutlak yol kayıtları açık [A]: ör. S-a39/S-b39 `manifest.json` `runs_root`, `audit.json`/`report.json` ve `ieee39_combined_v1` `report.json`/`t14.json` içindeki `C:\ieee39\…` yolları.
+  5. Depo ve release erişimi: özel depo ve özel release seçildi [K, 17 Kasım 2026]; herkese açık erişim ve DOI açık [A].
   6. Kartın İngilizce sürümü (yayın kararına kalır, U-A5-1).
   7. Kullanıcı onayı (`AGENTS.md` kural 6).
 
@@ -256,7 +258,7 @@ L-val, IEEE39'a eklenmiş etiket doğrulama koşusudur (D5–D7 kabulü, 8 Kası
 
 Kilitlerin bağladığı belgeler: `on_kayit/DEGERLENDIRME_KATMANLARI_ieee39_88d748d4.json` `cd2f6ec1a18f070c467dd0227dade7f2edd2913a06cfd002d0856a6220f568df`; `on_kayit/GRAF_URETIM_KARTI_G1b.md` `6df1bfe9a61795a0887301518d97a946b10d0c868634844b72dd9cae49a291eb`; `on_kayit/Z1A_KOSU_KARTI.md` `206a94fd71f9e40d95ff31b4038a08e41d866e1f260eaf145607252ecc309e3a`; `on_kayit/Z1B_TANIM_KARTI.md` `5427db95d04af43fea063ffad61cf731b429b023f29690f6aa3a7a629f693848`; `on_kayit/Z1B_KOSU_EKI.md` `04250449144fd2828e9e25a3d71e629f8aba0792afc52fc652f7924e631675df`; `on_kayit/Z1C_TANIM_KARTI.md` `a608efbb8cdca17a6b7aa781475622db8775d2a08d0de60f8b9aff1e127b2bc1`; `on_kayit/Z1C_KOSU_EKI.md` `287d6ddae9d14579266ccb4414fa637c9122baea2a16c308ce16dd62890465f0`; `on_kayit/Z1D_BIRLESTIRME_KARTI.md` `4209f6c071ae59f8664a4e59f9c2eab7f93d66f523a769c8263425b73d772b8d`; `on_kayit/Z1D_KOSU_EKI.md` `9d2780579bff28e359f27426de968c336fff40cee1b79138c7948885f23228ff`; Z1 planı `plan_taslak/ZENGINLESTIRME_PLANI_Z1.md` `bb7017af35a6c761f9d76204830d3146f51cfcf3e1a249235aba78924e2717a2`; pilot dondurma adayı `runs/ieee39_pilot_v1/ieee39_freeze_candidate.json` SHA `37ec781e99863512d25756ab5bb2480708217f32b7d5fe8de26964957ae31c2a` ve pilot raporu `9f71c3c7c97a1e531c402716ee5b02f0ebfdb65d7d26cae1a601e4400393991a`; sapma kaydı `on_kayit/IEEE39_PILOT_SAPMA_KAYDI_P1.md` `87c5b7312a0c490387eae7b3d37820d62fe4b13fd14446c54c729af75a1fbb1b`.
 
-Sorumlu doğrulayıcılar: `generator/verify_locks39.py --require sb`, `generator/verify_lock_graph.py --require ieee14,ieee39`, `generator/verify_lock_z1.py --package all` (E:'de çalıştırılır; C: klonunda graf, sızıntı ve yerelleştirme klasörleri bulunmadığı için K1'de başarısız olur).
+Sorumlu doğrulayıcılar: `generator/verify_locks39.py --require sb`, `generator/verify_lock_graph.py --require ieee14,ieee39`, `generator/verify_lock_z1.py --package all` (arşivler açılmış her çalışma ağacında çalışır (temiz ağaç [S, 17 Kasım]); C: klonu notu 14 Kasım tarihlidir: C: klonunda graf, sızıntı ve yerelleştirme klasörleri bulunmadığı için `verify_lock_z1` orada K1'de başarısız olur). `verify_lock_graph.py` v1.1 itibarıyla `a5e3f12f1575bb4683071e19ccb7a754b854ca23d7f7d78c2c21c69bfa7d7778`; kullanıcı kararıyla [K, 17 Kasım 2026] değiştirildi, `on_kayit/GRAF_URETIM_KARTI_G1b.md`'deki `abe386ba…` tarihsel kayıttır. Release arşivleri (`data-ieee39-v1`): `ieee39_v1_core.zip` `6e0e93cb5f4abbb139756b20c952dadad579640f9f577c74e37bd1c63bbb29ae`, `ieee39_v1_static_b.zip` `d788b0db063528c7a1dae766779a3bab6880f2326a2f77ffc5b3617aee98ad19`.
 
 ## 10. Açık madde eşleme tablosu
 
@@ -273,8 +275,8 @@ Sorumlu doğrulayıcılar: `generator/verify_locks39.py --require sb`, `generato
 | `_ek_G` | 7 | G-T3 (h(x) tutarlılığı < 1e-9) yalnız kod sınamasında (`graph_codetest_ca53d953`, `5d25f45a…`); kilit metni bu kod sınaması klasörünü anar | §3.2 | Kartta |
 | `_ek_G` | 8 | Sapma R2-3: kod sınaması kurcalama vakası IEEE14 grup 0'ı (cal) yalnız SHA ve npz dizini için açtı (kilit metni IEEE14'e atıf yapar); değer okunmadı | §4.4 | Kartta |
 | `_ek_G` | 9 | Test hijyeni: dönüştürücü test/cal dosyalarını yalnız export rolüyle açtı; `features_primary` yalnız yapısal açıldı | §4.4 | Kartta |
-| `_ek_G` | 10 | `verify_lock_graph.py` boş `decisions` alanında yalnız uyarı verir; sonraki düzenlemede hataya çevrilecek | Ayrı kod paketi, A6 sonrasına ertelendi (U-A5-3) | Ertelendi |
-| `_ek_G` | 11 | `audit_access_log.jsonl` mutlak E: yolu kaydeder; `verify_lock_graph` 4b yalnız yerinde geçer | §5.2, §7 | Kartta |
+| `_ek_G` | 10 | `verify_lock_graph.py` boş `decisions` alanında yalnız uyarı verir; sonraki düzenlemede hataya çevrilecek | §9 (kod) | Kodda çözüldü (`verify_lock_graph.py` `a5e3f12f1575…`) |
+| `_ek_G` | 11 | `audit_access_log.jsonl` mutlak E: yolu kaydeder; `verify_lock_graph` 4b yalnız yerinde geçer | §5.2, §7 | Kodda çözüldü (4b konumdan bağımsız) |
 | `_ek_G` | 12 | Veri yayımı kapsam dışı; G4'te kullanıcıya ayrıca sorulur | Yayın kapsam dışı (U-A5-4); §8 kontrol listesi | Kapsam dışı |
 | `_ek_G` | 13 | (IEEE39) Kaynak klasörleri C: üretim klonuyla bayt eşit; graf klasörü ve bu kilit git dışı (`.git/info/exclude`) | §7 | Kartta |
 | `_ek_G` | 14 | Gate notu (bilgi): bağımsız yalnız-eğitim noktasal denetim (S-a g0, g119; S-b g0, g40, g54, g119) ve `norm_train` yeniden hesabı (z/V, z/P, z/Pf, z/Pg) kaynakla aynı | §3.2 | Bilgi |
@@ -327,4 +329,5 @@ Sorumlu doğrulayıcılar: `generator/verify_locks39.py --require sb`, `generato
 
 - Bu kart mevcut kilitli kanıtı özetler; yeni bulgu üretmez. Hedefler bulguya dönüştürülmemiştir.
 - Sayıların kaynakları `runs/z1d_a5_taslak/kaynak_dokumu.md` içindedir (A5 commit'iyle izlenir).
-- Bu sürüm A5-3 bağımsız olgu denetiminden ve A5-4 belge gate'inden geçmiştir.
+- v1.0, A5-3 bağımsız olgu denetiminden ve A5-4 belge gate'inden geçmiştir.
+- v1.1 (17 Kasım 2026) yalnız dağıtım ve doğrulayıcı satırlarını günceller; ayrı belge gate'inden geçmiştir (`docs/DURUM.md`).
