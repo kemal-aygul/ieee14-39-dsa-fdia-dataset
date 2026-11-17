@@ -14,7 +14,7 @@ TÜBİTAK 1001 İP-2 (proje no. 126E431) ön analiz çalışması. ANDES 2.0.0 i
 | IEEE14 M1-a (temiz öğrenilmiş DSA) | Koşu kartı dondu; 4 Kasım'da yalnız eğitim/doğrulama bölmeleriyle koşuldu (test ve kalibrasyon açılmadı); sonuçlar ön sonuçtur, kesin yargı M2-c'dedir (`docs/DURUM.md`, 4 Kasım) |
 | IEEE39 sözleşmesi ve pilot | Sözleşme dondu (120 grup); pilot yapıldı (7.045 TDS), κ kümesi (3 κ) ve S* dondu (sapma kaydı P1) |
 | IEEE39 dinamik adım | **Bitti, kilitli** — ana ve ek koşu (51.582 + 51.734 TDS), 120 grup, 3.600 nokta; L-val geçti |
-| IEEE39 statik zincir (S-a39, S-b39) | **Bitti, kilitli** (sürüm8 `88d748d4`) — 14.400 ve 129.600 kayıt (dışa aktarılan 116.800); veri yalnız yerel, git dışı |
+| IEEE39 statik zincir (S-a39, S-b39) | **Bitti, kilitli** (sürüm8 `88d748d4`) — 14.400 ve 129.600 kayıt (dışa aktarılan 116.800); veri git dışı; Release `data-ieee39-v1` |
 | Graf eki (G) | **Bitti, kilitli** — IEEE14 ve IEEE39 |
 | Z1-a sızıntı denetimi | **Bitti, kilitli, iki sistemde geçti** |
 | Z1-c yerelleştirme etiketleri | **Bitti, kilitli** — IEEE14 ve IEEE39 |
@@ -72,15 +72,23 @@ export PYTHONIOENCODING=utf-8
 
 ## Büyük veri
 
-IEEE14 S-a ve S-b kayıt dosyaları (≈ 0,6 GB; 365 dosya; en büyüğü 197 MB) GitHub sınırları nedeniyle repoda değildir. GitHub Release [`data-ieee14-static-v1`](https://github.com/kemal-aygul/ieee14-39-dsa-fdia-dataset/releases/tag/data-ieee14-static-v1) olarak dağıtılır; ayrıntı [`DATA_MANIFEST.md`](DATA_MANIFEST.md). Arşiv açıldıktan sonra:
+Büyük veri dosyaları GitHub sınırları nedeniyle repoda değildir. Her test sistemi kendi GitHub Release'iyle dağıtılır (özel depo; ayrıntı ve SHA'lar [`DATA_MANIFEST.md`](DATA_MANIFEST.md), 17 Kasım 2026 eki):
+
+- IEEE14: [`data-ieee14-v2`](https://github.com/kemal-aygul/ieee14-39-dsa-fdia-dataset/releases/tag/data-ieee14-v2) (`ieee14_v2.zip`; S-a, S-b, graf ve Z1 büyük dosyaları).
+- IEEE39: [`data-ieee39-v1`](https://github.com/kemal-aygul/ieee14-39-dsa-fdia-dataset/releases/tag/data-ieee39-v1) (`ieee39_v1_core.zip` + `ieee39_v1_static_b.zip`; kilitler, dinamik koşular, S-a39, S-b39, graf, Z1).
 
 ```bash
+gh release download data-ieee14-v2 --repo kemal-aygul/ieee14-39-dsa-fdia-dataset --dir data_release
+gh release download data-ieee39-v1 --repo kemal-aygul/ieee14-39-dsa-fdia-dataset --dir data_release
+unzip -n data_release/ieee14_v2.zip; unzip -n data_release/ieee39_v1_core.zip; unzip -n data_release/ieee39_v1_static_b.zip
 "$ANDES_PY" verify_locks.py      # yalnız standart kütüphane; çıkış 0 = her şey eşleşti
 ```
 
-Arşivi repo köküne `unzip -n data_release/ieee14_static_v1.zip` ile açın (`-n`: repodaki `data_release_sha256.json`'un üzerine yazmaz). Arşiv yokken `verify_locks.py` bu dosyaları "arşivde" sayar; varsa SHA'larını kilit eklerindeki değerlerle denetler.
+Arşivleri repo köküne `unzip -n` ile açın (`-n`: repodaki dosyaların üzerine yazmaz). IEEE39 kilitleri de arşivdedir; `generator/verify_locks39.py`, `verify_lock_graph.py` ve `verify_lock_z1.py` arşivler açıldıktan sonra çalışır. `verify_lock_graph.py`'nin denetim günlüğü kontrolü özgün klasör yoluna bağlıdır; başka bir yolda bu kontrol hata verir (`DATA_MANIFEST.md`). Özgün yol dışında beklenen çıktı: çıkış 1, `494 hata, 0 uyari`; bütün FAIL satırları `audit_access_log.jsonl graf dosyasini kaydetmemis` biçimindedir (247 ieee14 + 247 ieee39). Başka her FAIL satırı (ör. `SHA uyusmuyor`, `diskte yok`, `fazladan dosya`) gerçek hatadır.
 
-**Arşiv gerektiren adımlar:** `generator/run_m1a_checks.sh` ve `code_test_m1a.py` (S-a `records_g*.npz` okur), M1-a koşusu, `static.py --stage b` (S-a kayıtlarını okur), kilitli S-a/S-b klasörlerinin `audit_static.py` ile yeniden denetimi. IEEE14 dinamik adım ve bütün IEEE39 adımları arşivsiz çalışır.
+**Test hijyeni.** Arşivler val, cal ve test gruplarının kayıtlarını ve karma bölmeli dosyaları (`features_primary.npz`, `strata_ids.npz`, `join_table.npz`) içerir. Dağıtım test açılışı değildir: test ve cal dosyaları yalnız SHA doğrulaması için okunur; test bölmesinde sayım dışında istatistik hesaplanmaz, cal M1'de açılmaz; test yalnız ön kayıtlı tek açılışta (IEEE14 M2-c, IEEE39 M-39) açılır (`AGENTS.md` kural 1; `on_kayit/EK_S_STATIK_TEMIZ.md` §7).
+
+**Arşiv gerektiren adımlar:** `generator/run_m1a_checks.sh` ve `code_test_m1a.py` (S-a `records_g*.npz` okur), M1-a koşusu, `static.py --stage b` (S-a kayıtlarını okur), kilitli S-a/S-b klasörlerinin `audit_static.py` ile yeniden denetimi. IEEE14 dinamik adım arşivsiz çalışır; IEEE39 adımları ve IEEE39 kilit doğrulayıcıları `data-ieee39-v1` arşivlerini gerektirir.
 
 ## Yeniden üretim (özet)
 

@@ -65,3 +65,44 @@ IEEE39'un ana verisi yalnız yerel disklerdedir: E: çalışma klasörü ve `C:/
 - Dokuz IEEE39 kilidinin (eski `Sa39` kilidi dahil) E: ve C: kopyalarının SHA-256 değerleri eşittir; IEEE39 özet dosyası da eşittir. C: klonunda graf, yerelleştirme ve sızıntı klasörleri bulunmadığı için `verify_lock_z1` orada çalışmaz; doğrulama E:'de yapılır (`docs/DURUM.md`, 12–13 Kasım girdileri).
 - IEEE14 Z1 kilitleri (Z1a, Z1b, Z1c, Z1d) ve IEEE14 özeti C: klonunda bulunmaz (disk karşılaştırması, 14 Kasım).
 - IEEE39 için GitHub Release ya da başka bir dağıtım biçimi yoktur (pilot klasörünün git izlemesi hariç, yukarıya bakın). Kamuya açık yayın, DOI ve lisans ayrı kullanıcı onayı ister (`AGENTS.md` kural 6).
+
+---
+
+# Sistem başına GitHub Release'ler (17 Kasım 2026 eki)
+
+Kullanıcı kararı [K, 17 Kasım 2026]: iki test sisteminin veri kümeleri özel depoda ayrı GitHub Release'ler olarak dağıtılır. İçerik veri ve kilitlerdir; A6 taban koşu çıktıları ([E]) dahil değildir. Eski `data-ieee14-static-v1` release'inin yerini `data-ieee14-v2` alır; eski release yeni IEEE14 release'i doğrulandıktan sonra silinir. Bu dağıtım kamuya açık yayın değildir; lisans ve DOI kararı açık kalır [A]. A6 dışlaması yalnız Release varlıkları içindir: push edilen commit'lerde `runs/ieee14_baseline_v1/` altındaki 7 küçük A6 dosyası git'te uzak depoya gider; `oof_t*.npz` dosyaları ve IEEE39 A6 klasörü hiçbir yerde dağıtılmaz.
+
+**Bu ekle güncelliğini yitiren ifadeler.** Aşağıdakiler 17 Kasım öncesini anlatır; dağıtım için bu ek esastır: bu dosyanın 12. satırı (eski release; yeni release doğrulanıp eski silinince bağlantı çalışmaz), 48. satırı ('yalnız yerel'), 67. satırı ('IEEE39 için GitHub Release … yoktur'); VERI_KARTI_IEEE14.md §7 (254, 258, 267/2); VERI_KARTI_IEEE39.md 5. satır ve §7 (220, 224, 234/2). Veri kartlarının v1.1 güncellemesi ayrı belge gate'iyle yapılır [A].
+
+**Test hijyeni.** Arşivler val, cal ve test gruplarının kayıtlarını ve karma bölmeli dosyaları (`features_primary.npz`, `strata_ids.npz`, `join_table.npz`) içerir. Dağıtım test açılışı değildir: test ve cal dosyaları yalnız SHA doğrulaması için okunur; test bölmesinde sayım dışında istatistik hesaplanmaz, cal M1'de açılmaz; test yalnız ön kayıtlı tek açılışta (IEEE14 M2-c, IEEE39 M-39) açılır (`AGENTS.md` kural 1; `on_kayit/EK_S_STATIK_TEMIZ.md` §7).
+
+**İçerik kuralı.** Arşivler, dört doğrulayıcının (`verify_locks.py`, `generator/verify_locks39.py --require sb`, `generator/verify_lock_graph.py --require ieee14,ieee39`, `generator/verify_lock_z1.py --package all --require …`) açtığı ve git'te izlenmeyen bütün dosyaları içerir. Bunlara ek olarak aynı koşu klasörlerinde git'te izlenmeyen kardeş dosyalar ve `on_kayit/` altında git'te izlenmeyen dosyalar (IEEE39 kilitleri ve statik koşu onayları) da arşivdedir. Git'te izlenen dosyalar depodan gelir.
+
+| Release etiketi | Varlık | Dosya | Boyut (zip, MB = bayt/1e6) | SHA-256 (zip) |
+|---|---|---|---|---|
+| `data-ieee14-v2` | `ieee14_v2.zip` | 847 | 710.2 MB | `15cbd95972e9eee12fa05b0339d8a758f4691bf93bb6ab64785d4503bc2b2076` |
+| `data-ieee39-v1` | `ieee39_v1_core.zip` | 840 | 777.4 MB | `6e0e93cb5f4abbb139756b20c952dadad579640f9f577c74e37bd1c63bbb29ae` |
+| `data-ieee39-v1` | `ieee39_v1_static_b.zip` | 252 | 1150.8 MB | `d788b0db063528c7a1dae766779a3bab6880f2326a2f77ffc5b3617aee98ad19` |
+
+- **IEEE14 (`ieee14_v2.zip`).** İçinde S-a ve S-b (`runs/static_a_0411896d/`, `runs/static_b_0411896d/`; eski arşivin 365 dosyası, SHA'lar aynı) ve graf kayıtları (`runs/ieee14_graph_v1/graph_records_*.npz`) var. Z1 büyük dosyaları da arşivde: `labels_loc_*.npz`, `strata_ids.npz`, `join_table.npz`.
+- **IEEE39 (iki varlık: tek arşiv ≈ 1,93 GB = 1,80 GiB olurdu; GitHub'ın varlık başına 2 GiB sınırına pay bırakmak için bölündü).**
+  - `ieee39_v1_static_b.zip`: yalnız `runs/ieee39_static_b_88d748d4/`.
+  - `ieee39_v1_core.zip`: IEEE39 kilitleri ve statik koşu onayları (`on_kayit/`), `DEGERLENDIRME_KATMANLARI_ieee39_88d748d4.json`, dinamik ana ve ek koşular, `ieee39_combined_v1`, L-val, S-a39 (`_88d748d4`), graf, Z1-a/b/c/d klasörleri. Geçersiz kılınmış eski S-a39 klasörü `runs/ieee39_static_a_1e2ab319/` da kanıt olarak eklendi; `verify_locks39.py` onu hâlâ SHA ile denetler.
+- **Dosya SHA listeleri (git'te).** Arşivdeki her dosyanın SHA-256'sı `release_sha256_ieee14_v2.json` (847) ve `release_sha256_ieee39_v1.json` (1.092) dosyalarındadır. `data_release_sha256.json` değişmedi; yalnız eski 365 IEEE14 statik dosyasını listeler.
+
+**Kurulum.**
+
+```bash
+gh release download data-ieee14-v2 --repo kemal-aygul/ieee14-39-dsa-fdia-dataset --dir data_release
+gh release download data-ieee39-v1 --repo kemal-aygul/ieee14-39-dsa-fdia-dataset --dir data_release
+unzip -n data_release/ieee14_v2.zip
+unzip -n data_release/ieee39_v1_core.zip
+unzip -n data_release/ieee39_v1_static_b.zip
+```
+
+**Paketleme doğrulaması [S, 17 Kasım 2026].**
+- Üç arşiv, `2aedd36` commit'inin temiz bir git çalışma ağacına açıldı (`testzip` hatasız, depodaki dosyalarla çakışma yok).
+- `verify_locks.py` 436 eşleşmeyle, `verify_locks39.py --require sb` 575 eşleşmeyle, `verify_lock_z1.py` 0 hata ve 6 beklenen uyarıyla çıkış 0 verdi.
+- `verify_lock_graph.py` temiz ağaçta çıkış 1 verdi (iki sistemde 247'şer bulgu). Bütün bulgular aynı nedenden: graf denetim günlükleri (`audit_access_log.jsonl`) dosya yollarını mutlak olarak kaydetmiş (`E:/1001 projesi 2026/ieee14-39-dsa-fdia-dataset/...`).
+- `E:/1001 projesi 2026/ieee14-39-dsa-fdia-dataset/` öneki çıkarıldığında iki sistemde 247/247 dosya günlükte bulunuyor ve SHA'lar eşleşiyor.
+- Sonuç: veri eksiksizdir. Ancak `verify_lock_graph.py` günlük kontrolü yalnız özgün klasör yolunda geçer [A]. Bu, doğrulayıcının konuma bağlı olmasından kaynaklanan bir sınırdır; düzeltmesi kod gate'i ister. Özgün yol dışında beklenen çıktı: çıkış 1, `494 hata, 0 uyari`; bütün FAIL satırları `audit_access_log.jsonl graf dosyasini kaydetmemis` biçimindedir (247 ieee14 + 247 ieee39). Başka her FAIL satırı (ör. `SHA uyusmuyor`, `diskte yok`, `fazladan dosya`) gerçek hatadır.
