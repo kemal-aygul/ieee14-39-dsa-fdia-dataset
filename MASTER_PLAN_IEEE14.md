@@ -1,6 +1,6 @@
 # IEEE14 tamamlama master planı
 
-**Durum:** v0.3, 2 Kasım 2026. Gate turu 1: BLOCK (4 bulgu); turu 2: **PASS**. Turu 2'nin temizlik notları bu sürümde işlendi (S0 gate'i bunları da denetler). Kullanıcı kararları açık (§6).
+**Durum:** v0.3, 2 Kasım 2026. Gate turu 1: BLOCK (4 bulgu); turu 2: **PASS**. Turu 2'nin temizlik notları bu sürümde işlendi (S0 gate'i bunları da denetler). Kullanıcı kararları açık (§6). Ek, 17 Kasım 2026: §6.2'ye A-M1-1/-8/-9 kullanıcı kararı bloğu eklendi (yalnız karar kaydı; plan gövdesi değişmedi).
 **Kapsam:** IEEE14 veri kümesinin statik türev adımı (Aşama S) ve rehber v3.1'in 5–12. adımları (Aşama M1, M2), raporlama (Y). **IEEE39 bu planın dışındadır** (kullanıcı kararı, 2 Kasım).
 **Yetki sırası:**
 - Bu plan proje kökündeki `MASTER_PLAN.md`'nin yerine geçmez; bu faaliyet klasörünün çalışma planıdır. O belgedeki kapıların geçildiğini iddia etmez.
@@ -134,6 +134,11 @@ A-M1-2 … A-M1-11 (M1 §8). Ek: M1-b'ye "yalnız `mask_avail`" taban çizgisi e
 - **A-M1-4:** GAN ya da öğrenilmiş onarım M1'de yok; R1 kapısından sonra ayrı ön kayıtla.
 - **A-M1-8:** Tespit çalışma noktası %5 yanlış alarm.
 - **A-M1-11:** M1 kapısı süreç kapısıdır; doğrulama sonuçları geçmese de zincir dondurulur ve M2'ye geçilir.
+
+**Karar [K, kullanıcı, 17 Kasım 2026]:** A-M1-1, A-M1-8 ve A-M1-9'da M1 §8'deki "Öneri" seçildi ("Öneriler uygundur"). Bu kararlar Z1-d A6 eğitim keşfinden sonra verildi (Z1D taban kartı §1, plan R-9); A6 sonuçları kanıt değil keşiftir [E].
+- **A-M1-1** (2 Kasım kararının teyidi): sınıflandırıcı hedefi FDIA varlığı (`c_A`); D1/D2 negatif sınıfta (eksik kanal örüntüsüyle), D3 pozitif; gözlemlenemeyen kayıtlar akışa girmez, oranı raporlanır.
+- **A-M1-8:** birincil çalışma noktası doğrulama bölmesinde temiz kayıtlarda %5 yanlış alarm; ikincil %1 ve %10; eşik test kümesinde ayarlanmaz. Eşiğin kurulduğu temiz küme §4'teki tanımdır ("Temiz tanımı" satırı: `c_A = 0 ∧ dos = 0`); D1/D2'deki yanlış alarm ayrı katman olarak raporlanır (A6 gözlemi O-2: `c_A = 0` üzerinden kurulan eşik temiz S-a'da %12,3'e çıktı [E]).
+- **A-M1-9:** N-1 (G = 0) kayıtları sınıflandırıcı ve onarım eğitiminde bulunur (`topology_id` özellik); DSA'da bulunmaz (T9).
 
 ### 6.3 M2'den önce
 
