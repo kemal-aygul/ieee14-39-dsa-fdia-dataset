@@ -39,6 +39,7 @@ FROZEN = {
     'on_kayit/VERI_URETIMI_TANIMLARI_v1.3.md': '1f5ce8d0', 'on_kayit/EK_S_STATIK_TEMIZ.md': '567d7546', 'on_kayit/EK_Sb_SIBER_TUREVLER.md': 'cec5d55b',
     'feature_schema_1.3.0.json': 'b6cc2516',
     'on_kayit/EK_M1a_KOSU_KARTI.md': '52d96aac7e674ce3', 'on_kayit/M1_MODELLEME_5_9.md': '00bb7ee1a3807170',
+    'on_kayit/EK_M1b_KOSU_KARTI.md': '4406c9ed5d783716b54872f79a0c19a4606d56e09da67880d56a4974be8a0bf3', 'on_kayit/DONDURMA_KAYDI_M1b.md': 'd75e9b91b20e5ac35d51ec85d4d1a45cfaf3b2088b00c894d333488ad4bd5019',
     'on_kayit/IEEE39_VERI_SOZLESMESI.md': '35e7810f942ef0d1', 'on_kayit/VERI_URETIMI_TANIMLARI_IEEE39_v0.2.md': '3de0e46926c8ee76',
     'on_kayit/DONDURMA_KAYDI_IEEE39_SOZLESME.md': '43bac5509f5e39c9',
     'on_kayit/IEEE39_SOZLESME_DEGISIKLIK_S5.md': 'ed7ebe68a410c036a7e4fc4642ad8deae9840683cda53091dcc3f851370059dc',

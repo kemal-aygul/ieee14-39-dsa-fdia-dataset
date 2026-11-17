@@ -1,6 +1,6 @@
 # M1-b koşu kartı — saldırı tespiti ve kanal belirleme (rehber Adım 7), IEEE14
 
-**Durum:** v0.3 taslak, 17 Kasım 2026; gate turu 1 BLOCK (R-1…R-13 işlendi); turu 2 koşullu PASS (R2-1…R2-6 kök ajanca aynen işlendi; yeniden gate istenmedi); kullanıcı kararları A-b1…A-b5 bekliyor; dondurulana kadar hiçbir model eğitilmez ve doğrulama bölmesinde metrik hesaplanmaz. Kök ajanın görevlendirdiği bir çalışan taslağı yazdı; kök ajan doğrulamadı. Gate ve kullanıcı kararlarından (§3 [A]) sonra `on_kayit/EK_M1b_KOSU_KARTI.md` olarak dondurulur.
+**Durum:** v0.4 (dondurulan sürüm), 17 Kasım 2026, kök ajan. Gate turu 1 BLOCK (R-1…R-13 işlendi); turu 2 koşullu PASS (R2-1…R2-6 kök ajanca aynen işlendi). Kullanıcı kararları A-b1…A-b5 (§3.2) 17 Kasım'da verildi. `on_kayit/EK_M1b_KOSU_KARTI.md` olarak dondurulur. Kod sınaması ve kod gate'inden önce hiçbir model eğitilmez ve doğrulama bölmesinde metrik hesaplanmaz.
 
 **Bağlayıcı üst belgeler (SHA ilk 16 hane; bu taslak yazılırken hesaplandı):**
 - `MASTER_PLAN_IEEE14.md` (`d8de8c7e86c029fb`; §4 temiz tanımı, §3 satır M1-b, §6.1, §6.2 ve 17 Kasım karar bloğu). Başlık "v0.3, 2 Kasım" ve 17 Kasım ek notunu taşır; SHA dondurmadan önce yeniden hesaplanır.
@@ -76,7 +76,11 @@ Sınıflandırıcının hedefi FDIA varlığıdır `c_A`; `y*` hedef değildir [
 
 **A-M1-7 (30 konfigürasyon × 5 tohum, kol başına eşit) M1 geneli bağlayıcıdır** [K, 3 Kasım; DURUM 261; M1-a kartı §3; master §4 "Arama bütçesi" satırı (:78)]. Master §4 "Bölme rolleri" satırı (:74) doğrulama bölmesini hiperparametre, görünüm, eşik ve γ seçimi bölmesi olarak da tanımlar. Bu kartın seçenek A'sı (eğitim CV'sinde seçim, tek tohumlu arama) bu iki hükümden ayrılır; seçenek A yalnız A-b2'de yeni bir kullanıcı kararıyla geçerli olur (§14 D1). Yerelleştirme kollarına 30 konfigürasyon uygulanışı da A-b2'dedir.
 
-### 3.2 Açık kararlar [A] (kısa liste)
+### 3.2 Kararlar A-b1…A-b5 [K, kullanıcı, 17 Kasım 2026: "Accept proposals"]
+
+Beşinde de aşağıdaki **Öneri** seçildi: A-b1 süreç kapısı; A-b2 seçenek A (master §4 :74 [Ö] ve :78 [K, A-M1-7] hükümlerinden bu kararla ayrılır; §14 D1 artık geçerlidir); A-b3 `G1_CHANNELS` (9 kanal; değerler kod sınamasında `constants.json`'dan doğrulanır); A-b4 bu kartın §6.3 seçim ölçütleri ve K ∈ {3, 5, 8}; A-b5 M1-b bekletilmez, M1-a zincir dondurması (`chain_manifest.json`, DSA bileşeni) M1-b koşusundan önce kullanıcı kararıyla kayda geçer. Kararlar gate turu 2'den sonra, hiçbir M1-b sonucu görülmeden verildi; A6 eğitim keşfinden sonradır (Z1D taban kartı §1).
+
+Karar öncesi seçenek tablosu (kayıt için):
 
 | # | Soru | Öneri [Ö] ve seçenekler |
 |---|---|---|
@@ -382,3 +386,4 @@ Kod gate'inden sonra `on_kayit/EK_M1b_KOSU_ONAYI.json`: kod dosyalarının SHA'l
 | R-13 | §4.3 yeni "Doğrulama katman sayıları" maddesi; §6.3 madde 2 (havuzlu S_det, aile-makro betimleyici); §7.6 (C2-R notu); §15 |
 | Bloke olmayan | §3.2 A-b2 (master §4'ü geçersiz kılma uyarısı); §2 P6b ve §3.2 A-b5 (`chain_manifest.json`); §10 (L-RES-GB süre notu ve arama alt örneklemesi) |
 - v0.3 (gate turu 2, koşullu PASS): R2-1 operasyonel `mask_rep` (§7.6 c_L satırından sonra); R2-2 master SHA; R2-3 A-b2 ve D1 etiketleri; R2-4 L-PRIOR sıklık kümesi ve L-SHUF PR-AUC popülasyonu; R2-5 C1 bayrağı H7 iddiasını durdurur (§7.3 madde 4, durdurma listesi); R2-6 ≈ 4–5 milyon gate tahmini [Ö] ve katman sayısı notu. İsteğe bağlılar: P6/P6b ifadesi, son eşitlik kuralı, C2-R gerekçesi; master başlığına 17 Kasım ek notu.
+- v0.4: §3.2 kullanıcı kararları A-b1…A-b5 [K, 17 Kasım] ve Durum satırı; içerik başka değişmedi (v0.3 SHA `6e66104b1ea9b9f0…`).
