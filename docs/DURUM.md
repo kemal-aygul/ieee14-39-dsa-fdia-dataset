@@ -1020,7 +1020,9 @@ Bu dosya, `E:\1001 projesi 2026\docs\PROJECT_STATE.md` içindeki bu faaliyete ai
   - Temiz ağaç doğrulaması [S] (`2aedd36` çalışma ağacı + üç arşiv): `verify_locks.py` 436 / 0 sorun; `verify_locks39.py --require sb` 575 / 0; `verify_lock_z1.py` 0 hata, 6 beklenen uyarı; `verify_lock_graph.py` çıkış 1, 494 bulgunun hepsi `audit_access_log.jsonl graf dosyasini kaydetmemis` (günlükler mutlak `E:/…` yolu tutuyor; önek çıkarılınca 247/247 dosya ve SHA eşleşiyor).
   - Gate (Opus 5.5) koşullu PASS; R-1…R-5 aynen uygulandı (yalnız belge: bölme gerekçesi, boyut sütunu adı, güncelliğini yitiren ifadeler notu ve README düzeltmeleri, beklenen graf doğrulayıcı imzası, test hijyeni notu). Arşivler yeniden üretilmedi.
   - [A] `verify_lock_graph.py` için kilitli günlüklere dokunmayan, konumdan bağımsız düzeltme (kod gate'i). [A] Veri kartları v1.1 (§7 dağıtım satırları) ayrı belge gate'iyle.
-  - Sırada: commit + push, `data-ieee14-v2` ve `data-ieee39-v1` yüklemesi, GitHub varlık özetlerinin yerel SHA'larla karşılaştırılması, eşleşirse eski release'in silinmesi.
+  - Yayın [S]: belge commit'i `142a40c` push edildi (`origin/main`; önceki 24 yerel commit dahil). Release'ler bu commit'e bağlı: `data-ieee14-v2` (`ieee14_v2.zip` 710.163.404 bayt) ve `data-ieee39-v1` (`ieee39_v1_core.zip` 777.396.317 bayt, `ieee39_v1_static_b.zip` 1.150.791.454 bayt). Üç varlığın GitHub `digest` değeri yerel SHA-256 ile eşleşti.
+  - Eski release `data-ieee14-static-v1` silindi (kullanıcı koşulu: yeni IEEE14 release'i doğrulandıktan sonra). Etiketi (`85c80e0`) uzak depoda kaldı; yerel arşiv `data_release/ieee14_static_v1.zip` E:'de duruyor. `DATA_MANIFEST.md` 12. satırdaki ve `VERI_KARTI_IEEE14.md` §7'deki eski release bağlantıları artık çalışmaz (17 Kasım ekindeki not).
+  - Sırada: kullanıcı kararı — `_ek_G` madde 10 kod paketi, `verify_lock_graph` konum düzeltmesi (kod gate'i), veri kartları v1.1 ya da M1-b kararları (A-M1-1/-8/-9).
 
 - 9 Kasım 2026 [K]: kullanıcının isteğiyle graf (GNN) veri eki planı taslağı yazıldı (`plan_taslak/GRAF_VERI_EKI_PLANI.md` v0.1, commit `efc2453`).
   - Süreç notu [S]: bu satır `3f1e264`'te dosya yolu ve commit kimliği eksik yazılmıştı.
