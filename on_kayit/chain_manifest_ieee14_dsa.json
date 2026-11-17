@@ -1,0 +1,106 @@
+{
+ "tur": "IEEE14 M1 zincir manifesti — bileşen 1/4: DSA (rehber Adım 5, M1-a)",
+ "durum": "dondurulmuş bileşen [K, kullanıcı, 17 Kasım 2026: \"Start M1-a freeze\"; M1-b kartı A-b5]. Bu dosya değiştirilmez. Tespitçi ve yer belirleyici (M1-b), onarım ve yeniden SSE (M1-c) bileşenleri ayrı ek dosyalarla, bu dosyanın SHA-256 değerini parent_sha256 olarak taşıyarak eklenir; M1 sonunda tek chain_manifest.json bunlardan derlenir (M1 §7 madde 1) [Ö, kök; gate turu 1].",
+ "sistem": "IEEE14",
+ "arayuz": "predict_dsa(q, kappa_id) → y_hat, p_safe, model sürümü, kappa_id (M1 §1.3); girdi görünümü q_B = x̂ + jeneratör telemetrisi (A-M1-2); etiket yönü y* 1 güvenli / 0 güvensiz",
+ "kapsam": "IEEE14 taban topoloji (N-1 noktaları DSA kümesine girmez: EK_M1a §4.3, v1.3 §6.3, T9; A-M1-9 [K, 17 Kasım] teyit), κ1, α ∈ [0,9; 1,2], tek kritik makine; ayrıntı runs/m1_dsa_v1/model_card.md",
+ "bilesen": {
+  "theta250": {
+   "rol": "birincil (θ = 250 ms)",
+   "model": "runs/m1_dsa_v1/model_dsa_theta250.joblib",
+   "model_sha256": "a84d5e3290911e3af4c1070bdbecf237c69355e2978199777032fd3f53e7c29d",
+   "esik_dosyasi": "runs/m1_dsa_v1/threshold_theta250.json",
+   "esik_dosyasi_sha256": "1f77743c74b05abb967fa794822ee7260ee39f12a17eae0f1bccec47bc772dc1",
+   "esik": 0.7260731508335789,
+   "karar_kurali": "p_safe ≥ thr ⇒ güvenli",
+   "kol": "M-LR",
+   "k": 14,
+   "konfig": {
+    "C": 2.6312659018646407
+   },
+   "tohum": 20261110,
+   "gorunum": "q_B",
+   "esik_kaynagi": "eğitim kat dışı (OOF) eşiği; doğrulamada ayarlanmadı (EK_M1a §7.2); M1 §2.4 maddesinden sapma, EK_M1a §14 D1"
+  },
+  "theta200": {
+   "rol": "ikincil ayrı hat (θ_s = 200 ms)",
+   "model": "runs/m1_dsa_v1/model_dsa_theta200.joblib",
+   "model_sha256": "f4cf1e10a56440fb9425eafa271bf0e316ac6786ca2c11ae5701ba7381c51968",
+   "esik_dosyasi": "runs/m1_dsa_v1/threshold_theta200.json",
+   "esik_dosyasi_sha256": "e7f4aeddc40d3b7fa890e5e3535e1c5be78a0a8a37c34f306715c15e99960989",
+   "esik": 0.8885706889819135,
+   "karar_kurali": "p_safe ≥ thr ⇒ güvenli",
+   "kol": "M-LR",
+   "k": 23,
+   "konfig": {
+    "C": 268.3733111196517
+   },
+   "tohum": 20261110,
+   "gorunum": "q_B",
+   "esik_kaynagi": "eğitim kat dışı (OOF) eşiği; doğrulamada ayarlanmadı (EK_M1a §7.2); M1 §2.4 maddesinden sapma, EK_M1a §14 D1"
+  }
+ },
+ "cagri": "joblib sözlüğü (generator/m1a_dsa.py:654–655; dosya yüklenmeden koddan): columns (37 sütun, q_B sırası; feature_manifest.json, model_card.md; audit theta*_model_columns_are_qB), scaler (StandardScaler, eğitimde uydurulmuş), estimator; p_safe = estimator.predict_proba(scaler.transform(X[:, columns]))[:, 1] (m1a_dsa.py:456–458 predict_safe); y_hat = 1[p_safe ≥ esik] (1 güvenli); kappa_id = 'Line_1@1' (κ1) ve topology_id = 'base' joblib alanıdır, girdi değildir; model sürümü = model_sha256; yükleme scikit-learn 1.7.2 / joblib 1.6.0 ister (ortam_pip_freeze_sha256.m1)",
+ "b_p1_karsilastirma_esikleri": {
+  "theta250_t": 0.7691807171739371,
+  "theta200_t": 0.8300544416710756,
+  "kaynak": "runs/m1_dsa_v1/baselines.json (SHA kosu_klasoru_sha256 içinde); M2-c bağlayıcı H5 sınaması için"
+ },
+ "kart": {
+  "on_kayit/EK_M1a_KOSU_KARTI.md": "52d96aac7e674ce3c1c4365a7cea9b870f858043af09aed5a3a71bd35b56b3a7",
+  "on_kayit/M1_MODELLEME_5_9.md": "00bb7ee1a38071708e1b547c35bc6024e60a86ed278a24a652359f95a9423975",
+  "on_kayit/EK_M1a_KOSU_ONAYI.json": "6ee2f4db81d5abb2db97ac75184f316d553398538e31312cc8067d214b441696"
+ },
+ "kod_sha256": {
+  "m1a_derive_h.py": "e34ad4f43930c5374c9e194a35606d543a8a54a819d79b8be1756a2f774e8e4c",
+  "m1a_dsa.py": "074bad4feb761a470dc029ba60a0bd4be9ce804611595a86c4c6154f86cde2d6",
+  "audit_m1a.py": "eaf732aee81bbc8f7e4cba93d11d5a3c556d220e825bf0359dc9a3acaaab56fe",
+  "code_test_m1a.py": "a1460f7d50a65a96f5a4a2b9c4707345216a41765355a4532b62fc124a792e22",
+  "gen_core.py": "2dae164122cc640cf3e27962eae704a1818cbe0f555df1c3c29ac5d7de808829"
+ },
+ "ortam_pip_freeze_sha256": {
+  "m1": "1249a338da5438e451db5c904ed42fe8c856466c27798299b21011429489f147",
+  "andes": "5ffaab289ea9a9eaecde8a3b891807fa125e5c61b1ab81fde4c7704e9efce9e9"
+ },
+ "kosu_klasoru_sha256": {
+  "runs/m1_dsa_v1/access_log.jsonl": "5e67cafc3b7a8a17817ce9609a17917d648ba6e90522d1b12ad66c9ae382b872",
+  "runs/m1_dsa_v1/audit.json": "42531ed3792a041f8e18d4a1821a95dfa4e6eae8aa8464ba4302dc2fa66e225d",
+  "runs/m1_dsa_v1/b2_diag.json": "09361ea1bf301ce4673d5cf65245010c3dc55ba73293e12b4ade194b93acef80",
+  "runs/m1_dsa_v1/baselines.json": "753d0dc72cff9e13a4e05257855fe5c8f2b89fb2f60e15d0d6a1cc46e9da46d9",
+  "runs/m1_dsa_v1/derived_h_trainval.npz": "aa40334101e3203c42f7c5cfb1a6653a651afc745846acb28aa64e41d4cac984",
+  "runs/m1_dsa_v1/env_pip_freeze.txt": "d88db4343aa0b99424b254216488a9f6d41923e97d9df8cf7ebd01f3e884922c",
+  "runs/m1_dsa_v1/feature_manifest.json": "fdbcee352c7a8323cc998b43a94aa1f8da14bddbfbaff3d123b710a5d8bc760c",
+  "runs/m1_dsa_v1/hp_space.json": "38dc96ac3c5b836ec3e133346bd1f00083c18e603f2e5d8ee000328677a09120",
+  "runs/m1_dsa_v1/hp_trials.jsonl": "24581796bf014759c678fc6f9a2481ad65195e5412c60d4f823be46da826af27",
+  "runs/m1_dsa_v1/manifest.json": "cf8ed0734f7d8d3e709be6508665bd87aa38a4b86c595dd70e0e313d561e3122",
+  "runs/m1_dsa_v1/model_card.md": "0cb79ac7acbfa746c100d23279ac6f77ce480e9577f131deecef8cf2c2b172e4",
+  "runs/m1_dsa_v1/model_dsa_theta200.joblib": "f4cf1e10a56440fb9425eafa271bf0e316ac6786ca2c11ae5701ba7381c51968",
+  "runs/m1_dsa_v1/model_dsa_theta200.joblib.sha256": "8a755eb12dbe18818c12b3e3ab8e9ef3e46909331d8cd8fd59526070baedfa2e",
+  "runs/m1_dsa_v1/model_dsa_theta250.joblib": "a84d5e3290911e3af4c1070bdbecf237c69355e2978199777032fd3f53e7c29d",
+  "runs/m1_dsa_v1/model_dsa_theta250.joblib.sha256": "700954bf33a8621f1de950b28f5aa09df36464a6d553984a992ecadcb19e9b30",
+  "runs/m1_dsa_v1/oof_threshold.json": "0bbaa814c1b1ed5c36b387328b339a1f4022748ca3255f39981a06173948a209",
+  "runs/m1_dsa_v1/report_val.json": "ff10b7cce014650983e948369b2079bbf29e34704181cc918c2f0054a5e75cdb",
+  "runs/m1_dsa_v1/run_log.jsonl": "660e83a863d806029ee7dc0d82549234106212a8cd1eb133f92f8eaa011a6920",
+  "runs/m1_dsa_v1/t7.json": "09294692ef72e057e3419b9f8cb451175c188040b308f7b283ee224aaf2d4224",
+  "runs/m1_dsa_v1/t9.json": "46ddf631cfebb5b39a90619c89c7d08974d3894834eeb81048b416845b7a8ec4",
+  "runs/m1_dsa_v1/threshold_theta200.json": "e7f4aeddc40d3b7fa890e5e3535e1c5be78a0a8a37c34f306715c15e99960989",
+  "runs/m1_dsa_v1/threshold_theta250.json": "1f77743c74b05abb967fa794822ee7260ee39f12a17eae0f1bccec47bc772dc1"
+ },
+ "kapi": {
+  "denetim": "audit_m1a.py 37/37 PASS (runs/m1_dsa_v1/audit.json)",
+  "kosu_gate": "Opus 5.5 bağımsız koşu gate PASS, 4 Kasım 2026 (docs/DURUM.md 4 Kasım girdisi)",
+  "kod": "kod sınaması CT1–CT8 all_pass (runs/m1a_codetest/report.json 8ac46f54…, onay ekinde); kod gate turu 2 PASS (DURUM 3 Kasım girdisi)",
+  "butce": "duvar saati 1.436,6 s ≤ 14.400 s (runs/m1_dsa_v1/manifest.json wall_seconds, budget_s)",
+  "kollar": "her kol ve görünümde 150 deneme (audit.json theta*_hp_trial_counts)",
+  "H5": "θ250 geçti (A-M1-11: kapı H5'e bağlı); θ200 ayrı hat: geçti, yalnız rapor, kapıyı etkilemez (report_val.json)",
+  "uyari": "Kol ve konfigürasyon doğrulamada seçildi; doğrulama aralıkları iyimser; \"geçti\" ön sonuçtur, kesin yargı M2-c (kilitli test) [EK_M1a §7.4, §13 N21]"
+ },
+ "kosu_gate_notlari": {
+  "N3": "env_pip_freeze.txt CRLF yazıldı; dosya SHA kosu_klasoru_sha256 içinde, manifestteki 1249a338… LF çıktısınındır (onay ekiyle aynı)",
+  "N4": "manifest timing.estimate_full_run_seconds.note eskimiş kuru koşu metni",
+  "N8": "29 MLP denemesi 300 devirde durdu; seçilen kol LR, etkisiz",
+  "N5": "kapandı: koşu klasörü ve onay eki git deposunda (commit 3fe41f4, 4 Kasım 2026)"
+ },
+ "test_hijyeni": "Test ve kalibrasyon kayıt dosyaları açılmadı; karma etiket dosyalarında train/val dışı 774 girdi yalnız sayıldı (audit.json access_no_test_cal_records, access_label_entries_counts_only, labels_discarded_count_only). Bu dondurmada hiçbir veri kaydı ayrıştırılmadı; derived_h_trainval.npz yalnız SHA için bayt olarak okundu.",
+ "degistirilmez": "Modeller ve eşikler M1-b, M1-c ya da M2 sonuçlarına bakılarak değiştirilmez (EK_M1a §13; M1 §7)."
+}

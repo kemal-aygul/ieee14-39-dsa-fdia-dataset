@@ -40,6 +40,7 @@ FROZEN = {
     'feature_schema_1.3.0.json': 'b6cc2516',
     'on_kayit/EK_M1a_KOSU_KARTI.md': '52d96aac7e674ce3', 'on_kayit/M1_MODELLEME_5_9.md': '00bb7ee1a3807170',
     'on_kayit/EK_M1b_KOSU_KARTI.md': '4406c9ed5d783716b54872f79a0c19a4606d56e09da67880d56a4974be8a0bf3', 'on_kayit/DONDURMA_KAYDI_M1b.md': 'd75e9b91b20e5ac35d51ec85d4d1a45cfaf3b2088b00c894d333488ad4bd5019',
+    'on_kayit/chain_manifest_ieee14_dsa.json': '97f0963f6715fe97a54e5e61b904622e9bbaf7cae7c81af33ccf06c41fa265e5',
     'on_kayit/IEEE39_VERI_SOZLESMESI.md': '35e7810f942ef0d1', 'on_kayit/VERI_URETIMI_TANIMLARI_IEEE39_v0.2.md': '3de0e46926c8ee76',
     'on_kayit/DONDURMA_KAYDI_IEEE39_SOZLESME.md': '43bac5509f5e39c9',
     'on_kayit/IEEE39_SOZLESME_DEGISIKLIK_S5.md': 'ed7ebe68a410c036a7e4fc4642ad8deae9840683cda53091dcc3f851370059dc',
@@ -58,6 +59,10 @@ FROZEN = {
     'runs/ieee39_ba3/ba3_compare.json': 'f2b6b06e', 'kaynaklar/case39/case39.m': '440833f9',
 }
 for rel, h in FROZEN.items(): check(rel, h, 'dondurulmuş')
+# 3b) M1 zincir manifesti, DSA bileşeni (EK_M1a §13)
+CM = json.load(open(P('on_kayit/chain_manifest_ieee14_dsa.json'), encoding='utf-8'))
+for rel, h in {**CM['kosu_klasoru_sha256'], **CM['kart']}.items(): check(rel, h, 'zincir DSA')
+for n, h in CM['kod_sha256'].items(): check('generator/' + n, h, 'zincir DSA kod')
 # 4) σ kaynak arşivi kendi SHA256SUMS listesiyle
 for line in open(P('kaynaklar/sigma/SHA256SUMS'), encoding='utf-8'):
     h, name = line.split(maxsplit=1); check('kaynaklar/sigma/' + name.strip().lstrip('*'), h, 'σ arşivi')
