@@ -1,0 +1,321 @@
+{
+ "ABL-J_incl_virtual": {
+  "capture_c3_sp1": {
+   "ci": [
+    0.40597539543058,
+    0.5081669691470054
+   ],
+   "degenerate_arm": false,
+   "n": 562,
+   "n_boot_undefined": 0,
+   "n_groups": 6,
+   "value": 0.4679715302491103
+  },
+  "capture_core_sp1": {
+   "ci": [
+    0.44728079911209767,
+    0.5287066055930568
+   ],
+   "degenerate_arm": false,
+   "n": 1755,
+   "n_boot_undefined": 0,
+   "n_groups": 6,
+   "value": 0.4894586894586895
+  },
+  "delta_capture_c3_sp1_vs_reference": {
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "n_boot_undefined": 0,
+   "value": 0.0
+  },
+  "fa_clean_spstar": {
+   "ci": [
+    0.047769463149155984,
+    0.054982817869415807
+   ],
+   "degenerate_arm": false,
+   "n": 585,
+   "n_boot_undefined": 0,
+   "n_groups": 6,
+   "value": 0.05128205128205128
+  },
+  "pr_auc_clean_vs_core": {
+   "ci": [
+    0.9233375916782023,
+    0.9339753028917823
+   ],
+   "n_boot_undefined": 0,
+   "n_neg": 720,
+   "n_pos": 2160,
+   "prevalence": 0.75,
+   "value": 0.9285537422450336
+  },
+  "roc_auc_clean_vs_core": {
+   "ci": [
+    0.780527893572127,
+    0.8054816443004782
+   ],
+   "n_boot_undefined": 0,
+   "n_neg": 720,
+   "n_pos": 2160,
+   "prevalence": 0.75,
+   "value": 0.7928841949588478
+  }
+ },
+ "ABL-noJ": {
+  "capture_c3_sp1": {
+   "ci": [
+    0.4007029876977153,
+    0.5075670422088226
+   ],
+   "degenerate_arm": false,
+   "n": 562,
+   "n_boot_undefined": 0,
+   "n_groups": 6,
+   "value": 0.4501779359430605
+  },
+  "capture_core_sp1": {
+   "ci": [
+    0.43701226309921964,
+    0.5398365978284011
+   ],
+   "degenerate_arm": false,
+   "n": 1755,
+   "n_boot_undefined": 0,
+   "n_groups": 6,
+   "value": 0.4866096866096866
+  },
+  "delta_capture_c3_sp1_vs_reference": {
+   "ci": [
+    -0.0513274336283186,
+    0.018248175182481785
+   ],
+   "n_boot_undefined": 0,
+   "value": -0.01779359430604982
+  },
+  "fa_clean_spstar": {
+   "ci": [
+    0.043327556325823226,
+    0.05381944444444445
+   ],
+   "degenerate_arm": false,
+   "n": 585,
+   "n_boot_undefined": 0,
+   "n_groups": 6,
+   "value": 0.05128205128205128
+  },
+  "pr_auc_clean_vs_core": {
+   "ci": [
+    0.9221991165232737,
+    0.934701580301994
+   ],
+   "n_boot_undefined": 0,
+   "n_neg": 720,
+   "n_pos": 2160,
+   "prevalence": 0.75,
+   "value": 0.9282469884755343
+  },
+  "roc_auc_clean_vs_core": {
+   "ci": [
+    0.7772004142864495,
+    0.8078966142218109
+   ],
+   "n_boot_undefined": 0,
+   "n_neg": 720,
+   "n_pos": 2160,
+   "prevalence": 0.75,
+   "value": 0.7921794624485596
+  }
+ },
+ "ABL-no_teldiff": {
+  "capture_c3_sp1": {
+   "ci": [
+    0.43333333333333335,
+    0.5
+   ],
+   "degenerate_arm": false,
+   "n": 562,
+   "n_boot_undefined": 0,
+   "n_groups": 6,
+   "value": 0.4679715302491103
+  },
+  "capture_core_sp1": {
+   "ci": [
+    0.45819397993311034,
+    0.5307310235569639
+   ],
+   "degenerate_arm": false,
+   "n": 1755,
+   "n_boot_undefined": 0,
+   "n_groups": 6,
+   "value": 0.4962962962962963
+  },
+  "delta_capture_c3_sp1_vs_reference": {
+   "ci": [
+    -0.024866785079928955,
+    0.043936731107205584
+   ],
+   "n_boot_undefined": 0,
+   "value": 0.0
+  },
+  "fa_clean_spstar": {
+   "ci": [
+    0.043327556325823226,
+    0.05653710247349823
+   ],
+   "degenerate_arm": false,
+   "n": 585,
+   "n_boot_undefined": 0,
+   "n_groups": 6,
+   "value": 0.04957264957264957
+  },
+  "pr_auc_clean_vs_core": {
+   "ci": [
+    0.9228684159701801,
+    0.9339136131444855
+   ],
+   "n_boot_undefined": 0,
+   "n_neg": 720,
+   "n_pos": 2160,
+   "prevalence": 0.75,
+   "value": 0.9283268791645836
+  },
+  "roc_auc_clean_vs_core": {
+   "ci": [
+    0.7794950723071381,
+    0.8046335929867859
+   ],
+   "n_boot_undefined": 0,
+   "n_neg": 720,
+   "n_pos": 2160,
+   "prevalence": 0.75,
+   "value": 0.7920007073045268
+  }
+ },
+ "ABL-no_topo": {
+  "capture_c3_sp1": {
+   "ci": [
+    0.40597539543058,
+    0.5081669691470054
+   ],
+   "degenerate_arm": false,
+   "n": 562,
+   "n_boot_undefined": 0,
+   "n_groups": 6,
+   "value": 0.4679715302491103
+  },
+  "capture_core_sp1": {
+   "ci": [
+    0.44728079911209767,
+    0.5287066055930568
+   ],
+   "degenerate_arm": false,
+   "n": 1755,
+   "n_boot_undefined": 0,
+   "n_groups": 6,
+   "value": 0.4894586894586895
+  },
+  "delta_capture_c3_sp1_vs_reference": {
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "n_boot_undefined": 0,
+   "value": 0.0
+  },
+  "fa_clean_spstar": {
+   "ci": [
+    0.047769463149155984,
+    0.054982817869415807
+   ],
+   "degenerate_arm": false,
+   "n": 585,
+   "n_boot_undefined": 0,
+   "n_groups": 6,
+   "value": 0.05128205128205128
+  },
+  "pr_auc_clean_vs_core": {
+   "ci": [
+    0.9233375916782023,
+    0.9339753028917823
+   ],
+   "n_boot_undefined": 0,
+   "n_neg": 720,
+   "n_pos": 2160,
+   "prevalence": 0.75,
+   "value": 0.9285537422450336
+  },
+  "roc_auc_clean_vs_core": {
+   "ci": [
+    0.780527893572127,
+    0.8054816443004782
+   ],
+   "n_boot_undefined": 0,
+   "n_neg": 720,
+   "n_pos": 2160,
+   "prevalence": 0.75,
+   "value": 0.7928841949588478
+  }
+ },
+ "dry": true,
+ "note": "M-GB-full seçilen konfigürasyonuyla sabit (yeni arama yok); ana kolu hafifçe kayırır (kart §6.1, D7); J(sanal dahil): kayıtlı J = sanal kanallar dahil (ölçüldü)",
+ "reference_M-GB-full": {
+  "capture_c3_sp1": {
+   "ci": [
+    0.40597539543058,
+    0.5081669691470054
+   ],
+   "degenerate_arm": false,
+   "n": 562,
+   "n_boot_undefined": 0,
+   "n_groups": 6,
+   "value": 0.4679715302491103
+  },
+  "capture_core_sp1": {
+   "ci": [
+    0.44728079911209767,
+    0.5287066055930568
+   ],
+   "degenerate_arm": false,
+   "n": 1755,
+   "n_boot_undefined": 0,
+   "n_groups": 6,
+   "value": 0.4894586894586895
+  },
+  "fa_clean_spstar": {
+   "ci": [
+    0.047769463149155984,
+    0.054982817869415807
+   ],
+   "degenerate_arm": false,
+   "n": 585,
+   "n_boot_undefined": 0,
+   "n_groups": 6,
+   "value": 0.05128205128205128
+  },
+  "pr_auc_clean_vs_core": {
+   "ci": [
+    0.9233375916782023,
+    0.9339753028917823
+   ],
+   "n_boot_undefined": 0,
+   "n_neg": 720,
+   "n_pos": 2160,
+   "prevalence": 0.75,
+   "value": 0.9285537422450336
+  },
+  "roc_auc_clean_vs_core": {
+   "ci": [
+    0.780527893572127,
+    0.8054816443004782
+   ],
+   "n_boot_undefined": 0,
+   "n_neg": 720,
+   "n_pos": 2160,
+   "prevalence": 0.75,
+   "value": 0.7928841949588478
+  }
+ }
+}

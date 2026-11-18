@@ -1,0 +1,70 @@
+{
+ "dry": true,
+ "expected": {
+  "train": {
+   "sa": 8640,
+   "sb": 69157,
+   "total": 77797
+  },
+  "val": {
+   "excl_sb": 2154,
+   "sa": 2160,
+   "sb": 17286,
+   "total": 19446
+  }
+ },
+ "train": {
+  "counts": {
+   "excluded": {
+    "a": {},
+    "b": {
+     "C2-R": {
+      "feasible=0": 696
+     },
+     "C3": {
+      "feasible=0": 13
+     },
+     "D1": {
+      "se_code:nonconv": 2,
+      "se_code:unobservable": 2
+     },
+     "D2": {
+      "se_code:unobservable": 1
+     }
+    }
+   },
+   "n_excluded_sa": 0,
+   "n_excluded_sb": 714,
+   "n_sa": 720,
+   "n_sb": 5766,
+   "n_total": 6486
+  },
+  "n_rows": 6486
+ },
+ "val": {
+  "counts": {
+   "excluded": {
+    "a": {},
+    "b": {
+     "C2-R": {
+      "feasible=0": 692
+     },
+     "C3": {
+      "feasible=0": 28
+     },
+     "D1": {
+      "se_code:nonconv": 1,
+      "se_code:unobservable": 1
+     }
+    }
+   },
+   "n_excluded_sa": 0,
+   "n_excluded_sb": 722,
+   "n_sa": 720,
+   "n_sb": 5758,
+   "n_total": 6478
+  },
+  "n_rows": 6478
+ },
+ "val_is_pseudo": true
+}

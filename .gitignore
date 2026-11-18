@@ -35,3 +35,9 @@ runs/join_codetest_*/
 runs/*_join_v1*/join_table.npz
 runs/baseline_codetest_*/
 runs/*_baseline_v1*/*.npz
+
+# M1-b (kart §9: oof/val skor npz git dışı; kuru koşu modelleri ve npz izlenmez, SHA manifestlerde)
+runs/m1_clf_v1/*.npz
+runs/m1b_dry_*/*.npz
+runs/m1b_dry_*/*.joblib
+runs/m1b_codetest/ct_stop_*/

@@ -1,0 +1,848 @@
+{
+ "all_pass": true,
+ "card_sha256": "4406c9ed5d783716b54872f79a0c19a4606d56e09da67880d56a4974be8a0bf3",
+ "code_sha256": {
+  "code_test_m1b.py": "078619ecf78aaaf8dbdb5d4ec5ae282ebb7637a8422e21df8c8d13a6c02b39cd",
+  "m1b_clf.py": "318762a6a264ec5b8baf2cf694579a915737d5b7cff33a2f4311f0529ac07307",
+  "m1b_common.py": "11809480e566a279f9fdded24cd8da8db43ebf16a7d24019b8c138720e61666d",
+  "m1b_loc.py": "4204cb24671aff7e5eef7548f04f83f2ec4ed70cf830aa93c9c0c8a76bd088f4"
+ },
+ "code_test": "M1-b CT1-CT10",
+ "dry_dir": "runs/m1b_dry_ct10_c",
+ "no_validation_metric_computed": true,
+ "only_train_groups_opened": true,
+ "per_ct_pass": {
+  "CT1": true,
+  "CT10": true,
+  "CT2": true,
+  "CT3": true,
+  "CT4": true,
+  "CT5": true,
+  "CT6": true,
+  "CT7": true,
+  "CT8": true,
+  "CT9": true
+ },
+ "results": {
+  "CT1": {
+   "checks": {
+    "adim0_real_without_annex_stops": true,
+    "cal_label": true,
+    "cal_record": true,
+    "features_primary.npz": true,
+    "guard_opened_only_train_named": true,
+    "join_table.npz": true,
+    "labels.json": true,
+    "no_group_arg": true,
+    "no_np_load_during_refusals": true,
+    "points.json": true,
+    "positive_control_train_opened": true,
+    "real_env_all_groups": true,
+    "real_env_refuses_cal": true,
+    "real_env_refuses_test": true,
+    "strata_ids.npz": true,
+    "test_group_arg": true,
+    "test_label": true,
+    "test_record": true,
+    "train_group_not_named_in_dry": true,
+    "val_group_in_train_role": true,
+    "val_label_in_dry": true,
+    "val_record_in_dry": true
+   },
+   "denied_log": [
+    "records_g1.npz",
+    "records_g0.npz",
+    "records_g8.npz",
+    "labels_loc_sb_g1.npz",
+    "labels_loc_sa_g0.npz",
+    "labels_loc_sb_g8.npz",
+    "records_g4.npz",
+    "labels.json",
+    "points.json",
+    "join_table.npz",
+    "strata_ids.npz",
+    "features_primary.npz"
+   ],
+   "forbidden_mixed_files_never_opened": true,
+   "pass_": true,
+   "seconds": 0.3
+  },
+  "CT10": {
+   "checks": {
+    "access_log_bad": [],
+    "access_log_groups": [
+     2,
+     3,
+     4
+    ],
+    "access_log_only_train_group_files": true,
+    "all_files_created": true,
+    "arms_with_cv_trials": [
+     "L-MULTI",
+     "L-RES-GB",
+     "M-GB-full",
+     "M-GB-res",
+     "M-GB-z",
+     "M-LR",
+     "M-MASK-GB",
+     "M-MASK-LR",
+     "M-MLP"
+    ],
+    "dry_dir_dry_flag": true,
+    "dry_peak_memory_bytes": 299257856,
+    "dry_wall_s": 233.9,
+    "missing_files": [],
+    "n_cv_trials": 54,
+    "returncode": 0,
+    "run_log_events": [
+     "start",
+     "train_loaded",
+     "dstar_selected",
+     "models_written",
+     "done"
+    ],
+    "stderr_tail": "",
+    "stdout_tail": "23:32:18 +     97s]   M-GB-z kat 2 tamam (97s)\n[23:32:18 +     97s] M-GB-z: en iyi config 1 S_det=0.3287934476389485 (12s)\n[23:32:20 +     99s]   M-MASK-GB kat 0 tamam (99s)\n[23:32:22 +    101s]   M-MASK-GB kat 1 tamam (101s)\n[23:32:24 +    103s]   M-MASK-GB kat 2 tamam (103s)\n[23:32:24 +    103s] M-MASK-GB: en iyi config 1 S_det=0.0 (5s)\n[23:32:26 +    105s]   M-MLP kat 0 tamam (105s)\n[23:32:28 +    107s]   M-MLP kat 1 tamam (107s)\n[23:32:30 +    109s]   M-MLP kat 2 tamam (109s)\n[23:32:30 +    109s] M-MLP: en iyi config 1 S_det=0.12476835872421611 (6s)\n[23:32:30 +    109s] M-LR: 1 tohum uydurma tamam\n[23:32:30 +    109s] M-MASK-LR: 1 tohum uydurma tamam\n[23:32:36 +    116s] M-GB-res: 1 tohum uydurma tamam\n[23:32:45 +    125s] M-GB-full: 1 tohum uydurma tamam\n[23:32:47 +    127s] M-GB-z: 1 tohum uydurma tamam\n[23:32:48 +    128s] M-MASK-GB: 1 tohum uydurma tamam\n[23:32:50 +    129s] M-MLP: 1 tohum uydurma tamam\n[23:33:37 +    176s] ablation ve K-SHUF tamam\n[23:33:37 +    176s] yerelleştirme satırları: 128693 (saldırılı kayıt 1444; pozitif 47541; S_loc satırı 45680)\n[23:34:05 +    204s] L*: L-MULTI (S_loc: 0.6188783972486843)\n[23:34:19 +    219s] eğitim aşaması tamam; model dosyaları yazılıyor\n[23:34:22 +    221s] doğrulama yükleniyor (KURU KOŞU: sahte doğrulama = eğitim grubu)\n[23:34:22 +    221s] S-a: 120 satır yüklendi\n[23:34:22 +    221s] S-b: 958 satır yüklendi\n[23:34:23 +    223s] doğrulama puanlama ve eşik hazırlığı tamam\n[23:34:32 +    231s] tamam: runs/m1b_dry_ct10_c\n",
+    "verdicts_dry_not_scientific": {
+     "h7a": "gecti",
+     "h7b": "gecmedi",
+     "h7c": "gecti"
+    },
+    "version_compat": {
+     "matches_card": true,
+     "numpy": "2.3.5",
+     "python": "3.12.10",
+     "scipy": "1.17.0",
+     "sklearn": "1.7.2"
+    }
+   },
+   "pass_": true,
+   "seconds": 234.0
+  },
+  "CT2": {
+   "checks": {
+    "columns_use_only_allowed_source_fields": true,
+    "constant": true,
+    "design_deterministic": true,
+    "permute": true,
+    "poison": true,
+    "positive_control_allowed_field_changes_matrix": true,
+    "reporting_fields_not_in_allow": true,
+    "t7": true,
+    "t7_negative_forbidden_h_true_caught": true,
+    "t7_negative_not_in_schema_caught": true,
+    "t7_positive": true
+   },
+   "pass_": true,
+   "seconds": 3.2
+  },
+  "CT3": {
+   "checks": {
+    "c_A_equals_family_expectation": true,
+    "expected_counts_train_77797": true,
+    "facts_section_15": {
+     "G1_CHANNELS_constants": [
+      0,
+      14,
+      28,
+      42,
+      43,
+      62,
+      63,
+      82,
+      87
+     ],
+     "G1_all_attackable": true,
+     "G1_equals_card_quote": true,
+     "GEN_TEL": {
+      "0": 0,
+      "1": 1,
+      "2": 2,
+      "5": 3,
+      "7": 4
+     },
+     "M_WLS": 82,
+     "access_model_by_family": {
+      "C1": {
+       "full": 8640
+      },
+      "C2-F": {
+       "full": 8640
+      },
+      "C2-R": {
+       "rtu": 324
+      },
+      "C2-V": {
+       "v_safe": 8640
+      },
+      "C2o": {
+       "full": 8640
+      },
+      "C3": {
+       "full": 8382
+      },
+      "D1": {
+       "none": 8620
+      },
+      "D2": {
+       "none": 8631
+      },
+      "D3": {
+       "full": 8640
+      },
+      "clean": {
+       "": 8640
+      }
+     },
+     "channel_meta_in_constants": false,
+     "clean_rows_by_event": {
+      "drift": 1440,
+      "loadstep": 4320,
+      "n1": 1440,
+      "none": 1440
+     },
+     "dos_by_family": {
+      "C1": [
+       0
+      ],
+      "C2-F": [
+       0
+      ],
+      "C2-R": [
+       0
+      ],
+      "C2-V": [
+       0
+      ],
+      "C2o": [
+       0
+      ],
+      "C3": [
+       0
+      ],
+      "D1": [
+       1
+      ],
+      "D2": [
+       1
+      ],
+      "D3": [
+       1
+      ],
+      "clean": [
+       0
+      ]
+     },
+     "feature_seconds": 21.3,
+     "kappa_id": "Line_1@1",
+     "load_seconds": 5.3,
+     "max_abs_J_stored_minus_excl_virtual": 0.002866082511047807,
+     "max_abs_J_stored_minus_incl_virtual": 2.2737367544323206e-13,
+     "mean_eligible_channels_attacked": 89.17003814587909,
+     "mean_eligible_wls_attacked": 79.24588679536085,
+     "n_attacked_records_loc": 51906,
+     "n_channel_rows_total": 4628460,
+     "n_core_sp1": 21357,
+     "partial_fit_signature": "(self, X, y, sample_weight=None, classes=None)",
+     "r_N_len": 82,
+     "r_NaN_only_where_mask_avail_0": true,
+     "r_len": 82,
+     "sigma_equals_SIG_all_rows": true,
+     "stealth_pass_by_family_sp1": {
+      "C1": [
+       299,
+       8640
+      ],
+      "C2-F": [
+       7102,
+       8640
+      ],
+      "C2-R": [
+       264,
+       324
+      ],
+      "C2-V": [
+       7101,
+       8640
+      ],
+      "C2o": [
+       7099,
+       8640
+      ],
+      "C3": [
+       6890,
+       8382
+      ],
+      "D1": [
+       7339,
+       8620
+      ],
+      "D2": [
+       7225,
+       8631
+      ],
+      "D3": [
+       7164,
+       8640
+      ]
+     },
+     "stealth_pass_equals_spstar_S_b_train": {
+      "agreement": 1.0,
+      "n": 69157,
+      "stealth_pass_values": [
+       0,
+       1
+      ]
+     },
+     "stored_J_includes_virtual": true,
+     "telemetry_channels": {
+      "KIND_82_92": [
+       "Pg",
+       "Pg",
+       "Pg",
+       "Pg",
+       "Pg",
+       "Qg",
+       "Qg",
+       "Qg",
+       "Qg",
+       "Qg"
+      ],
+      "bus1(idx0)": [
+       82,
+       87
+      ],
+      "bus8(idx7)": [
+       86,
+       91
+      ]
+     },
+     "train_layer_counts": {
+      "C1": 8640,
+      "C2-F": 8640,
+      "C2-R": 324,
+      "C2-V": 8640,
+      "C2o": 8640,
+      "C3": 8382,
+      "D1": 8620,
+      "D2": 8631,
+      "D3": 8640,
+      "clean": 8640
+     },
+     "virtual_channels": [
+      20,
+      34
+     ],
+     "y_channel_dtype_shape": [
+      "bool",
+      [
+       77797,
+       92
+      ]
+     ],
+     "z_len": 92
+    },
+    "n1_records_included": true,
+    "n_sa": 8640,
+    "n_sb": 69157,
+    "n_total": 77797,
+    "neg_c_A_family_mismatch_stops": true,
+    "neg_labels_loc_record_id_mismatch_stops": true,
+    "neg_sha_mismatch_stops": true,
+    "neg_y_channel_outside_eligible_stops": true,
+    "row_set_record_id_equals_labels_loc": true,
+    "y_channel_rows_equal_attacked": true,
+    "y_channel_subset_of_eligible": true
+   },
+   "pass_": true,
+   "seconds": 27.1
+  },
+  "CT4": {
+   "checks": {
+    "h_equals_z_minus_r_max_abs_diff": 5.551115123125783e-17,
+    "h_equals_z_minus_r_within_1e-8": true,
+    "n_rows_with_missing_wls": 25825,
+    "nan_only_at_missing_telemetry_zs": true,
+    "neg_nan_in_available_channel_caught": true,
+    "neg_tampered_r_caught": true,
+    "no_nan_inf_elsewhere": true,
+    "r_N_zero_at_missing_wls": true,
+    "r_N_zero_at_virtual": true,
+    "scaled_design_finite": true,
+    "tree_design_finite": true,
+    "z_eq_h_at_missing_wls": true
+   },
+   "pass_": true,
+   "seconds": 1.7
+  },
+  "CT5": {
+   "checks": {
+    "bands_per_fold": [
+     [
+      9,
+      7,
+      8
+     ],
+     [
+      7,
+      11,
+      6
+     ],
+     [
+      8,
+      6,
+      10
+     ]
+    ],
+    "dry_pseudo_group_folds_ok": true,
+    "each_group_in_one_fold": true,
+    "equals_direct_sklearn_call": true,
+    "every_row_in_exactly_one_test_fold": true,
+    "folds_disjoint_groups": true,
+    "n_groups_per_fold": [
+     24,
+     24,
+     24
+    ],
+    "n_rows_per_fold": [
+     25939,
+     25914,
+     25944
+    ],
+    "record_order_sorted_by_stage_then_group": true,
+    "reproducible": true
+   },
+   "pass_": true,
+   "seconds": 0.4
+  },
+  "CT6": {
+   "checks": {
+    "bonferroni_percentiles": true,
+    "boot_draw_procedure_manual": true,
+    "boot_weights_band_totals": true,
+    "boot_weights_reproducible": true,
+    "group_sufficient_stats_equal_direct_computation": true,
+    "loc_engine_equals_bruteforce": true,
+    "loc_selection_argmax_first_rule_major": true,
+    "mask_rep_R0_no_k_limit": true,
+    "mask_rep_ineligible_never_selected": true,
+    "mask_rep_rK_counts_wls_only": true,
+    "point_rate_direct": true,
+    "quantile_higher_known": true,
+    "quantile_uses_1_minus_p": true,
+    "threshold_reestablished_each_sample": true,
+    "undefined_when_threshold_is_700": true,
+    "weighted_threshold_equals_replicated_data": true
+   },
+   "pass_": true,
+   "seconds": 0.1
+  },
+  "CT7": {
+   "checks": {
+    "best_epoch_weights_restored": true,
+    "card_claim_n_iter_increments_each_call": false,
+    "epoch_counter_used_instead": true,
+    "hgb_five_seeds_identical": true,
+    "hgb_same_seed_bitwise": true,
+    "lr_five_seeds_identical": true,
+    "lr_same_seed_bitwise": true,
+    "mlp_info": {
+     "best_epoch": 40,
+     "best_stop_loss": 0.5443520834336973,
+     "converged": false,
+     "hit_max_epochs": true,
+     "inner_train_fraction": 0.9,
+     "n_epochs_run": 40,
+     "n_inner_stop": 90,
+     "n_inner_train": 810,
+     "stop_loss_curve_last": [
+      0.5511372814560319,
+      0.5476987009119874,
+      0.5443520834336973
+     ],
+     "t_": 32400
+    },
+    "mlp_same_seed_bitwise": true,
+    "multilabel_partial_fit_ok": true,
+    "observed_loss_curve_len_per_call": [
+     1,
+     2,
+     3
+    ],
+    "observed_n_iter_per_call": [
+     1,
+     1,
+     1
+    ],
+    "observed_t_per_call": [
+     900,
+     1800,
+     2700
+    ],
+    "partial_fit_accepts_sample_weight": true,
+    "partial_fit_signature_has_sample_weight": true,
+    "train_fraction_090": true
+   },
+   "finding": "sklearn 1.7.2: MLPClassifier.partial_fit her çağrıda n_iter_ = 0 sonra +1 (n_iter_ == 1 kalır); kartın \"n_iter_ her çağrıda bir artar\" ifadesi doğru değil. Devir sayacı kodda tutulur; t_ ve len(loss_curve_) artar.",
+   "pass_": true,
+   "seconds": 1.1
+  },
+  "CT8": {
+   "checks": {
+    "h7a_defined_lt5pct_samples": true,
+    "h7a_end_to_end_pass": true,
+    "h7a_end_to_end_uninformative_fails": true,
+    "h7a_fail_delta0": true,
+    "h7a_fail_delta_J": true,
+    "h7a_pass": true,
+    "h7a_undefined_BJ_threshold_700": true,
+    "h7a_undefined_gt5pct_samples": true,
+    "h7a_undefined_no_positives": true,
+    "h7b_bonferroni_wider_than_95": true,
+    "h7b_fail": true,
+    "h7b_pass": true,
+    "h7b_undefined_empty_event": true,
+    "h7b_undefined_gt5pct": true,
+    "h7c_fail_with_direction": true,
+    "h7c_pass": true,
+    "h7c_strong_pass": true,
+    "h7c_undefined_gt5pct": true,
+    "h7c_undefined_no_attacked_channels": true
+   },
+   "pass_": true,
+   "seconds": 0.1
+  },
+  "CT9": {
+   "checks": {
+    "bonferroni_interval_known": true,
+    "delta0_cap_fa": [
+     0.8,
+     0.2,
+     5.0
+    ],
+    "delta0_known_value": true,
+    "kshuf_auc": 0.523785583128675,
+    "kshuf_auc_near_half_on_nonleaky_synthetic": true,
+    "kshuf_different_seed_differs": true,
+    "kshuf_order_and_seed_manual": true,
+    "kshuf_preserves_group_label_counts": true,
+    "kshuf_reproducible": true,
+    "lshuf_ap": 0.10527959696545583,
+    "lshuf_ap_near_prior_on_nonleaky_synthetic": true,
+    "lshuf_order_and_seed_manual": true,
+    "lshuf_preserves_group_vector_multiset": true,
+    "lshuf_reproducible": true,
+    "prior_ap_uniform_equals_prevalence": true,
+    "spstar_known": true,
+    "subsample_all_positives_kept": true,
+    "subsample_at_most_30_negatives": true,
+    "subsample_manual_reconstruction": true,
+    "subsample_reproducible": true,
+    "subsample_seed_matters": true
+   },
+   "pass_": true,
+   "seconds": 0.2
+  },
+  "memory_probe": {
+   "channel_matrix_bytes": 444332160,
+   "channel_rows": 4628460,
+   "channel_rows_build_seconds": 1.9,
+   "detector_hgb_fit_100iter_seconds": 13.0,
+   "detector_hgb_fit_rows": 51858,
+   "detector_mlp_3epoch_seconds_largest_cfg": 4.0,
+   "lmulti_3epoch_seconds_largest_cfg": 4.4,
+   "lres_hgb_fit_100iter_seconds": 43.0,
+   "lres_hgb_fit_rows": 2167423,
+   "peak_bytes_after_channel_rows_and_full_design": 2612400128,
+   "peak_bytes_after_detector_hgb_fit": 2612400128,
+   "peak_bytes_after_detector_mlp_fit": 2612400128,
+   "peak_bytes_after_full_train_load_features_ct3_ct5": 2021941248,
+   "peak_bytes_after_lmulti_fit": 2612400128,
+   "peak_bytes_after_lres_hgb_fit": 2612400128,
+   "peak_bytes_after_subsample": 2612400128,
+   "peak_bytes_end_of_codetest_process": 2612400128,
+   "search_rows": 3247698,
+   "vfull_design_bytes": 304964240
+  }
+ },
+ "timing": {
+  "budget_x2_hours": 19.078184163714663,
+  "budget_x2_seconds": 68681.46298937278,
+  "card_planning_ceiling_hours": 24,
+  "caveats": [
+   "doğrusal ölçekleme varsayımı (satır sayısına); küçük/büyük örnek oranı ratio_small_over_large ile görülür",
+   "HGB/MLP yakınsama devir sayısı tam veride farklı olabilir; MLP için en kötü durum 300 devir (worst_case_300_epochs_factor)",
+   "tek süreç, BLAS = 1",
+   "makine yükü, bellek takası ve diske yazma hesaba katılmadı",
+   "tam saldırılı kayıt sayısı 52.000 sabit alındı (kod sınamasında eğitimde ölçülen: 51.906)"
+  ],
+  "data_load_features_channel_rows_seconds_full_train": 28.51826229095459,
+  "dry_validation_phase_seconds": 11.200000000000017,
+  "dry_wall_s": 231.2,
+  "exceeds_planning_ceiling": false,
+  "method": "örnek (24 eğitim grubu; ayrıca 6 gruplu ölçekleme kontrolü) üzerinde kol başına uydurma süresi ölçüldü; LR: 8 konfigürasyon + log C enterpolasyonu; HGB: saniye/(iterasyon·satır) × Σ max_iter(30 konfig) × tam satır; MLP: saniye/(devir·satır·parametre) × örnek ortalaması devir × 30 konfig × 3 kat; L-RES-GB: alt örnekli CV satırı = 52.000 saldırılı kayıt × (2/3) × örnekten kayıt başı alt örneklem satırı, son uydurma satırı = 52.000 × kayıt başı tüm satır; CV = 3 kat × 30 konfig; son uydurmalar 5 tohum; ablation (4) + K-SHUF (M-GB-full hızıyla) + L-SHUF; doğrulama aşaması = 5 × kuru koşu doğrulama aşaması süresi (B 200→1000) + L-RES-GB puanlama (2 geçiş) + 60 s; bütçe = 2 × ölçeklenmiş süre (kart §10)",
+  "per_arm_seconds_full": {
+   "L-MULTI": 4338.895706269062,
+   "L-RES-GB": 14255.182651561892,
+   "M-GB-full": 6665.051350120883,
+   "M-GB-res": 3468.102313325724,
+   "M-GB-z": 1293.0723524924683,
+   "M-LR": 312.8032456913593,
+   "M-MASK-GB": 1096.4262261499941,
+   "M-MASK-LR": 22.98075928387121,
+   "M-MLP": 2116.9413928164577,
+   "ablation_and_K-SHUF": 512.6962577016063
+  },
+  "probe": {
+   "arm_total_seconds_full": {
+    "L-MULTI": 4338.895706269062,
+    "L-RES-GB": 14255.182651561892,
+    "M-GB-full": 6665.051350120883,
+    "M-GB-res": 3468.102313325724,
+    "M-GB-z": 1293.0723524924683,
+    "M-LR": 312.8032456913593,
+    "M-MASK-GB": 1096.4262261499941,
+    "M-MASK-LR": 22.98075928387121,
+    "M-MLP": 2116.9413928164577,
+    "ablation_and_K-SHUF": 512.6962577016063
+   },
+   "arms": {
+    "L-MULTI": {
+     "c_epoch_row_param": 4.404660086244232e-10,
+     "cv_seconds_full": 4005.1344980945196,
+     "mean_epochs_to_stop_sample": 40.0,
+     "mean_params": 80955.73333333334,
+     "measured": [
+      {
+       "epochs": 23,
+       "hit_max": false,
+       "index": 7,
+       "params": 37248,
+       "sec_per_epoch_row_param": 6.390938887492293e-10,
+       "seconds": 5.682048559188843
+      },
+      {
+       "epochs": 57,
+       "hit_max": false,
+       "index": 22,
+       "params": 169984,
+       "sec_per_epoch_row_param": 2.4183812849961716e-10,
+       "seconds": 24.31740093231201
+      }
+     ],
+     "refit_5seed_seconds_full": 333.7612081745433,
+     "scaling": "detektör MLP ile aynı yöntem; 92 çıkışlı"
+    },
+    "L-RES-GB": {
+     "assumed_full_attacked_records": 52000.0,
+     "cv_seconds_full": 12479.628977635322,
+     "full_rows_cv_fold_train_est": 2172698.3099188684,
+     "full_rows_final_fit_est": 4636847.545817194,
+     "lshuf_seconds_full": 295.9256123210952,
+     "measured_fit_seconds": {
+      "16": 29.9,
+      "2": 92.72,
+      "4": 59.59,
+      "9": 73.03
+     },
+     "predict_seconds_per_row": 3.4563932418823244e-05,
+     "refit_5seed_seconds_full": 1479.628061605476,
+     "rows_per_record_all": 89.1701451118691,
+     "rows_per_record_search": 62.673989709198125,
+     "rows_sample_search": 1084072,
+     "scaling": "saniye/(iterasyon·satır) ortalaması; tam satır sayısı = 52.000 saldırılı kayıt (kart tahmini) × örnekten kayıt başı satır",
+     "seconds_per_iter_row": 2.073213808795992e-07
+    },
+    "M-GB-full": {
+     "cv_seconds_full": 6152.355092419277,
+     "measured_fit_seconds": {
+      "13": 23.8,
+      "2": 5.24,
+      "23": 44.06,
+      "3": 32.35,
+      "4": 9.78
+     },
+     "refit_5seed_seconds_full": 512.6962577016063,
+     "scaling": "saniye/(iterasyon·satır) ortalaması × Σ max_iter × satır",
+     "seconds_per_iter_row": 3.5848668966096752e-06
+    },
+    "M-GB-res": {
+     "cv_seconds_full": 3201.325212300668,
+     "measured_fit_seconds": {
+      "13": 13.67,
+      "2": 2.74,
+      "23": 22.61,
+      "3": 15.94,
+      "4": 5.15
+     },
+     "refit_5seed_seconds_full": 266.77710102505574,
+     "scaling": "saniye/(iterasyon·satır) ortalaması × Σ max_iter × satır",
+     "seconds_per_iter_row": 1.8653547473225898e-06
+    },
+    "M-GB-z": {
+     "cv_seconds_full": 1193.6052484545862,
+     "measured_fit_seconds": {
+      "13": 4.71,
+      "2": 1.08,
+      "23": 8.32,
+      "3": 5.81,
+      "4": 2.05
+     },
+     "refit_5seed_seconds_full": 99.4671040378822,
+     "scaling": "saniye/(iterasyon·satır) ortalaması × Σ max_iter × satır",
+     "seconds_per_iter_row": 6.954923567524164e-07
+    },
+    "M-LR": {
+     "cv_seconds_full": 289.484769974179,
+     "measured_fit_seconds": {
+      "15": 0.15,
+      "22": 1.42,
+      "23": 0.72,
+      "26": 1.45,
+      "3": 1.49,
+      "4": 1.48,
+      "7": 1.28,
+      "8": 0.3
+     },
+     "n_iter": [
+      25,
+      52,
+      132,
+      232,
+      266,
+      285,
+      279,
+      268
+     ],
+     "refit_5seed_seconds_full": 23.31847571718027,
+     "scaling": "doğrusal satır sayısı; log C enterpolasyonu"
+    },
+    "M-MASK-GB": {
+     "cv_seconds_full": 1012.0857472153791,
+     "measured_fit_seconds": {
+      "13": 5.09,
+      "2": 0.96,
+      "23": 5.48,
+      "3": 5.0,
+      "4": 2.05
+     },
+     "refit_5seed_seconds_full": 84.34047893461494,
+     "scaling": "saniye/(iterasyon·satır) ortalaması × Σ max_iter × satır",
+     "seconds_per_iter_row": 5.897242010938895e-07
+    },
+    "M-MASK-LR": {
+     "cv_seconds_full": 21.244110279291963,
+     "measured_fit_seconds": {
+      "15": 0.05,
+      "22": 0.08,
+      "23": 0.08,
+      "26": 0.09,
+      "3": 0.08,
+      "4": 0.08,
+      "7": 0.08,
+      "8": 0.07
+     },
+     "n_iter": [
+      19,
+      28,
+      29,
+      29,
+      29,
+      29,
+      29,
+      29
+     ],
+     "refit_5seed_seconds_full": 1.7366490045792453,
+     "scaling": "doğrusal satır sayısı; log C enterpolasyonu"
+    },
+    "M-MLP": {
+     "c_epoch_row_param": 1.7014815674055309e-10,
+     "cv_seconds_full": 1954.0997472151919,
+     "mean_epochs_to_stop_sample": 28.666666666666668,
+     "mean_params": 95364.26666666666,
+     "measured": [
+      {
+       "epochs": 26,
+       "hit_max": false,
+       "index": 15,
+       "params": 31424,
+       "sec_per_epoch_row_param": 1.972592597064089e-10,
+       "seconds": 2.507171869277954
+      },
+      {
+       "epochs": 37,
+       "hit_max": false,
+       "index": 13,
+       "params": 95744,
+       "sec_per_epoch_row_param": 1.7472675377214674e-10,
+       "seconds": 9.629075527191162
+      },
+      {
+       "epochs": 23,
+       "hit_max": false,
+       "index": 7,
+       "params": 191232,
+       "sec_per_epoch_row_param": 1.3845845674310362e-10,
+       "seconds": 9.473703384399414
+      }
+     ],
+     "refit_5seed_seconds_full": 162.84164560126598,
+     "scaling": "saniye/(devir·satır·parametre) × ortalama devir × 30 konfig × 3 kat; devir sayısı örnekten (tam veride farklı olabilir)",
+     "worst_case_300_epochs_factor": 10.465116279069766
+    }
+   },
+   "method": {},
+   "n_fold_train_rows_sample": 17285,
+   "n_rows_sample": 25924,
+   "probe_seconds": 737.3,
+   "sample_feature_and_design_seconds_scaled": null,
+   "sample_groups": [
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    11,
+    12,
+    14,
+    16,
+    18,
+    19,
+    21,
+    24,
+    25,
+    26,
+    29,
+    31,
+    32,
+    33,
+    35,
+    36,
+    37,
+    38
+   ]
+  },
+  "probe_small_for_scaling_check": {
+   "n_rows_sample": 6471,
+   "per_arm_seconds_full": {
+    "L-MULTI": 4437.962134725813,
+    "L-RES-GB": 15345.122923377907,
+    "M-GB-full": 11755.935891458983,
+    "M-GB-res": 5986.787872075639,
+    "M-GB-z": 2373.549505796328,
+    "M-LR": 474.8773465226566,
+    "M-MASK-GB": 1501.012727005864,
+    "M-MASK-LR": 24.57348971379423,
+    "M-MLP": 2500.8245324651643,
+    "ablation_and_K-SHUF": 904.3027608814604
+   },
+   "ratio_small_over_large": 1.3292866261645127,
+   "total_search_and_refit_seconds": 45304.94918402361
+  },
+  "search_and_refit_total_seconds": 34082.15225541332,
+  "total_estimate_hours": 9.539092081857332,
+  "total_estimate_seconds": 34340.73149468639,
+  "validation_phase_estimate_seconds": 230.06097698211678
+ }
+}

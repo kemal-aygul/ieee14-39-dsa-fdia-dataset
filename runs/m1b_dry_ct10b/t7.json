@@ -1,0 +1,25 @@
+{
+ "dry": true,
+ "meta_fields_not_features": true,
+ "negative_forbidden_h_true": {
+  "bad_columns": [
+   "sızıntı"
+  ],
+  "duplicate_names": false,
+  "pass_": false
+ },
+ "negative_not_in_schema": {
+  "bad_columns": [
+   "şema_dışı"
+  ],
+  "duplicate_names": false,
+  "pass_": false
+ },
+ "pass_": true,
+ "positive": {
+  "bad_columns": [],
+  "duplicate_names": false,
+  "pass_": true
+ },
+ "schema_sha": "b6cc2516a744b70edee18aa467c814291b793a244690ecc3061c88b6af325c5e"
+}

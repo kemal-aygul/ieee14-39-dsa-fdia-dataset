@@ -1,0 +1,33 @@
+{
+ "band_per_group": {
+  "2": 0,
+  "3": 0
+ },
+ "call": "StratifiedGroupKFold(n_splits=3, shuffle=True, random_state=20261111).split(np.zeros(n), band_per_row, cvgroup_per_row)",
+ "cv_group_field": "op_id (kuru koşu sahte grup: < 6 eğitim grubu)",
+ "cvgroup_in_single_fold": true,
+ "dry": true,
+ "fold_of_cvgroup_n_groups": 60,
+ "fold_of_group": {
+  "2": -1,
+  "3": -1
+ },
+ "fold_of_row_dtype": "int8",
+ "fold_of_row_sha256": "0e898ba160c0ee28318947dd08360ac4e28cb63d7d527f059e792c653d5bc2f2",
+ "n_rows": 2163,
+ "n_rows_per_fold": [
+  722,
+  720,
+  721
+ ],
+ "n_splits": 3,
+ "n_train_groups_per_fold": [
+  40,
+  40,
+  40
+ ],
+ "random_state": 20261111,
+ "record_id_sha256": "1b9081aab26d02d6045b58a392cafd1d4a97213e0aa399af0c667c03589e66f8",
+ "row_order": "S-a sonra S-b, artan group_id, dosya içi sıra",
+ "shuffle": true
+}

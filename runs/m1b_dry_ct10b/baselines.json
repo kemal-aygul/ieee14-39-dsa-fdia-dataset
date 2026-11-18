@@ -1,0 +1,210 @@
+{
+ "B_J_theory": {
+  "theory_chi2_per_record_dof": {
+   "0.01": {
+    "dof_max": 55,
+    "dof_min": 55,
+    "note": "kayıt başına dof = sum mask_avail[:82] - 27 (doğrulama temiz kayıtlar)",
+    "thr_max": 82.29211682919967,
+    "thr_median": 82.29211682919967,
+    "thr_min": 82.29211682919967
+   },
+   "0.05": {
+    "dof_max": 55,
+    "dof_min": 55,
+    "note": "kayıt başına dof = sum mask_avail[:82] - 27 (doğrulama temiz kayıtlar)",
+    "thr_max": 73.31149302908324,
+    "thr_median": 73.31149302908324,
+    "thr_min": 73.31149302908324
+   },
+   "0.1": {
+    "dof_max": 55,
+    "dof_min": 55,
+    "note": "kayıt başına dof = sum mask_avail[:82] - 27 (doğrulama temiz kayıtlar)",
+    "thr_max": 68.79621423970931,
+    "thr_median": 68.79621423970931,
+    "thr_min": 68.79621423970931
+   }
+  },
+  "theory_rates": {
+   "0.01": {
+    "c3_sp1_val": 0.0,
+    "clean_val": 0.0125
+   },
+   "0.05": {
+    "c3_sp1_val": 0.014234875444839857,
+    "clean_val": 0.03611111111111111
+   },
+   "0.1": {
+    "c3_sp1_val": 0.04804270462633452,
+    "clean_val": 0.09722222222222222
+   }
+  }
+ },
+ "arms": {
+  "B-J": {
+   "0.01": {
+    "degenerate": false,
+    "realized_clean_fa": 0.011111111111111112,
+    "thr": 4.807997763105383,
+    "undefined": false
+   },
+   "0.05": {
+    "degenerate": false,
+    "realized_clean_fa": 0.05,
+    "thr": 2.856513593586428,
+    "undefined": false
+   },
+   "0.1": {
+    "degenerate": false,
+    "realized_clean_fa": 0.1,
+    "thr": 2.2644298134441727,
+    "undefined": false
+   },
+   "honest_fa_train_oof_thr": {
+    "nominal": 0.05,
+    "note": "eğitim-OOF temiz skorların 0,95 niceliği (taban kollarda eğitim temiz satırlarının niceliği); dondurulmuş model skor ölçeği kat modellerinden kayabilir",
+    "realized_val_clean_fa": 0.034722222222222224,
+    "thr": 3.1201228132354886
+   }
+  },
+  "B-LNR": {
+   "0.01": {
+    "degenerate": false,
+    "realized_clean_fa": 0.011111111111111112,
+    "thr": 3.8563801997490024,
+    "undefined": false
+   },
+   "0.05": {
+    "degenerate": false,
+    "realized_clean_fa": 0.05,
+    "thr": 3.4769124543346623,
+    "undefined": false
+   },
+   "0.1": {
+    "degenerate": false,
+    "realized_clean_fa": 0.1,
+    "thr": 3.2092673182592955,
+    "undefined": false
+   },
+   "honest_fa_train_oof_thr": {
+    "nominal": 0.05,
+    "note": "eğitim-OOF temiz skorların 0,95 niceliği (taban kollarda eğitim temiz satırlarının niceliği); dondurulmuş model skor ölçeği kat modellerinden kayabilir",
+    "realized_val_clean_fa": 0.05277777777777778,
+    "thr": 3.4663682898830412
+   }
+  },
+  "B-MASKCNT": {
+   "0.01": {
+    "degenerate": true,
+    "realized_clean_fa": 1.0,
+    "thr": 0.0,
+    "undefined": false
+   },
+   "0.05": {
+    "degenerate": true,
+    "realized_clean_fa": 1.0,
+    "thr": 0.0,
+    "undefined": false
+   },
+   "0.1": {
+    "degenerate": true,
+    "realized_clean_fa": 1.0,
+    "thr": 0.0,
+    "undefined": false
+   },
+   "honest_fa_train_oof_thr": {
+    "nominal": 0.05,
+    "note": "eğitim-OOF temiz skorların 0,95 niceliği (taban kollarda eğitim temiz satırlarının niceliği); dondurulmuş model skor ölçeği kat modellerinden kayabilir",
+    "realized_val_clean_fa": 1.0,
+    "thr": 0.0
+   }
+  },
+  "B-TEL": {
+   "0.01": {
+    "degenerate": false,
+    "realized_clean_fa": 0.011111111111111112,
+    "thr": 3.809665912129617,
+    "undefined": false
+   },
+   "0.05": {
+    "degenerate": false,
+    "realized_clean_fa": 0.05,
+    "thr": 3.040937457331161,
+    "undefined": false
+   },
+   "0.1": {
+    "degenerate": false,
+    "realized_clean_fa": 0.1,
+    "thr": 2.7100011854750323,
+    "undefined": false
+   },
+   "honest_fa_train_oof_thr": {
+    "nominal": 0.05,
+    "note": "eğitim-OOF temiz skorların 0,95 niceliği (taban kollarda eğitim temiz satırlarının niceliği); dondurulmuş model skor ölçeği kat modellerinden kayabilir",
+    "realized_val_clean_fa": 0.0625,
+    "thr": 2.8978407603377008
+   }
+  },
+  "M-MASK-GB": {
+   "0.01": {
+    "degenerate": true,
+    "realized_clean_fa": 1.0,
+    "thr": 0.9127223327817061,
+    "undefined": false
+   },
+   "0.05": {
+    "degenerate": true,
+    "realized_clean_fa": 1.0,
+    "thr": 0.9127223327817061,
+    "undefined": false
+   },
+   "0.1": {
+    "degenerate": true,
+    "realized_clean_fa": 1.0,
+    "thr": 0.9127223327817061,
+    "undefined": false
+   },
+   "honest_fa_train_oof_thr": {
+    "nominal": 0.05,
+    "note": "eğitim-OOF temiz skorların 0,95 niceliği (taban kollarda eğitim temiz satırlarının niceliği); dondurulmuş model skor ölçeği kat modellerinden kayabilir",
+    "realized_val_clean_fa": 0.0,
+    "thr": 0.9155314555724572
+   }
+  },
+  "M-MASK-LR": {
+   "0.01": {
+    "degenerate": true,
+    "realized_clean_fa": 1.0,
+    "thr": 0.9025924401720586,
+    "undefined": false
+   },
+   "0.05": {
+    "degenerate": true,
+    "realized_clean_fa": 1.0,
+    "thr": 0.9025924401720586,
+    "undefined": false
+   },
+   "0.1": {
+    "degenerate": true,
+    "realized_clean_fa": 1.0,
+    "thr": 0.9025924401720586,
+    "undefined": false
+   },
+   "honest_fa_train_oof_thr": {
+    "nominal": 0.05,
+    "note": "eğitim-OOF temiz skorların 0,95 niceliği (taban kollarda eğitim temiz satırlarının niceliği); dondurulmuş model skor ölçeği kat modellerinden kayabilir",
+    "realized_val_clean_fa": 0.0,
+    "thr": 0.9051711013586443
+   }
+  }
+ },
+ "degenerate_note": "temiz S-a kayıtlarında maske tamdır; V-mask girdili kollar ve B-MASKCNT temiz skorları bağlıdır: eşik dejenere, yalnız AUC ile karşılaştırılır",
+ "dry": true,
+ "train_clean_thresholds_q95": {
+  "B-J": 3.1201228132354886,
+  "B-LNR": 3.4663682898830412,
+  "B-MASKCNT": 0.0,
+  "B-TEL": 2.8978407603377008
+ }
+}

@@ -1,0 +1,743 @@
+{
+ "base_train_thresholds_q95": {
+  "B-J": 3.1201228132354886,
+  "B-LNR": 3.4663682898830412,
+  "B-MASKCNT": 0.0,
+  "B-TEL": 2.8978407603377008
+ },
+ "candidates_best": {
+  "M-GB-full": {
+   "auc": 0.7652179615128716,
+   "index": 1,
+   "s_det": 0.38960238299706856
+  },
+  "M-GB-res": {
+   "auc": 0.49983942371666923,
+   "index": 0,
+   "s_det": 0.0004291192018408864
+  },
+  "M-LR": {
+   "auc": 0.5000697323302113,
+   "index": 0,
+   "s_det": -0.00012007151753195648
+  },
+  "M-MLP": {
+   "auc": 0.6359121500588567,
+   "index": 1,
+   "s_det": 0.15568863676980513
+  }
+ },
+ "detector": {
+  "M-GB-full": {
+   "best_index": 1,
+   "candidate": true,
+   "configs": [
+    {
+     "auc": 0.7560097753211525,
+     "config": {
+      "index": 0,
+      "l2_regularization": 0.00016022574204084086,
+      "learning_rate": 0.2953636845502157,
+      "max_depth": 8,
+      "max_iter": 493,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 50
+     },
+     "index": 0,
+     "n_folds_skipped": 0,
+     "n_nonconverged": 0,
+     "per_fold": [
+      {
+       "capture": 0.37264957264957266,
+       "fa": 0.041237113402061855,
+       "s_det": 0.3314124592475108,
+       "thr": 16.374783512806673
+      },
+      {
+       "capture": 0.3548387096774194,
+       "fa": 0.03763440860215054,
+       "s_det": 0.3172043010752688,
+       "thr": 17.92365885224925
+      },
+      {
+       "capture": 0.4599659284497445,
+       "fa": 0.041237113402061855,
+       "s_det": 0.4187288150476826,
+       "thr": 16.588393411065084
+      }
+     ],
+     "s_det": 0.3557818584568207
+    },
+    {
+     "auc": 0.7652179615128716,
+     "config": {
+      "index": 1,
+      "l2_regularization": 0.01580086102803663,
+      "learning_rate": 0.08084522524447936,
+      "max_depth": 6,
+      "max_iter": 410,
+      "max_leaf_nodes": 63,
+      "min_samples_leaf": 50
+     },
+     "index": 1,
+     "n_folds_skipped": 0,
+     "n_nonconverged": 0,
+     "per_fold": [
+      {
+       "capture": 0.4564102564102564,
+       "fa": 0.04639175257731959,
+       "s_det": 0.4100185038329368,
+       "thr": 3.4969371080467497
+      },
+      {
+       "capture": 0.3817204301075269,
+       "fa": 0.04838709677419355,
+       "s_det": 0.3333333333333333,
+       "thr": 4.753726704864291
+      },
+      {
+       "capture": 0.47700170357751276,
+       "fa": 0.05154639175257732,
+       "s_det": 0.42545531182493546,
+       "thr": 4.530340783575883
+      }
+     ],
+     "s_det": 0.38960238299706856
+    }
+   ],
+   "kind": "gb",
+   "oof_thr_q95_selected": 4.357321018995068,
+   "view": "V-full"
+  },
+  "M-GB-res": {
+   "best_index": 0,
+   "candidate": true,
+   "configs": [
+    {
+     "auc": 0.49983942371666923,
+     "config": {
+      "index": 0,
+      "l2_regularization": 0.00016022574204084086,
+      "learning_rate": 0.2953636845502157,
+      "max_depth": 8,
+      "max_iter": 493,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 50
+     },
+     "index": 0,
+     "n_folds_skipped": 0,
+     "n_nonconverged": 0,
+     "per_fold": [
+      {
+       "capture": 0.03247863247863248,
+       "fa": 0.030927835051546393,
+       "s_det": 0.0015507974270860883,
+       "thr": 2.8326973929337247
+      },
+      {
+       "capture": 0.026881720430107527,
+       "fa": 0.026881720430107527,
+       "s_det": 0.0,
+       "thr": 3.7702598126415467
+      },
+      {
+       "capture": 0.030664395229982964,
+       "fa": 0.030927835051546393,
+       "s_det": -0.00026343982156342913,
+       "thr": 3.36938414666378
+      }
+     ],
+     "s_det": 0.0004291192018408864
+    },
+    {
+     "auc": 0.4982873995598547,
+     "config": {
+      "index": 1,
+      "l2_regularization": 0.01580086102803663,
+      "learning_rate": 0.08084522524447936,
+      "max_depth": 6,
+      "max_iter": 410,
+      "max_leaf_nodes": 63,
+      "min_samples_leaf": 50
+     },
+     "index": 1,
+     "n_folds_skipped": 0,
+     "n_nonconverged": 0,
+     "per_fold": [
+      {
+       "capture": 0.02905982905982906,
+       "fa": 0.030927835051546393,
+       "s_det": -0.0018680059917173322,
+       "thr": 1.3281318523879044
+      },
+      {
+       "capture": 0.03225806451612903,
+       "fa": 0.03225806451612903,
+       "s_det": 0.0,
+       "thr": 1.4132040674151956
+      },
+      {
+       "capture": 0.030664395229982964,
+       "fa": 0.030927835051546393,
+       "s_det": -0.00026343982156342913,
+       "thr": 1.344451504669877
+      }
+     ],
+     "s_det": -0.0007104819377602538
+    }
+   ],
+   "kind": "gb",
+   "oof_thr_q95_selected": 3.3740602018585046,
+   "view": "V-res"
+  },
+  "M-GB-z": {
+   "best_index": 1,
+   "candidate": false,
+   "configs": [
+    {
+     "auc": 0.7229451353702852,
+     "config": {
+      "index": 0,
+      "l2_regularization": 0.00016022574204084086,
+      "learning_rate": 0.2953636845502157,
+      "max_depth": 8,
+      "max_iter": 493,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 50
+     },
+     "index": 0,
+     "n_folds_skipped": 0,
+     "n_nonconverged": 0,
+     "per_fold": [
+      {
+       "capture": 0.3094017094017094,
+       "fa": 0.030927835051546393,
+       "s_det": 0.278473874350163,
+       "thr": 12.29688089638967
+      },
+      {
+       "capture": 0.3046594982078853,
+       "fa": 0.043010752688172046,
+       "s_det": 0.26164874551971323,
+       "thr": 13.003737541610501
+      },
+      {
+       "capture": 0.38841567291311757,
+       "fa": 0.05154639175257732,
+       "s_det": 0.33686928116054027,
+       "thr": 10.574607945020022
+      }
+     ],
+     "s_det": 0.2923306336768055
+    },
+    {
+     "auc": 0.7406763396284355,
+     "config": {
+      "index": 1,
+      "l2_regularization": 0.01580086102803663,
+      "learning_rate": 0.08084522524447936,
+      "max_depth": 6,
+      "max_iter": 410,
+      "max_leaf_nodes": 63,
+      "min_samples_leaf": 50
+     },
+     "index": 1,
+     "n_folds_skipped": 0,
+     "n_nonconverged": 0,
+     "per_fold": [
+      {
+       "capture": 0.38461538461538464,
+       "fa": 0.030927835051546393,
+       "s_det": 0.35368754956383824,
+       "thr": 2.9440861239309224
+      },
+      {
+       "capture": 0.35304659498207885,
+       "fa": 0.043010752688172046,
+       "s_det": 0.3100358422939068,
+       "thr": 3.6667949058842777
+      },
+      {
+       "capture": 0.44122657580919933,
+       "fa": 0.041237113402061855,
+       "s_det": 0.39998946240713745,
+       "thr": 3.4168656672070123
+      }
+     ],
+     "s_det": 0.3545709514216275
+    }
+   ],
+   "kind": "gb",
+   "oof_thr_q95_selected": 3.545416309171009,
+   "view": "V-z"
+  },
+  "M-LR": {
+   "best_index": 0,
+   "candidate": true,
+   "configs": [
+    {
+     "auc": 0.5000697323302113,
+     "config": {
+      "C": 3.743629470997124,
+      "index": 0
+     },
+     "index": 0,
+     "n_folds_skipped": 0,
+     "n_nonconverged": 0,
+     "per_fold": [
+      {
+       "capture": 0.010256410256410256,
+       "fa": 0.010309278350515464,
+       "s_det": -5.286809410520732e-05,
+       "thr": 1.2654311202748911
+      },
+      {
+       "capture": 0.021505376344086023,
+       "fa": 0.021505376344086023,
+       "s_det": 0.0,
+       "thr": 1.2128701325827984
+      },
+      {
+       "capture": 0.03577512776831346,
+       "fa": 0.03608247422680412,
+       "s_det": -0.0003073464584906621,
+       "thr": 1.2542486116943274
+      }
+     ],
+     "s_det": -0.00012007151753195648
+    },
+    {
+     "auc": 0.49954769947284916,
+     "config": {
+      "C": 0.014339933244711917,
+      "index": 1
+     },
+     "index": 1,
+     "n_folds_skipped": 0,
+     "n_nonconverged": 0,
+     "per_fold": [
+      {
+       "capture": 0.023931623931623933,
+       "fa": 0.02577319587628866,
+       "s_det": -0.001841571944664725,
+       "thr": 1.1212649887708768
+      },
+      {
+       "capture": 0.014336917562724014,
+       "fa": 0.016129032258064516,
+       "s_det": -0.0017921146953405014,
+       "thr": 1.0959097643887508
+      },
+      {
+       "capture": 0.02555366269165247,
+       "fa": 0.02577319587628866,
+       "s_det": -0.0002195331846361892,
+       "thr": 1.090520930615435
+      }
+     ],
+     "s_det": -0.0012844066082138051
+    }
+   ],
+   "kind": "lr",
+   "oof_thr_q95_selected": 1.2402482362834428,
+   "view": "V-res"
+  },
+  "M-MASK-GB": {
+   "best_index": 1,
+   "candidate": false,
+   "configs": [
+    {
+     "auc": 0.499385843697221,
+     "config": {
+      "index": 0,
+      "l2_regularization": 0.00016022574204084086,
+      "learning_rate": 0.2953636845502157,
+      "max_depth": 8,
+      "max_iter": 493,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 50
+     },
+     "index": 0,
+     "n_folds_skipped": 0,
+     "n_nonconverged": 0,
+     "per_fold": [
+      {
+       "capture": 1.0,
+       "fa": 1.0,
+       "s_det": 0.0,
+       "thr": 0.9150234855366314
+      },
+      {
+       "capture": 1.0,
+       "fa": 1.0,
+       "s_det": 0.0,
+       "thr": 0.9141161541480161
+      },
+      {
+       "capture": 1.0,
+       "fa": 1.0,
+       "s_det": 0.0,
+       "thr": 0.9143340792505165
+      }
+     ],
+     "s_det": 0.0
+    },
+    {
+     "auc": 0.499385843697221,
+     "config": {
+      "index": 1,
+      "l2_regularization": 0.01580086102803663,
+      "learning_rate": 0.08084522524447936,
+      "max_depth": 6,
+      "max_iter": 410,
+      "max_leaf_nodes": 63,
+      "min_samples_leaf": 50
+     },
+     "index": 1,
+     "n_folds_skipped": 0,
+     "n_nonconverged": 0,
+     "per_fold": [
+      {
+       "capture": 1.0,
+       "fa": 1.0,
+       "s_det": 0.0,
+       "thr": 0.9155314555724572
+      },
+      {
+       "capture": 1.0,
+       "fa": 1.0,
+       "s_det": 0.0,
+       "thr": 0.9106381560674549
+      },
+      {
+       "capture": 1.0,
+       "fa": 1.0,
+       "s_det": 0.0,
+       "thr": 0.9150892173494779
+      }
+     ],
+     "s_det": 0.0
+    }
+   ],
+   "kind": "gb",
+   "oof_thr_q95_selected": 0.9155314555724572,
+   "view": "V-mask"
+  },
+  "M-MASK-LR": {
+   "best_index": 1,
+   "candidate": false,
+   "configs": [
+    {
+     "auc": 0.499385843697221,
+     "config": {
+      "C": 3.743629470997124,
+      "index": 0
+     },
+     "index": 0,
+     "n_folds_skipped": 0,
+     "n_nonconverged": 0,
+     "per_fold": [
+      {
+       "capture": 1.0,
+       "fa": 1.0,
+       "s_det": 0.0,
+       "thr": 0.932562454623926
+      },
+      {
+       "capture": 1.0,
+       "fa": 1.0,
+       "s_det": 0.0,
+       "thr": 0.9216112364376565
+      },
+      {
+       "capture": 1.0,
+       "fa": 1.0,
+       "s_det": 0.0,
+       "thr": 0.9234372725129549
+      }
+     ],
+     "s_det": 0.0
+    },
+    {
+     "auc": 0.499385843697221,
+     "config": {
+      "C": 0.014339933244711917,
+      "index": 1
+     },
+     "index": 1,
+     "n_folds_skipped": 0,
+     "n_nonconverged": 0,
+     "per_fold": [
+      {
+       "capture": 1.0,
+       "fa": 1.0,
+       "s_det": 0.0,
+       "thr": 0.9051711013586443
+      },
+      {
+       "capture": 1.0,
+       "fa": 1.0,
+       "s_det": 0.0,
+       "thr": 0.892149207562406
+      },
+      {
+       "capture": 1.0,
+       "fa": 1.0,
+       "s_det": 0.0,
+       "thr": 0.8957990990507866
+      }
+     ],
+     "s_det": 0.0
+    }
+   ],
+   "kind": "lr",
+   "oof_thr_q95_selected": 0.9051711013586443,
+   "view": "V-mask"
+  },
+  "M-MLP": {
+   "best_index": 1,
+   "candidate": true,
+   "configs": [
+    {
+     "auc": 0.6258937253697733,
+     "config": {
+      "alpha": 0.0016317437789795664,
+      "hidden_layer_sizes": [
+       128,
+       256
+      ],
+      "index": 0,
+      "learning_rate_init": 0.0012172785016012217
+     },
+     "index": 0,
+     "n_folds_skipped": 0,
+     "n_nonconverged": 0,
+     "per_fold": [
+      {
+       "capture": 0.1111111111111111,
+       "fa": 0.041237113402061855,
+       "s_det": 0.06987399770904926,
+       "thr": 1.69334077835083
+      },
+      {
+       "capture": 0.16487455197132617,
+       "fa": 0.021505376344086023,
+       "s_det": 0.14336917562724014,
+       "thr": 2.511291980743408
+      },
+      {
+       "capture": 0.2674616695059625,
+       "fa": 0.03608247422680412,
+       "s_det": 0.2313791952791584,
+       "thr": 1.8724148273468018
+      }
+     ],
+     "s_det": 0.14820745620514927
+    },
+    {
+     "auc": 0.6359121500588567,
+     "config": {
+      "alpha": 1.092619505002174e-05,
+      "hidden_layer_sizes": [
+       256,
+       256
+      ],
+      "index": 1,
+      "learning_rate_init": 0.0011304254967190754
+     },
+     "index": 1,
+     "n_folds_skipped": 0,
+     "n_nonconverged": 0,
+     "per_fold": [
+      {
+       "capture": 0.19829059829059828,
+       "fa": 0.041237113402061855,
+       "s_det": 0.15705348488853643,
+       "thr": 1.5170830488204956
+      },
+      {
+       "capture": 0.17025089605734767,
+       "fa": 0.026881720430107527,
+       "s_det": 0.14336917562724014,
+       "thr": 2.385775327682495
+      },
+      {
+       "capture": 0.20272572402044292,
+       "fa": 0.03608247422680412,
+       "s_det": 0.16664324979363881,
+       "thr": 1.5608874559402466
+      }
+     ],
+     "s_det": 0.15568863676980513
+    }
+   ],
+   "kind": "mlp",
+   "oof_thr_q95_selected": 1.8654817342758179,
+   "view": "V-full"
+  }
+ },
+ "dry": true,
+ "dstar": {
+  "arm": "M-GB-full",
+  "auc": 0.7652179615128716,
+  "config": {
+   "index": 1,
+   "l2_regularization": 0.01580086102803663,
+   "learning_rate": 0.08084522524447936,
+   "max_depth": 6,
+   "max_iter": 410,
+   "max_leaf_nodes": 63,
+   "min_samples_leaf": 50
+  },
+  "index": 1,
+  "note_A_M1_9": null,
+  "s_det": 0.38960238299706856,
+  "seed": 20261110,
+  "topology_id_is_input": true
+ },
+ "loc_prep": {
+  "n_S_rows": 138400,
+  "n_atk": 4331,
+  "n_pos": 143358,
+  "n_pos_search": 143358,
+  "n_rows": 386114,
+  "n_search_rows": 270901
+ },
+ "localizer": {
+  "L-MULTI": {
+   "best_index": 1,
+   "configs": [
+    {
+     "ap_by_fold": [
+      0.6052805062008362,
+      0.6289593451844346,
+      0.6256146712920796
+     ],
+     "config": {
+      "alpha": 1.0756872498534916e-05,
+      "hidden_layer_sizes": [
+       64,
+       64
+      ],
+      "index": 0,
+      "learning_rate_init": 0.0007086068293768021
+     },
+     "index": 0,
+     "n_folds_skipped": 0,
+     "s_loc": 0.6197532272166197
+    },
+    {
+     "ap_by_fold": [
+      0.6010537562955647,
+      0.6454776450559845,
+      0.636291219896411
+     ],
+     "config": {
+      "alpha": 0.03870623839977337,
+      "hidden_layer_sizes": [
+       128,
+       128
+      ],
+      "index": 1,
+      "learning_rate_init": 0.0007590998652989952
+     },
+     "index": 1,
+     "n_folds_skipped": 0,
+     "s_loc": 0.6278126758222227
+    }
+   ]
+  },
+  "L-RES-GB": {
+   "best_index": 1,
+   "configs": [
+    {
+     "ap_by_fold": [
+      0.5563902171504095,
+      0.5514642940220872,
+      0.5598470272062421
+     ],
+     "config": {
+      "index": 0,
+      "l2_regularization": 0.004495795759924454,
+      "learning_rate": 0.26808265326114583,
+      "max_depth": 4,
+      "max_iter": 264,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 1000
+     },
+     "index": 0,
+     "n_folds_skipped": 0,
+     "s_loc": 0.5557168978633011
+    },
+    {
+     "ap_by_fold": [
+      0.5601795609883787,
+      0.5486021599126392,
+      0.560647410742154
+     ],
+     "config": {
+      "index": 1,
+      "l2_regularization": 0.0002861564371068202,
+      "learning_rate": 0.1826126348760469,
+      "max_depth": 3,
+      "max_iter": 270,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 1000
+     },
+     "index": 1,
+     "n_folds_skipped": 0,
+     "s_loc": 0.5562658342347041
+    }
+   ]
+  },
+  "lstar": "L-MULTI",
+  "lstar_index": 1,
+  "lstar_s_loc": 0.6278126758222227
+ },
+ "seed_identity": {
+  "detector_lr_gb": {
+   "M-GB-full": [
+    true,
+    true
+   ],
+   "M-GB-res": [
+    true,
+    true
+   ],
+   "M-GB-z": [
+    true,
+    true
+   ],
+   "M-LR": [
+    true,
+    true
+   ],
+   "M-MASK-GB": [
+    true,
+    true
+   ],
+   "M-MASK-LR": [
+    true,
+    true
+   ]
+  },
+  "hgb_bin_subsample_threshold_rows": 200000,
+  "l_res_gb": [
+   true,
+   false
+  ],
+  "l_res_gb_max_abs_score_diff_first20000_rows": [
+   0.0,
+   3.7626949428125904
+  ],
+  "l_res_gb_n_train_rows": 386114,
+  "note": "HistGradientBoosting eşik (bin) kenarlarını n_satır > 200000 ise random_state ile çekilen 200000 satırlık alt örnekten kurar: L-RES-GB (≈ 4,6 milyon satır) tohumdan bağımsız DEĞİLDİR; dedektör HGB (77.797 satır) bağımsızdır"
+ },
+ "selection_rule": {
+  "S_det": "3 katın ortalaması: yakalama(çekirdek∧stealth_pass=1, havuzlu) − YA(temiz∧sp*=1); eşik = kat içi temiz skorların 0,95 niceliği (numpy.quantile, higher)",
+  "S_loc": "3 katın birleştirilmiş OOF skorlarında tek average_precision_score (float32 skor; çekirdek∧sp=1 kayıtların uygun WLS kanalları; kart §6.3 madde 3 havuzlu); ap_by_fold betimleyici; eşitlik: sözlüksel basit → indeks; L-RES-GB < L-MULTI",
+  "tie_arm": "S_det → OOF AUC → M-LR < M-GB-res < M-GB-full < M-MLP → indeks",
+  "tie_config": "yüksek S_det → yüksek OOF ROC-AUC (temiz ∪ çekirdek, havuzlanmış OOF) → sözlüksel basit → küçük indeks"
+ },
+ "validation_values_present": false
+}

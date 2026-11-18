@@ -1,0 +1,104 @@
+{
+ "adim0": {
+  "annex": "yok (kuru koşu)",
+  "card_sha256": "4406c9ed5d783716b54872f79a0c19a4606d56e09da67880d56a4974be8a0bf3",
+  "mode": "dry"
+ },
+ "card": {
+  "path": "on_kayit/EK_M1b_KOSU_KARTI.md",
+  "sha256": "4406c9ed5d783716b54872f79a0c19a4606d56e09da67880d56a4974be8a0bf3"
+ },
+ "code": {
+  "audit_m1b.py": "1627e43cf99b1a6326f6740516d93ad607c58fb481c202a5289a29f834ba8a5f",
+  "audit_static.py": "f8f0b6edaef1292ab1ef81f6beaa282d105f30976491c5e88f7d3440b18ce3ce",
+  "audit_static39.py": "b319a6398a13c30375dce1444d4374d2fa93121dd63832a80559ba288191f337",
+  "baseline_z1.py": "c39bdae505f0fd0c4619c0df9c061d239f373f82ad836ea96d551cc4a9b380e0",
+  "code_test_m1b.py": "e14140ff635a4b09b9d23d584c5d7a69c0f421fe1c90400e10d4911202ebefdd",
+  "export_graph.py": "ca53d953002fdbeabf35938494971643a8b5dcf12d0adcf30c5ddefc36bf7bcc",
+  "m1b_clf.py": "aad06118e36834985fd6a8a88e443c0a5eeae477aa874b739c5ddd27aee11661",
+  "m1b_common.py": "7b3ee20368db985e0f22fb4e84e42dfa1ad21d520361bb4e37f50389b739be1a",
+  "m1b_loc.py": "0d8b41cfa675a208529f25163cac2a3c45d9da4124c38520f610aa790d95fff3",
+  "run_m1b_checks.sh": "34cd327b1dc9f87c4c9b28649b5b495c3307c8caed9f29ccc96d8eac9e7fa3b6",
+  "selftest_audit_m1b.py": "252f9fa854231444d31a3532a3e49d8b8f055a07000722b784da1e1a7c03abb5"
+ },
+ "data": {
+  "authority_splits": {
+   "on_kayit/split_assignment_ext.json": "a3b6fd0d8ef3be812b24acef1f52929bdc61119159332073042572d763976dd5",
+   "runs/full_v1/split_assignment.json": "d7838a87589fd137fbaa03b21bb8256cc6b9410949343ffd7432d154f474399f"
+  },
+  "locks": {
+   "root": "e9f2826625a7233d9403f0666a7ec654088cc34947628d66b7227e2f57fc6cf7",
+   "sa": "487ddb24149c45c00d0469e18ddeea821714486126407d58601f216143eb38fd",
+   "sb": "8e7eff67044cfad3b7708b9c79efc009d7699f5676424487d23c2e47f047ab94",
+   "z1b": "c3d1fb5bce7071b6b2dca728fc1b72624a0b04e07a0a249f7080dbe4f8442f4a",
+   "z1c": "f220d5d98f338f3676d8d36316fc1d10ee66555578a70cdefb42a9251612e7a2"
+  },
+  "train_groups": [
+   2,
+   3
+  ],
+  "val_groups": [
+   4
+  ]
+ },
+ "dry": true,
+ "outputs": {
+  "ablation.json": "0415562e13e169906de799ff1e3b2bbb08296e55c5fb6991c2af79f728e6346a",
+  "baselines.json": "61320c5f589d590c8b09d85969ea2de0cc2f4495f60a5ad20ed15055c8783dc6",
+  "cv_selection.json": "56bbffe6e30980722bd720ada2539a744414567683e18a2085c07d3948c1ebd3",
+  "feature_manifest.json": "eabfae9c495c978ded5b6d20cd066f7b55044c897b2502f5c907d94cf82bc39b",
+  "folds.json": "2fb5d60dc02dad6b1d6853729c00ed33e216549ee77e5e9ece3294baf5c30f9e",
+  "hp_space.json": "bffc9b94a94e4da9fb0c93ab96d718cbc53790e6d8e7b25e1f73cfae21ef8ed9",
+  "hp_trials.jsonl": "2aed3d3afbc63c4635b78a0510b0e6ee34145ba160c7f581a033af97a4823240",
+  "model_card.md": "2432b0cbead183c89222ca3fe813d216b89ae9b160d53d03425d9d59789a9f66",
+  "model_clf.joblib": "1142f544cf93191c9b6b068dda3a2a2988e2da0f4cad61137f87e3fd6ef4b362",
+  "model_clf.joblib.sha256": "e72e8d2b0b3751644c0d71667e91ac6c494b9e110f8483d17943c8d34c03e743",
+  "model_loc.joblib": "cfb42285f2e58afcf4dacf56e36fc271321204062ddb118940485a66233515ae",
+  "model_loc.joblib.sha256": "3cb4fbbaccbaf21d78af98d7ba49252a99fd1bd8cfb7b2f32b6274a3d69567c1",
+  "oof_scores.npz": "6be3130d34d188d7677953e6eb5c6117ed324fb678cbd28b3f995e88bea048dd",
+  "report_strata.json": "df5dc9e8850ef724c90327c1fe2985f738e544b9b7fe5f27d2496a146450eb49",
+  "report_val.json": "69c747a3914ae5c626d660b814579626cff0effec00e6bc4ba1f086c82b88839",
+  "sensitivity.json": "f4d0e630bf0fae62b49524083faf0368409f1dd6b5a19400430f9744945a4464",
+  "t7.json": "643f0510916f3739f688c3483f14aea2f6fc54cffbaad3c3040e99759f696b06",
+  "t9_clf.json": "45c5184cc9d94a7f470e09cc4ff758836e4099d41769921fdfc746c5dab1f50c",
+  "t9_train.json": "7d1bbd1e2b9f52a588fe219bfb1f365a4aabcab00a84bd3a83db504ec601b48d",
+  "thresholds_op.json": "64e52fa0d6a73878a3dc42208426a567fc1be042691adc4064640ba965590669",
+  "val_scores.npz": "58f7cf3faca09dfac472207990b45aeab4e82d58d68e40850b81a01fbbc5991a"
+ },
+ "peak_memory_after_train_bytes": 231301120,
+ "peak_memory_bytes": 298377216,
+ "pip_freeze_sha256": "1249a338da5438e451db5c904ed42fe8c856466c27798299b21011429489f147",
+ "seeds": {
+  "bootstrap": 20261121,
+  "cv": 20261111,
+  "hp": 20261117,
+  "k_shuf": 20261115,
+  "l_shuf": 20261116,
+  "model_seeds": [
+   20261110
+  ],
+  "search": 20261110,
+  "subsample": 20261118
+ },
+ "settings": {
+  "boot": 200,
+  "dry": true,
+  "dry_train": [
+   2,
+   3
+  ],
+  "dry_val": [
+   4
+  ],
+  "n_cfg": 2,
+  "n_seeds": 1
+ },
+ "versions": {
+  "joblib": "1.6.0",
+  "numpy": "2.3.5",
+  "python": "3.12.10",
+  "scipy": "1.17.0",
+  "sklearn": "1.7.2"
+ },
+ "wall_clock_s": 229.8
+}

@@ -1,0 +1,321 @@
+{
+ "ABL-J_incl_virtual": {
+  "capture_c3_sp1": {
+   "ci": [
+    0.23958333333333334,
+    0.23958333333333334
+   ],
+   "degenerate_arm": false,
+   "n": 96,
+   "n_boot_undefined": 0,
+   "n_groups": 1,
+   "value": 0.23958333333333334
+  },
+  "capture_core_sp1": {
+   "ci": [
+    0.3953488372093023,
+    0.3953488372093023
+   ],
+   "degenerate_arm": false,
+   "n": 301,
+   "n_boot_undefined": 0,
+   "n_groups": 1,
+   "value": 0.3953488372093023
+  },
+  "delta_capture_c3_sp1_vs_reference": {
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "n_boot_undefined": 0,
+   "value": 0.0
+  },
+  "fa_clean_spstar": {
+   "ci": [
+    0.06,
+    0.06
+   ],
+   "degenerate_arm": false,
+   "n": 100,
+   "n_boot_undefined": 0,
+   "n_groups": 1,
+   "value": 0.06
+  },
+  "pr_auc_clean_vs_core": {
+   "ci": [
+    0.9103946703184633,
+    0.9103946703184633
+   ],
+   "n_boot_undefined": 0,
+   "n_neg": 120,
+   "n_pos": 360,
+   "prevalence": 0.75,
+   "value": 0.9103946703184633
+  },
+  "roc_auc_clean_vs_core": {
+   "ci": [
+    0.7477546296296296,
+    0.7477546296296296
+   ],
+   "n_boot_undefined": 0,
+   "n_neg": 120,
+   "n_pos": 360,
+   "prevalence": 0.75,
+   "value": 0.7477546296296296
+  }
+ },
+ "ABL-noJ": {
+  "capture_c3_sp1": {
+   "ci": [
+    0.20833333333333334,
+    0.20833333333333334
+   ],
+   "degenerate_arm": false,
+   "n": 96,
+   "n_boot_undefined": 0,
+   "n_groups": 1,
+   "value": 0.20833333333333334
+  },
+  "capture_core_sp1": {
+   "ci": [
+    0.3754152823920266,
+    0.3754152823920266
+   ],
+   "degenerate_arm": false,
+   "n": 301,
+   "n_boot_undefined": 0,
+   "n_groups": 1,
+   "value": 0.3754152823920266
+  },
+  "delta_capture_c3_sp1_vs_reference": {
+   "ci": [
+    -0.03125,
+    -0.03125
+   ],
+   "n_boot_undefined": 0,
+   "value": -0.03125
+  },
+  "fa_clean_spstar": {
+   "ci": [
+    0.06,
+    0.06
+   ],
+   "degenerate_arm": false,
+   "n": 100,
+   "n_boot_undefined": 0,
+   "n_groups": 1,
+   "value": 0.06
+  },
+  "pr_auc_clean_vs_core": {
+   "ci": [
+    0.9109277707820632,
+    0.9109277707820632
+   ],
+   "n_boot_undefined": 0,
+   "n_neg": 120,
+   "n_pos": 360,
+   "prevalence": 0.75,
+   "value": 0.9109277707820631
+  },
+  "roc_auc_clean_vs_core": {
+   "ci": [
+    0.7530671296296296,
+    0.7530671296296296
+   ],
+   "n_boot_undefined": 0,
+   "n_neg": 120,
+   "n_pos": 360,
+   "prevalence": 0.75,
+   "value": 0.7530671296296296
+  }
+ },
+ "ABL-no_teldiff": {
+  "capture_c3_sp1": {
+   "ci": [
+    0.23958333333333334,
+    0.23958333333333334
+   ],
+   "degenerate_arm": false,
+   "n": 96,
+   "n_boot_undefined": 0,
+   "n_groups": 1,
+   "value": 0.23958333333333334
+  },
+  "capture_core_sp1": {
+   "ci": [
+    0.4019933554817276,
+    0.4019933554817276
+   ],
+   "degenerate_arm": false,
+   "n": 301,
+   "n_boot_undefined": 0,
+   "n_groups": 1,
+   "value": 0.4019933554817276
+  },
+  "delta_capture_c3_sp1_vs_reference": {
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "n_boot_undefined": 0,
+   "value": 0.0
+  },
+  "fa_clean_spstar": {
+   "ci": [
+    0.06,
+    0.06
+   ],
+   "degenerate_arm": false,
+   "n": 100,
+   "n_boot_undefined": 0,
+   "n_groups": 1,
+   "value": 0.06
+  },
+  "pr_auc_clean_vs_core": {
+   "ci": [
+    0.9113755394101245,
+    0.9113755394101245
+   ],
+   "n_boot_undefined": 0,
+   "n_neg": 120,
+   "n_pos": 360,
+   "prevalence": 0.75,
+   "value": 0.9113755394101245
+  },
+  "roc_auc_clean_vs_core": {
+   "ci": [
+    0.7511111111111111,
+    0.7511111111111111
+   ],
+   "n_boot_undefined": 0,
+   "n_neg": 120,
+   "n_pos": 360,
+   "prevalence": 0.75,
+   "value": 0.7511111111111112
+  }
+ },
+ "ABL-no_topo": {
+  "capture_c3_sp1": {
+   "ci": [
+    0.23958333333333334,
+    0.23958333333333334
+   ],
+   "degenerate_arm": false,
+   "n": 96,
+   "n_boot_undefined": 0,
+   "n_groups": 1,
+   "value": 0.23958333333333334
+  },
+  "capture_core_sp1": {
+   "ci": [
+    0.3953488372093023,
+    0.3953488372093023
+   ],
+   "degenerate_arm": false,
+   "n": 301,
+   "n_boot_undefined": 0,
+   "n_groups": 1,
+   "value": 0.3953488372093023
+  },
+  "delta_capture_c3_sp1_vs_reference": {
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "n_boot_undefined": 0,
+   "value": 0.0
+  },
+  "fa_clean_spstar": {
+   "ci": [
+    0.06,
+    0.06
+   ],
+   "degenerate_arm": false,
+   "n": 100,
+   "n_boot_undefined": 0,
+   "n_groups": 1,
+   "value": 0.06
+  },
+  "pr_auc_clean_vs_core": {
+   "ci": [
+    0.9103946703184633,
+    0.9103946703184633
+   ],
+   "n_boot_undefined": 0,
+   "n_neg": 120,
+   "n_pos": 360,
+   "prevalence": 0.75,
+   "value": 0.9103946703184633
+  },
+  "roc_auc_clean_vs_core": {
+   "ci": [
+    0.7477546296296296,
+    0.7477546296296296
+   ],
+   "n_boot_undefined": 0,
+   "n_neg": 120,
+   "n_pos": 360,
+   "prevalence": 0.75,
+   "value": 0.7477546296296296
+  }
+ },
+ "dry": true,
+ "note": "M-GB-full seçilen konfigürasyonuyla sabit (yeni arama yok); ana kolu hafifçe kayırır (kart §6.1, D7); J(sanal dahil): kayıtlı J = sanal kanallar dahil (ölçüldü)",
+ "reference_M-GB-full": {
+  "capture_c3_sp1": {
+   "ci": [
+    0.23958333333333334,
+    0.23958333333333334
+   ],
+   "degenerate_arm": false,
+   "n": 96,
+   "n_boot_undefined": 0,
+   "n_groups": 1,
+   "value": 0.23958333333333334
+  },
+  "capture_core_sp1": {
+   "ci": [
+    0.3953488372093023,
+    0.3953488372093023
+   ],
+   "degenerate_arm": false,
+   "n": 301,
+   "n_boot_undefined": 0,
+   "n_groups": 1,
+   "value": 0.3953488372093023
+  },
+  "fa_clean_spstar": {
+   "ci": [
+    0.06,
+    0.06
+   ],
+   "degenerate_arm": false,
+   "n": 100,
+   "n_boot_undefined": 0,
+   "n_groups": 1,
+   "value": 0.06
+  },
+  "pr_auc_clean_vs_core": {
+   "ci": [
+    0.9103946703184633,
+    0.9103946703184633
+   ],
+   "n_boot_undefined": 0,
+   "n_neg": 120,
+   "n_pos": 360,
+   "prevalence": 0.75,
+   "value": 0.9103946703184633
+  },
+  "roc_auc_clean_vs_core": {
+   "ci": [
+    0.7477546296296296,
+    0.7477546296296296
+   ],
+   "n_boot_undefined": 0,
+   "n_neg": 120,
+   "n_pos": 360,
+   "prevalence": 0.75,
+   "value": 0.7477546296296296
+  }
+ }
+}

@@ -1,0 +1,735 @@
+{
+ "base_train_thresholds_q95": {
+  "B-J": 3.2559339405191676,
+  "B-LNR": 3.5107590761894043,
+  "B-MASKCNT": 0.0,
+  "B-TEL": 2.9851585223304324
+ },
+ "candidates_best": {
+  "M-GB-full": {
+   "auc": 0.7885128913443831,
+   "index": 1,
+   "s_det": 0.3869319701238207
+  },
+  "M-GB-res": {
+   "auc": 0.5008603821362799,
+   "index": 0,
+   "s_det": 0.003611247584082898
+  },
+  "M-LR": {
+   "auc": 0.5039767495395949,
+   "index": 1,
+   "s_det": 0.0016986911723753824
+  },
+  "M-MLP": {
+   "auc": 0.6097720994475138,
+   "index": 1,
+   "s_det": 0.12476835872421611
+  }
+ },
+ "detector": {
+  "M-GB-full": {
+   "best_index": 1,
+   "candidate": true,
+   "configs": [
+    {
+     "auc": 0.7786947513812155,
+     "config": {
+      "index": 0,
+      "l2_regularization": 0.00016022574204084086,
+      "learning_rate": 0.2953636845502157,
+      "max_depth": 8,
+      "max_iter": 493,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 50
+     },
+     "index": 0,
+     "n_folds_skipped": 0,
+     "n_nonconverged": 0,
+     "per_fold": [
+      {
+       "capture": 0.41935483870967744,
+       "fa": 0.03225806451612903,
+       "s_det": 0.3870967741935484,
+       "thr": 17.850624305357076
+      },
+      {
+       "capture": 0.4512820512820513,
+       "fa": 0.06153846153846154,
+       "s_det": 0.38974358974358975,
+       "thr": 18.513431335557343
+      },
+      {
+       "capture": 0.3894736842105263,
+       "fa": 0.047619047619047616,
+       "s_det": 0.3418546365914787,
+       "thr": 15.634583876953931
+      }
+     ],
+     "s_det": 0.372898333509539
+    },
+    {
+     "auc": 0.7885128913443831,
+     "config": {
+      "index": 1,
+      "l2_regularization": 0.01580086102803663,
+      "learning_rate": 0.08084522524447936,
+      "max_depth": 6,
+      "max_iter": 410,
+      "max_leaf_nodes": 63,
+      "min_samples_leaf": 50
+     },
+     "index": 1,
+     "n_folds_skipped": 0,
+     "n_nonconverged": 0,
+     "per_fold": [
+      {
+       "capture": 0.3870967741935484,
+       "fa": 0.03225806451612903,
+       "s_det": 0.3548387096774194,
+       "thr": 5.066057929778887
+      },
+      {
+       "capture": 0.4256410256410256,
+       "fa": 0.06153846153846154,
+       "s_det": 0.3641025641025641,
+       "thr": 5.381711088559226
+      },
+      {
+       "capture": 0.48947368421052634,
+       "fa": 0.047619047619047616,
+       "s_det": 0.4418546365914787,
+       "thr": 4.000524879338296
+      }
+     ],
+     "s_det": 0.3869319701238207
+    }
+   ],
+   "kind": "gb",
+   "oof_thr_q95_selected": 4.735587535331422,
+   "view": "V-full"
+  },
+  "M-GB-res": {
+   "best_index": 0,
+   "candidate": true,
+   "configs": [
+    {
+     "auc": 0.5008603821362799,
+     "config": {
+      "index": 0,
+      "l2_regularization": 0.00016022574204084086,
+      "learning_rate": 0.2953636845502157,
+      "max_depth": 8,
+      "max_iter": 493,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 50
+     },
+     "index": 0,
+     "n_folds_skipped": 0,
+     "n_nonconverged": 0,
+     "per_fold": [
+      {
+       "capture": 0.06451612903225806,
+       "fa": 0.04838709677419355,
+       "s_det": 0.016129032258064516,
+       "thr": 4.313060787154535
+      },
+      {
+       "capture": 0.041025641025641026,
+       "fa": 0.046153846153846156,
+       "s_det": -0.005128205128205131,
+       "thr": 4.617174491437205
+      },
+      {
+       "capture": 0.031578947368421054,
+       "fa": 0.031746031746031744,
+       "s_det": -0.00016708437761069062,
+       "thr": 4.460934171936535
+      }
+     ],
+     "s_det": 0.003611247584082898
+    },
+    {
+     "auc": 0.5027106353591161,
+     "config": {
+      "index": 1,
+      "l2_regularization": 0.01580086102803663,
+      "learning_rate": 0.08084522524447936,
+      "max_depth": 6,
+      "max_iter": 410,
+      "max_leaf_nodes": 63,
+      "min_samples_leaf": 50
+     },
+     "index": 1,
+     "n_folds_skipped": 0,
+     "n_nonconverged": 0,
+     "per_fold": [
+      {
+       "capture": 0.03225806451612903,
+       "fa": 0.03225806451612903,
+       "s_det": 0.0,
+       "thr": 2.147254541884098
+      },
+      {
+       "capture": 0.06666666666666667,
+       "fa": 0.06153846153846154,
+       "s_det": 0.005128205128205124,
+       "thr": 1.9395056671122974
+      },
+      {
+       "capture": 0.04736842105263158,
+       "fa": 0.047619047619047616,
+       "s_det": -0.0002506265664160359,
+       "thr": 2.071245522162427
+      }
+     ],
+     "s_det": 0.0016258595205963626
+    }
+   ],
+   "kind": "gb",
+   "oof_thr_q95_selected": 4.435656689576778,
+   "view": "V-res"
+  },
+  "M-GB-z": {
+   "best_index": 1,
+   "candidate": false,
+   "configs": [
+    {
+     "auc": 0.7303032918968693,
+     "config": {
+      "index": 0,
+      "l2_regularization": 0.00016022574204084086,
+      "learning_rate": 0.2953636845502157,
+      "max_depth": 8,
+      "max_iter": 493,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 50
+     },
+     "index": 0,
+     "n_folds_skipped": 0,
+     "n_nonconverged": 0,
+     "per_fold": [
+      {
+       "capture": 0.3870967741935484,
+       "fa": 0.06451612903225806,
+       "s_det": 0.3225806451612903,
+       "thr": 8.925471100924494
+      },
+      {
+       "capture": 0.28205128205128205,
+       "fa": 0.015384615384615385,
+       "s_det": 0.26666666666666666,
+       "thr": 11.840349845878572
+      },
+      {
+       "capture": 0.2736842105263158,
+       "fa": 0.06349206349206349,
+       "s_det": 0.21019214703425232,
+       "thr": 11.831350706571287
+      }
+     ],
+     "s_det": 0.26647981962073647
+    },
+    {
+     "auc": 0.744731238489871,
+     "config": {
+      "index": 1,
+      "l2_regularization": 0.01580086102803663,
+      "learning_rate": 0.08084522524447936,
+      "max_depth": 6,
+      "max_iter": 410,
+      "max_leaf_nodes": 63,
+      "min_samples_leaf": 50
+     },
+     "index": 1,
+     "n_folds_skipped": 0,
+     "n_nonconverged": 0,
+     "per_fold": [
+      {
+       "capture": 0.5,
+       "fa": 0.06451612903225806,
+       "s_det": 0.43548387096774194,
+       "thr": 2.7403985900583585
+      },
+      {
+       "capture": 0.2564102564102564,
+       "fa": 0.0,
+       "s_det": 0.2564102564102564,
+       "thr": 5.209244959141126
+      },
+      {
+       "capture": 0.34210526315789475,
+       "fa": 0.047619047619047616,
+       "s_det": 0.29448621553884713,
+       "thr": 3.9888443734240777
+      }
+     ],
+     "s_det": 0.3287934476389485
+    }
+   ],
+   "kind": "gb",
+   "oof_thr_q95_selected": 4.038513776050057,
+   "view": "V-z"
+  },
+  "M-LR": {
+   "best_index": 1,
+   "candidate": true,
+   "configs": [
+    {
+     "auc": 0.5011395027624309,
+     "config": {
+      "C": 3.743629470997124,
+      "index": 0
+     },
+     "index": 0,
+     "n_folds_skipped": 0,
+     "n_nonconverged": 0,
+     "per_fold": [
+      {
+       "capture": 0.021505376344086023,
+       "fa": 0.03225806451612903,
+       "s_det": -0.010752688172043008,
+       "thr": 2.615771963340713
+      },
+      {
+       "capture": 0.02564102564102564,
+       "fa": 0.03076923076923077,
+       "s_det": -0.005128205128205131,
+       "thr": 3.356893536896381
+      },
+      {
+       "capture": 0.04736842105263158,
+       "fa": 0.047619047619047616,
+       "s_det": -0.0002506265664160359,
+       "thr": 2.6646189311493647
+      }
+     ],
+     "s_det": -0.005377173288888058
+    },
+    {
+     "auc": 0.5039767495395949,
+     "config": {
+      "C": 0.014339933244711917,
+      "index": 1
+     },
+     "index": 1,
+     "n_folds_skipped": 0,
+     "n_nonconverged": 0,
+     "per_fold": [
+      {
+       "capture": 0.016129032258064516,
+       "fa": 0.016129032258064516,
+       "s_det": 0.0,
+       "thr": 1.2779476557196763
+      },
+      {
+       "capture": 0.0,
+       "fa": 0.0,
+       "s_det": 0.0,
+       "thr": 1.3341329730839473
+      },
+      {
+       "capture": 0.03684210526315789,
+       "fa": 0.031746031746031744,
+       "s_det": 0.005096073517126147,
+       "thr": 1.1888129494687485
+      }
+     ],
+     "s_det": 0.0016986911723753824
+    }
+   ],
+   "kind": "lr",
+   "oof_thr_q95_selected": 1.265753032263039,
+   "view": "V-res"
+  },
+  "M-MASK-GB": {
+   "best_index": 1,
+   "candidate": false,
+   "configs": [
+    {
+     "auc": 0.4995395948434623,
+     "config": {
+      "index": 0,
+      "l2_regularization": 0.00016022574204084086,
+      "learning_rate": 0.2953636845502157,
+      "max_depth": 8,
+      "max_iter": 493,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 50
+     },
+     "index": 0,
+     "n_folds_skipped": 0,
+     "n_nonconverged": 0,
+     "per_fold": [
+      {
+       "capture": 1.0,
+       "fa": 1.0,
+       "s_det": 0.0,
+       "thr": 0.9145956231931087
+      },
+      {
+       "capture": 1.0,
+       "fa": 1.0,
+       "s_det": 0.0,
+       "thr": 0.9161785990832199
+      },
+      {
+       "capture": 1.0,
+       "fa": 1.0,
+       "s_det": 0.0,
+       "thr": 0.9150086665411716
+      }
+     ],
+     "s_det": 0.0
+    },
+    {
+     "auc": 0.4995395948434623,
+     "config": {
+      "index": 1,
+      "l2_regularization": 0.01580086102803663,
+      "learning_rate": 0.08084522524447936,
+      "max_depth": 6,
+      "max_iter": 410,
+      "max_leaf_nodes": 63,
+      "min_samples_leaf": 50
+     },
+     "index": 1,
+     "n_folds_skipped": 0,
+     "n_nonconverged": 0,
+     "per_fold": [
+      {
+       "capture": 1.0,
+       "fa": 1.0,
+       "s_det": 0.0,
+       "thr": 0.9143313697353063
+      },
+      {
+       "capture": 1.0,
+       "fa": 1.0,
+       "s_det": 0.0,
+       "thr": 0.9172526773042058
+      },
+      {
+       "capture": 1.0,
+       "fa": 1.0,
+       "s_det": 0.0,
+       "thr": 0.9163294043024002
+      }
+     ],
+     "s_det": 0.0
+    }
+   ],
+   "kind": "gb",
+   "oof_thr_q95_selected": 0.9172526773042058,
+   "view": "V-mask"
+  },
+  "M-MASK-LR": {
+   "best_index": 1,
+   "candidate": false,
+   "configs": [
+    {
+     "auc": 0.5,
+     "config": {
+      "C": 3.743629470997124,
+      "index": 0
+     },
+     "index": 0,
+     "n_folds_skipped": 0,
+     "n_nonconverged": 0,
+     "per_fold": [
+      {
+       "capture": 1.0,
+       "fa": 1.0,
+       "s_det": 0.0,
+       "thr": 0.9592206590725411
+      },
+      {
+       "capture": 1.0,
+       "fa": 1.0,
+       "s_det": 0.0,
+       "thr": 0.9740874396644277
+      },
+      {
+       "capture": 1.0,
+       "fa": 1.0,
+       "s_det": 0.0,
+       "thr": 0.9441282157433137
+      }
+     ],
+     "s_det": 0.0
+    },
+    {
+     "auc": 0.5,
+     "config": {
+      "C": 0.014339933244711917,
+      "index": 1
+     },
+     "index": 1,
+     "n_folds_skipped": 0,
+     "n_nonconverged": 0,
+     "per_fold": [
+      {
+       "capture": 1.0,
+       "fa": 1.0,
+       "s_det": 0.0,
+       "thr": 0.88273720888453
+      },
+      {
+       "capture": 1.0,
+       "fa": 1.0,
+       "s_det": 0.0,
+       "thr": 0.8862239835872313
+      },
+      {
+       "capture": 1.0,
+       "fa": 1.0,
+       "s_det": 0.0,
+       "thr": 0.8719652532000502
+      }
+     ],
+     "s_det": 0.0
+    }
+   ],
+   "kind": "lr",
+   "oof_thr_q95_selected": 0.8862239835872313,
+   "view": "V-mask"
+  },
+  "M-MLP": {
+   "best_index": 1,
+   "candidate": true,
+   "configs": [
+    {
+     "auc": 0.5892955801104972,
+     "config": {
+      "alpha": 0.0016317437789795664,
+      "hidden_layer_sizes": [
+       128,
+       256
+      ],
+      "index": 0,
+      "learning_rate_init": 0.0012172785016012217
+     },
+     "index": 0,
+     "n_folds_skipped": 0,
+     "n_nonconverged": 0,
+     "per_fold": [
+      {
+       "capture": 0.15053763440860216,
+       "fa": 0.03225806451612903,
+       "s_det": 0.11827956989247312,
+       "thr": 1.601149082183838
+      },
+      {
+       "capture": 0.14871794871794872,
+       "fa": 0.015384615384615385,
+       "s_det": 0.13333333333333333,
+       "thr": 1.910395622253418
+      },
+      {
+       "capture": 0.09473684210526316,
+       "fa": 0.06349206349206349,
+       "s_det": 0.031244778613199672,
+       "thr": 2.985964775085449
+      }
+     ],
+     "s_det": 0.09428589394633537
+    },
+    {
+     "auc": 0.6097720994475138,
+     "config": {
+      "alpha": 1.092619505002174e-05,
+      "hidden_layer_sizes": [
+       256,
+       256
+      ],
+      "index": 1,
+      "learning_rate_init": 0.0011304254967190754
+     },
+     "index": 1,
+     "n_folds_skipped": 0,
+     "n_nonconverged": 0,
+     "per_fold": [
+      {
+       "capture": 0.17204301075268819,
+       "fa": 0.0,
+       "s_det": 0.17204301075268819,
+       "thr": 1.7975066900253296
+      },
+      {
+       "capture": 0.12307692307692308,
+       "fa": 0.015384615384615385,
+       "s_det": 0.1076923076923077,
+       "thr": 2.5549163818359375
+      },
+      {
+       "capture": 0.12631578947368421,
+       "fa": 0.031746031746031744,
+       "s_det": 0.09456975772765247,
+       "thr": 2.074937343597412
+      }
+     ],
+     "s_det": 0.12476835872421611
+    }
+   ],
+   "kind": "mlp",
+   "oof_thr_q95_selected": 2.142997980117798,
+   "view": "V-full"
+  }
+ },
+ "dry": true,
+ "dstar": {
+  "arm": "M-GB-full",
+  "auc": 0.7885128913443831,
+  "config": {
+   "index": 1,
+   "l2_regularization": 0.01580086102803663,
+   "learning_rate": 0.08084522524447936,
+   "max_depth": 6,
+   "max_iter": 410,
+   "max_leaf_nodes": 63,
+   "min_samples_leaf": 50
+  },
+  "index": 1,
+  "note_A_M1_9": null,
+  "s_det": 0.3869319701238207,
+  "seed": 20261110,
+  "topology_id_is_input": true
+ },
+ "loc_prep": {
+  "n_S_rows": 45680,
+  "n_atk": 1444,
+  "n_pos": 47541,
+  "n_pos_search": 47541,
+  "n_rows": 128693,
+  "n_search_rows": 90021
+ },
+ "localizer": {
+  "L-MULTI": {
+   "best_index": 0,
+   "configs": [
+    {
+     "ap_by_fold": [
+      0.6030617254663897,
+      0.639281909810459,
+      0.6107356323950361
+     ],
+     "config": {
+      "alpha": 1.0756872498534916e-05,
+      "hidden_layer_sizes": [
+       64,
+       64
+      ],
+      "index": 0,
+      "learning_rate_init": 0.0007086068293768021
+     },
+     "index": 0,
+     "n_folds_skipped": 0,
+     "s_loc": 0.6165141528640641
+    },
+    {
+     "ap_by_fold": [
+      0.5989411895407295,
+      0.6249088473723989,
+      0.6327851548329247
+     ],
+     "config": {
+      "alpha": 0.03870623839977337,
+      "hidden_layer_sizes": [
+       128,
+       128
+      ],
+      "index": 1,
+      "learning_rate_init": 0.0007590998652989952
+     },
+     "index": 1,
+     "n_folds_skipped": 0,
+     "s_loc": 0.6157185693881313
+    }
+   ]
+  },
+  "L-RES-GB": {
+   "best_index": 1,
+   "configs": [
+    {
+     "ap_by_fold": [
+      0.5715479050061554,
+      0.5410829242573844,
+      0.5528568093337456
+     ],
+     "config": {
+      "index": 0,
+      "l2_regularization": 0.004495795759924454,
+      "learning_rate": 0.26808265326114583,
+      "max_depth": 4,
+      "max_iter": 264,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 1000
+     },
+     "index": 0,
+     "n_folds_skipped": 0,
+     "s_loc": 0.5540649887717595
+    },
+    {
+     "ap_by_fold": [
+      0.5769270311305676,
+      0.5501776731944502,
+      0.5544417745564861
+     ],
+     "config": {
+      "index": 1,
+      "l2_regularization": 0.0002861564371068202,
+      "learning_rate": 0.1826126348760469,
+      "max_depth": 3,
+      "max_iter": 270,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 1000
+     },
+     "index": 1,
+     "n_folds_skipped": 0,
+     "s_loc": 0.559319153711493
+    }
+   ]
+  },
+  "lstar": "L-MULTI",
+  "lstar_index": 0,
+  "lstar_s_loc": 0.6165141528640641
+ },
+ "seed_identity": {
+  "detector_lr_gb": {
+   "M-GB-full": [
+    true
+   ],
+   "M-GB-res": [
+    true
+   ],
+   "M-GB-z": [
+    true
+   ],
+   "M-LR": [
+    true
+   ],
+   "M-MASK-GB": [
+    true
+   ],
+   "M-MASK-LR": [
+    true
+   ]
+  },
+  "hgb_bin_subsample_threshold_rows": 200000,
+  "l_res_gb": [
+   true
+  ],
+  "l_res_gb_max_abs_score_diff_first20000_rows": [
+   0.0
+  ],
+  "l_res_gb_n_train_rows": 128693,
+  "note": "HistGradientBoosting eşik (bin) kenarlarını n_satır > 200000 ise random_state ile çekilen 200000 satırlık alt örnekten kurar: L-RES-GB (≈ 4,6 milyon satır) tohumdan bağımsız DEĞİLDİR; dedektör HGB (77.797 satır) bağımsızdır"
+ },
+ "selection_rule": {
+  "S_det": "3 katın ortalaması: yakalama(çekirdek∧stealth_pass=1, havuzlu) − YA(temiz∧sp*=1); eşik = kat içi temiz skorların 0,95 niceliği (numpy.quantile, higher)",
+  "S_loc": "3 katın birleştirilmiş OOF skorlarında tek average_precision_score (float32 skor; çekirdek∧sp=1 kayıtların uygun WLS kanalları; kart §6.3 madde 3 havuzlu); ap_by_fold betimleyici; eşitlik: sözlüksel basit → indeks; L-RES-GB < L-MULTI",
+  "tie_arm": "S_det → OOF AUC → M-LR < M-GB-res < M-GB-full < M-MLP → indeks",
+  "tie_config": "yüksek S_det → yüksek OOF ROC-AUC (temiz ∪ çekirdek, havuzlanmış OOF) → sözlüksel basit → küçük indeks"
+ },
+ "validation_values_present": false
+}

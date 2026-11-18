@@ -1,0 +1,6894 @@
+{
+ "J_max_abs_diff_stored_vs_incl_virtual": 2.2737367544323206e-13,
+ "canon_xhat": "generator/export_graph.py canon_xhat",
+ "channel_feature_columns": [
+  "abs_rN",
+  "r_over_sigma",
+  "is_tel",
+  "kind_V",
+  "kind_P",
+  "kind_Q",
+  "kind_Pf",
+  "kind_Qf",
+  "kind_telP",
+  "kind_telQ",
+  "rank_absrN",
+  "ratio_to_top1",
+  "bus_max_absrN",
+  "nbr_mean_absrN",
+  "top1",
+  "top2",
+  "logJ",
+  "mask_frac",
+  "n_missing",
+  "topo_n1",
+  "teldiff_P_bus1",
+  "teldiff_Q_bus1",
+  "teldiff_P_bus8",
+  "teldiff_Q_bus8"
+ ],
+ "column_declarations": [
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[0]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[1]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[2]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[3]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[4]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[5]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[6]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[7]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[8]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[9]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[10]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[11]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[12]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[13]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[14]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[15]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[16]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[17]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[18]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[19]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[20]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[21]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[22]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[23]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[24]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[25]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[26]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[27]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[28]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[29]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[30]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[31]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[32]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[33]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[34]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[35]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[36]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[37]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[38]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[39]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[40]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[41]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[42]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[43]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[44]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[45]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[46]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[47]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[48]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[49]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[50]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[51]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[52]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[53]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[54]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[55]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[56]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[57]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[58]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[59]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[60]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[61]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[62]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[63]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[64]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[65]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[66]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[67]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[68]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[69]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[70]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[71]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[72]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[73]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[74]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[75]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[76]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[77]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[78]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[79]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[80]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "r_N; eksik kanal ve sanal kanal 0",
+   "name": "r_N[81]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[0]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[1]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[2]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[3]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[4]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[5]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[6]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[7]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[8]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[9]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[10]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[11]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[12]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[13]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[14]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[15]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[16]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[17]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[18]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[19]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[20]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[21]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[22]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[23]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[24]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[25]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[26]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[27]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[28]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[29]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[30]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[31]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[32]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[33]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[34]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[35]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[36]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[37]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[38]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[39]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[40]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[41]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[42]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[43]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[44]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[45]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[46]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[47]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[48]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[49]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[50]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[51]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[52]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[53]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[54]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[55]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[56]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[57]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[58]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[59]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[60]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[61]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[62]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[63]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[64]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[65]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[66]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[67]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[68]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[69]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[70]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[71]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[72]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[73]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[74]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[75]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[76]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[77]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[78]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[79]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[80]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N|",
+   "name": "abs_rN[81]",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N| sıra/tür maksimumu",
+   "name": "top1",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N| sıra/tür maksimumu",
+   "name": "top2",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N| sıra/tür maksimumu",
+   "name": "kind_max_V",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N| sıra/tür maksimumu",
+   "name": "kind_max_P",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N| sıra/tür maksimumu",
+   "name": "kind_max_Q",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N| sıra/tür maksimumu",
+   "name": "kind_max_Pf",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|r_N| sıra/tür maksimumu",
+   "name": "kind_max_Qf",
+   "source_fields": [
+    "r_N",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "log1p(Σ (r/σ)², kullanılabilir ve sanal olmayan WLS kanalları)",
+   "name": "logJ",
+   "source_fields": [
+    "r",
+    "sigma",
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "iters",
+   "source_fields": [
+    "iters"
+   ],
+   "views": [
+    "V-res",
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[0]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[1]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[2]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[3]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[4]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[5]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[6]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[7]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[8]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[9]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[10]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[11]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[12]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[13]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[14]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[15]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[16]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[17]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[18]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[19]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[20]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[21]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[22]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[23]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[24]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[25]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[26]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[27]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[28]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[29]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[30]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[31]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[32]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[33]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[34]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[35]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[36]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[37]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[38]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[39]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[40]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[41]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[42]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[43]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[44]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[45]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[46]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[47]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[48]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[49]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[50]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[51]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[52]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[53]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[54]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[55]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[56]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[57]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[58]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[59]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[60]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[61]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[62]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[63]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[64]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[65]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[66]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[67]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[68]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[69]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[70]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[71]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[72]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[73]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[74]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[75]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[76]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[77]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[78]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[79]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[80]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[81]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[82]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[83]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[84]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[85]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[86]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[87]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[88]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[89]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[90]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "ham",
+   "name": "mask_avail[91]",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-res",
+    "V-full",
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[0]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[1]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[2]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[3]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[4]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[5]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[6]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[7]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[8]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[9]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[10]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[11]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[12]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[13]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[14]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[15]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[16]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[17]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[18]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[19]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[20]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[21]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[22]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[23]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[24]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[25]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[26]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[27]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[28]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[29]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[30]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[31]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[32]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[33]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[34]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[35]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[36]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[37]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[38]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[39]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[40]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[41]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[42]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[43]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[44]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[45]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[46]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[47]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[48]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[49]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[50]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[51]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[52]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[53]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[54]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[55]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[56]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[57]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[58]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[59]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[60]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[61]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[62]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[63]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[64]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[65]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[66]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[67]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[68]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[69]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[70]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[71]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[72]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[73]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[74]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[75]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[76]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[77]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[78]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[79]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[80]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[81]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[82]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[83]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[84]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[85]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[86]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[87]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[88]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[89]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[90]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "z/σ; eksik WLS z:=h(x̂); eksik telemetri 0",
+   "name": "z_over_sigma[91]",
+   "source_fields": [
+    "z",
+    "sigma",
+    "mask_avail",
+    "x_hat",
+    "topology_id"
+   ],
+   "views": [
+    "V-full",
+    "V-z"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[0]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[1]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[2]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[3]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[4]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[5]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[6]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[7]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[8]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[9]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[10]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[11]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[12]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[13]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[14]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[15]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[16]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[17]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[18]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[19]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[20]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[21]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[22]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[23]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[24]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[25]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[26]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[27]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[28]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[29]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[30]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[31]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[32]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[33]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[34]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[35]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[36]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[37]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[38]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[39]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[40]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[41]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[42]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[43]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[44]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[45]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[46]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[47]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[48]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[49]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[50]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[51]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[52]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[53]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[54]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[55]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[56]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[57]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[58]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[59]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[60]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[61]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[62]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[63]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[64]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[65]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[66]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[67]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[68]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[69]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[70]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[71]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[72]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[73]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[74]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[75]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[76]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[77]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[78]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[79]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[80]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "h(x̂)/σ (audit_static.hx)",
+   "name": "h_over_sigma[81]",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "sigma"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "kanonik x̂ (export_graph.canon_xhat)",
+   "name": "x_hat_canon[0]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "kanonik x̂ (export_graph.canon_xhat)",
+   "name": "x_hat_canon[1]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "kanonik x̂ (export_graph.canon_xhat)",
+   "name": "x_hat_canon[2]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "kanonik x̂ (export_graph.canon_xhat)",
+   "name": "x_hat_canon[3]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "kanonik x̂ (export_graph.canon_xhat)",
+   "name": "x_hat_canon[4]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "kanonik x̂ (export_graph.canon_xhat)",
+   "name": "x_hat_canon[5]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "kanonik x̂ (export_graph.canon_xhat)",
+   "name": "x_hat_canon[6]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "kanonik x̂ (export_graph.canon_xhat)",
+   "name": "x_hat_canon[7]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "kanonik x̂ (export_graph.canon_xhat)",
+   "name": "x_hat_canon[8]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "kanonik x̂ (export_graph.canon_xhat)",
+   "name": "x_hat_canon[9]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "kanonik x̂ (export_graph.canon_xhat)",
+   "name": "x_hat_canon[10]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "kanonik x̂ (export_graph.canon_xhat)",
+   "name": "x_hat_canon[11]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "kanonik x̂ (export_graph.canon_xhat)",
+   "name": "x_hat_canon[12]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "kanonik x̂ (export_graph.canon_xhat)",
+   "name": "x_hat_canon[13]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "kanonik x̂ (export_graph.canon_xhat)",
+   "name": "x_hat_canon[14]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "kanonik x̂ (export_graph.canon_xhat)",
+   "name": "x_hat_canon[15]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "kanonik x̂ (export_graph.canon_xhat)",
+   "name": "x_hat_canon[16]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "kanonik x̂ (export_graph.canon_xhat)",
+   "name": "x_hat_canon[17]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "kanonik x̂ (export_graph.canon_xhat)",
+   "name": "x_hat_canon[18]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "kanonik x̂ (export_graph.canon_xhat)",
+   "name": "x_hat_canon[19]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "kanonik x̂ (export_graph.canon_xhat)",
+   "name": "x_hat_canon[20]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "kanonik x̂ (export_graph.canon_xhat)",
+   "name": "x_hat_canon[21]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "kanonik x̂ (export_graph.canon_xhat)",
+   "name": "x_hat_canon[22]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "kanonik x̂ (export_graph.canon_xhat)",
+   "name": "x_hat_canon[23]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "kanonik x̂ (export_graph.canon_xhat)",
+   "name": "x_hat_canon[24]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "kanonik x̂ (export_graph.canon_xhat)",
+   "name": "x_hat_canon[25]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "kanonik x̂ (export_graph.canon_xhat)",
+   "name": "x_hat_canon[26]",
+   "source_fields": [
+    "x_hat"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|h_enj(x̂) − z_tel|/σ_tel; kanal eksikse 0",
+   "name": "teldiff_P_bus1",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "z",
+    "sigma",
+    "mask_avail"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|h_enj(x̂) − z_tel|/σ_tel; kanal eksikse 0",
+   "name": "teldiff_Q_bus1",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "z",
+    "sigma",
+    "mask_avail"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|h_enj(x̂) − z_tel|/σ_tel; kanal eksikse 0",
+   "name": "teldiff_P_bus8",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "z",
+    "sigma",
+    "mask_avail"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "|h_enj(x̂) − z_tel|/σ_tel; kanal eksikse 0",
+   "name": "teldiff_Q_bus8",
+   "source_fields": [
+    "x_hat",
+    "topology_id",
+    "z",
+    "sigma",
+    "mask_avail"
+   ],
+   "views": [
+    "V-full"
+   ]
+  },
+  {
+   "derivation": "ortalama(mask_avail)",
+   "name": "mask_frac",
+   "source_fields": [
+    "mask_avail"
+   ],
+   "views": [
+    "V-mask"
+   ]
+  },
+  {
+   "derivation": "eğitim satırlarından sözlük",
+   "name": "topo_onehot",
+   "source_fields": [
+    "topology_id"
+   ],
+   "views": [
+    "V-full"
+   ]
+  }
+ ],
+ "dos_missing_rule": "mask_avail=0 WLS: z:=h(x_hat), r:=0, r_N:=0; eksik telemetri z/σ: ölçeklemeden sonra 0 (ağaçta ham 0); mask_avail özellik; HGB NaN yolu kapalı; NaN/inf kalırsa durur",
+ "dry": true,
+ "h_function": "generator/audit_static.py hx(xs, u, C)",
+ "h_maxdiff_train": 2.7755575615628914e-17,
+ "kappa_id": "Line_1@1",
+ "n_columns": {
+  "V-full_without_topo": 470,
+  "V-mask": 93,
+  "V-res": 265,
+  "V-z": 92
+ },
+ "schema_allow": [
+  "topology_id",
+  "kappa_id",
+  "z",
+  "sigma",
+  "mask_avail",
+  "channel_meta",
+  "x_hat",
+  "r",
+  "r_N",
+  "J",
+  "iters",
+  "se_code"
+ ],
+ "stealth_pass_equals_spstar_train_S_b": 1.0,
+ "stored_J_includes_virtual_channels": true,
+ "telemetry_difference": {
+  "buses_1_based": [
+   1,
+   8
+  ],
+  "channels": "P: z[82+j], Q: z[87+j], j = GEN_TEL[bus]; h_enj: h[14+bus] (P), h[28+bus] (Q); sigma = sigma[telemetri kanalı]",
+  "gen_tel": {
+   "0": 0,
+   "1": 1,
+   "2": 2,
+   "5": 3,
+   "7": 4
+  }
+ },
+ "views": {
+  "V-full": [
+   "r_N[0]",
+   "r_N[1]",
+   "r_N[2]",
+   "r_N[3]",
+   "r_N[4]",
+   "r_N[5]",
+   "r_N[6]",
+   "r_N[7]",
+   "r_N[8]",
+   "r_N[9]",
+   "r_N[10]",
+   "r_N[11]",
+   "r_N[12]",
+   "r_N[13]",
+   "r_N[14]",
+   "r_N[15]",
+   "r_N[16]",
+   "r_N[17]",
+   "r_N[18]",
+   "r_N[19]",
+   "r_N[20]",
+   "r_N[21]",
+   "r_N[22]",
+   "r_N[23]",
+   "r_N[24]",
+   "r_N[25]",
+   "r_N[26]",
+   "r_N[27]",
+   "r_N[28]",
+   "r_N[29]",
+   "r_N[30]",
+   "r_N[31]",
+   "r_N[32]",
+   "r_N[33]",
+   "r_N[34]",
+   "r_N[35]",
+   "r_N[36]",
+   "r_N[37]",
+   "r_N[38]",
+   "r_N[39]",
+   "r_N[40]",
+   "r_N[41]",
+   "r_N[42]",
+   "r_N[43]",
+   "r_N[44]",
+   "r_N[45]",
+   "r_N[46]",
+   "r_N[47]",
+   "r_N[48]",
+   "r_N[49]",
+   "r_N[50]",
+   "r_N[51]",
+   "r_N[52]",
+   "r_N[53]",
+   "r_N[54]",
+   "r_N[55]",
+   "r_N[56]",
+   "r_N[57]",
+   "r_N[58]",
+   "r_N[59]",
+   "r_N[60]",
+   "r_N[61]",
+   "r_N[62]",
+   "r_N[63]",
+   "r_N[64]",
+   "r_N[65]",
+   "r_N[66]",
+   "r_N[67]",
+   "r_N[68]",
+   "r_N[69]",
+   "r_N[70]",
+   "r_N[71]",
+   "r_N[72]",
+   "r_N[73]",
+   "r_N[74]",
+   "r_N[75]",
+   "r_N[76]",
+   "r_N[77]",
+   "r_N[78]",
+   "r_N[79]",
+   "r_N[80]",
+   "r_N[81]",
+   "abs_rN[0]",
+   "abs_rN[1]",
+   "abs_rN[2]",
+   "abs_rN[3]",
+   "abs_rN[4]",
+   "abs_rN[5]",
+   "abs_rN[6]",
+   "abs_rN[7]",
+   "abs_rN[8]",
+   "abs_rN[9]",
+   "abs_rN[10]",
+   "abs_rN[11]",
+   "abs_rN[12]",
+   "abs_rN[13]",
+   "abs_rN[14]",
+   "abs_rN[15]",
+   "abs_rN[16]",
+   "abs_rN[17]",
+   "abs_rN[18]",
+   "abs_rN[19]",
+   "abs_rN[20]",
+   "abs_rN[21]",
+   "abs_rN[22]",
+   "abs_rN[23]",
+   "abs_rN[24]",
+   "abs_rN[25]",
+   "abs_rN[26]",
+   "abs_rN[27]",
+   "abs_rN[28]",
+   "abs_rN[29]",
+   "abs_rN[30]",
+   "abs_rN[31]",
+   "abs_rN[32]",
+   "abs_rN[33]",
+   "abs_rN[34]",
+   "abs_rN[35]",
+   "abs_rN[36]",
+   "abs_rN[37]",
+   "abs_rN[38]",
+   "abs_rN[39]",
+   "abs_rN[40]",
+   "abs_rN[41]",
+   "abs_rN[42]",
+   "abs_rN[43]",
+   "abs_rN[44]",
+   "abs_rN[45]",
+   "abs_rN[46]",
+   "abs_rN[47]",
+   "abs_rN[48]",
+   "abs_rN[49]",
+   "abs_rN[50]",
+   "abs_rN[51]",
+   "abs_rN[52]",
+   "abs_rN[53]",
+   "abs_rN[54]",
+   "abs_rN[55]",
+   "abs_rN[56]",
+   "abs_rN[57]",
+   "abs_rN[58]",
+   "abs_rN[59]",
+   "abs_rN[60]",
+   "abs_rN[61]",
+   "abs_rN[62]",
+   "abs_rN[63]",
+   "abs_rN[64]",
+   "abs_rN[65]",
+   "abs_rN[66]",
+   "abs_rN[67]",
+   "abs_rN[68]",
+   "abs_rN[69]",
+   "abs_rN[70]",
+   "abs_rN[71]",
+   "abs_rN[72]",
+   "abs_rN[73]",
+   "abs_rN[74]",
+   "abs_rN[75]",
+   "abs_rN[76]",
+   "abs_rN[77]",
+   "abs_rN[78]",
+   "abs_rN[79]",
+   "abs_rN[80]",
+   "abs_rN[81]",
+   "top1",
+   "top2",
+   "kind_max_V",
+   "kind_max_P",
+   "kind_max_Q",
+   "kind_max_Pf",
+   "kind_max_Qf",
+   "logJ",
+   "iters",
+   "mask_avail[0]",
+   "mask_avail[1]",
+   "mask_avail[2]",
+   "mask_avail[3]",
+   "mask_avail[4]",
+   "mask_avail[5]",
+   "mask_avail[6]",
+   "mask_avail[7]",
+   "mask_avail[8]",
+   "mask_avail[9]",
+   "mask_avail[10]",
+   "mask_avail[11]",
+   "mask_avail[12]",
+   "mask_avail[13]",
+   "mask_avail[14]",
+   "mask_avail[15]",
+   "mask_avail[16]",
+   "mask_avail[17]",
+   "mask_avail[18]",
+   "mask_avail[19]",
+   "mask_avail[20]",
+   "mask_avail[21]",
+   "mask_avail[22]",
+   "mask_avail[23]",
+   "mask_avail[24]",
+   "mask_avail[25]",
+   "mask_avail[26]",
+   "mask_avail[27]",
+   "mask_avail[28]",
+   "mask_avail[29]",
+   "mask_avail[30]",
+   "mask_avail[31]",
+   "mask_avail[32]",
+   "mask_avail[33]",
+   "mask_avail[34]",
+   "mask_avail[35]",
+   "mask_avail[36]",
+   "mask_avail[37]",
+   "mask_avail[38]",
+   "mask_avail[39]",
+   "mask_avail[40]",
+   "mask_avail[41]",
+   "mask_avail[42]",
+   "mask_avail[43]",
+   "mask_avail[44]",
+   "mask_avail[45]",
+   "mask_avail[46]",
+   "mask_avail[47]",
+   "mask_avail[48]",
+   "mask_avail[49]",
+   "mask_avail[50]",
+   "mask_avail[51]",
+   "mask_avail[52]",
+   "mask_avail[53]",
+   "mask_avail[54]",
+   "mask_avail[55]",
+   "mask_avail[56]",
+   "mask_avail[57]",
+   "mask_avail[58]",
+   "mask_avail[59]",
+   "mask_avail[60]",
+   "mask_avail[61]",
+   "mask_avail[62]",
+   "mask_avail[63]",
+   "mask_avail[64]",
+   "mask_avail[65]",
+   "mask_avail[66]",
+   "mask_avail[67]",
+   "mask_avail[68]",
+   "mask_avail[69]",
+   "mask_avail[70]",
+   "mask_avail[71]",
+   "mask_avail[72]",
+   "mask_avail[73]",
+   "mask_avail[74]",
+   "mask_avail[75]",
+   "mask_avail[76]",
+   "mask_avail[77]",
+   "mask_avail[78]",
+   "mask_avail[79]",
+   "mask_avail[80]",
+   "mask_avail[81]",
+   "mask_avail[82]",
+   "mask_avail[83]",
+   "mask_avail[84]",
+   "mask_avail[85]",
+   "mask_avail[86]",
+   "mask_avail[87]",
+   "mask_avail[88]",
+   "mask_avail[89]",
+   "mask_avail[90]",
+   "mask_avail[91]",
+   "z_over_sigma[0]",
+   "z_over_sigma[1]",
+   "z_over_sigma[2]",
+   "z_over_sigma[3]",
+   "z_over_sigma[4]",
+   "z_over_sigma[5]",
+   "z_over_sigma[6]",
+   "z_over_sigma[7]",
+   "z_over_sigma[8]",
+   "z_over_sigma[9]",
+   "z_over_sigma[10]",
+   "z_over_sigma[11]",
+   "z_over_sigma[12]",
+   "z_over_sigma[13]",
+   "z_over_sigma[14]",
+   "z_over_sigma[15]",
+   "z_over_sigma[16]",
+   "z_over_sigma[17]",
+   "z_over_sigma[18]",
+   "z_over_sigma[19]",
+   "z_over_sigma[20]",
+   "z_over_sigma[21]",
+   "z_over_sigma[22]",
+   "z_over_sigma[23]",
+   "z_over_sigma[24]",
+   "z_over_sigma[25]",
+   "z_over_sigma[26]",
+   "z_over_sigma[27]",
+   "z_over_sigma[28]",
+   "z_over_sigma[29]",
+   "z_over_sigma[30]",
+   "z_over_sigma[31]",
+   "z_over_sigma[32]",
+   "z_over_sigma[33]",
+   "z_over_sigma[34]",
+   "z_over_sigma[35]",
+   "z_over_sigma[36]",
+   "z_over_sigma[37]",
+   "z_over_sigma[38]",
+   "z_over_sigma[39]",
+   "z_over_sigma[40]",
+   "z_over_sigma[41]",
+   "z_over_sigma[42]",
+   "z_over_sigma[43]",
+   "z_over_sigma[44]",
+   "z_over_sigma[45]",
+   "z_over_sigma[46]",
+   "z_over_sigma[47]",
+   "z_over_sigma[48]",
+   "z_over_sigma[49]",
+   "z_over_sigma[50]",
+   "z_over_sigma[51]",
+   "z_over_sigma[52]",
+   "z_over_sigma[53]",
+   "z_over_sigma[54]",
+   "z_over_sigma[55]",
+   "z_over_sigma[56]",
+   "z_over_sigma[57]",
+   "z_over_sigma[58]",
+   "z_over_sigma[59]",
+   "z_over_sigma[60]",
+   "z_over_sigma[61]",
+   "z_over_sigma[62]",
+   "z_over_sigma[63]",
+   "z_over_sigma[64]",
+   "z_over_sigma[65]",
+   "z_over_sigma[66]",
+   "z_over_sigma[67]",
+   "z_over_sigma[68]",
+   "z_over_sigma[69]",
+   "z_over_sigma[70]",
+   "z_over_sigma[71]",
+   "z_over_sigma[72]",
+   "z_over_sigma[73]",
+   "z_over_sigma[74]",
+   "z_over_sigma[75]",
+   "z_over_sigma[76]",
+   "z_over_sigma[77]",
+   "z_over_sigma[78]",
+   "z_over_sigma[79]",
+   "z_over_sigma[80]",
+   "z_over_sigma[81]",
+   "z_over_sigma[82]",
+   "z_over_sigma[83]",
+   "z_over_sigma[84]",
+   "z_over_sigma[85]",
+   "z_over_sigma[86]",
+   "z_over_sigma[87]",
+   "z_over_sigma[88]",
+   "z_over_sigma[89]",
+   "z_over_sigma[90]",
+   "z_over_sigma[91]",
+   "h_over_sigma[0]",
+   "h_over_sigma[1]",
+   "h_over_sigma[2]",
+   "h_over_sigma[3]",
+   "h_over_sigma[4]",
+   "h_over_sigma[5]",
+   "h_over_sigma[6]",
+   "h_over_sigma[7]",
+   "h_over_sigma[8]",
+   "h_over_sigma[9]",
+   "h_over_sigma[10]",
+   "h_over_sigma[11]",
+   "h_over_sigma[12]",
+   "h_over_sigma[13]",
+   "h_over_sigma[14]",
+   "h_over_sigma[15]",
+   "h_over_sigma[16]",
+   "h_over_sigma[17]",
+   "h_over_sigma[18]",
+   "h_over_sigma[19]",
+   "h_over_sigma[20]",
+   "h_over_sigma[21]",
+   "h_over_sigma[22]",
+   "h_over_sigma[23]",
+   "h_over_sigma[24]",
+   "h_over_sigma[25]",
+   "h_over_sigma[26]",
+   "h_over_sigma[27]",
+   "h_over_sigma[28]",
+   "h_over_sigma[29]",
+   "h_over_sigma[30]",
+   "h_over_sigma[31]",
+   "h_over_sigma[32]",
+   "h_over_sigma[33]",
+   "h_over_sigma[34]",
+   "h_over_sigma[35]",
+   "h_over_sigma[36]",
+   "h_over_sigma[37]",
+   "h_over_sigma[38]",
+   "h_over_sigma[39]",
+   "h_over_sigma[40]",
+   "h_over_sigma[41]",
+   "h_over_sigma[42]",
+   "h_over_sigma[43]",
+   "h_over_sigma[44]",
+   "h_over_sigma[45]",
+   "h_over_sigma[46]",
+   "h_over_sigma[47]",
+   "h_over_sigma[48]",
+   "h_over_sigma[49]",
+   "h_over_sigma[50]",
+   "h_over_sigma[51]",
+   "h_over_sigma[52]",
+   "h_over_sigma[53]",
+   "h_over_sigma[54]",
+   "h_over_sigma[55]",
+   "h_over_sigma[56]",
+   "h_over_sigma[57]",
+   "h_over_sigma[58]",
+   "h_over_sigma[59]",
+   "h_over_sigma[60]",
+   "h_over_sigma[61]",
+   "h_over_sigma[62]",
+   "h_over_sigma[63]",
+   "h_over_sigma[64]",
+   "h_over_sigma[65]",
+   "h_over_sigma[66]",
+   "h_over_sigma[67]",
+   "h_over_sigma[68]",
+   "h_over_sigma[69]",
+   "h_over_sigma[70]",
+   "h_over_sigma[71]",
+   "h_over_sigma[72]",
+   "h_over_sigma[73]",
+   "h_over_sigma[74]",
+   "h_over_sigma[75]",
+   "h_over_sigma[76]",
+   "h_over_sigma[77]",
+   "h_over_sigma[78]",
+   "h_over_sigma[79]",
+   "h_over_sigma[80]",
+   "h_over_sigma[81]",
+   "x_hat_canon[0]",
+   "x_hat_canon[1]",
+   "x_hat_canon[2]",
+   "x_hat_canon[3]",
+   "x_hat_canon[4]",
+   "x_hat_canon[5]",
+   "x_hat_canon[6]",
+   "x_hat_canon[7]",
+   "x_hat_canon[8]",
+   "x_hat_canon[9]",
+   "x_hat_canon[10]",
+   "x_hat_canon[11]",
+   "x_hat_canon[12]",
+   "x_hat_canon[13]",
+   "x_hat_canon[14]",
+   "x_hat_canon[15]",
+   "x_hat_canon[16]",
+   "x_hat_canon[17]",
+   "x_hat_canon[18]",
+   "x_hat_canon[19]",
+   "x_hat_canon[20]",
+   "x_hat_canon[21]",
+   "x_hat_canon[22]",
+   "x_hat_canon[23]",
+   "x_hat_canon[24]",
+   "x_hat_canon[25]",
+   "x_hat_canon[26]",
+   "teldiff_P_bus1",
+   "teldiff_Q_bus1",
+   "teldiff_P_bus8",
+   "teldiff_Q_bus8",
+   "topo_onehot[<sorted topology_id vocabulary from training rows of the fitted part>]"
+  ],
+  "V-mask": [
+   "mask_avail[0]",
+   "mask_avail[1]",
+   "mask_avail[2]",
+   "mask_avail[3]",
+   "mask_avail[4]",
+   "mask_avail[5]",
+   "mask_avail[6]",
+   "mask_avail[7]",
+   "mask_avail[8]",
+   "mask_avail[9]",
+   "mask_avail[10]",
+   "mask_avail[11]",
+   "mask_avail[12]",
+   "mask_avail[13]",
+   "mask_avail[14]",
+   "mask_avail[15]",
+   "mask_avail[16]",
+   "mask_avail[17]",
+   "mask_avail[18]",
+   "mask_avail[19]",
+   "mask_avail[20]",
+   "mask_avail[21]",
+   "mask_avail[22]",
+   "mask_avail[23]",
+   "mask_avail[24]",
+   "mask_avail[25]",
+   "mask_avail[26]",
+   "mask_avail[27]",
+   "mask_avail[28]",
+   "mask_avail[29]",
+   "mask_avail[30]",
+   "mask_avail[31]",
+   "mask_avail[32]",
+   "mask_avail[33]",
+   "mask_avail[34]",
+   "mask_avail[35]",
+   "mask_avail[36]",
+   "mask_avail[37]",
+   "mask_avail[38]",
+   "mask_avail[39]",
+   "mask_avail[40]",
+   "mask_avail[41]",
+   "mask_avail[42]",
+   "mask_avail[43]",
+   "mask_avail[44]",
+   "mask_avail[45]",
+   "mask_avail[46]",
+   "mask_avail[47]",
+   "mask_avail[48]",
+   "mask_avail[49]",
+   "mask_avail[50]",
+   "mask_avail[51]",
+   "mask_avail[52]",
+   "mask_avail[53]",
+   "mask_avail[54]",
+   "mask_avail[55]",
+   "mask_avail[56]",
+   "mask_avail[57]",
+   "mask_avail[58]",
+   "mask_avail[59]",
+   "mask_avail[60]",
+   "mask_avail[61]",
+   "mask_avail[62]",
+   "mask_avail[63]",
+   "mask_avail[64]",
+   "mask_avail[65]",
+   "mask_avail[66]",
+   "mask_avail[67]",
+   "mask_avail[68]",
+   "mask_avail[69]",
+   "mask_avail[70]",
+   "mask_avail[71]",
+   "mask_avail[72]",
+   "mask_avail[73]",
+   "mask_avail[74]",
+   "mask_avail[75]",
+   "mask_avail[76]",
+   "mask_avail[77]",
+   "mask_avail[78]",
+   "mask_avail[79]",
+   "mask_avail[80]",
+   "mask_avail[81]",
+   "mask_avail[82]",
+   "mask_avail[83]",
+   "mask_avail[84]",
+   "mask_avail[85]",
+   "mask_avail[86]",
+   "mask_avail[87]",
+   "mask_avail[88]",
+   "mask_avail[89]",
+   "mask_avail[90]",
+   "mask_avail[91]",
+   "mask_frac"
+  ],
+  "V-res": [
+   "r_N[0]",
+   "r_N[1]",
+   "r_N[2]",
+   "r_N[3]",
+   "r_N[4]",
+   "r_N[5]",
+   "r_N[6]",
+   "r_N[7]",
+   "r_N[8]",
+   "r_N[9]",
+   "r_N[10]",
+   "r_N[11]",
+   "r_N[12]",
+   "r_N[13]",
+   "r_N[14]",
+   "r_N[15]",
+   "r_N[16]",
+   "r_N[17]",
+   "r_N[18]",
+   "r_N[19]",
+   "r_N[20]",
+   "r_N[21]",
+   "r_N[22]",
+   "r_N[23]",
+   "r_N[24]",
+   "r_N[25]",
+   "r_N[26]",
+   "r_N[27]",
+   "r_N[28]",
+   "r_N[29]",
+   "r_N[30]",
+   "r_N[31]",
+   "r_N[32]",
+   "r_N[33]",
+   "r_N[34]",
+   "r_N[35]",
+   "r_N[36]",
+   "r_N[37]",
+   "r_N[38]",
+   "r_N[39]",
+   "r_N[40]",
+   "r_N[41]",
+   "r_N[42]",
+   "r_N[43]",
+   "r_N[44]",
+   "r_N[45]",
+   "r_N[46]",
+   "r_N[47]",
+   "r_N[48]",
+   "r_N[49]",
+   "r_N[50]",
+   "r_N[51]",
+   "r_N[52]",
+   "r_N[53]",
+   "r_N[54]",
+   "r_N[55]",
+   "r_N[56]",
+   "r_N[57]",
+   "r_N[58]",
+   "r_N[59]",
+   "r_N[60]",
+   "r_N[61]",
+   "r_N[62]",
+   "r_N[63]",
+   "r_N[64]",
+   "r_N[65]",
+   "r_N[66]",
+   "r_N[67]",
+   "r_N[68]",
+   "r_N[69]",
+   "r_N[70]",
+   "r_N[71]",
+   "r_N[72]",
+   "r_N[73]",
+   "r_N[74]",
+   "r_N[75]",
+   "r_N[76]",
+   "r_N[77]",
+   "r_N[78]",
+   "r_N[79]",
+   "r_N[80]",
+   "r_N[81]",
+   "abs_rN[0]",
+   "abs_rN[1]",
+   "abs_rN[2]",
+   "abs_rN[3]",
+   "abs_rN[4]",
+   "abs_rN[5]",
+   "abs_rN[6]",
+   "abs_rN[7]",
+   "abs_rN[8]",
+   "abs_rN[9]",
+   "abs_rN[10]",
+   "abs_rN[11]",
+   "abs_rN[12]",
+   "abs_rN[13]",
+   "abs_rN[14]",
+   "abs_rN[15]",
+   "abs_rN[16]",
+   "abs_rN[17]",
+   "abs_rN[18]",
+   "abs_rN[19]",
+   "abs_rN[20]",
+   "abs_rN[21]",
+   "abs_rN[22]",
+   "abs_rN[23]",
+   "abs_rN[24]",
+   "abs_rN[25]",
+   "abs_rN[26]",
+   "abs_rN[27]",
+   "abs_rN[28]",
+   "abs_rN[29]",
+   "abs_rN[30]",
+   "abs_rN[31]",
+   "abs_rN[32]",
+   "abs_rN[33]",
+   "abs_rN[34]",
+   "abs_rN[35]",
+   "abs_rN[36]",
+   "abs_rN[37]",
+   "abs_rN[38]",
+   "abs_rN[39]",
+   "abs_rN[40]",
+   "abs_rN[41]",
+   "abs_rN[42]",
+   "abs_rN[43]",
+   "abs_rN[44]",
+   "abs_rN[45]",
+   "abs_rN[46]",
+   "abs_rN[47]",
+   "abs_rN[48]",
+   "abs_rN[49]",
+   "abs_rN[50]",
+   "abs_rN[51]",
+   "abs_rN[52]",
+   "abs_rN[53]",
+   "abs_rN[54]",
+   "abs_rN[55]",
+   "abs_rN[56]",
+   "abs_rN[57]",
+   "abs_rN[58]",
+   "abs_rN[59]",
+   "abs_rN[60]",
+   "abs_rN[61]",
+   "abs_rN[62]",
+   "abs_rN[63]",
+   "abs_rN[64]",
+   "abs_rN[65]",
+   "abs_rN[66]",
+   "abs_rN[67]",
+   "abs_rN[68]",
+   "abs_rN[69]",
+   "abs_rN[70]",
+   "abs_rN[71]",
+   "abs_rN[72]",
+   "abs_rN[73]",
+   "abs_rN[74]",
+   "abs_rN[75]",
+   "abs_rN[76]",
+   "abs_rN[77]",
+   "abs_rN[78]",
+   "abs_rN[79]",
+   "abs_rN[80]",
+   "abs_rN[81]",
+   "top1",
+   "top2",
+   "kind_max_V",
+   "kind_max_P",
+   "kind_max_Q",
+   "kind_max_Pf",
+   "kind_max_Qf",
+   "logJ",
+   "iters",
+   "mask_avail[0]",
+   "mask_avail[1]",
+   "mask_avail[2]",
+   "mask_avail[3]",
+   "mask_avail[4]",
+   "mask_avail[5]",
+   "mask_avail[6]",
+   "mask_avail[7]",
+   "mask_avail[8]",
+   "mask_avail[9]",
+   "mask_avail[10]",
+   "mask_avail[11]",
+   "mask_avail[12]",
+   "mask_avail[13]",
+   "mask_avail[14]",
+   "mask_avail[15]",
+   "mask_avail[16]",
+   "mask_avail[17]",
+   "mask_avail[18]",
+   "mask_avail[19]",
+   "mask_avail[20]",
+   "mask_avail[21]",
+   "mask_avail[22]",
+   "mask_avail[23]",
+   "mask_avail[24]",
+   "mask_avail[25]",
+   "mask_avail[26]",
+   "mask_avail[27]",
+   "mask_avail[28]",
+   "mask_avail[29]",
+   "mask_avail[30]",
+   "mask_avail[31]",
+   "mask_avail[32]",
+   "mask_avail[33]",
+   "mask_avail[34]",
+   "mask_avail[35]",
+   "mask_avail[36]",
+   "mask_avail[37]",
+   "mask_avail[38]",
+   "mask_avail[39]",
+   "mask_avail[40]",
+   "mask_avail[41]",
+   "mask_avail[42]",
+   "mask_avail[43]",
+   "mask_avail[44]",
+   "mask_avail[45]",
+   "mask_avail[46]",
+   "mask_avail[47]",
+   "mask_avail[48]",
+   "mask_avail[49]",
+   "mask_avail[50]",
+   "mask_avail[51]",
+   "mask_avail[52]",
+   "mask_avail[53]",
+   "mask_avail[54]",
+   "mask_avail[55]",
+   "mask_avail[56]",
+   "mask_avail[57]",
+   "mask_avail[58]",
+   "mask_avail[59]",
+   "mask_avail[60]",
+   "mask_avail[61]",
+   "mask_avail[62]",
+   "mask_avail[63]",
+   "mask_avail[64]",
+   "mask_avail[65]",
+   "mask_avail[66]",
+   "mask_avail[67]",
+   "mask_avail[68]",
+   "mask_avail[69]",
+   "mask_avail[70]",
+   "mask_avail[71]",
+   "mask_avail[72]",
+   "mask_avail[73]",
+   "mask_avail[74]",
+   "mask_avail[75]",
+   "mask_avail[76]",
+   "mask_avail[77]",
+   "mask_avail[78]",
+   "mask_avail[79]",
+   "mask_avail[80]",
+   "mask_avail[81]",
+   "mask_avail[82]",
+   "mask_avail[83]",
+   "mask_avail[84]",
+   "mask_avail[85]",
+   "mask_avail[86]",
+   "mask_avail[87]",
+   "mask_avail[88]",
+   "mask_avail[89]",
+   "mask_avail[90]",
+   "mask_avail[91]"
+  ],
+  "V-z": [
+   "z_over_sigma[0]",
+   "z_over_sigma[1]",
+   "z_over_sigma[2]",
+   "z_over_sigma[3]",
+   "z_over_sigma[4]",
+   "z_over_sigma[5]",
+   "z_over_sigma[6]",
+   "z_over_sigma[7]",
+   "z_over_sigma[8]",
+   "z_over_sigma[9]",
+   "z_over_sigma[10]",
+   "z_over_sigma[11]",
+   "z_over_sigma[12]",
+   "z_over_sigma[13]",
+   "z_over_sigma[14]",
+   "z_over_sigma[15]",
+   "z_over_sigma[16]",
+   "z_over_sigma[17]",
+   "z_over_sigma[18]",
+   "z_over_sigma[19]",
+   "z_over_sigma[20]",
+   "z_over_sigma[21]",
+   "z_over_sigma[22]",
+   "z_over_sigma[23]",
+   "z_over_sigma[24]",
+   "z_over_sigma[25]",
+   "z_over_sigma[26]",
+   "z_over_sigma[27]",
+   "z_over_sigma[28]",
+   "z_over_sigma[29]",
+   "z_over_sigma[30]",
+   "z_over_sigma[31]",
+   "z_over_sigma[32]",
+   "z_over_sigma[33]",
+   "z_over_sigma[34]",
+   "z_over_sigma[35]",
+   "z_over_sigma[36]",
+   "z_over_sigma[37]",
+   "z_over_sigma[38]",
+   "z_over_sigma[39]",
+   "z_over_sigma[40]",
+   "z_over_sigma[41]",
+   "z_over_sigma[42]",
+   "z_over_sigma[43]",
+   "z_over_sigma[44]",
+   "z_over_sigma[45]",
+   "z_over_sigma[46]",
+   "z_over_sigma[47]",
+   "z_over_sigma[48]",
+   "z_over_sigma[49]",
+   "z_over_sigma[50]",
+   "z_over_sigma[51]",
+   "z_over_sigma[52]",
+   "z_over_sigma[53]",
+   "z_over_sigma[54]",
+   "z_over_sigma[55]",
+   "z_over_sigma[56]",
+   "z_over_sigma[57]",
+   "z_over_sigma[58]",
+   "z_over_sigma[59]",
+   "z_over_sigma[60]",
+   "z_over_sigma[61]",
+   "z_over_sigma[62]",
+   "z_over_sigma[63]",
+   "z_over_sigma[64]",
+   "z_over_sigma[65]",
+   "z_over_sigma[66]",
+   "z_over_sigma[67]",
+   "z_over_sigma[68]",
+   "z_over_sigma[69]",
+   "z_over_sigma[70]",
+   "z_over_sigma[71]",
+   "z_over_sigma[72]",
+   "z_over_sigma[73]",
+   "z_over_sigma[74]",
+   "z_over_sigma[75]",
+   "z_over_sigma[76]",
+   "z_over_sigma[77]",
+   "z_over_sigma[78]",
+   "z_over_sigma[79]",
+   "z_over_sigma[80]",
+   "z_over_sigma[81]",
+   "z_over_sigma[82]",
+   "z_over_sigma[83]",
+   "z_over_sigma[84]",
+   "z_over_sigma[85]",
+   "z_over_sigma[86]",
+   "z_over_sigma[87]",
+   "z_over_sigma[88]",
+   "z_over_sigma[89]",
+   "z_over_sigma[90]",
+   "z_over_sigma[91]"
+  ]
+ }
+}
