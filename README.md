@@ -20,7 +20,7 @@ TÜBİTAK 1001 İP-2 (proje no. 126E431) ön analiz çalışması. ANDES 2.0.0 i
 | Z1-c yerelleştirme etiketleri | **Bitti, kilitli** — IEEE14 ve IEEE39 |
 | Z1-b değerlendirme katmanları | **Bitti, kilitli** — IEEE14 ve IEEE39 |
 | Z1-d A4 birleştirme tablosu | **Bitti, kilitli** — IEEE14 ve IEEE39 |
-| Z1-d A5 veri kartları | **Bitti**: olgu denetimi ve belge gate'i geçti; sürümlü, dondurulmaz; v1.1 (17 Kasım) dağıtım ve doğrulayıcı satırlarını günceller: [`VERI_KARTI_IEEE14.md`](VERI_KARTI_IEEE14.md), [`VERI_KARTI_IEEE39.md`](VERI_KARTI_IEEE39.md) |
+| Z1-d A5 veri kartları | **Bitti**: olgu denetimi ve belge gate'i geçti; sürümlü, dondurulmaz; v1.1 (17 Kasım) dağıtım ve doğrulayıcı satırlarını günceller; v1.2 (19 Kasım) bağımsız veri incelemesinin iddia sınırlarını ekler (§5.3): [`VERI_KARTI_IEEE14.md`](VERI_KARTI_IEEE14.md), [`VERI_KARTI_IEEE39.md`](VERI_KARTI_IEEE39.md) |
 | Z1-d A6 taban skor çerçevesi | Taban kartı gate'ten geçti ve donduruldu (`on_kayit/Z1D_TABAN_KARTI.md`, 14 Kasım); kod ve koşu henüz tamamlanmadı (koşular A5 kapandıktan sonra yapılır) |
 | IEEE39 öğrenilmiş DSA (M-39), IEEE14 M1-b ve M2 | Yapılmadı (IEEE39 için M-39 sözleşmesi yok) |
 

@@ -1,7 +1,7 @@
 ---
 title: "Saldırı ve Ölçüm Kaybı Altında Dinamik Güvenlik Değerlendirmesi için Veri Kümesi Üretimi"
 subtitle: "IEEE14 ve IEEE39 sistemleri — teknik rapor"
-date: "3 Kasım 2026 (4 Kasım 2026: §13 eklendi, Özet ve §10 M1-a durumu güncellendi)"
+date: "3 Kasım 2026 (4 Kasım 2026: §13 eklendi, Özet ve §10 M1-a durumu güncellendi; 19 Kasım 2026: §3.5, §4.2, §6.2, §7 ve §11 bağımsız veri incelemesine göre düzeltildi ve Özet'e durum notu eklendi; diğer bölümler 3–4 Kasım durumunu anlatır)"
 lang: tr
 ---
 
@@ -11,7 +11,7 @@ Bu rapor, elektrik iletim sistemlerinde **dinamik güvenlik değerlendirmesinin 
 
 Temel fikir şudur: Bir işletme noktasının güvenli olup olmadığı fiziksel benzetimle (zaman alanında, arızadan sonra senkron makinelerin kararlı kalıp kalmadığına bakarak) kesin olarak belirlenir. Operatör ise bu noktayı doğrudan görmez; gürültülü ve saldırıya açık ölçümlerden **durum kestirimi (SSE)** yaparak tahmin eder. Veri kümesi, aynı fiziksel noktanın "gerçek" hâlini, temiz ölçümlerden kestirilen hâlini ve saldırı ya da veri kaybı altındaki kestirilen hâlini yan yana tutar. Böylece bir DSA modelinin ne zaman yanıldığı ve bu yanılgının saldırıdan mı, kayıptan mı, yoksa modelin kendisinden mi geldiği ayrıştırılabilir.
 
-IEEE14 için veri kümesi tamamlanmış ve kilitlenmiştir: 120 yük seviyesi grubu, 3.600 fiziksel nokta, 14.400 temiz ölçüm kaydı ve 129.600 saldırı/kayıp türevi. IEEE39 için sözleşme dondurulmuş, kod hazırlanmış ve sınanmıştır; pilot ve üretim henüz yapılmamıştır. Modelleme aşamasının ilk adımı olan temiz öğrenilmiş DSA (M1-a) ön kayıtlı koşu kartıyla yürütüldü ve doğrulama bölmesinde tamamlandı; saldırı tespiti ve onarım adımlarının planı ön kayıtlı modelleme belgesinde, koşu kartları henüz yazılmadı. Hiçbir modelin test bölmesi henüz açılmamıştır.
+IEEE14 için veri kümesi tamamlanmış ve kilitlenmiştir: 120 yük seviyesi grubu, 3.600 fiziksel nokta, 14.400 temiz ölçüm kaydı ve 129.600 saldırı/kayıp türevi. IEEE39 için sözleşme dondurulmuş, kod hazırlanmış ve sınanmıştır; pilot ve üretim henüz yapılmamıştır (bu cümle 3–4 Kasım durumudur; IEEE39 pilotu, ana ve ek koşuları ve türev ekleri sonradan tamamlandı: `docs/DURUM.md`, 5–17 Kasım; `VERI_KARTI_IEEE39.md`). Modelleme aşamasının ilk adımı olan temiz öğrenilmiş DSA (M1-a) ön kayıtlı koşu kartıyla yürütüldü ve doğrulama bölmesinde tamamlandı; saldırı tespiti ve onarım adımlarının planı ön kayıtlı modelleme belgesinde, koşu kartları henüz yazılmadı. Hiçbir modelin test bölmesi henüz açılmamıştır.
 
 # 1. Problem ve yaklaşım
 
@@ -90,7 +90,7 @@ Birincil eşik **θ = 250 ms**'dir (yedek koruma ya da kesici arızası temizlem
 
 IEEE14'te κ taraması yalnız bara 1'e bitişik arızaların hem güvenli hem güvensiz örnek ürettiğini gösterdi; seçilen arıza **κ1 = Line_1 (1–2) @ bara 1**'dir. Bu arızada kararlılığı neredeyse tamamen slack makinesinin yüklenmesi belirler: eğitim bölmesinde **slack P tek başına etiketi AUC 0,994–0,995 ile ayırır**. Bu, veri kümesinin bir kusuru değil, IEEE14'ün fiziğidir; ama öğrenilmiş bir DSA modelinin "P_slack eşiğinden" fazlasını öğrenip öğrenmediğini sınamayı zorunlu kılar. Bu nedenle her DSA karşılaştırmasında tek değişkenli fiziksel taban çizgisi zorunludur ve iddialar "tek kritik makineli IEEE14" ile sınırlıdır.
 
-IEEE39 bu sınırı aşmak için seçildi: orada dört arıza κ'nın her biri farklı bir kritik makineye bağlıdır ve birincil etiket iki arızanın birleşimidir (§7).
+IEEE39 bu sınırı aşmak için seçildi. Pilottan sonra üç arıza κ dondurulmuştur (Line_4@2, Line_11@6, Line_17@10); kritik makineler iki tanedir (30 ve 32) ve birincil etiket S\* = {Line_17@10, Line_4@2} çiftinin birleşimidir (§7; `VERI_KARTI_IEEE39.md` §2.2).
 
 # 4. Ölçüm modeli ve durum kestirimi
 
@@ -112,7 +112,7 @@ Sanal ölçümler sensör değildir; ağ modelinden gelen sıfır enjeksiyon bil
 
 Durum (açılar ve gerilim genlikleri; IEEE14'te 27, IEEE39'da 77 bileşen) WLS ile düz başlangıçtan kestirilir. Her kayıtta kestirilen durum x̂, kalıntılar r, normalize kalıntılar r_N, J istatistiği, iterasyon sayısı ve yakınsama kodu saklanır. Kestirimin doğruluğu üç yoldan sınandı: gürültüsüz ölçümde gerçek durumun 10⁻⁹ mertebesinde geri bulunması, J'nin χ² dağılımına uyması (test dışı bölmelerde) ve bozulmuş başlangıçlardan aynı çözüme varılması.
 
-Klasik **kötü veri testi** iki parçalıdır: J, χ²(0,99; serbestlik derecesi) kritik değerinin altında olmalı ve en büyük |r_N| 3'ü aşmamalıdır. Bir saldırı bu testi geçiyorsa "sinsi" sayılır. Ölçülen önemli bir olgu: IEEE14'te temiz kayıtların yaklaşık %18,5'i de bu testi geçemez, çünkü 82 kanalda en az birinin 3σ'yı aşma olasılığı yüksektir; IEEE39'da 209 kanalla bu oran yaklaşık %40'a çıkar. Bu nedenle IEEE39'da kanal sayısına göre ayarlanmış (Šidák) bir ikinci test de tanımlandı.
+Klasik **kötü veri testi** iki parçalıdır: J, χ²(0,99; serbestlik derecesi) kritik değerinin altında olmalı ve en büyük |r_N| 3'ü aşmamalıdır. Bir saldırı bu testi geçiyorsa "sinsi" sayılır. Ölçülen önemli bir olgu: IEEE14'te temiz kayıtların yaklaşık %18,5'i de bu testi geçemez, çünkü 82 kanalda en az birinin 3σ'yı aşma olasılığı yüksektir; IEEE39'da 209 kanalla bu oran yaklaşık %40'a çıkar. Bu nedenle IEEE39'da kanal sayısına göre ayarlanmış (Šidák) bir ikinci test de tanımlandı. IEEE14'te bu ikinci test yoktur; sinsi saldırıların eski testi geçme oranı temiz kayıtlarla aynıdır (≈ %81,5). Bu yüzden IEEE14'te eski testi geçemeyen kesim saldırının değil gürültünün özelliğidir (`VERI_KARTI_IEEE14.md` §5.3.2).
 
 # 5. Temiz statik katman (S-a)
 
@@ -151,6 +151,7 @@ Sinsi saldırı ölçüm modeliyle tutarlıdır: hedef durumdaki değişim c iç
 - **Büyüklük eşleme.** Saldırı büyüklüğü ‖a/σ‖, gerçek fiziksel olayların (kayma, yük basamağı) büyüklük dağılımından çekilir. Böylece bir model "büyük sapma = saldırı" kısa yolunu öğrenemez. IEEE14'te saldırı ve olay büyüklüklerinin medyanı 4,71 ve 4,72'dir.
 - **Telemetri tutarlılığı.** Saldırı bir jeneratör barasının enjeksiyonunu değiştiriyorsa, o jeneratörün telemetrisi de tutarlı biçimde değiştirilir; aksi hâlde saldırı telemetri ile kestirim arasındaki çelişkiden kolayca yakalanırdı.
 - **Sanal ölçümlerin korunması.** Sıfır enjeksiyon kısıtı Newton düzeltmesiyle korunur; korunamayan ya da etkisiz kalan denemeler reddedilir. Uygulanamayan saldırılar (ör. erişim izin vermiyor) silinmez, c_A = −1 ile işaretlenir ve hiçbir sınıfa karışmaz.
+- **Yön eşlenmez.** Saldırının durum değişimi c rastgele yönlüdür (c, hedef baralarda bağımsız normal çekimle başlar ve sanal ölçüm kısıtına izdüşürülür); gerçek olayların P–Q–V bağını taşımaz. Büyüklük eşleme bu farkı gidermez; tespit sonuçlarına etkisi ölçülmemiştir (`VERI_KARTI_IEEE14.md` §5.3.3).
 
 **C3'ün akla yatkınlık kuralları** saldırganın sistemi fiziksel olarak tutarsız bir duruma (gerilim sınırı dışı, yükün üretime dönmesi, jeneratör sınırlarının aşılması) götürmesini engeller. İlk tasarımda kurallar mutlak uygulandı; ancak gürültülü kestirim saldırı yokken bile bazı sınırları ihlal ettiği için bütün denemeler reddedildi. Kurallar bu yüzden **göreli** uygulanır: yalnız saldırının değiştirdiği baralarda sınanır ve kestirim zaten ihlal ediyorsa ihlalin büyümemesi yeterlidir. Böylece "saldırı yok" her zaman geçer ve ret yalnız saldırganın yaptığı değişimden doğar.
 
@@ -173,7 +174,7 @@ C2 ailelerinin geçme oranının temiz kayıtlarla aynı olması, saldırıları
 
 # 7. IEEE39 genişletmesi
 
-IEEE39'un amacı tek kritik makine sınırını aşmaktır. Fizibilite taramasında dört arıza seçildi; her birinin kararlılığı farklı bir makineye bağlıdır (makineler 30, 31, 32, 37). Ancak arıza başına etiketler yine büyük ölçüde tek değişkenlidir. Bu yüzden **birincil etiket, önceden kayıtlı bir arıza çiftinin (S\*) birleşimidir**: çiftteki arızalardan herhangi biri güvensizse nokta güvensizdir. Birincil çift, belirli kısıtlar altında en güçlü tek değişkenin ayırıcılığını en küçük yapan çift olarak, pilotun yalnız eğitim gruplarında seçilip dondurulur.
+IEEE39'un amacı tek kritik makine sınırını aşmaktır. Fizibilite taramasında dört aday arıza seçildi; her birinin kararlılığı farklı bir makineye bağlıydı (makineler 30, 31, 32, 37). Pilot bunlardan üçünü tuttu (Line_4@2, Line_11@6, Line_17@10) ve iki kritik makine (30, 32) kaldı (pilotta Line_11@6'nın baskın kritik makinesi 31 değil 32 çıktı; `on_kayit/ieee39_freeze.json` `p_crit_frozen`); "en az üç makine" ölçütü karşılanmadı ve sapma kaydı P1 yazıldı (`VERI_KARTI_IEEE39.md` §2.2). Ancak arıza başına etiketler yine büyük ölçüde tek değişkenlidir. Bu yüzden **birincil etiket, önceden kayıtlı bir arıza çiftinin (S\*) birleşimidir**: çiftteki arızalardan herhangi biri güvensizse nokta güvensizdir. Birincil çift, belirli kısıtlar altında en güçlü tek değişkenin ayırıcılığını en küçük yapan çift olarak, pilotun yalnız eğitim gruplarında seçilip dondurulur.
 
 IEEE39 sözleşmesi IEEE14'te sonradan öğrenilen her dersi baştan uygular ve şu kararları içerir:
 
@@ -182,7 +183,7 @@ IEEE39 sözleşmesi IEEE14'te sonradan öğrenilen her dersi baştan uygular ve 
 - **Siber ayarların ölçeklenmesi:** C2-R saldırganının erişim payı IEEE14 ile aynı tutuldu (39 RTU'nun 8–11'i); D2'de 2 ya da 4 RTU kaybı ve gözlemlenemezlik eşiği vakanın yapısından, veriden önce belirlendi.
 - **Bellek kuralı:** BLAS iş parçacığı 1'e sabitlendi (süreç başına bellek ayırımı 3,2 GB'tan 0,16 GB'a indi) ve süreç sayısı boş belleğe göre seçilir.
 
-Kod sınamasında, yük basamağı olayının hiç uygulanmadığı sayısal bir kusur (zaman adımı birikiminden kaynaklanan) bulunup düzeltildi; düzeltilmiş kod bütün sınamaları geçti. Sıradaki adım pilottur.
+Kod sınamasında, yük basamağı olayının hiç uygulanmadığı sayısal bir kusur (zaman adımı birikiminden kaynaklanan) bulunup düzeltildi; düzeltilmiş kod bütün sınamaları geçti. (3 Kasım durumu; pilot, ana ve ek koşular sonradan tamamlandı: `docs/DURUM.md`, 5–10 Kasım.)
 
 # 8. Veri bölme ve sızıntının önlenmesi
 
@@ -225,7 +226,11 @@ IEEE14'te tek kritik makine sınırı nedeniyle öğrenilmiş DSA'nın fiziksel 
 
 # 11. Sınırlar
 
-- Sonuçlar IEEE14'te tek arıza ve tek kritik makine; IEEE39'da ANDES varyantı ve sabit dört arıza için geçerlidir.
+- Sonuçlar IEEE14'te tek arıza ve tek kritik makine; IEEE39'da ANDES varyantı, dondurulmuş üç arıza ve iki kritik makine (30, 32) için geçerlidir. IEEE39'da θ_s = 200 ms ikincil etiketi yalnız Line_17@10'da güvensiz örnek içerir (`VERI_KARTI_IEEE39.md` §5.3.2).
+- Bütün bölmeler dağılım içidir. Dağılım dışı değerlendirme yalnız Z1-b'de tanımlı dışarıda bırakma şablonlarıyla (L1 yük bandı, L2 aile, L3 N-1 dalı; `on_kayit/Z1B_TANIM_KARTI.md` §4, "gerçek dağılım dışı") mümkündür. Sistem başına en çok birinin seçimi M2-c / M-39 ön kaydına bırakılmıştır [A, A-Z7] ve henüz hiçbiri koşulmamıştır. Üretilen α aralıkları (IEEE14 [0,90; 1,20], IEEE39 [0,80; 1,05]) dışındaki yük, N-2 ve jeneratör çıkışı hiçbir kolda yoktur. N-1 noktalarının DSA kapsamı dışında tanınması (§10) dağılım içi N-1 noktalarıyla yapılır.
+- DoS ailelerinde maske tasarım gereği eksiktir; maske doluluğu pozitif önselini yaklaşık 50 puan kaydırır. DoS sonuçları "yalnız maske" taban çizgisiyle birlikte okunur (veri kartları §5.3.1).
+- Sinsi saldırı yönü fiziksel olayların yön yapısını taşımaz (§6.2).
+- Doğal kötü veri (saldırı olmayan sensör arızası) negatif sınıfta yoktur; C1 kaba hataları saldırı sayılır.
 - σ değerleri ve θ eşiği literatürle tutarlı çalışma varsayımlarıdır; standarttan türetilmemiştir.
 - Saldırı modeli statik ve tek anlık görüntü düzeyindedir; zamana yayılan saldırılar ve iletişim ağı benzetimi kapsam dışıdır.
 - IEEE39'da ölçüm gürültüsü akışlara göre yaklaşık 17 kat küçüktür; bu nedenle iki sistem arasında tespit edilebilirlik karşılaştırması yapılmaz.

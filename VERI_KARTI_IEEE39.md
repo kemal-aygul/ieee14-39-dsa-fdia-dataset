@@ -1,7 +1,7 @@
 # Veri kartı: IEEE39 DSA–FDIA–DoS veri kümesi
 
-**Sürüm:** v1.1, 17 Kasım 2026. Dayanak commit (bu sürümün üzerine commit edildiği HEAD): `642854f` (`verify_lock_graph.py` düzeltmesi). Bu sürümü içeren commit'in kimliği `docs/DURUM.md`'nin 17 Kasım kart v1.1 girdisine yazılır.
-**Sürüm geçmişi:** v1.0, 14 Kasım 2026, dayanak `9ef41bb` (Z1-d A5). v1.1, 17 Kasım 2026: yalnız dağıtım ve doğrulayıcı satırları (başlık, §5.2 mutlak yol satırı, §7, §8 yayın listesi, §9 arşiv ve doğrulayıcı satırları, §10 `_ek_G` madde 10–11, §11); bilimsel içerik ve sayılar değişmedi.
+**Sürüm:** v1.2, 19 Kasım 2026. Dayanak commit: `b99b7d5`. Bu sürümü içeren commit'in kimliği `docs/DURUM.md`'nin 19 Kasım kart v1.2 girdisine yazılır.
+**Sürüm geçmişi:** v1.0, 14 Kasım 2026, dayanak `9ef41bb` (Z1-d A5). v1.1, 17 Kasım 2026: yalnız dağıtım ve doğrulayıcı satırları (başlık, §5.2 mutlak yol satırı, §7, §8 yayın listesi, §9 arşiv ve doğrulayıcı satırları, §10 `_ek_G` madde 10–11, §11); bilimsel içerik ve sayılar değişmedi. v1.2, 19 Kasım 2026: bağımsız veri incelemesinin (Fable, 19 Kasım; `docs/DURUM.md`) hızlı kazanım maddeleri: §1 "Hedefin sonucu" satırı, §3.1 kullanım uyarıları ve yeni §5.3; belge gate'i (Opus) tur 1 BLOCK, düzeltmelerle yeniden gate; kilitler, veri ve önceki sayılar değişmedi.
 **Durum:** A5-3 bağımsız olgu denetiminden (`runs/z1d_a5_olgu/`) ve A5-4 belge gate'inden (koşullu PASS; R-1…R-9 uygulandı, `docs/DURUM.md` Z1-d A5 girdisi) geçmiştir. v1.1 değişiklikleri ayrı belge gate'inden geçmiştir (`docs/DURUM.md`, 17 Kasım). `on_kayit/` altına dondurulmaz (karar U-A5-1); sürümlü bir belge olarak kökte tutulur.
 **Önemli:** IEEE39'un ana verisi (dinamik koşular, S-a39, S-b39, graf, Z1 dosyaları) git dışıdır; 17 Kasım 2026'dan beri özel GitHub Release `data-ieee39-v1` arşivlerindedir (bkz. §7). Pilot klasörü `runs/ieee39_pilot_v1/` (6 eğitim grubu) istisnadır: 23 dosyası özel depoda git'te izlenir. Erişim özel depo yetkisi ister.
 **Kapsam sınırı:** Bu kart var olan kilitli rapor, kart ve kilitleri özetler. Yeni ölçüm ya da istatistik üretmez. Test ve kalibrasyon bölmeleri için yalnız sayım verilir. Kitap bölümü ve proje iş paketleri ayrı kapsamdır; bu kart onların tamamlandığını göstermez.
@@ -15,7 +15,7 @@
 ## 1. Amaç ve kapsam
 
 - **Amaç (hedef) [R, Ö].** IEEE14 kümesinin tek kritik makine sınırını aşmak hedeflenmiştir (`TEKNIK_RAPOR.md` §3.5, §7 hedef metni). TÜBİTAK 1001 İP-2 ön analizi (proje no. 126E431) için ANDES 2.0.0 ile üretilmiş ikinci veri kümesidir; DSA, FDIA tespiti ve DoS altında durum kestirimi için kullanılacaktır. IEEE14 kümesinden ayrıdır; ikisi birleştirilmez.
-- **Hedefin sonucu [S].** Hedef tam karşılanmamıştır: dondurulmuş κ kümesi 3 κ'dır (Line_4@2, Line_11@6, Line_17@10); kritik makineler yalnız ikidir (30 ve 32); pilot taban ölçütü (≥ 3 κ ve ≥ 3 farklı kritik makine) geçmemiştir ve kayıt `failed_criteria = ["floor"]` yazar (`on_kayit/ieee39_freeze.json`; `on_kayit/IEEE39_PILOT_SAPMA_KAYDI_P1.md`). `TEKNIK_RAPOR.md` §7 ve §11'deki "dört arıza κ" ifadesi eskimiştir (4 κ aday kümeydi; Line_30@25 pilotta elendi); `TEKNIK_RAPOR.md` değiştirilmemiştir.
+- **Hedefin sonucu [S].** Hedef tam karşılanmamıştır: dondurulmuş κ kümesi 3 κ'dır (Line_4@2, Line_11@6, Line_17@10); kritik makineler yalnız ikidir (30 ve 32); pilot taban ölçütü (≥ 3 κ ve ≥ 3 farklı kritik makine) geçmemiştir ve kayıt `failed_criteria = ["floor"]` yazar (`on_kayit/ieee39_freeze.json`; `on_kayit/IEEE39_PILOT_SAPMA_KAYDI_P1.md`). `TEKNIK_RAPOR.md` §3.5, §7 ve §11'deki "dört arıza κ" ifadesi 19 Kasım 2026'da düzeltilmiştir (4 κ aday kümeydi; Line_30@25 pilotta elendi).
 - **Sistem [S].** ANDES `ieee39_full` varyantı: 39 bara, 46 dal (12'si transformatör), 10 jeneratör (GENROU, TGOV1N, IEEEX1, IEEEST), 19 yük (yaklaşık 5.856 MW), bara 39 slack (`TEKNIK_RAPOR.md` §2). Vaka SHA-256: `9c2048dc94201ee48ffe816de65d53831fa1f4b0e7fdf32f24c50f1017edcfe5` (`runs/ieee39_full_v1/manifest.json` `case_sha`).
 - **Üç katman [S].** (i) dinamik adım: 120 grup, 3.600 işletme noktası, CCT etiketleri; (ii) S-a39: 14.400 temiz kayıt ve WLS; (iii) S-b39: 9 aile, 129.600 türev. Üzerine graf eki (G), Z1-a, Z1-c, Z1-b ve Z1-d A4 türev ekleri gelir (yeni benzetim yok).
 - **Kapsam dışı [K].** Öğrenilmiş DSA ve M-39 ön kaydı (IEEE39 için M-39 sözleşmesi yoktur, `plan_taslak/ZENGINLESTIRME_PLANI_Z1.md` §0); taban skor çerçevesi (A6); veri yayımı, DOI, lisans (U-A5-4); zamana yayılan saldırılar; gerçek SCADA genellemesi; sistemler arası tespit edilebilirlik karşılaştırması.
@@ -76,6 +76,7 @@ Bölüm etiketi: bu bölümdeki alan adları, sütun listeleri ve sayılar [S] (
 - **Yasak liste (171 ad):** meta 53, kâhin 17, etiket 34, κ ekli etiket 52, birincil etiket 15 (`feature_schema_ieee39_1.3.0.json` `forbid`). Sızıntı T7 ile pozitif ve negatif sınanır.
 - **Kimlik biçimi.** `record_id = <a|b>:<op_id>:<noise_id>[:<aile>]` (`graph_schema_1.0.json` `record_id_parse`); kimlik sütunudur, girdi değildir.
 - `features_primary.npz` test satırlarını içerir (S-b: 17.528, sayım) ve satır kimliği yoktur (§5.1.8). Birimler IEEE14 ile aynıdır (pu, 100 MVA; açı rad).
+- **Kullanım uyarıları (v1.2) [Ö; dayanaklar: A-Z3/A-Z10 (§5.1.9), `on_kayit/IEEE39_VERI_SOZLESMESI.md` :279 ve :347, `on_kayit/VERI_URETIMI_TANIMLARI_IEEE39_v0.2.md` :100].** `changed_buses` sayısal kalıntı içerir ve REF'i dışlar; bara etiketi için Z1-c `y_target`/`y_changed` kullanılır (§5.1.9). Sinsilik katmanı için eski `stealth_pass` değil `stealth_pass_cal` kullanılır (§5.1.1); IEEE14 ile karşılaştırmada ise eski tanım kullanılır (sözleşme :279). `features_primary.npz` yalnız `record_id` ve bölmeyle süzülerek kullanılır (§5.1.8). θ_s = 200 ms ikincil etiketi yalnız Line_17@10'da bilgilidir (§5.3.2).
 
 ### 3.2 Graf alanları (`graph_schema_1.0.json`, `channel_map.json`)
 
@@ -200,6 +201,50 @@ Tanım kartı `on_kayit/Z1B_TANIM_KARTI.md`, koşu eki `on_kayit/Z1B_KOSU_EKI.md
 - **Süre kestirimi.** S-a39 ve S-b39 başlamama kestirimleri döngüyü %18–22 büyük/küçük kestirmiştir (S-a39 P döngüyü %21,8 küçük, S-b39 %18,4 büyük); kural değişmemiştir (`kilit_Sa` madde 6; `kilit_Sb` madde 9). Denetim gözlemlenebilirlik örneklemi önerilenden küçüktür (rastgele 1.655, toplam 8.345; 0 uyuşmazlık; `kilit_Sb` madde 8).
 - **Dinamik koşu notları [S].** "A10'da 20 olaydan 19'u oturdu (yalnız rapor)." T15 `by_kappa` alanında dondurulmamış Line_30@25 sıfırlarla listelenir (kozmetik) (`DURUM`, 9 Kasım ek koşu (A8) girdisi, "Veri kartı notları").
 - **Alan adı notu [S].** IEEE14'ün `retry_bound_labels` alanı, IEEE39'daki `retry_any_label_ieee14_def` alanına karşılık gelir; ad aynı, anlam farklı. IEEE39 T14 raporunda `retry_bound_labels` dar okumayla 1, geniş (IEEE14) okumayla 263'tür (`DURUM`, 9 Kasım B1 birleşik rapor girdisi).
+
+### 5.3 Bağımsız veri incelemesi bulguları (v1.2, 19 Kasım 2026)
+
+Kaynak: kullanıcı isteğiyle yapılan bağımsız Fable incelemesi (salt okuma; inceleyicinin beyanına göre test ve kalibrasyon kayıt dosyaları açılmadı, erişim günlüğü yok; `docs/DURUM.md` 19 Kasım girdisi). Bu bölüm iddia sınırlarını yazar. Yeni benzetim yoktur; sayılar mevcut kilitli raporlardan ve eğitim bölmesi sayımlarından alınmıştır.
+
+**5.3.1 Sınıf önseli ve maske kısa yolu [S sayım; çıkarım].** Eğitim bölmesinde dışa aktarılan satırlar (`runs/ieee39_graph_v1_88d748d4/report.json` `stages.<a|b>.splits.train.exported_by_family`; toplam 78.704). `c_A` sütunu aile tanımından türetilmiştir (§2.4):
+
+| Aile kümesi (eğitim) | Satır | `c_A = 1` | Pozitif payı |
+|---|---|---|---|
+| Temiz, C1, C2-F, C2-R, C2-V, C2o, C3 | 53.119 | 44.479 | %83,7 |
+| D1, D2, D3 | 25.585 | 8.638 | %33,8 |
+
+- D1 ve D3'te en az bir kanal kaybı kuralla (yeniden çekiliş), D2'de yapı gereği (kaybolan her RTU'nun en az V kanalı vardır) sağlanır (`generator/static_core39.py` :596–604, :643–647); diğer ailelerde `mask_avail` tamdır. Bu nedenle maske doluluğu tek başına pozitif önselini yaklaşık 50 puan kaydırır.
+- A6 keşfinde M-MASK havuzda 0,804; temiz ve C* altkümesinde 0,499'dur [E, `DURUM`, B9 IEEE39 taban koşusu (15–17 Kasım)].
+- D3'te saldırılan kanallar kayıptan muaftır; eksik bir kanal o kayıtta saldırılmamış demektir. Bu, konum etiketi için yapısal bir ipucudur (`EK_Sb_SIBER_TUREVLER.md` §5, §9).
+- [Ö] DoS altındaki sonuçlar "yalnız maske" taban çizgisiyle birlikte verilir; tam maskeli altküme ayrıca raporlanır.
+
+**5.3.2 θ_s = 200 ms ikincil etiketi iki κ'da dejenere [S].** `runs/ieee39_combined_v1/report.json` `combined.label_tables.by_kappa.<κ>.y_star_200` sayımları:
+
+| κ | Eğitim (güvensiz/n) | Doğrulama | Kalibrasyon | Test (yalnız sayım) |
+|---|---|---|---|---|
+| Line_4@2 | 0/1.800 | 0/450 | 0/300 | 0/450 |
+| Line_11@6 | 0/1.800 | 0/450 | 0/300 | 0/450 |
+| Line_17@10 | 166/1.800 | 37/450 | 31/300 | 62/450 |
+
+- 200 ms'de S\* birleşik etiketi fiilen yalnız Line_17@10'un etiketidir. Line_4@2 ve Line_11@6 için θ_s analizi yapılamaz.
+- Bu durum v1.1'e kadar kartta yazılmamıştı.
+- Dondurulmuş tanım `y_star_prim_200`'ü ayrı raporlanan ikincil analiz olarak tanımlar [K, `on_kayit/VERI_URETIMI_TANIMLARI_IEEE39_v0.2.md` :100]. [A] Bu analizin Line_17@10 sınırıyla nasıl raporlanacağı açık karardır; karar yalnız eğitim (ve doğrulama) sayımlarına dayanır, test sütunu yalnız sayımdır. Analizin kaldırılması ya da yeni bir θ_s değeri sözleşme değişikliği kaydı ve kullanıcı kararı ister; sonuca bakılarak seçilen bir eşik yalnız [E] olarak raporlanabilir (`AGENTS.md` kural 5).
+
+**5.3.3 Sinsi saldırının yönü [S kod; etki ölçülmedi].**
+- `generator/gen_core39.py` `attack_stealthy` (:394–406), hedef 1–3 baranın θ ve V bileşenlerini bağımsız N(0,1) çekerek başlar. Vektör sanal ölçüm kısıtına izdüşürülür (bu izdüşüm c'yi başka bileşenlere de yayabilir) ve hedef büyüklüğe ölçeklenir. S-b39 verisini `generator/static_core39.py` içindeki maskeli karşılığı üretir; C2-V yalnız θ çeker, C2-R yalnız çekilen hedef baraların θ ve V sütunlarını kullanır.
+- Büyüklük eşlenir, yön eşlenmez. Saldırı, gerçek olayların P–Q–V bağını taşımaz.
+- Bir model bu farkı öğrenerek C2 ve C3'ü ayırabilir [çıkarım]. A6 tespit sonuçlarının (ve henüz koşulmamış M-39 sonuçlarının) ne kadarının bu farktan geldiği ölçülmemiştir; bu konuda keşif ya da ölçüm yoktur.
+- [Ö] Yalnız eğitim bölmesinde saldırı yönü ile olay yönü arasındaki ilişkiyi ölçen bir denetim önerilir.
+
+**5.3.4 C2-R seçilim etkisi [çıkarım].** Kabul edilen C2-R kayıtları (%22,9, §5.1.3), 8–11 RTU erişimiyle tutarlı gizlenebilen hedeflerdir. Sonuçlar bu koşullu dağılım için okunur.
+
+**5.3.5 Kritik kanallar [S].** Ω_ii ≤ 1e-10 olan kanallarda r_N = 0 yazılır (`generator/static_core39.py` :150–152). Test dışı kayıtlarda `n_critical ≥ 1` olanlar: D1 835, D2 302, D3 51 (her aile n = 12.240; `runs/ieee39_static_b_88d748d4/report.json` `n_critical_by_family`). Bu kanallardaki saldırı kalıntıyla yapısal olarak tespit edilemez. `y_channel` bu kanallar için "tespit edilebilir" bayrağı taşımaz.
+
+**5.3.6 Dağıtım hijyeni [Ö].** Test gruplarının kayıtları özel Release arşivlerinde diğer bölmelerle birlikte durur. Dış paylaşımdan önce önerilenler:
+- test bölmesinin ayrı bir varlık olarak paketlenmesi;
+- SHA listelerine bölme sütunu eklenmesi.
+
+Kamuya açık yayım ayrı kullanıcı onayı ister (§8).
 
 ## 6. Etiket güveni (L-val)
 
