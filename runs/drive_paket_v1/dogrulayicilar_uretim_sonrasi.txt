@@ -1,0 +1,7 @@
+eşleşen 469, arşivde (repoda değil) 0, sorun 0
+eşleşen 575, arşivde (repoda değil) 0, sorun 0
+verify_lock_graph: 2 kilit dogrulandi, 0 hata, 0 uyari
+verify_lock_z1: 2 kilit dogrulandi, 0 hata, 2 uyari
+verify_lock_z1[Z1c]: 2 kilit dogrulandi, 0 hata, 2 uyari
+verify_lock_z1[Z1b]: 2 kilit dogrulandi, 0 hata, 2 uyari
+verify_lock_z1[Z1d]: 2 kilit dogrulandi, 0 hata, 0 uyari

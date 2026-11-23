@@ -1,0 +1,9 @@
+karar: PASS (kip TAM)
+  D0 PASS: Girdi butunlugu - 5/5 alt kontrol gecti
+  D1 PASS: Kapsam - 6/6 alt kontrol gecti
+  D2 PASS: Bayt esitligi (G ve K4 kopyalari) - 5/5 alt kontrol gecti
+  D3 PASS: Suzme dogrulugu - 56/56 alt kontrol gecti
+  D4 PASS: Sayim tutarliligi - 52/52 alt kontrol gecti
+  D5 PASS: Sizinti yok - 42/42 alt kontrol gecti
+  D6 PASS: Arsiv bicimi - 13/13 alt kontrol gecti
+  D7 SKIP: Oz sinama - oz sinama selftest_audit_drive_paket.py ile kosulur; cikti runs/drive_paket_v1/selftest.log

@@ -1,0 +1,78 @@
+manifest: kart=plan_taslak/DRIVE_PAKETI_KARTI.md v0.3.1, commit=96c09e2c64, zip SHA eşit
+kök ieee14_egitim_dogrulama/; şema feature_schema_1.3.0.json; izin listesi 12 alan
+K2b grup sayımı (yalnız sayım): {'cal': 12, 'test': 18, 'train': 72, 'val': 18}
+labels 2326 op_id, points 2700 op_id
+seçilen grup 2 (bölme 'train'); çiftli grup sayısı 90
+
+[S-a g2] satır 120 -> süzgeç sonrası 120, kayıt alanı 28, split ['train']
+  X[topology_id] <U10 (120,)
+  X[kappa_id] <U8 (120,)
+  X[z] float64 (120, 92)
+  X[sigma] float64 (120, 92)
+  X[mask_avail] bool (120, 92)
+  X[x_hat] float64 (120, 27)
+  X[r] float64 (120, 82)
+  X[r_N] float64 (120, 82)
+  X[J] float64 (120,)
+  X[iters] int64 (120,)
+  X[se_code] <U2 (120,)
+  izin listesinde olup kayıtta olmayan: ['channel_meta']
+  hedef c_A int64 (120,), sınıf sayımı {0: 120}
+  DSA (y_star): etiketli op_id 100, nokta kaydı 120, etiket değeri olan 100
+  izinli ∩ yasak: []; ne izinli ne yasak: []
+
+[S-b g2] satır 1080 -> süzgeç sonrası 963, kayıt alanı 49, split ['train']
+  X[topology_id] <U10 (963,)
+  X[kappa_id] <U8 (963,)
+  X[z] float64 (963, 92)
+  X[sigma] float64 (963, 92)
+  X[mask_avail] bool (963, 92)
+  X[x_hat] float64 (963, 27)
+  X[r] float64 (963, 82)
+  X[r_N] float64 (963, 82)
+  X[J] float64 (963,)
+  X[iters] int64 (963,)
+  X[se_code] <U2 (963,)
+  izin listesinde olup kayıtta olmayan: ['channel_meta']
+  hedef c_A int64 (963,), sınıf sayımı {0: 240, 1: 723}
+  DSA (y_star): etiketli op_id 802, nokta kaydı 963, etiket değeri olan 802
+  izinli ∩ yasak: []; ne izinli ne yasak: []
+rc=0
+manifest: kart=plan_taslak/DRIVE_PAKETI_KARTI.md v0.3.1, commit=96c09e2c64, zip SHA eşit
+kök ieee39_egitim_dogrulama/; şema feature_schema_ieee39_1.3.0.json; izin listesi 11 alan
+K2b grup sayımı (yalnız sayım): {'cal': 12, 'test': 18, 'train': 72, 'val': 18}
+labels 2326 op_id, points 2700 op_id
+seçilen grup 0 (bölme 'train'); çiftli grup sayısı 90
+
+[S-a g0] satır 120 -> süzgeç sonrası 120, kayıt alanı 27, split ['train']
+  X[topology_id] <U10 (120,)
+  X[z] float64 (120, 229)
+  X[sigma] float64 (120, 229)
+  X[mask_avail] bool (120, 229)
+  X[x_hat] float64 (120, 77)
+  X[r] float64 (120, 209)
+  X[r_N] float64 (120, 209)
+  X[J] float64 (120,)
+  X[iters] int64 (120,)
+  X[se_code] <U2 (120,)
+  izin listesinde olup kayıtta olmayan: ['channel_meta']
+  hedef c_A int64 (120,), sınıf sayımı {0: 120}
+  DSA (y_star_prim): etiketli op_id 104, nokta kaydı 120, etiket değeri olan 104
+  izinli ∩ yasak: []; ne izinli ne yasak: []
+
+[S-b g0] satır 1080 -> süzgeç sonrası 978, kayıt alanı 49, split ['train']
+  X[topology_id] <U10 (978,)
+  X[z] float64 (978, 229)
+  X[sigma] float64 (978, 229)
+  X[mask_avail] bool (978, 229)
+  X[x_hat] float64 (978, 77)
+  X[r] float64 (978, 209)
+  X[r_N] float64 (978, 209)
+  X[J] float64 (978,)
+  X[iters] int64 (978,)
+  X[se_code] <U12 (978,)
+  izin listesinde olup kayıtta olmayan: ['channel_meta']
+  hedef c_A int64 (978,), sınıf sayımı {0: 238, 1: 740}
+  DSA (y_star_prim): etiketli op_id 849, nokta kaydı 978, etiket değeri olan 849
+  izinli ∩ yasak: []; ne izinli ne yasak: []
+rc=0
