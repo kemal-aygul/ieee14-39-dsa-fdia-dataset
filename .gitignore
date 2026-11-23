@@ -45,3 +45,4 @@ runs/m1b_codetest/ct_stop_*/
 # Drive paketi kod sinamasi ciktilari (arsivler git disi)
 runs/drive_paket_v1/codetest*/*/veri/
 runs/drive_paket_v1/codetest*/*/ajan/sema/
+runs/drive_paket_v1/codetest*/*/KISITLI_tam_veri/

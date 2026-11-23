@@ -1,0 +1,161 @@
+{
+ "kart": "plan_taslak/DRIVE_PAKETI_KARTI.md v0.4.1",
+ "commit": "5e11ed97d5afb79288980b5c77759d3f68d40239",
+ "commit8": "5e11ed97",
+ "gitattributes": "* -text",
+ "release_atlandi": false,
+ "zip_sha256": {
+  "depo_tam_5e11ed97.zip": "554a65b6c4c84c503fca72025f4dacee511a3075513b5fbb9e1aa2d43f0a7567",
+  "ieee14_v2.zip": "9bfbce0a7eceda28665e585b0d8463acbfa048814da5e7e92afc5ba01c341ee7",
+  "ieee39_v1_core.zip": "960633eaa3838c410a747a4965a1ffd4ea5d8b2906d2b20602477352a89fc5db",
+  "ieee39_v1_static_b.zip": "70c49abb91a92311ec21d338378eef0f2a7e16ffdf624bcfaa1c516db7e90a00",
+  "yerel_ekler.zip": "e609b7df43fa1b55026ed32859161ac17e29e32f73dacca2eb3abda35ac49210"
+ },
+ "zip_boyut": {
+  "depo_tam_5e11ed97.zip": 19178,
+  "ieee14_v2.zip": 23,
+  "ieee39_v1_core.zip": 21,
+  "ieee39_v1_static_b.zip": 25,
+  "yerel_ekler.zip": 2153
+ },
+ "zip_kaynak": {
+  "depo_tam_5e11ed97.zip": "git archive 5e11ed97d5afb79288980b5c77759d3f68d40239",
+  "ieee14_v2.zip": "gh release download",
+  "ieee39_v1_core.zip": "yerel_kopya (data_release/)",
+  "ieee39_v1_static_b.zip": "yerel_kopya (data_release/)",
+  "yerel_ekler.zip": "Y sinifi dosyalarin bayt esit kopyalari"
+ },
+ "yerel": {
+  "sayilar": {
+   "XS": 4,
+   "XR": 3,
+   "Y": 11,
+   "toplam": 18
+  },
+  "beklenen": {
+   "Y": 1784,
+   "XS": 116,
+   "XR": 3
+  },
+  "fark_beklenene": {
+   "Y": -1773,
+   "XS": -112,
+   "XR": 0
+  },
+  "release_listelerinden_dislanan": 198,
+  "y": [
+   {
+    "yol": "runs/a_konsol.log",
+    "sha256": "f61fdc100ef1b7993e3b1777b62b7b0018bdbb18da73a035c71ead632a1f0d6a",
+    "boyut": 25,
+    "desen": "runs/*.log"
+   },
+   {
+    "yol": "runs/b.log",
+    "sha256": "89427c72b4abd1dfed84d790370c904a8781de5bf4fb5ca845f1f6857af6ad8d",
+    "boyut": 36,
+    "desen": "runs/*.log"
+   },
+   {
+    "yol": "runs/bar_codetest_2/g.txt",
+    "sha256": "175f59d6f6086022e458631786c7178899fa79ecff2d67d8f020badecc52479a",
+    "boyut": 33,
+    "desen": "runs/*codetest*/**"
+   },
+   {
+    "yol": "runs/foo_smoke_1/f.txt",
+    "sha256": "7ec28cb61ce908fe448dcdaa63c714a1cb598db306514d8d3cf3b6d028c8e386",
+    "boyut": 48,
+    "desen": "runs/*_smoke_*/**"
+   },
+   {
+    "yol": "runs/gate_betikleri/g1/k.txt",
+    "sha256": "fc30653bed375af7a7e64bc8fd140d60d8370aa02030a684e7dfc26eec209a0d",
+    "boyut": 36,
+    "desen": "runs/gate_betikleri/**"
+   },
+   {
+    "yol": "runs/ieee14_baseline_v1/oof_t1.npz",
+    "sha256": "a2f388716a64e0829bfb9bdc12ea8617fc10871edd5c6af9893cbbc8bdfc717f",
+    "boyut": 60,
+    "desen": "runs/ieee14_baseline_v1/oof_t*.npz"
+   },
+   {
+    "yol": "runs/ieee39_baseline_v1/sub/x.bin",
+    "sha256": "249c26c90f20e2e9c4191ebed55ff361f11b3550b56aa06d8d07e63a2694465c",
+    "boyut": 41,
+    "desen": "runs/ieee39_baseline_v1/**"
+   },
+   {
+    "yol": "runs/ieee39_graph_v1_88d748d4_g6/j.txt",
+    "sha256": "37f24915ff0aeac0c2f7b1422035d1ce4ff1319a189423e0bd96e7856f74cb05",
+    "boyut": 64,
+    "desen": "runs/ieee39_graph_v1_88d748d4_g6/**"
+   },
+   {
+    "yol": "runs/labelval39_dry_K0.json",
+    "sha256": "f8a189b78f4331da4981401109841d7e62c5c887cad17bd99fe9153bbb46538e",
+    "boyut": 35,
+    "desen": "runs/labelval39_dry_K*.json"
+   },
+   {
+    "yol": "runs/m1b_codetest/i.txt",
+    "sha256": "ab474bf8dd37da8dba88d7953ba682ec36f8885aa1f61836e4817d4298ecf998",
+    "boyut": 31,
+    "desen": "runs/*codetest*/**"
+   },
+   {
+    "yol": "runs/m1b_dry_x/h.txt",
+    "sha256": "c26c99a29f5f761e63ac625c0a88bd91cdecc218cd815980463159d75a2dc2cd",
+    "boyut": 46,
+    "desen": "runs/m1b_dry_*/**"
+   }
+  ],
+  "xr": [
+   {
+    "yol": "data_release/ieee14_v2.zip",
+    "gerekce": "Release zip'inin yerel kopyasi",
+    "sha256": "0db6ed98043ddc97f65e81104dccb9813dc90bd6d2b2ef7b58124ebb6fb1a215",
+    "boyut": 5
+   },
+   {
+    "yol": "data_release/ieee39_v1_core.zip",
+    "gerekce": "Release zip'inin yerel kopyasi",
+    "sha256": "960633eaa3838c410a747a4965a1ffd4ea5d8b2906d2b20602477352a89fc5db",
+    "boyut": 21
+   },
+   {
+    "yol": "data_release/ieee39_v1_static_b.zip",
+    "gerekce": "Release zip'inin yerel kopyasi",
+    "sha256": "70c49abb91a92311ec21d338378eef0f2a7e16ffdf624bcfaa1c516db7e90a00",
+    "boyut": 25
+   }
+  ],
+  "xs": [
+   {
+    "yol": "data_release/ieee14_static_v1.zip",
+    "gerekce": "Silinmis eski release; icerigi ieee14_v2.zip'te ayni SHA'larla",
+    "sha256": "3198d2e13f1bbecbba2c1f9ffe0fb3cf96f96e7172d09b9d552346369ed9c900",
+    "boyut": 59
+   },
+   {
+    "yol": "data_release/ieee14_static_v1.zip.sha256",
+    "gerekce": "Silinmis eski release'in SHA dosyasi",
+    "sha256": "4490e68ed44f1683426c9bed5b2f0415d2153ead6425633174beead17f7fb9e0",
+    "boyut": 48
+   },
+   {
+    "yol": "runs/drive_paket_v1/codetest/x.json",
+    "gerekce": "Bu paketin uretim ciktilari; uretim sirasinda degisir",
+    "sha256": "44e55406fc04642d45e2d94d4d780a339332215cc990253f316c020e5f345ecf",
+    "boyut": 61
+   },
+   {
+    "yol": "runs/drive_paket_v1/y_smoke_1/z.txt",
+    "gerekce": "Bu paketin uretim ciktilari; uretim sirasinda degisir",
+    "sha256": "f46b39da0eb91305f00dae09f3ca207fe69732f258dc04f1dff1042a2709cbf6",
+    "boyut": 43
+   }
+  ]
+ }
+}

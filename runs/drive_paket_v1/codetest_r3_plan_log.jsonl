@@ -1,0 +1,10 @@
+{"baslik": {"zaman": "2026-11-23T10:55:31Z", "commit": "5b08592ea97ba6134bbccd9eaff16c2c426041b3", "kip": "plan", "betik_sha256": "b70423481d90798f0eeaa64929f1e9c9c1af2dab859e0d18181a283c3152f5e6"}}
+{"yol": "runs/full_v1/split_assignment.json", "rol": "hash", "bolme": "harita", "sha": "d7838a87589fd137fbaa03b21bb8256cc6b9410949343ffd7432d154f474399f"}
+{"yol": "on_kayit/split_assignment_ext.json", "rol": "hash", "bolme": "harita", "sha": "a3b6fd0d8ef3be812b24acef1f52929bdc61119159332073042572d763976dd5"}
+{"yol": "on_kayit/split_assignment_ieee39.json", "rol": "hash", "bolme": "harita", "sha": "6c414cea1adae8c41b2e0360e9ed943441c25f4184d7c3b17808f1c2e9910c17"}
+{"yol": "on_kayit/split_assignment_ieee39_ext.json", "rol": "hash", "bolme": "harita", "sha": "0b7340f830fb90285a99600fdbe821df99481bad66acf9624da4fcb0a2505f04"}
+{"baslik": {"zaman": "2026-11-23T10:55:39Z", "commit": "5b08592ea97ba6134bbccd9eaff16c2c426041b3", "kip": "plan", "betik_sha256": "58bf2631ed6ad6a703e856d388f96754f9002113edc36fa500136ec8a593db19"}}
+{"yol": "runs/full_v1/split_assignment.json", "rol": "hash", "bolme": "harita", "sha": "d7838a87589fd137fbaa03b21bb8256cc6b9410949343ffd7432d154f474399f"}
+{"yol": "on_kayit/split_assignment_ext.json", "rol": "hash", "bolme": "harita", "sha": "a3b6fd0d8ef3be812b24acef1f52929bdc61119159332073042572d763976dd5"}
+{"yol": "on_kayit/split_assignment_ieee39.json", "rol": "hash", "bolme": "harita", "sha": "6c414cea1adae8c41b2e0360e9ed943441c25f4184d7c3b17808f1c2e9910c17"}
+{"yol": "on_kayit/split_assignment_ieee39_ext.json", "rol": "hash", "bolme": "harita", "sha": "0b7340f830fb90285a99600fdbe821df99481bad66acf9624da4fcb0a2505f04"}

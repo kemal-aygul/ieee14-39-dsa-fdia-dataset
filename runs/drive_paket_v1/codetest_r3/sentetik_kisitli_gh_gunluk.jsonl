@@ -1,0 +1,27 @@
+{"baslik": {"zaman": "2026-11-23T10:57:34Z", "commit": "5e11ed97d5afb79288980b5c77759d3f68d40239", "kip": "codetest-sentetik-kisitli", "betik_sha256": "2e60df8f119699d6b946ad953b7f1b5980569d2ba9ede4ff1c95986cddfb9325"}}
+{"yol": "data_release/ieee14_v2.zip", "rol": "hash", "bolme": "XR", "sha": "0db6ed98043ddc97f65e81104dccb9813dc90bd6d2b2ef7b58124ebb6fb1a215"}
+{"yol": "KISITLI_tam_veri/ieee14_v2.zip", "rol": "hash", "bolme": "kisitli", "sha": "9bfbce0a7eceda28665e585b0d8463acbfa048814da5e7e92afc5ba01c341ee7"}
+{"yol": "data_release/ieee39_v1_core.zip", "rol": "hash", "bolme": "XR", "sha": "960633eaa3838c410a747a4965a1ffd4ea5d8b2906d2b20602477352a89fc5db"}
+{"yol": "KISITLI_tam_veri/ieee39_v1_core.zip", "rol": "copy", "bolme": "kisitli", "sha": "960633eaa3838c410a747a4965a1ffd4ea5d8b2906d2b20602477352a89fc5db"}
+{"yol": "data_release/ieee39_v1_static_b.zip", "rol": "hash", "bolme": "XR", "sha": "70c49abb91a92311ec21d338378eef0f2a7e16ffdf624bcfaa1c516db7e90a00"}
+{"yol": "KISITLI_tam_veri/ieee39_v1_static_b.zip", "rol": "copy", "bolme": "kisitli", "sha": "70c49abb91a92311ec21d338378eef0f2a7e16ffdf624bcfaa1c516db7e90a00"}
+{"yol": "KISITLI_tam_veri/depo_tam_5e11ed97.zip", "rol": "hash", "bolme": "kisitli", "sha": "554a65b6c4c84c503fca72025f4dacee511a3075513b5fbb9e1aa2d43f0a7567"}
+{"yol": "runs/a_konsol.log", "rol": "copy", "bolme": "yerel", "sha": "f61fdc100ef1b7993e3b1777b62b7b0018bdbb18da73a035c71ead632a1f0d6a"}
+{"yol": "runs/b.log", "rol": "copy", "bolme": "yerel", "sha": "89427c72b4abd1dfed84d790370c904a8781de5bf4fb5ca845f1f6857af6ad8d"}
+{"yol": "runs/bar_codetest_2/g.txt", "rol": "copy", "bolme": "yerel", "sha": "175f59d6f6086022e458631786c7178899fa79ecff2d67d8f020badecc52479a"}
+{"yol": "runs/foo_smoke_1/f.txt", "rol": "copy", "bolme": "yerel", "sha": "7ec28cb61ce908fe448dcdaa63c714a1cb598db306514d8d3cf3b6d028c8e386"}
+{"yol": "runs/gate_betikleri/g1/k.txt", "rol": "copy", "bolme": "yerel", "sha": "fc30653bed375af7a7e64bc8fd140d60d8370aa02030a684e7dfc26eec209a0d"}
+{"yol": "runs/ieee14_baseline_v1/oof_t1.npz", "rol": "copy", "bolme": "yerel", "sha": "a2f388716a64e0829bfb9bdc12ea8617fc10871edd5c6af9893cbbc8bdfc717f"}
+{"yol": "runs/ieee39_baseline_v1/sub/x.bin", "rol": "copy", "bolme": "yerel", "sha": "249c26c90f20e2e9c4191ebed55ff361f11b3550b56aa06d8d07e63a2694465c"}
+{"yol": "runs/ieee39_graph_v1_88d748d4_g6/j.txt", "rol": "copy", "bolme": "yerel", "sha": "37f24915ff0aeac0c2f7b1422035d1ce4ff1319a189423e0bd96e7856f74cb05"}
+{"yol": "runs/labelval39_dry_K0.json", "rol": "copy", "bolme": "yerel", "sha": "f8a189b78f4331da4981401109841d7e62c5c887cad17bd99fe9153bbb46538e"}
+{"yol": "runs/m1b_codetest/i.txt", "rol": "copy", "bolme": "yerel", "sha": "ab474bf8dd37da8dba88d7953ba682ec36f8885aa1f61836e4817d4298ecf998"}
+{"yol": "runs/m1b_dry_x/h.txt", "rol": "copy", "bolme": "yerel", "sha": "c26c99a29f5f761e63ac625c0a88bd91cdecc218cd815980463159d75a2dc2cd"}
+{"yol": "KISITLI_tam_veri/yerel_ekler.zip", "rol": "hash", "bolme": "kisitli", "sha": "e609b7df43fa1b55026ed32859161ac17e29e32f73dacca2eb3abda35ac49210"}
+{"yol": "data_release/ieee14_static_v1.zip", "rol": "hash", "bolme": "XS", "sha": "3198d2e13f1bbecbba2c1f9ffe0fb3cf96f96e7172d09b9d552346369ed9c900"}
+{"yol": "data_release/ieee14_static_v1.zip.sha256", "rol": "hash", "bolme": "XS", "sha": "4490e68ed44f1683426c9bed5b2f0415d2153ead6425633174beead17f7fb9e0"}
+{"yol": "data_release/ieee14_v2.zip", "rol": "hash", "bolme": "XR", "sha": "0db6ed98043ddc97f65e81104dccb9813dc90bd6d2b2ef7b58124ebb6fb1a215"}
+{"yol": "data_release/ieee39_v1_core.zip", "rol": "hash", "bolme": "XR", "sha": "960633eaa3838c410a747a4965a1ffd4ea5d8b2906d2b20602477352a89fc5db"}
+{"yol": "data_release/ieee39_v1_static_b.zip", "rol": "hash", "bolme": "XR", "sha": "70c49abb91a92311ec21d338378eef0f2a7e16ffdf624bcfaa1c516db7e90a00"}
+{"yol": "runs/drive_paket_v1/codetest/x.json", "rol": "hash", "bolme": "XS", "sha": "44e55406fc04642d45e2d94d4d780a339332215cc990253f316c020e5f345ecf"}
+{"yol": "runs/drive_paket_v1/y_smoke_1/z.txt", "rol": "hash", "bolme": "XS", "sha": "f46b39da0eb91305f00dae09f3ca207fe69732f258dc04f1dff1042a2709cbf6"}

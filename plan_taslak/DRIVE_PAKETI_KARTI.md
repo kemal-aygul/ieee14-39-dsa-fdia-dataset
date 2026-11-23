@@ -1,4 +1,4 @@
-# Drive paketi kartı v0.4.1 (taslak; v0.3.1 kart gate'i tur 3 PASS)
+# Drive paketi kartı v0.4.2 (v0.4.1 kart gate'i tur 5 PASS; v0.4.2 eklerini kod gate'i tur 4 PASS ile kabul etti)
 
 **Tarih:** 23 Kasım 2026. **Durum:** taslak.
 **Sürüm geçmişi:** v0.1 kart gate'i tur 1'de BLOCK aldı (B1–B7). v0.2 bulgulara ve kullanıcının aşağıdaki kararlarına göre yeniden yazıldı. Tur 2 BLOCK aldı (R2-1…R2-3); v0.3 bunları ve N1–N6 notlarını işler. Tur 3 PASS; v0.3.1 tur 3'ün engelleyici olmayan beş notunu işler (yeniden gate gerekmez, gate notu). v0.4 (23 Kasım 2026): kullanıcı kararıyla kısıtlı klasör tamamlanır (§8). Kart gate'i tur 4 BLOCK (B1 XS dışlaması "her şey" isteğiyle çelişiyor → kullanıcı kararı A-D7; B2 kod gate'i sırası yok; B3 dört tutarsızlık); v0.4.1 bunları ve N1–N4 notlarını işler.
@@ -326,6 +326,8 @@ Denetçinin sınadıkları:
 - **D8c:** XR kopyalarının SHA'ları veri kartı §7 ile eşittir.
 - **D8d:** kısıtlı klasör izin listesi: `KISITLI_OKU_BENI.md`, üç release zip'i, `depo_tam_<C8>.zip`, `yerel_ekler.zip`, `SHA256SUMS.txt`. `SHA256SUMS.txt` beş zip'i listeler.
 - **D8e:** manifest bu beş zip'in SHA'larını taşır.
+- **Manifest şeması (kod gate'i tur 3 notu, v0.4.2).** Kısıtlı klasör bilgisi manifestin üst düzey `kisitli_zip_sha256` (zip adı → SHA) ve `kisitli` alanlarındadır. `kisitli.yerel.y[]`, `kisitli.yerel.xr[]` ve `kisitli.yerel.xs[]` öğeleri `{yol, sha256, …}` taşır; `y` öğelerinde ayrıca `boyut` ve `desen` vardır. Çalışan günlük gibi üretim sırasında değişen XS dosyalarında `sha256` null olabilir; böyle bir dosya çıkarsa son SHA'sı paket gate raporuna yazılır. Denetçi Y listesini yalnız `kisitli.yerel.y[]` alanından okur; alan yoksa FAIL.
+- **D5c istisnası (v0.4.2).** Paket metni taraması manifestteki `kisitli.yerel.{y,xr,xs}[]` öğelerinin `yol` ve `desen` alanlarını atlar. Bu yollar kısıtlı klasördeki dosya adlarıdır ve test grubu belirteci taşıyabilir (ör. `…_g23_audit.log`). Manifestin geri kalanı taranmaya devam eder.
 
 Öz sınamaya eklenecek durumlar:
 - depo arşivinde eksik girdi;

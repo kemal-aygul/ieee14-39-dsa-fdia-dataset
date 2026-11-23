@@ -28,6 +28,7 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
+sys.dont_write_bytecode = True      # generator/__pycache__ olusmasin
 sys.path.insert(0, str(HERE))
 import audit_drive_paket as AU  # noqa: E402
 
@@ -247,12 +248,13 @@ def build_repo(root: Path):
     # kisitli release zip'leri (yer tutucu) ve kartlar
     rz = {}
     rr = np.random.RandomState(3)
-    (root / '_restricted').mkdir(exist_ok=True)
+    aux = Path(root).parent / 'aux'
+    (aux / 'restricted').mkdir(parents=True, exist_ok=True)
     for z in ('ieee14_v2.zip', 'ieee39_v1_core.zip', 'ieee39_v1_static_b.zip'):
         bio = io.BytesIO()
         with zipfile.ZipFile(bio, 'w') as zf:
             zf.writestr('x.bin', rr.bytes(64))
-        (root / '_restricted' / z).write_bytes(bio.getvalue())
+        (aux / 'restricted' / z).write_bytes(bio.getvalue())
         rz[z] = sha(bio.getvalue())
     wr(root, 'VERI_KARTI_IEEE14.md', f"# kart\nRelease `ieee14_v2.zip` (847 dosya; SHA-256 `{rz['ieee14_v2.zip']}`).\n")
     wr(root, 'VERI_KARTI_IEEE39.md', f"# kart\n`ieee39_v1_core.zip` (840 dosya; SHA-256 `{rz['ieee39_v1_core.zip']}`) ve `ieee39_v1_static_b.zip` (252 dosya; SHA-256 `{rz['ieee39_v1_static_b.zip']}`).\n")
@@ -280,6 +282,27 @@ def build_repo(root: Path):
         rel39[p] = sha((root / p).read_bytes())
     wr(root, 'release_sha256_ieee14_v2.json', dumps(rel14))
     wr(root, 'release_sha256_ieee39_v1.json', dumps(rel39))
+    # v0.4.1: .gitattributes, .gitignore, yerel (git disi) dosyalar
+    wr(root, '.gitattributes', '* -text\n')
+    wr(root, '.gitignore', '*.log\ndata_release/\n')
+    tracked += ['.gitattributes', '.gitignore', 'release_sha256_ieee14_v2.json', 'release_sha256_ieee39_v1.json', 'VERI_KARTI_IEEE14.md', 'VERI_KARTI_IEEE39.md']
+    yerel_desen = {
+        'runs/konsol_adim1.log': 'runs/*.log', 'runs/baslik_konsol.log': 'runs/*_konsol.log', 'runs/labelval39_dry_K1.json': 'runs/labelval39_dry_K*.json',
+        'runs/ieee14_baseline_v1/oof_t1.npz': 'runs/ieee14_baseline_v1/oof_t*.npz', 'runs/ieee39_baseline_v1/oof/a.bin': 'runs/ieee39_baseline_v1/**',
+        'runs/ieee39_baseline_v1/b.txt': 'runs/ieee39_baseline_v1/**', 'runs/x_smoke_ab/a.json': 'runs/*_smoke_*/**',
+        'runs/ieee14_codetest_v1/r.json': 'runs/*codetest*/**', 'runs/m1b_dry_1/a.txt': 'runs/m1b_dry_*/**', 'runs/m1b_codetest/a.txt': 'runs/m1b_codetest/**',
+        'runs/ieee39_graph_v1_88d748d4_g6/a.bin': 'runs/ieee39_graph_v1_88d748d4_g6/**', 'runs/gate_betikleri/g1/dry.txt': 'runs/gate_betikleri/**',
+        # dosya adinda test grubu belirteci olan Y dosyalari (D5c istisnasi): ieee14 test 1,8; ieee39 test 0,11
+        'runs/x_smoke_ab/ieee14_g1_audit.log': 'runs/*_smoke_*/**', 'runs/ieee39_baseline_v1/ieee39_g00_audit.log': 'runs/ieee39_baseline_v1/**',
+    }
+    yerel_Y = list(yerel_desen)
+    yerel_XS = ['runs/drive_paket_v1/uretim.jsonl', 'runs/drive_paket_v1/codetest/a.json', 'data_release/ieee14_static_v1.zip',
+                'data_release/ieee14_static_v1.zip.sha256']
+    yerel_XR = ['data_release/ieee14_v2.zip', 'data_release/ieee39_v1_core.zip', 'data_release/ieee39_v1_static_b.zip']
+    for pth in yerel_Y + yerel_XS:
+        wr(root, pth, rr.bytes(40) + pth.encode())
+    for z in ('ieee14_v2.zip', 'ieee39_v1_core.zip', 'ieee39_v1_static_b.zip'):
+        wr(root, f"data_release/{z}", (aux / 'restricted' / z).read_bytes())
     # git
     env = dict(os.environ, GIT_CONFIG_NOSYSTEM='1')
     g = lambda *a: subprocess.run(['git', '-c', 'safe.directory=*', '-c', 'core.autocrlf=false', '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false',
@@ -303,8 +326,8 @@ def build_repo(root: Path):
                                                 'on_kayit/split_assignment_ieee39.json', 'on_kayit/split_assignment_ieee39_ext.json')},
     }
     assert len(rel39) == 129 and len(rel14) == 91, (len(rel14), len(rel39))
-    wr(root, '_profile.json', json.dumps(prof))
-    info.update(root=root, commit=commit, rz=rz, prof=str(root / '_profile.json'), g=g)
+    (aux / '_profile.json').write_text(json.dumps(prof), encoding='utf-8')
+    info.update(root=root, commit=commit, rz=rz, prof=str(aux / '_profile.json'), g=g, aux=aux, yerel_desen=yerel_desen, yerel_Y=yerel_Y, yerel_XS=yerel_XS, yerel_XR=yerel_XR)
     return info
 
 
@@ -321,6 +344,11 @@ class Model:
         self.root_extra = {}
         self.doc_override = {}
         self.man_style = 'flat'
+        self.depo = None
+        self.yerel = None
+        self.commit = None
+        self.ksums_mut = None
+        self.k_extra = {}
 
 
 def read_json(root, rel):
@@ -336,6 +364,7 @@ def group_of(ident):
 def build_model(info, scope=None, split_override=None):
     root = info['root']
     M = Model()
+    M.commit = info['commit']
     for sysn in ('ieee14', 'ieee39'):
         spl = dict(enumerate(SPLITS[sysn]))
         if split_override and sysn in split_override:
@@ -380,14 +409,62 @@ def build_model(info, scope=None, split_override=None):
     return M
 
 
+def load_depo(info, M):
+    if M.depo is not None:
+        return
+    r = subprocess.run(['git', '-c', 'safe.directory=*', '-c', 'core.autocrlf=false', '-C', str(info['root']), 'archive', '--format=zip',
+                        '--prefix=depo_tam/', M.commit or info['commit']], capture_output=True)
+    assert r.returncode == 0, r.stderr
+    with zipfile.ZipFile(io.BytesIO(r.stdout)) as zf:
+        M.depo = OrderedDict((zi.filename, zf.read(zi)) for zi in zf.infolist())
+
+
+def load_yerel(info, M):
+    if M.yerel is None:
+        M.yerel = OrderedDict((f"yerel_ekler/{p}", (Path(info['root']) / p).read_bytes()) for p in sorted(info['yerel_Y']))
+
+
+def write_zip(path, members):
+    with zipfile.ZipFile(path, 'w', zipfile.ZIP_DEFLATED) as zf:
+        for nm, b in members.items():
+            zi = zipfile.ZipInfo(nm, date_time=(2026, 11, 23, 0, 0, 0))
+            zi.external_attr = (0o755 << 16) if nm.endswith('/') else (0o644 << 16)
+            zf.writestr(zi, b)
+
+
+def write_restricted(info, M, pkg):
+    """KISITLI_tam_veri: 3 release zip + depo_tam + yerel_ekler + SHA256SUMS; -> {ad: sha}"""
+    kd = pkg / 'KISITLI_tam_veri'
+    out = OrderedDict()
+    for z in ('ieee14_v2.zip', 'ieee39_v1_core.zip', 'ieee39_v1_static_b.zip'):
+        shutil.copy(Path(info['aux']) / 'restricted' / z, kd / z)
+        out[z] = info['rz'][z]
+    load_depo(info, M)
+    load_yerel(info, M)
+    depo = f"depo_tam_{(M.commit or info['commit'])[:8]}.zip"
+    write_zip(kd / depo, M.depo)
+    write_zip(kd / 'yerel_ekler.zip', M.yerel)
+    out[depo] = sha((kd / depo).read_bytes())
+    out['yerel_ekler.zip'] = sha((kd / 'yerel_ekler.zip').read_bytes())
+    txt = ''.join(f"{h}  {n}\n" for n, h in out.items())
+    if M.ksums_mut:
+        txt = M.ksums_mut(txt)
+    (kd / 'SHA256SUMS.txt').write_text(txt, encoding='utf-8')
+    for nm, b in M.k_extra.items():
+        (kd / nm).write_bytes(b)
+    return out
+
+
 def write_package(info, M, pkg: Path):
     root = Path(info['root'])
     if pkg.exists():
         rm_tree(pkg)
     (pkg / 'veri').mkdir(parents=True)
     (pkg / 'ajan').mkdir()
+    ksz = None
     if not M.no_restricted:
         (pkg / 'KISITLI_tam_veri').mkdir()
+        ksz = write_restricted(info, M, pkg)
     entries, zsha = [], {}
     sums = []
     for (sysn, kind), A in M.arch.items():
@@ -410,7 +487,7 @@ def write_package(info, M, pkg: Path):
             for g in range(N):
                 if spl[sysn][g] == 'test':
                     excluded.append({'path': f"{d}/{pre}_g{g}.{ext}", 'sha256': sha((root / f"{d}/{pre}_g{g}.{ext}").read_bytes()), 'split': 'test'})
-    man = {'commit': info['commit'], 'zips': [{'name': n, 'sha256': h} for h, n in sums], 'files': entries, 'excluded_test_files': excluded}
+    man = {'commit': M.commit or info['commit'], 'zips': [{'name': n, 'sha256': h} for h, n in sums], 'files': entries, 'excluded_test_files': excluded}
     if M.man_style == 'arsivler':
         # kok ajanin gercek kod sinamasi yapisi: arsivler[zip] altinda kok/sha256/boyut/girdiler[].arsiv_ici_yol
         arsivler = OrderedDict()
@@ -420,16 +497,24 @@ def write_package(info, M, pkg: Path):
             arsivler[nm] = OrderedDict(kok=rt + '/', sha256=h, boyut=(pkg / 'veri' / nm).stat().st_size, girdi_sayisi=len(gl),
                                        g_dosya_sayisi=sum(1 for e in gl if '_g' in e['path'].rsplit('/', 1)[-1]),
                                        girdiler=[{'arsiv_ici_yol': e['path'], 'sha256': e['sha256'], 'sinif': 'x'} for e in gl])
-        man = {'commit': info['commit'], 'arsivler': arsivler, 'hariç_tutulan_test': excluded}
+        man = {'commit': M.commit or info['commit'], 'arsivler': arsivler, 'hariç_tutulan_test': excluded}
+    if ksz:
+        # kart v0.4.2 manifest semasi: ust duzey kisitli_zip_sha256 ve kisitli.yerel.{y,xr,xs}[]
+        man['kisitli_zip_sha256'] = dict(ksz)
+        man['kisitli'] = {
+            'commit': M.commit or info['commit'], 'zip_sha256': dict(ksz),
+            'yerel': {
+                'y': [{'yol': pth, 'sha256': sha((root / pth).read_bytes()), 'boyut': (root / pth).stat().st_size, 'desen': info['yerel_desen'][pth]}
+                      for pth in sorted(info['yerel_Y'])],
+                'xr': [{'yol': pth, 'gerekce': 'XR: yerel release kopyasi', 'sha256': sha((root / pth).read_bytes()), 'boyut': (root / pth).stat().st_size}
+                       for pth in info['yerel_XR']],
+                'xs': [{'yol': pth, 'gerekce': 'XS', 'sha256': (None if pth.startswith('runs/drive_paket_v1/') else sha((root / pth).read_bytes())),
+                        'boyut': (root / pth).stat().st_size} for pth in info['yerel_XS']],
+            }}
     if M.man_mut:
         man = M.man_mut(man)
     (pkg / 'ajan' / 'manifest.json').write_text(json.dumps(man, ensure_ascii=False, indent=1), encoding='utf-8')
-    lines = []
     if not M.no_restricted:
-        for z in ('ieee14_v2.zip', 'ieee39_v1_core.zip', 'ieee39_v1_static_b.zip'):
-            shutil.copy(root / '_restricted' / z, pkg / 'KISITLI_tam_veri' / z)
-            lines.append(f"{info['rz'][z]}  {z}\n")
-        (pkg / 'KISITLI_tam_veri' / 'SHA256SUMS.txt').write_text(''.join(lines), encoding='utf-8')
         (pkg / 'KISITLI_tam_veri' / 'KISITLI_OKU_BENI.md').write_text('# kisitli (sentetik)\n', encoding='utf-8')
     # belgeler, ajan dosyalari, sema
     for nm in ('00_OKU_BENI', '01_ALAN_BAGLAMI', '02_IEEE14_VERI_KUMESI', '03_IEEE39_VERI_KUMESI', '04_KULLANIM_VE_HIJYEN'):
@@ -664,6 +749,119 @@ def cDoc(info, M):  # MD belgede test grubu belirteci
     M.doc_override['00_OKU_BENI.md'] = b'# belge\nornek kimlik g1_d0 burada\n'
 
 
+def cD1(info, M):  # depo arsivinde eksik girdi
+    load_depo(info, M)
+    M.depo.pop('depo_tam/feature_schema.json')
+
+
+def cD2(info, M):  # depo arsivinde bozuk girdi
+    load_depo(info, M)
+    M.depo['depo_tam/runs/full_v1/labels.json'] = M.depo['depo_tam/runs/full_v1/labels.json'] + b' '
+
+
+def cY1(info, M):  # yerel eklerde fazla dosya
+    load_yerel(info, M)
+    M.yerel['yerel_ekler/runs/ekstra_konsol.log'] = b'x'
+
+
+def cY2(info, M):  # yerel eklerde eksik dosya
+    load_yerel(info, M)
+    M.yerel.pop(next(iter(M.yerel)))
+
+
+def cY3(info, M):  # tabloda olmayan yerel dosya (depoda var, hicbir sinifa uymuyor)
+    pth = Path(info['root']) / 'runs' / 'yeni_klasor' / 'a.txt'
+    pth.parent.mkdir(parents=True, exist_ok=True)
+    pth.write_bytes(b'x')
+
+    def undo():
+        pth.unlink()
+        pth.parent.rmdir()
+    M.repo_restore.append(undo)
+
+
+def cY4(info, M):  # '*' isaretinin '/' gectigi yanlis uygulama: runs/drive_paket_v1/codetest/... Y'ye de dusurulmus
+    load_yerel(info, M)
+    pth = 'runs/drive_paket_v1/codetest/a.json'
+    M.yerel['yerel_ekler/' + pth] = (Path(info['root']) / pth).read_bytes()
+
+
+def cK2(info, M):  # kisitli klasorde fazla zip
+    M.k_extra['ekstra.zip'] = b'PK\x05\x06' + b'\0' * 18
+
+
+def cKS(info, M):  # SHA256SUMS dort zip listeliyor
+    M.ksums_mut = lambda t: ''.join(l + '\n' for l in t.splitlines() if 'yerel_ekler.zip' not in l)
+
+
+def cME(info, M):  # manifest depo zipinin SHA'sini tasimiyor
+    def f(man):
+        man['kisitli_zip_sha256'] = {k: v for k, v in man['kisitli_zip_sha256'].items() if not k.startswith('depo_tam_')}
+        return man
+    M.man_mut = f
+
+
+def cMY(info, M):  # manifestteki Y listesinde eksik
+    def f(man):
+        man['kisitli']['yerel']['y'].pop()
+        return man
+    M.man_mut = f
+
+
+def cMN(info, M):  # manifestte kisitli.yerel.y[] alani yok (eski yerel_ekler.girdiler[] bicimi)
+    def f(man):
+        y = man['kisitli']['yerel'].pop('y')
+        man['yerel_ekler'] = {'girdiler': [{'arsiv_ici_yol': e['yol'], 'sha256': e['sha256']} for e in y]}
+        return man
+    M.man_mut = f
+
+
+def cMP(info, M):  # Y ogesinin SHA'si yanlis
+    def f(man):
+        e = man['kisitli']['yerel']['y'][2]
+        e['sha256'] = ('0' if e['sha256'][0] != '0' else '1') + e['sha256'][1:]
+        return man
+    M.man_mut = f
+
+
+def cT5(info, M):  # manifestin baska bir yerinde test grubu belirteci (D5c istisnasi yalniz y/xr/xs yol+desen alanlarini kapsar)
+    def f(man):
+        man['kisitli']['yerel']['y'][0]['gerekce_notu'] = 'bkz. g1_d0'
+        return man
+    M.man_mut = f
+
+
+def cT6(info, M):  # test belirteci kisitli.yerel disinda
+    def f(man):
+        man['notlar'] = 'ornek kimlik g1_d0'
+        return man
+    M.man_mut = f
+
+
+def cDir(info, M):  # git status dizin girdisi (ic ice depo)
+    d = Path(info['root']) / 'runs' / 'yuva_depo'
+    d.mkdir(parents=True, exist_ok=True)
+    subprocess.run(['git', '-C', str(d), 'init', '-q'], capture_output=True)
+    M.repo_restore.append(lambda: rm_tree(d))
+
+
+def cXR(info, M):  # XR kopyasinin SHA'si veri kartiyla esit degil
+    pth = Path(info['root']) / 'data_release' / 'ieee14_v2.zip'
+    orig = pth.read_bytes()
+    pth.write_bytes(orig + b'x')
+    M.repo_restore.append((pth, orig))
+
+
+def cGA(info, M):  # <C>'de .gitattributes '* -text' degil
+    root, g, orig = Path(info['root']), info['g'], info['commit']
+    (root / '.gitattributes').write_bytes(b'* text=auto\n')
+    g('add', '--', '.gitattributes')
+    g('commit', '-q', '-m', 'ga')
+    M.commit = g('rev-parse', 'HEAD').stdout.strip()
+    M.depo = None
+    M.repo_restore.append(lambda: g('reset', '-q', '--hard', orig))
+
+
 CASES = [
     # (kimlik, aciklama, mutator, beklenen basarisiz kontroller (alt kume), build secenekleri)
     ('01', 'eksik dosya', c01, {'D1', 'D4'}, {}),
@@ -696,6 +894,23 @@ CASES = [
     ('11b', 'JSON turevinde yinelenen anahtar', c11b, {'D3'}, {}),
     ('ROOT', 'paket kokunda izinsiz dosya', cRoot, {'D6'}, {}),
     ('DOC', 'MD belgede test grubu belirteci', cDoc, {'D5'}, {}),
+    ('D8-1', 'depo arsivinde eksik girdi', cD1, {'D8'}, {}),
+    ('D8-2', 'depo arsivinde bozuk girdi', cD2, {'D8'}, {}),
+    ('D8-3', 'yerel eklerde fazla dosya', cY1, {'D8'}, {}),
+    ('D8-4', 'yerel eklerde eksik dosya', cY2, {'D8'}, {}),
+    ('D8-5', 'tabloda olmayan yerel dosya', cY3, {'D8'}, {}),
+    ('D8-6', 'kisitli klasorde fazla zip', cK2, {'D8', 'D6'}, {}),
+    ('D8-7', "'*' isaretinin '/' gectigi yanlis uygulama (codetest yolu Y'ye de girmis)", cY4, {'D8'}, {}),
+    ('D8-8', 'SHA256SUMS bes yerine dort zip listeliyor', cKS, {'D8', 'D6'}, {}),
+    ('D8-9', 'manifest depo zip SHA tasimiyor', cME, {'D8'}, {}),
+    ('D8-10', 'manifest Y listesinde eksik', cMY, {'D8'}, {}),
+    ('D8-11', 'XR kopyasi SHA veri kartiyla esit degil', cXR, {'D8'}, {}),
+    ('D8-12', "<C>'de .gitattributes '* -text' degil", cGA, {'D8'}, {}),
+    ('R3-1a', "manifestte kisitli.yerel.y[] alani yok", cMN, {'D8'}, {}),
+    ('R3-1b', "manifest Y ogesinin SHA'si yanlis", cMP, {'D8'}, {}),
+    ('R3-2b', "test belirteci manifestin y[] ogesinde ama yol/desen disinda alanda", cT5, {'D5'}, {}),
+    ('R3-2c', "test belirteci manifestin baska bir yerinde", cT6, {'D5'}, {}),
+    ('NB-dir', "git status dizin girdisi (ic ice depo)", cDir, {'D8'}, {}),
 ]
 
 
@@ -703,12 +918,93 @@ def failing(rep):
     return {k for k, c in rep['kontroller'].items() if c['status'] == 'FAIL' and k != 'D7'}
 
 
+def entegrasyon(man_a, kayit_b, yaz):
+    """R3-3: denetcinin manifest okuyucusu (kisitli.yerel.y[]) ve paket metni taramasi iki girdide. Yalniz hash/baytsal karsilastirma; ayristirma yok."""
+    import hashlib
+    repo = HERE.parent
+    out = []
+    L = out.append
+    L(f"entegrasyon R3-3; denetci sha256={AU.sha256_file(HERE / 'audit_drive_paket.py')}; selftest sha256={AU.sha256_file(Path(__file__).resolve())}")
+    forb = set()
+    for mp in ('runs/full_v1/split_assignment.json', 'on_kayit/split_assignment_ext.json', 'on_kayit/split_assignment_ieee39.json', 'on_kayit/split_assignment_ieee39_ext.json'):
+        for it in json.loads((repo / mp).read_text(encoding='utf-8')):
+            if it['split'] == 'test':
+                forb.add(int(it['group_id']))
+    L(f"D5c yasakli kume: iki sistemin test grubu kimliklerinin birlesimi ({len(forb)} kimlik)")
+
+    def tokhits(txt):
+        return sorted({int(x) for x in AU.TOK.findall(txt)} & forb), sorted({int(x) for x in AU.GIDRE.findall(txt)} & forb)
+    ok = True
+    # (a) sentetik manifest
+    mp = Path(man_a)
+    raw = mp.read_bytes()
+    man = AU.jload(raw)
+    pkg = mp.parents[1]
+    zp = pkg / 'KISITLI_tam_veri' / 'yerel_ekler.zip'
+    members = {}
+    with zipfile.ZipFile(zp) as zf:
+        for info in zf.infolist():
+            if not info.filename.endswith('/') and info.filename.startswith('yerel_ekler/'):
+                members[info.filename[len('yerel_ekler/'):]] = AU.zip_sha_stream(zf, info)
+    r = AU.check_manifest_y(man, set(members), members, None)
+    c = r['counts']
+    txt, skipped = AU.manifest_scan_text(raw)
+    h_istisna = tokhits(txt)
+    h_ham = tokhits(raw.decode('utf-8', errors='replace'))
+    good = (not r['bad']) and c.get('bulunan') == len(members) == 11 and c.get('sha_uyusmazligi') == 0 and not any(h_istisna)
+    ok &= good
+    L(f"(a) sentetik manifest {mp.as_posix()}")
+    L(f"    kisitli.yerel.y[] oge {c.get('manifest_oge')}; yerel_ekler.zip girdisi {len(members)}; Y bulunan {c.get('bulunan')}/{len(members)}; "
+      f"eksik {c.get('eksik')}, fazla {c.get('fazla')}, SHA uyusmazligi {c.get('sha_uyusmazligi')}, desen hatasi {c.get('desen_hatasi')}, bicim hatasi {c.get('bicim_hatasi')}")
+    L(f"    paket metni taramasi (D5c istisnasiyla, {skipped} yol/desen alani atlandi): g<N>_ isabeti {len(h_istisna[0])}, group_id isabeti {len(h_istisna[1])}; istisnasiz ham tarama: {len(h_ham[0]) + len(h_ham[1])} isabet")
+    L(f"    sonuc: {'GECTI' if good else 'KALDI'}" + (f" ({'; '.join(r['bad'])})" if r['bad'] else ''))
+    # (b) gercek kayit
+    rec = json.loads(Path(kayit_b).read_text(encoding='utf-8'))
+    man_b = {'kisitli': {'yerel': rec['yerel'], 'zip_sha256': rec['zip_sha256']}, 'kisitli_zip_sha256': rec['zip_sha256']}
+    rawb = json.dumps(man_b, ensure_ascii=False).encode('utf-8')
+    ctx = AU.Ctx('x', 'HEAD', repo, AU.DEFAULT_P, None)
+    for sysn in AU.SYSTEMS:
+        ctx.rel[sysn] = json.loads((repo / AU.RELEASE_LIST[sysn]).read_text(encoding='utf-8'))
+    files, dirs = AU.local_files(ctx)
+    cls = {'Y': [], 'XR': [], 'XS': [], 'sinifsiz': [], 'cok': []}
+    for f in files:
+        k, cl = AU.classify_local(f)
+        cls[k if k in ('Y', 'XR', 'XS') else ('sinifsiz' if k is None else 'cok')].append(f)
+    Yr = set(cls['Y'])
+    disk = {}
+    for y in sorted(Yr):
+        disk[y] = AU.sha256_file(repo / y)      # yalniz hash
+    r2 = AU.check_manifest_y(man_b, Yr, disk, repo)
+    c2 = r2['counts']
+    txt2, skipped2 = AU.manifest_scan_text(rawb)
+    h2 = tokhits(txt2)
+    h2raw = tokhits(rawb.decode('utf-8', errors='replace'))
+    good2 = (not r2['bad']) and c2.get('bulunan') == len(Yr) == 1784 and c2.get('sha_uyusmazligi') == 0 and not any(h2) and not dirs and not cls['sinifsiz'] and not cls['cok']
+    ok &= good2
+    L(f"(b) gercek kayit {Path(kayit_b).as_posix()} (commit {rec.get('commit', '?')[:8]}); denetcinin kendi Y kumesi git status ile kuruldu")
+    L(f"    yerel dosya {len(files)}: Y {len(cls['Y'])}, XR {len(cls['XR'])}, XS {len(cls['XS'])}, sinifsiz {len(cls['sinifsiz'])}, cok sinifli {len(cls['cok'])}, dizin girdisi {len(dirs)}")
+    L(f"    kisitli.yerel.y[] oge {c2.get('manifest_oge')}; Y bulunan {c2.get('bulunan')}/{len(Yr)}; eksik {c2.get('eksik')}, fazla {c2.get('fazla')}, "
+      f"SHA uyusmazligi {c2.get('sha_uyusmazligi')} (disk dosyalariyla), boyut hatasi {c2.get('boyut_hatasi')}, desen hatasi {c2.get('desen_hatasi')}, bicim hatasi {c2.get('bicim_hatasi')}")
+    L(f"    paket metni taramasi (D5c istisnasiyla, {skipped2} yol/desen alani atlandi): g<N>_ isabeti {len(h2[0])}, group_id isabeti {len(h2[1])}; "
+      f"istisnasiz ham tarama: g<N>_ {len(h2raw[0])}, group_id {len(h2raw[1])} isabet (gerceklesen test belirtecleri: {h2raw[0][:8]})")
+    L(f"    sonuc: {'GECTI' if good2 else 'KALDI'}" + (f" ({'; '.join(r2['bad'])})" if r2['bad'] else ''))
+    L('ENTEGRASYON: ' + ('PASS' if ok else 'FAIL'))
+    Path(yaz).parent.mkdir(parents=True, exist_ok=True)
+    Path(yaz).write_text('\n'.join(out) + '\n', encoding='utf-8')
+    print('\n'.join(out))
+    return 0 if ok else 1
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
+    ap.add_argument('--entegrasyon', nargs=2, metavar=('SENTETIK_MANIFEST', 'GERCEK_KAYIT'), default=None)
+    ap.add_argument('--yaz', default=str(HERE.parent / 'runs' / 'drive_paket_v1' / 'entegrasyon_r3.txt'))
     ap.add_argument('--workdir', default=None)
-    ap.add_argument('--log', default=str(HERE.parent / 'runs' / 'drive_paket_v1' / 'selftest_r2.txt'))
+    ap.add_argument('--log', default=str(HERE.parent / 'runs' / 'drive_paket_v1' / 'selftest_r4.txt'))
     ap.add_argument('--keep', action='store_true')
     a = ap.parse_args(argv)
+    if a.entegrasyon:
+        return entegrasyon(a.entegrasyon[0], a.entegrasyon[1], a.yaz)
     wd = Path(a.workdir) if a.workdir else Path(tempfile.mkdtemp(prefix='drive_selftest_'))
     if wd.exists():
         rm_tree(wd)
@@ -720,13 +1016,14 @@ def main(argv=None):
     L(f"audit_drive_paket oz sinamasi (kart v0.3.1 D7); denetci sha256={AU.sha256_file(HERE / 'audit_drive_paket.py')}")
     L(f"selftest sha256={AU.sha256_file(Path(__file__).resolve())}; python {sys.version.split()[0]}; calisma dizini gecici (sentetik veri)")
     info = build_repo(wd / 'repo')
+    OUT = Path(info['root']) / 'runs' / 'drive_paket_v1' / 'st_out'     # --out yalniz runs/drive_paket_v1/ altinda olabilir
     ok_all = True
     results = []
     pkg = wd / 'pkg'
 
-    def audit(M=None, partial=None, tag='x', scope=None, sp=None):
-        out = wd / f"out_{tag}"
-        rp = AU.run_audit(pkg, info['commit'], out, repo=info['root'], partial=partial, profile=info['prof'])
+    def audit(M=None, partial=None, tag='x', scope=None, sp=None, commit=None):
+        out = OUT / f"out_{tag}"
+        rp = AU.run_audit(pkg, commit or info['commit'], out, repo=info['root'], partial=partial, profile=info['prof'])
         return rp
 
     def check(cid, desc, expect_fail, rp, extra=''):
@@ -755,6 +1052,13 @@ def main(argv=None):
     write_package(info, M, pkg)
     rp = audit(tag='clean')
     check('TEMIZ', 'temiz mini paket (tam kip)', None, rp)
+    # R3-2a: Y yolunda test belirteci -> PASS (D5c istisnasi); belirtecli Y yollari gercekten manifestte
+    d5 = next(x for x in rp['kontroller']['D5']['subchecks'] if x['id'] == 'c_belirtec_paket_metinleri')
+    manp = json.loads((pkg / 'ajan' / 'manifest.json').read_text(encoding='utf-8'))
+    tok_y = [e['yol'] for e in manp['kisitli']['yerel']['y'] if AU.TOK.search(e['yol'])]
+    good = d5['status'] == 'PASS' and d5['counts']['manifest_atlanan_alan'] >= 2 * len(tok_y) and len(tok_y) == 2
+    ok_all &= good
+    L(f"{'OK  ' if good else 'HATA'} R3-2a Y yolunda test belirteci ({len(tok_y)} yol, ornek: {tok_y[0].rsplit('/', 1)[-1]}) -> D5c PASS, {d5['counts']['manifest_atlanan_alan']} yol/desen alani atlandi")
     if rp['karar'] != 'PASS':
         for k, c in rp['kontroller'].items():
             for s in c['subchecks']:
@@ -762,13 +1066,20 @@ def main(argv=None):
                     L(f"       {k}.{s['id']} {s['status']}: {s['reason'][:300]}")
     # CLI yolu
     cp = subprocess.run([sys.executable, '-B', str(HERE / 'audit_drive_paket.py'), '--pkg', str(pkg), '--commit', info['commit'],
-                         '--out', str(wd / 'out_cli'), '--repo', str(info['root']), '--profile', info['prof']], capture_output=True, text=True,
+                         '--out', str(OUT / 'out_cli'), '--repo', str(info['root']), '--profile', info['prof']], capture_output=True, text=True,
                         env=dict(os.environ, PYTHONUTF8='1'))
-    good = cp.returncode == 0 and (wd / 'out_cli' / 'audit.json').is_file() and json.loads((wd / 'out_cli' / 'audit.json').read_text(encoding='utf-8'))['karar'] == 'PASS'
+    good = cp.returncode == 0 and (OUT / 'out_cli' / 'audit.json').is_file() and json.loads((OUT / 'out_cli' / 'audit.json').read_text(encoding='utf-8'))['karar'] == 'PASS'
     ok_all &= good
     L(f"{'OK  ' if good else 'HATA'} CLI  komut satiri yolu (cikis kodu {cp.returncode}, audit.json yazildi)")
+    # --out sinirlamasi: runs/drive_paket_v1/ disinda dur
+    cpo = subprocess.run([sys.executable, '-B', str(HERE / 'audit_drive_paket.py'), '--pkg', str(pkg), '--commit', info['commit'],
+                          '--out', str(wd / 'dis_cikti'), '--repo', str(info['root']), '--profile', info['prof']], capture_output=True, text=True,
+                         env=dict(os.environ, PYTHONUTF8='1'))
+    good = cpo.returncode == 3 and not (wd / 'dis_cikti').exists()
+    ok_all &= good
+    L(f"{'OK  ' if good else 'HATA'} OUT  --out runs/drive_paket_v1/ disinda: durdu (cikis kodu {cpo.returncode}, cikti dizini olusmadi)")
     # erisim gunlugu
-    lg = wd / 'out_cli' / 'audit_access_log.jsonl'
+    lg = OUT / 'out_cli' / 'audit_access_log.jsonl'
     recs = [json.loads(x) for x in lg.read_text(encoding='utf-8').splitlines()] if lg.is_file() else []
     keys_ok = bool(recs) and all(set(r) >= {'yol', 'rol', 'bolme', 'sha', 'ajan'} and r['ajan'] == 'audit_drive_paket' for r in recs)
     roles = {r['rol'] for r in recs}
@@ -783,6 +1094,13 @@ def main(argv=None):
     good = (not dg['esit']) and dg['fazla'] == 1 and dg['sira_degisti'] is True
     ok_all &= good
     L(f"{'OK  ' if good else 'HATA'} UNIT diagnose: fazla satir + kesisimde sira degisimi yakalandi")
+    # yerel dosya siniflandirmasi birimi ('*' / gecmez; siniflar ayrik)
+    cl = AU.classify_local
+    good = (cl('runs/drive_paket_v1/codetest/x')[0] == 'XS' and cl('runs/m1b_codetest/a')[0] == 'Y' and cl('runs/foo_konsol.log')[0] == 'Y'
+            and cl('runs/alt/dizin/foo.log')[0] is None and cl('runs/ieee39_baseline_v1/a/b/c')[0] == 'Y'
+            and cl('data_release/ieee14_v2.zip')[0] == 'XR' and cl('data_release/ieee14_static_v1.zip.sha256')[0] == 'XS')
+    ok_all &= good
+    L(f"{'OK  ' if good else 'HATA'} UNIT yerel siniflandirma: '*' / gecmez (codetest yolu yalniz XS), '**' her derinlik, siniflar ayrik")
     # temiz durum, kok ajanin manifest yapisiyla (arsivler[zip].kok/sha256/girdiler[].arsiv_ici_yol)
     M = build_model(info)
     M.man_style = 'arsivler'
@@ -796,7 +1114,7 @@ def main(argv=None):
     rp = audit(partial='ieee14=0,2;ieee39=1,2', tag='partial_clean')
     check('KISMI', 'temiz kismi paket (--allow-partial-groups)', 'PARTIAL', rp)
     cp2 = subprocess.run([sys.executable, '-B', str(HERE / 'audit_drive_paket.py'), '--pkg', str(pkg), '--commit', info['commit'],
-                          '--out', str(wd / 'out_cli2'), '--repo', str(info['root']), '--profile', info['prof'],
+                          '--out', str(OUT / 'out_cli2'), '--repo', str(info['root']), '--profile', info['prof'],
                           '--allow-partial-groups', 'ieee14=0,2;ieee39=1,2'], capture_output=True, text=True, env=dict(os.environ, PYTHONUTF8='1'))
     good = cp2.returncode == 2
     ok_all &= good
@@ -814,10 +1132,13 @@ def main(argv=None):
         fn(info, M)
         try:
             write_package(info, M, pkg)
-            rp = audit(tag=f"c{cid}")
+            rp = audit(tag=f"c{cid}", commit=M.commit)
         finally:
-            for p, orig in M.repo_restore:
-                p.write_bytes(orig)
+            for it in M.repo_restore:
+                if callable(it):
+                    it()
+                else:
+                    it[0].write_bytes(it[1])
         check(cid, desc, expect, rp)
     nfail_cases = sum(1 for c, g in results if g)
     L(f"toplam {len(results)} durum (+CLI); basarili {nfail_cases}")

@@ -75,6 +75,13 @@ DEFAULT_P = {
 
 RELEASE_LIST = {'ieee14': 'release_sha256_ieee14_v2.json', 'ieee39': 'release_sha256_ieee39_v1.json'}
 RESTRICTED_ZIPS = {'ieee14': ['ieee14_v2.zip'], 'ieee39': ['ieee39_v1_core.zip', 'ieee39_v1_static_b.zip']}
+YEREL_ZIP = 'yerel_ekler.zip'
+# kart v0.4.1 par. 8.3 (denetcinin kendi siniflandirmasi). '*' bir yol parcasi icinde kalir, '**' her derinlik.
+Y_PATTERNS = ['runs/*.log', 'runs/*_konsol.log', 'runs/labelval39_dry_K*.json', 'runs/ieee14_baseline_v1/oof_t*.npz',
+              'runs/ieee39_baseline_v1/**', 'runs/*_smoke_*/**', 'runs/*codetest*/**', 'runs/m1b_dry_*/**', 'runs/m1b_codetest/**',
+              'runs/ieee39_graph_v1_88d748d4_g6/**', 'runs/gate_betikleri/**']
+XR_PATTERNS = ['data_release/ieee14_v2.zip', 'data_release/ieee39_v1_core.zip', 'data_release/ieee39_v1_static_b.zip']
+XS_PATTERNS = ['data_release/ieee14_static_v1.zip', 'data_release/ieee14_static_v1.zip.sha256', 'runs/drive_paket_v1/**']
 CARD_FILE = {'ieee14': 'VERI_KARTI_IEEE14.md', 'ieee39': 'VERI_KARTI_IEEE39.md'}
 
 G_PATTERNS = {
@@ -1495,13 +1502,15 @@ def manifest_nodes(obj, ctxkeys, out, strings):
         if isinstance(obj, dict):
             for k, v in obj.items():
                 if isinstance(v, str) and HEX64.match(v) and isinstance(k, str) and ('/' in k or k.endswith(('.npz', '.json', '.jsonl', '.zip'))):
-                    out.append(({k}, {v.lower()}))
+                    out.append(({k} | {c for c in ctxkeys[-2:] if isinstance(c, str)}, {v.lower()}))
         if shas:
             out.append((cands, shas))
         for k, v in obj.items():
             manifest_nodes(v, ctxkeys + [k], out, strings)
     elif isinstance(obj, list):
         for v in obj:
+            if isinstance(v, str):
+                out.append(({v} | {c for c in ctxkeys[-2:] if isinstance(c, str)}, set()))
             manifest_nodes(v, ctxkeys, out, strings)
     elif isinstance(obj, str):
         strings.append(obj)
@@ -1607,7 +1616,8 @@ def d6(ctx):
         rep.sub('D6', 'SHA256SUMS_veri', 'FAIL' if bad else 'PASS', '; '.join(bad) if bad else 'dort ekip zip SHA-256 degeri diskle esit', {'zip': len(ent)})
     # KISITLI
     rd = ctx.pkg / 'KISITLI_tam_veri'
-    expected_rz = [z for s in SYSTEMS for z in RESTRICTED_ZIPS[s]]
+    rel_rz = [z for s in SYSTEMS for z in RESTRICTED_ZIPS[s]]
+    expected_rz = rel_rz + [f"depo_tam_{ctx.commit[:8]}.zip", YEREL_ZIP]
     if not rd.is_dir():
         if ctx.partial is None:
             rep.sub('D6', 'KISITLI_SHA', 'FAIL', 'KISITLI_tam_veri/ yok (tam kipte zorunlu; kart par. 2)')
@@ -1646,13 +1656,15 @@ def d6(ctx):
             ctx.log(f"KISITLI_tam_veri/{z}", 'hash', None, h, 'KISITLI (acilmadi)')
             if z in ent and ent[z] != h:
                 bad.append(f"{z}: SHA256SUMS ile diskteki SHA farkli")
+            if z not in rel_rz:
+                continue
             cv = card.get(z, set())
             if len(cv) != 1:
                 bad.append(f"{z}: veri kartinda tek bir SHA bulunamadi ({len(cv)})")
             elif h not in cv:
                 bad.append(f"{z}: diskteki SHA veri karti ile esit degil")
         rep.sub('D6', 'KISITLI_SHA', 'FAIL' if bad else 'PASS',
-                '; '.join(bad) if bad else f"{len(expected_rz)} release zip SHA-256 degeri SHA256SUMS ve veri karti par. 7 ile esit (zip'ler acilmadi)",
+                '; '.join(bad) if bad else f"{len(expected_rz)} kisitli zip SHA-256 degeri SHA256SUMS ile esit; {len(rel_rz)} release zip veri karti par. 7 ile de esit (zip'ler acilmadi)",
                 {'zip': len(expected_rz)})
     # manifest
     mp = ctx.pkg / 'ajan' / 'manifest.json'
@@ -1706,7 +1718,7 @@ def d6(ctx):
             (conflicts or uncovered))
     # ters yon: manifestin arsive atifta bulunan kayitlari arsivde olmali; bilinmeyen yol olmamali
     zipnames = {f"{s}_{KIND_NAME[k]}.zip": (s, k) for s in SYSTEMS for k in ('tv', 'cal')}
-    allzip = set(zipnames) | {z for s in SYSTEMS for z in RESTRICTED_ZIPS[s]}
+    allzip = set(zipnames) | {z for s in SYSTEMS for z in RESTRICTED_ZIPS[s]} | {YEREL_ZIP, f"depo_tam_{ctx.commit[:8]}.zip"}
     known_src = {e['path'] for s in SYSTEMS for e in ctx.table[s]}
 
     def looks_path(c):
@@ -1759,7 +1771,7 @@ def d6_root(ctx):
     top = set(docs) | {'ajan', 'veri', 'KISITLI_tam_veri'}
     aj = {'AJAN_REHBERI.md', 'manifest.json', 'ornek_yukleme.py', 'sema'}
     ve = zips | {'SHA256SUMS.txt'}
-    ki = {'KISITLI_OKU_BENI.md', 'SHA256SUMS.txt'} | {z for s in SYSTEMS for z in RESTRICTED_ZIPS[s]}
+    ki = {'KISITLI_OKU_BENI.md', 'SHA256SUMS.txt', YEREL_ZIP, f"depo_tam_{ctx.commit[:8]}.zip"} | {z for s in SYSTEMS for z in RESTRICTED_ZIPS[s]}
     layout = {'': (top, top), 'ajan': (aj, aj), 'veri': (ve, ve), 'KISITLI_tam_veri': (ki, ki)}
     extra, missing = [], []
     for sub, (allowed, required) in layout.items():
@@ -1781,6 +1793,28 @@ def d6_root(ctx):
             {'fazla': len(extra), 'eksik': len(missing)}, bad)
 
 
+def manifest_scan_text(raw):
+    """Kart v0.4.2 D5c istisnasi: kisitli.yerel.{y,xr,xs}[] ogelerinin 'yol' ve 'desen' alanlari taranmaz; kalan her sey taranir.
+    -> (metin, atlanan alan sayisi)"""
+    try:
+        man = jload(raw)
+    except Exception:
+        return raw.decode('utf-8', errors='replace'), 0
+    skipped = 0
+    try:
+        yer = man['kisitli']['yerel']
+        for k in ('y', 'xr', 'xs'):
+            for it in yer.get(k, []) if isinstance(yer.get(k, []), list) else []:
+                if isinstance(it, dict):
+                    for f in ('yol', 'desen'):
+                        if f in it:
+                            del it[f]
+                            skipped += 1
+    except Exception:
+        pass
+    return json.dumps(man, ensure_ascii=False), skipped
+
+
 def d5_pkg_texts(ctx):
     rep = ctx.rep
     forb = set()
@@ -1794,10 +1828,14 @@ def d5_pkg_texts(ctx):
             if f.is_file() and f not in targets:
                 targets.append(f)
     hits = []
+    skipped_fields = 0
     for f in targets:
         rel = f.relative_to(pk).as_posix()
         b = ctx.read_pkg(rel)
-        txt = b.decode('utf-8', errors='replace')
+        if rel == 'ajan/manifest.json':
+            txt, skipped_fields = manifest_scan_text(b)
+        else:
+            txt = b.decode('utf-8', errors='replace')
         t = {int(x) for x in TOK.findall(txt)} & forb
         g = {int(x) for x in GIDRE.findall(txt)} & forb
         if t or g:
@@ -1806,7 +1844,521 @@ def d5_pkg_texts(ctx):
     rep.sub('D5', 'c_belirtec_paket_metinleri', 'FAIL' if hits else 'PASS',
             f"{len(hits)} paket metninde test grubu belirteci (iki sistemin test kumelerinin birlesimi)" if hits else
             f"{len(targets)} paket metni (manifest, MD belgeler, ajan dosyalari, sema) test belirteci icermiyor; {npdf} PDF taranmadi (ikili)",
-            {'taranan': len(targets), 'isabet': len(hits), 'pdf_taranmayan': npdf}, hits)
+            {'taranan': len(targets), 'isabet': len(hits), 'pdf_taranmayan': npdf, 'manifest_atlanan_alan': skipped_fields}, hits)
+
+
+
+# --------------------------------------------------------------------------------------------------------------------
+# D8 (kart v0.4.1 par. 8.5): kisitli klasorun tamamlanmasi
+def pat_to_re(pat):
+    parts = pat.split('/')
+    out = []
+    for seg in parts:
+        if seg == '**':
+            out.append('.+')
+        else:
+            out.append(''.join('[^/]*' if ch == '*' else re.escape(ch) for ch in seg))
+    return re.compile('^' + '/'.join(out) + '$')
+
+
+_Y_RE = [pat_to_re(x) for x in Y_PATTERNS]
+_XR_RE = [pat_to_re(x) for x in XR_PATTERNS]
+_XS_RE = [pat_to_re(x) for x in XS_PATTERNS]
+
+
+def classify_local(path):
+    """-> ('Y'|'XR'|'XS'|None|'COK', siniflar). Siniflar ayrik olmali; ayni sinif icindeki desen ornusmesi serbest."""
+    cl = []
+    if any(r.match(path) for r in _Y_RE):
+        cl.append('Y')
+    if any(r.match(path) for r in _XR_RE):
+        cl.append('XR')
+    if any(r.match(path) for r in _XS_RE):
+        cl.append('XS')
+    if len(cl) == 1:
+        return cl[0], cl
+    return (None if not cl else 'COK'), cl
+
+
+def local_files(ctx):
+    """git status --ignored --porcelain -z -uall; yalniz !! ve ??, dizinler ve release listesi yollari haric."""
+    r = subprocess.run(['git', '-c', 'safe.directory=*', '-C', str(ctx.repo), 'status', '--ignored', '--porcelain', '-z', '-uall'], capture_output=True)
+    if r.returncode != 0:
+        return None
+    toks = r.stdout.split(b'\0')
+    out, dirs, i = [], [], 0
+    relpaths = set(ctx.rel['ieee14']) | set(ctx.rel['ieee39'])
+    while i < len(toks):
+        t = toks[i]
+        i += 1
+        if len(t) < 4:
+            continue
+        st, path = t[:2].decode('ascii', 'replace'), t[3:].decode('utf-8', 'surrogateescape')
+        if st[0] in 'RC':
+            i += 1
+        if st not in ('!!', '??') or path.startswith('.git/'):
+            continue
+        if path.endswith('/'):
+            dirs.append(path)       # dizin girdisi (ic ice depo/bos dizin): sessizce atlanmaz, D8b FAIL verir
+            continue
+        if path in relpaths:
+            continue
+        out.append(path)
+    return sorted(set(out)), sorted(set(dirs))
+
+
+class BlobReader:
+    def __init__(self, repo, commit):
+        self.commit = commit
+        self.p = subprocess.Popen(['git', '-c', 'safe.directory=*', '-C', str(repo), 'cat-file', '--batch'],
+                                  stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+
+    def get(self, path):
+        if '\n' in path:
+            return None
+        self.p.stdin.write(f"{self.commit}:{path}\n".encode('utf-8', 'surrogateescape'))
+        self.p.stdin.flush()
+        hdr = self.p.stdout.readline().decode('utf-8', 'replace').split()
+        if len(hdr) < 3 or hdr[-1] == 'missing':
+            return None
+        size = int(hdr[2])
+        data = self.p.stdout.read(size)
+        self.p.stdout.read(1)
+        return data
+
+    def close(self):
+        try:
+            self.p.stdin.close()
+            self.p.wait(timeout=10)
+        except Exception:
+            pass
+
+
+def card_shas(ctx):
+    card = {}
+    for sysn in SYSTEMS:
+        t = (ctx.disk(CARD_FILE[sysn]) or b'').decode('utf-8', errors='replace')
+        for z in RESTRICTED_ZIPS[sysn]:
+            vals = set()
+            for m in re.finditer(re.escape(z), t):
+                seg = t[m.end():m.end() + 400]
+                m2 = re.search(r'SHA-256\s*`([0-9a-f]{64})`|`([0-9a-f]{64})`', seg)
+                if m2:
+                    vals.add(m2.group(1) or m2.group(2))
+            card[z] = vals
+    return card
+
+
+def zip_sha_stream(zf, info):
+    h = hashlib.sha256()
+    with zf.open(info) as f:
+        for blk in iter(lambda: f.read(1 << 22), b''):
+            h.update(blk)
+    return h.hexdigest()
+
+
+def d8(ctx):
+    rep = ctx.rep
+    rep.check('D8', 'Kisitli klasorun tamamlanmasi (D8a-D8e)')
+    kdir = ctx.pkg / 'KISITLI_tam_veri'
+    depo = f"depo_tam_{ctx.commit[:8]}.zip"
+    ctx.kzip_sha = {}
+    if kdir.is_dir():
+        for f in sorted(kdir.glob('*.zip')):
+            ctx.kzip_sha[f.name] = sha256_file(f)
+            ctx.access['hash'] += 1
+            ctx.log(f"KISITLI_tam_veri/{f.name}", 'hash', None, ctx.kzip_sha[f.name], 'KISITLI (acilmadi: yalniz hash; depo/yerel zip girdi baytlari D8a/D8b icin okunur)')
+    nodir = None
+    if not kdir.is_dir():
+        nodir = ('FAIL', 'KISITLI_tam_veri/ yok (tam kipte zorunlu)') if ctx.partial is None else ('SKIP', 'KISITLI_tam_veri/ yok (kismi kip)')
+    sid = {'d8a': 'a_depo_tam', 'd8b': 'b_yerel_ekler', 'd8d': 'd_kisitli_izin_listesi', 'd8e': 'e_manifest_zip_SHA'}
+    for fn in (d8a, d8b):
+        if nodir:
+            rep.sub('D8', sid[fn.__name__], nodir[0], nodir[1])
+        else:
+            fn(ctx, kdir, depo)
+    d8c(ctx)
+    for fn in (d8d, d8e):
+        if nodir:
+            rep.sub('D8', sid[fn.__name__], nodir[0], nodir[1])
+        else:
+            fn(ctx, kdir, depo)
+
+
+def d8a(ctx, kdir, depo):
+    rep = ctx.rep
+    zp = kdir / depo
+    if not zp.is_file():
+        rep.sub('D8', 'a_depo_tam', 'FAIL', f"{depo} yok")
+        return
+    r = subprocess.run(['git', '-c', 'safe.directory=*', '-C', str(ctx.repo), 'ls-tree', '-r', '-z', '--name-only', ctx.commit], capture_output=True)
+    if r.returncode != 0:
+        rep.sub('D8', 'a_depo_tam', 'FAIL', 'git ls-tree calismadi')
+        return
+    tree = [x.decode('utf-8', 'surrogateescape') for x in r.stdout.split(b'\0') if x]
+    try:
+        zf = zipfile.ZipFile(zp)
+    except Exception as e:  # noqa
+        rep.sub('D8', 'a_depo_tam', 'FAIL', f"zip acilamadi: {type(e).__name__}")
+        return
+    pre = 'depo_tam/'
+    names, bad_names, dirs = [], [], 0
+    for info in zf.infolist():
+        nm = info.filename
+        if nm.endswith('/'):
+            dirs += 1
+            continue
+        if not nm.startswith(pre) or '\\' in nm or '..' in nm.split('/'):
+            bad_names.append(nm)
+            continue
+        names.append(nm[len(pre):])
+    cnt = Counter(names)
+    dup = [k for k, c in cnt.items() if c > 1]
+    miss = sorted(set(tree) - set(cnt))
+    extra = sorted(set(cnt) - set(tree))
+    comment = zf.comment.decode('ascii', 'replace').strip()
+    bad = []
+    if miss:
+        bad.append(f"{len(miss)} girdi eksik")
+    if extra:
+        bad.append(f"{len(extra)} fazla girdi")
+    if dup:
+        bad.append(f"{len(dup)} yinelenen girdi")
+    if bad_names:
+        bad.append(f"{len(bad_names)} girdi depo_tam/ onekli degil ya da guvensiz")
+    if re.fullmatch(r'[0-9a-f]{40}', comment) and comment != ctx.commit:
+        bad.append('zip yorumundaki commit C degil')
+    rep.sub('D8', 'a_girdi_kumesi', 'FAIL' if bad else 'PASS',
+            '; '.join(bad) if bad else f"{len(tree)} girdi (dizinler haric, depo_tam/ onekisiz) git ls-tree -r ile esit",
+            {'ls_tree': len(tree), 'zip_dosya_girdisi': len(names), 'dizin_girdisi': dirs, 'eksik': len(miss), 'fazla': len(extra)},
+            [{'path': x, 'sorun': 'eksik'} for x in miss[:10]] + [{'path': x, 'sorun': 'fazla'} for x in extra[:10]] +
+            [{'path': x, 'sorun': 'yinelenen'} for x in dup[:5]])
+    # bayt esitligi
+    br = BlobReader(ctx.repo, ctx.commit)
+    diff, nchk = [], 0
+    tree_set = set(tree)
+    try:
+        for info in zf.infolist():
+            nm = info.filename
+            if nm.endswith('/') or not nm.startswith(pre):
+                continue
+            rel = nm[len(pre):]
+            if rel not in tree_set:
+                continue
+            blob = br.get(rel)
+            try:
+                data = zf.read(info)
+            except Exception:
+                diff.append({'path': rel, 'sorun': 'zip girdisi okunamadi (CRC?)'})
+                continue
+            ctx.log(f"KISITLI_tam_veri/{depo}!{nm}", 'read', None, sha256_bytes(data))
+            if blob is None:
+                blob = ctx.git_show(rel)
+                if blob is None:
+                    diff.append({'path': rel, 'sorun': 'git show icerigi alinamadi'})
+                    continue
+            nchk += 1
+            if blob != data:
+                diff.append({'path': rel, 'sorun': 'git show icerigiyle bayt esit degil'})
+    finally:
+        br.close()
+    rep.sub('D8', 'a_bayt_esitligi', 'FAIL' if diff else 'PASS',
+            f"{len(diff)}/{nchk} girdi git show icerigiyle bayt esit degil" if diff else f"{nchk} girdi git show <C>:yol icerigiyle bayt esit",
+            {'karsilastirilan': nchk, 'farkli': len(diff)}, diff)
+    ga = ctx.git_show('.gitattributes')
+    ok = ga is not None and ga.decode('utf-8', 'replace').strip() == '* -text'
+    rep.sub('D8', 'a_gitattributes', 'PASS' if ok else 'FAIL',
+            "<C>'deki .gitattributes icerigi '* -text'" if ok else "<C>'de .gitattributes yok ya da icerigi '* -text' degil",
+            {'bulundu': ga is not None})
+
+
+def d8_manifest(ctx):
+    if getattr(ctx, '_d8man', None) is not None:
+        return ctx._d8man
+    b = ctx.read_pkg('ajan/manifest.json')
+    try:
+        man = jload(b) if b is not None else None
+    except Exception:
+        man = None
+    nodes, strings = [], []
+    if man is not None:
+        manifest_nodes(man, [], nodes, strings)
+    ctx._d8man = (man, nodes, strings)
+    return ctx._d8man
+
+
+def d8b(ctx, kdir, depo):
+    rep = ctx.rep
+    lf = local_files(ctx)
+    if lf is None:
+        rep.sub('D8', 'b_yerel_siniflandirma', 'FAIL', 'git status calismadi')
+        return
+    files, ldirs = lf
+    rep.sub('D8', 'b_dizin_girdisi_yok', 'FAIL' if ldirs else 'PASS',
+            f"git status {len(ldirs)} dizin girdisi verdi (ic ice depo?): {ldirs[:5]}" if ldirs else "git status ciktisinda dizin girdisi yok",
+            {'dizin_girdisi': len(ldirs)}, [{'path': x, 'sorun': 'dizin girdisi'} for x in ldirs[:10]])
+    cls = {'Y': [], 'XR': [], 'XS': [], 'yok': [], 'cok': []}
+    for f in files:
+        c, cl = classify_local(f)
+        if c in ('Y', 'XR', 'XS'):
+            cls[c].append(f)
+        elif c is None:
+            cls['yok'].append(f)
+        else:
+            cls['cok'].append((f, cl))
+    Y = set(cls['Y'])
+    bad = []
+    if cls['yok']:
+        bad.append(f"{len(cls['yok'])} dosya hicbir sinifa uymuyor (fail-closed)")
+    if cls['cok']:
+        bad.append(f"{len(cls['cok'])} dosya birden cok sinifa uyuyor")
+    nxs_dp = sum(1 for f in cls['XS'] if f.startswith('runs/drive_paket_v1/'))
+    rep.sub('D8', 'b_yerel_siniflandirma', 'FAIL' if bad else 'PASS',
+            '; '.join(bad) if bad else f"{len(files)} yerel dosya: Y {len(cls['Y'])}, XR {len(cls['XR'])}, XS {len(cls['XS'])} (XS'in {nxs_dp}'i runs/drive_paket_v1/**; uretim sirasinda artar)",
+            {'yerel_toplam': len(files), 'Y': len(cls['Y']), 'XR': len(cls['XR']), 'XS': len(cls['XS']), 'XS_drive_paket': nxs_dp,
+             'sinifsiz': len(cls['yok']), 'cok_sinifli': len(cls['cok'])},
+            [{'path': x, 'sorun': 'sinifsiz'} for x in cls['yok'][:10]] + [{'path': x, 'sorun': f'birden cok sinif {cl}'} for x, cl in cls['cok'][:10]])
+    # zip
+    zp = kdir / YEREL_ZIP
+    if not zp.is_file():
+        rep.sub('D8', 'b_yerel_ekler_zip', 'FAIL', f"{YEREL_ZIP} yok")
+        return
+    try:
+        zf = zipfile.ZipFile(zp)
+    except Exception as e:  # noqa
+        rep.sub('D8', 'b_yerel_ekler_zip', 'FAIL', f"zip acilamadi: {type(e).__name__}")
+        return
+    pre = 'yerel_ekler/'
+    names, shas, badn = [], {}, []
+    for info in zf.infolist():
+        nm = info.filename
+        if nm.endswith('/'):
+            continue
+        if not nm.startswith(pre) or '\\' in nm or '..' in nm.split('/'):
+            badn.append(nm)
+            continue
+        names.append(nm[len(pre):])
+        try:
+            shas[nm[len(pre):]] = zip_sha_stream(zf, info)
+        except Exception:
+            shas[nm[len(pre):]] = None
+            badn.append(nm + ' (okunamadi)')
+    cnt = Counter(names)
+    dup = [k for k, c in cnt.items() if c > 1]
+    miss = sorted(Y - set(cnt))
+    extra = sorted(set(cnt) - Y)
+    bad = []
+    if miss:
+        bad.append(f"{len(miss)} Y dosyasi zipte eksik")
+    if extra:
+        bad.append(f"{len(extra)} fazla girdi (Y kumesinde degil)")
+    if dup:
+        bad.append(f"{len(dup)} yinelenen girdi")
+    if badn:
+        bad.append(f"{len(badn)} girdi yerel_ekler/ onekli degil/guvensiz/okunamadi")
+    rep.sub('D8', 'b_girdi_kumesi', 'FAIL' if bad else 'PASS',
+            '; '.join(bad) if bad else f"zip girdi kumesi ({len(cnt)}) Y kumesine esit",
+            {'Y': len(Y), 'zip_girdisi': len(names), 'eksik': len(miss), 'fazla': len(extra)},
+            [{'path': x, 'sorun': 'Y dosyasi zipte yok'} for x in miss[:10]] + [{'path': x, 'sorun': 'fazla girdi'} for x in extra[:10]] +
+            [{'path': x, 'sorun': 'yinelenen/guvensiz'} for x in (dup + badn)[:5]])
+    # bayt esitligi (yalniz bayt duzeyi; ayristirma yok)
+    diff, nchk = [], 0
+    for rel in sorted(Y & set(cnt)):
+        fp = ctx.repo / rel
+        try:
+            h = sha256_file(fp)
+        except Exception:
+            diff.append({'path': rel, 'sorun': 'disk dosyasi okunamadi'})
+            continue
+        ctx.access['hash'] += 1
+        ctx.log(rel, 'hash', 'yerel-Y', h)
+        ctx.log(f"KISITLI_tam_veri/{YEREL_ZIP}!{pre}{rel}", 'read', 'yerel-Y', shas.get(rel))
+        nchk += 1
+        if shas.get(rel) != h:
+            diff.append({'path': rel, 'sorun': 'zip girdisi diskteki dosyayla bayt esit degil'})
+    rep.sub('D8', 'b_bayt_esitligi', 'FAIL' if diff else 'PASS',
+            f"{len(diff)}/{nchk} girdi diskle bayt esit degil" if diff else f"{nchk} girdi diskteki dosyayla bayt esit (SHA-256)",
+            {'karsilastirilan': nchk, 'farkli': len(diff)}, diff)
+    # manifestteki Y listesi: yalniz kisitli.yerel.y[] (kart v0.4.2 manifest semasi); alan yoksa FAIL
+    man, nodes, strings = d8_manifest(ctx)
+    if man is None:
+        rep.sub('D8', 'b_manifest_Y', 'FAIL', 'manifest okunamadi')
+        return
+    r = check_manifest_y(man, Y, {rel: shas.get(rel) for rel in Y}, ctx.repo)
+    rep.sub('D8', 'b_manifest_Y', 'FAIL' if r['bad'] else 'PASS',
+            '; '.join(r['bad']) if r['bad'] else f"manifest kisitli.yerel.y[] ({r['n']} oge) denetcinin kurdugu Y kumesine, zip SHA'larina, boyutlara ve desenlere esit",
+            r['counts'], r['examples'])
+    # XR / XS (kisitli.yerel.xr[], xs[])
+    bad2, cnt2 = [], {}
+    yer = man.get('kisitli', {}).get('yerel', {}) if isinstance(man.get('kisitli'), dict) else {}
+    xr_m = yer.get('xr') if isinstance(yer, dict) else None
+    xs_m = yer.get('xs') if isinstance(yer, dict) else None
+    if not isinstance(xr_m, list) or not isinstance(xs_m, list):
+        bad2.append('kisitli.yerel.xr[] / xs[] alani yok')
+    else:
+        xrp = {it.get('yol') for it in xr_m if isinstance(it, dict)}
+        xsp = {it.get('yol') for it in xs_m if isinstance(it, dict)}
+        if xrp != set(cls['XR']):
+            bad2.append(f"xr[] yol kumesi yerel XR kumesine esit degil ({len(xrp)}/{len(cls['XR'])})")
+        fixed_xs = {x for x in cls['XS'] if not x.startswith('runs/drive_paket_v1/')}
+        if not fixed_xs <= xsp:
+            bad2.append(f"xs[]'te degismeyen XS yollarindan {len(fixed_xs - xsp)} eksik")
+        extra_xs = sorted(x for x in xsp if x not in set(cls['XS']))
+        if extra_xs:
+            bad2.append(f"xs[]'te yerelde olmayan {len(extra_xs)} yol")
+        for it in xr_m:
+            if isinstance(it, dict) and it.get('yol') in set(cls['XR']):
+                try:
+                    hh = sha256_file(ctx.repo / it['yol'])
+                except Exception:
+                    hh = None
+                if it.get('sha256') != hh:
+                    bad2.append(f"xr {it.get('yol')}: sha256 diskle esit degil")
+        for it in xs_m:
+            if isinstance(it, dict) and it.get('yol') in fixed_xs and it.get('sha256') is not None:
+                try:
+                    hh = sha256_file(ctx.repo / it['yol'])
+                except Exception:
+                    hh = None
+                if it.get('sha256') != hh:
+                    bad2.append(f"xs {it.get('yol')}: sha256 diskle esit degil")
+        cnt2 = {'xr_manifest': len(xrp), 'xs_manifest': len(xsp), 'xs_yerel': len(cls['XS'])}
+    rep.sub('D8', 'b_manifest_XR_XS', 'FAIL' if bad2 else 'PASS',
+            '; '.join(bad2) if bad2 else "kisitli.yerel.xr[]/xs[] yerel XR/XS kumeleriyle uyumlu (runs/drive_paket_v1/** artabilir)", cnt2)
+
+
+def check_manifest_y(man, Y, zip_shas, repo=None):
+    """kisitli.yerel.y[] siki okuma. Y: beklenen yol kumesi; zip_shas: yol->zip girdisi SHA'si (None olabilir)."""
+    bad, ex, cnt = [], [], {}
+    try:
+        items = man['kisitli']['yerel']['y']
+    except Exception:
+        items = None
+    if not isinstance(items, list):
+        return {'bad': ['manifestte kisitli.yerel.y[] alani yok'], 'n': 0, 'examples': [], 'counts': {}}
+    paths, shabad, malformed, pbad, sizebad = [], [], [], [], []
+    for k, it in enumerate(items):
+        if (not isinstance(it, dict) or not isinstance(it.get('yol'), str) or not isinstance(it.get('sha256'), str) or not HEX64.match(it['sha256'])
+                or not isinstance(it.get('boyut'), int) or isinstance(it.get('boyut'), bool) or not isinstance(it.get('desen'), str) or not it.get('desen')):
+            malformed.append(k)
+            continue
+        y = it['yol']
+        paths.append(y)
+        if zip_shas.get(y) is not None and zip_shas[y] != it['sha256'].lower():
+            shabad.append(y)
+        if it['desen'] not in Y_PATTERNS or not pat_to_re(it['desen']).match(y):
+            pbad.append(y)
+        if repo is not None and y in Y:
+            try:
+                if (repo / y).stat().st_size != it['boyut']:
+                    sizebad.append(y)
+            except Exception:
+                sizebad.append(y)
+    cnt_p = Counter(paths)
+    dup = [x for x, c in cnt_p.items() if c > 1]
+    miss = sorted(Y - set(paths))
+    extra = sorted(set(paths) - Y)
+    if malformed:
+        bad.append(f"{len(malformed)} oge {{yol, sha256, boyut, desen}} bicimine uymuyor")
+    if miss:
+        bad.append(f"{len(miss)} Y dosyasi manifestte yok")
+    if extra:
+        bad.append(f"manifestte Y kumesi disinda {len(extra)} yol")
+    if dup:
+        bad.append(f"{len(dup)} yinelenen yol")
+    if shabad:
+        bad.append(f"{len(shabad)} SHA uyusmazligi")
+    if pbad:
+        bad.append(f"{len(pbad)} ogede desen karttaki Y desenlerinden degil ya da yola uymuyor")
+    if sizebad:
+        bad.append(f"{len(sizebad)} ogede boyut diskle esit degil")
+    for lab, lst in (('manifestte yok', miss), ('manifestte fazla', extra), ('sha farkli', shabad), ('desen', pbad), ('boyut', sizebad)):
+        ex += [{'path': x, 'sorun': lab} for x in lst[:5]]
+    cnt = {'Y': len(Y), 'manifest_oge': len(items), 'bulunan': len(set(paths) & Y), 'eksik': len(miss), 'fazla': len(extra),
+           'sha_uyusmazligi': len(shabad), 'desen_hatasi': len(pbad), 'boyut_hatasi': len(sizebad), 'bicim_hatasi': len(malformed)}
+    return {'bad': bad, 'n': len(items), 'examples': ex, 'counts': cnt}
+
+
+def d8c(ctx):
+    rep = ctx.rep
+    card = card_shas(ctx)
+    bad, rows = [], []
+    for sysn in SYSTEMS:
+        for z in RESTRICTED_ZIPS[sysn]:
+            fp = ctx.repo / 'data_release' / z
+            if not fp.is_file():
+                bad.append(f"data_release/{z} yok")
+                continue
+            h = sha256_file(fp)
+            ctx.access['hash'] += 1
+            ctx.log(f"data_release/{z}", 'hash', 'XR', h)
+            cv = card.get(z, set())
+            if len(cv) != 1:
+                bad.append(f"{z}: veri kartinda tek SHA yok ({len(cv)})")
+            elif h not in cv:
+                bad.append(f"{z}: SHA veri karti par. 7 ile esit degil")
+            rows.append({'path': f"data_release/{z}", 'sha256': h, 'karti_ile_esit': h in cv})
+    rep.sub('D8', 'c_XR_SHA', 'FAIL' if bad else 'PASS', '; '.join(bad) if bad else f"{len(rows)} XR kopyasinin SHA'si veri karti par. 7 ile esit",
+            {'xr': len(rows)}, rows if not bad else [{'sorun': b} for b in bad])
+
+
+def d8d(ctx, kdir, depo):
+    rep = ctx.rep
+    expected = {'KISITLI_OKU_BENI.md', 'SHA256SUMS.txt', depo, YEREL_ZIP} | {z for s in SYSTEMS for z in RESTRICTED_ZIPS[s]}
+    have = {x.name for x in kdir.iterdir()}
+    extra, missing = sorted(have - expected), sorted(expected - have)
+    bad = []
+    if extra:
+        bad.append(f"izin listesinde olmayan {len(extra)} oge: {extra[:6]}")
+    if missing:
+        bad.append(f"eksik {len(missing)} oge: {missing[:6]}")
+    zips = sorted(x for x in expected if x.endswith('.zip'))
+    sb = ctx.read_pkg('KISITLI_tam_veri/SHA256SUMS.txt')
+    if sb is None:
+        bad.append('SHA256SUMS.txt yok')
+    else:
+        ent, dup = parse_sums(sb.decode('utf-8', errors='replace'))
+        if set(ent) != set(zips):
+            bad.append(f"SHA256SUMS {len(ent)} zip listeliyor, beklenen bes: {sorted(set(zips) ^ set(ent))[:6]}")
+        for z, h in ent.items():
+            if z in ctx.kzip_sha and ctx.kzip_sha[z] != h:
+                bad.append(f"{z}: SHA256SUMS SHA'si diskle farkli")
+        if dup:
+            bad.append('SHA256SUMS yinelenen satir')
+    rep.sub('D8', 'd_kisitli_izin_listesi', 'FAIL' if bad else 'PASS',
+            '; '.join(bad) if bad else 'kisitli klasor izin listesine uyuyor; SHA256SUMS bes zip listeliyor ve diskle esit',
+            {'oge': len(have), 'fazla': len(extra), 'eksik': len(missing)})
+
+
+def d8e(ctx, kdir, depo):
+    rep = ctx.rep
+    man, nodes, strings = d8_manifest(ctx)
+    if man is None:
+        rep.sub('D8', 'e_manifest_zip_SHA', 'FAIL', 'manifest okunamadi')
+        return
+    zips = sorted([depo, YEREL_ZIP] + [z for s in SYSTEMS for z in RESTRICTED_ZIPS[s]])
+    top = man.get('kisitli_zip_sha256')
+    sub = man.get('kisitli', {}).get('zip_sha256') if isinstance(man.get('kisitli'), dict) else None
+    bad = []
+    if not isinstance(top, dict):
+        bad.append('manifestte ust duzey kisitli_zip_sha256 alani yok')
+        top = {}
+    for z in zips:
+        h = ctx.kzip_sha.get(z)
+        if h is None:
+            bad.append(f"{z}: diskte yok")
+            continue
+        if top.get(z) is None:
+            bad.append(f"{z}: kisitli_zip_sha256'da yok")
+        elif str(top[z]).lower() != h:
+            bad.append(f"{z}: kisitli_zip_sha256 SHA'si diskle farkli")
+        if isinstance(sub, dict) and sub.get(z) is not None and str(sub[z]).lower() != h:
+            bad.append(f"{z}: kisitli.zip_sha256 SHA'si diskle farkli")
+    extra = sorted(set(top) - set(zips))
+    if extra:
+        bad.append(f"kisitli_zip_sha256'da beklenmeyen ad: {extra[:4]}")
+    rep.sub('D8', 'e_manifest_zip_SHA', 'FAIL' if bad else 'PASS',
+            '; '.join(bad) if bad else 'manifest kisitli_zip_sha256 bes kisitli zipin SHA-256 degerini tasiyor ve diskle esit', {'zip': len(zips)})
 
 
 def parse_partial(s):
@@ -1836,6 +2388,10 @@ def run_audit(pkg, commit, out, repo=None, partial=None, profile=None):
         prof_sha = sha256_bytes(pb)
         P.update(json.loads(pb.decode('utf-8')))
     repo = Path(repo) if repo else Path(__file__).resolve().parents[1]
+    od = os.path.normcase(str(Path(out).resolve()))
+    ad = os.path.normcase(str((repo / 'runs' / 'drive_paket_v1').resolve()))
+    if not (od == ad or od.startswith(ad + os.sep)):
+        raise ValueError(f"--out yalniz {repo / 'runs' / 'drive_paket_v1'} altinda olabilir (denetci gunlukleri XS alanina yazilir)")
     ctx = Ctx(pkg, commit, repo, P, parse_partial(partial) if isinstance(partial, str) else partial)
     t0 = time.time()
     load_release_and_maps(ctx)
@@ -1846,7 +2402,7 @@ def run_audit(pkg, commit, out, repo=None, partial=None, profile=None):
     build_table(ctx)
     get_archives(ctx)
     steps = [('D0', d0), ('D1', d1), ('D2', d2), ('D345', d345_k2), ('D4g', d4_g), ('D5rest', d5_rest), ('D6', d6),
-             ('D6root', d6_root), ('D5pkg', d5_pkg_texts)]
+             ('D6root', d6_root), ('D5pkg', d5_pkg_texts), ('D8', d8)]
     for nm, fn in steps:
         try:
             fn(ctx)
@@ -1858,10 +2414,10 @@ def run_audit(pkg, commit, out, repo=None, partial=None, profile=None):
             ctx.rep.sub(cid, f"istisna_{nm}", 'FAIL', f"denetci istisnasi {type(e).__name__} (satir {tb.lineno})")
     rep = ctx.rep
     rep.check('D7', 'Oz sinama')
-    rep.sub('D7', 'ayri_dosya', 'SKIP', 'oz sinama selftest_audit_drive_paket.py ile kosulur; cikti runs/drive_paket_v1/selftest.log')
+    rep.sub('D7', 'ayri_dosya', 'SKIP', 'oz sinama selftest_audit_drive_paket.py ile kosulur; cikti runs/drive_paket_v1/selftest_r<N>.txt')
     rep.skipped_parts = [s for s in rep.skipped_parts if not s.startswith('D7.')]
     rep.finalize()
-    order = ['D0', 'D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7']
+    order = ['D0', 'D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D8', 'D7']
     checks = OrderedDict((k, rep.checks[k]) for k in order if k in rep.checks)
     fails = [k for k, c in checks.items() if c['status'] == 'FAIL' and k != 'D7']
     if fails:
@@ -1913,7 +2469,11 @@ def main(argv=None):
     ap.add_argument('--allow-partial-groups', default=None, dest='partial')
     ap.add_argument('--profile', default=None)
     a = ap.parse_args(argv)
-    rp = run_audit(a.pkg, a.commit, a.out, a.repo, a.partial, a.profile)
+    try:
+        rp = run_audit(a.pkg, a.commit, a.out, a.repo, a.partial, a.profile)
+    except ValueError as e:
+        print(f"DURDU: {e}")
+        return 3
     print(f"karar: {rp['karar']} (kip {rp['girdi']['kip']})")
     for k, c in rp['kontroller'].items():
         print(f"  {k} {c['status']}: {c['title']} - {c['reason'][:160]}")

@@ -1,0 +1,12 @@
+entegrasyon R3-3; denetci sha256=600f134d24864d523b4dd0ae58815623b273f674b2c2601ce319b86db4ba38d9; selftest sha256=d0b137af42c5dc26de1dbe6fba5de8dc053a9a59d59529eb4a52682a4531ec34
+D5c yasakli kume: iki sistemin test grubu kimliklerinin birlesimi (30 kimlik)
+(a) sentetik manifest E:/1001 projesi 2026/ieee14-39-dsa-fdia-dataset/runs/drive_paket_v1/codetest_r3/sentetik_kisitli_1/ajan/manifest.json
+    kisitli.yerel.y[] oge 11; yerel_ekler.zip girdisi 11; Y bulunan 11/11; eksik 0, fazla 0, SHA uyusmazligi 0, desen hatasi 0, bicim hatasi 0
+    paket metni taramasi (D5c istisnasiyla, 29 yol/desen alani atlandi): g<N>_ isabeti 0, group_id isabeti 0; istisnasiz ham tarama: 0 isabet
+    sonuc: GECTI
+(b) gercek kayit E:/1001 projesi 2026/ieee14-39-dsa-fdia-dataset/runs/drive_paket_v1/codetest_r3/gercek_kisitli_1_kayit.json (commit 5b08592e); denetcinin kendi Y kumesi git status ile kuruldu
+    yerel dosya 2033: Y 1784, XR 3, XS 246, sinifsiz 0, cok sinifli 0, dizin girdisi 0
+    kisitli.yerel.y[] oge 1784; Y bulunan 1784/1784; eksik 0, fazla 0, SHA uyusmazligi 0 (disk dosyalariyla), boyut hatasi 0, desen hatasi 0, bicim hatasi 0
+    paket metni taramasi (D5c istisnasiyla, 3807 yol/desen alani atlandi): g<N>_ isabeti 0, group_id isabeti 0; istisnasiz ham tarama: g<N>_ 2, group_id 0 isabet (gerceklesen test belirtecleri: [1, 23])
+    sonuc: GECTI
+ENTEGRASYON: PASS
