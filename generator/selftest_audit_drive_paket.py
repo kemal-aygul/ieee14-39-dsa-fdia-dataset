@@ -297,7 +297,9 @@ def build_repo(root: Path):
     }
     yerel_Y = list(yerel_desen)
     yerel_XS = ['runs/drive_paket_v1/uretim.jsonl', 'runs/drive_paket_v1/codetest/a.json', 'data_release/ieee14_static_v1.zip',
-                'data_release/ieee14_static_v1.zip.sha256']
+                'data_release/ieee14_static_v1.zip.sha256',
+                'runs/drive_paket_v1/codetest/gercek_cikti_1/veri/ieee14_egitim_dogrulama.zip',     # adi ekip zip'ine benzeyen XS (yanlis pozitif sinamasi)
+                'runs/drive_paket_v1/codetest_r2/gercek_cikti_1/veri/ieee14_kalibrasyon.zip']
     yerel_XR = ['data_release/ieee14_v2.zip', 'data_release/ieee39_v1_core.zip', 'data_release/ieee39_v1_static_b.zip']
     for pth in yerel_Y + yerel_XS:
         wr(root, pth, rr.bytes(40) + pth.encode())
@@ -838,6 +840,14 @@ def cT6(info, M):  # test belirteci kisitli.yerel disinda
     M.man_mut = f
 
 
+def cXSo(info, M):  # ekip zip'ine benzeyen XS yolu manifestin arsivler bolumunde yetim kayit
+    def f(man):
+        man['files'].append({'archive': 'ieee14_egitim_dogrulama.zip', 'path': 'runs/drive_paket_v1/codetest/gercek_cikti_1/veri/ieee14_egitim_dogrulama.zip',
+                             'sha256': 'b' * 64})
+        return man
+    M.man_mut = f
+
+
 def cDir(info, M):  # git status dizin girdisi (ic ice depo)
     d = Path(info['root']) / 'runs' / 'yuva_depo'
     d.mkdir(parents=True, exist_ok=True)
@@ -910,6 +920,7 @@ CASES = [
     ('R3-1b', "manifest Y ogesinin SHA'si yanlis", cMP, {'D8'}, {}),
     ('R3-2b', "test belirteci manifestin y[] ogesinde ama yol/desen disinda alanda", cT5, {'D5'}, {}),
     ('R3-2c', "test belirteci manifestin baska bir yerinde", cT6, {'D5'}, {}),
+    ('R5-neg', "ekip zip'ine benzeyen XS yolu arsivler bolumunde yetim kayit", cXSo, {'D6'}, {}),
     ('NB-dir', "git status dizin girdisi (ic ice depo)", cDir, {'D8'}, {}),
 ]
 
@@ -1000,7 +1011,7 @@ def main(argv=None):
     ap.add_argument('--entegrasyon', nargs=2, metavar=('SENTETIK_MANIFEST', 'GERCEK_KAYIT'), default=None)
     ap.add_argument('--yaz', default=str(HERE.parent / 'runs' / 'drive_paket_v1' / 'entegrasyon_r3.txt'))
     ap.add_argument('--workdir', default=None)
-    ap.add_argument('--log', default=str(HERE.parent / 'runs' / 'drive_paket_v1' / 'selftest_r4.txt'))
+    ap.add_argument('--log', default=str(HERE.parent / 'runs' / 'drive_paket_v1' / 'selftest_r5.txt'))
     ap.add_argument('--keep', action='store_true')
     a = ap.parse_args(argv)
     if a.entegrasyon:
@@ -1052,6 +1063,13 @@ def main(argv=None):
     write_package(info, M, pkg)
     rp = audit(tag='clean')
     check('TEMIZ', 'temiz mini paket (tam kip)', None, rp)
+    # R5-pos: kisitli.yerel.xs[] icinde adi ekip zip'ine benzeyen yol -> manifest_ters_yon PASS
+    rt = next(x for x in rp['kontroller']['D6']['subchecks'] if x['id'] == 'manifest_ters_yon')
+    manx = json.loads((pkg / 'ajan' / 'manifest.json').read_text(encoding='utf-8'))
+    xs_like = [e['yol'] for e in manx['kisitli']['yerel']['xs'] if e['yol'].endswith(('ieee14_egitim_dogrulama.zip', 'ieee14_kalibrasyon.zip'))]
+    good = rt['status'] == 'PASS' and len(xs_like) == 2
+    ok_all &= good
+    L(f"{'OK  ' if good else 'HATA'} R5-pos kisitli.yerel.xs[] icinde ekip zip adina benzeyen {len(xs_like)} yol -> manifest_ters_yon {rt['status']}")
     # R3-2a: Y yolunda test belirteci -> PASS (D5c istisnasi); belirtecli Y yollari gercekten manifestte
     d5 = next(x for x in rp['kontroller']['D5']['subchecks'] if x['id'] == 'c_belirtec_paket_metinleri')
     manp = json.loads((pkg / 'ajan' / 'manifest.json').read_text(encoding='utf-8'))

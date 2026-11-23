@@ -1677,7 +1677,11 @@ def d6(ctx):
         rep.sub('D6', 'manifest', 'FAIL', f"manifest ayristirilamadi: {type(e).__name__}")
         return
     nodes, strings = [], []
-    manifest_nodes(man, [], nodes, strings)
+    # kisitli.* alt agaci (yerel XS/XR/Y yollari kisitli klasor kayitlaridir; dosya adlarinda ekip zip adlari gecebilir) arsiv atfi sayilmaz; D8 siki denetler
+    man_tol = {k: v for k, v in man.items() if k != 'kisitli'} if isinstance(man, dict) else man
+    manifest_nodes(man_tol, [], nodes, strings)
+    if isinstance(man, dict) and isinstance(man.get('kisitli'), dict):
+        strings.extend(x for x in [man['kisitli'].get('commit')] if isinstance(x, str))
     bad = []
     if not any(ctx.commit and ctx.commit in s for s in strings):
         bad.append(f"manifestte commit {ctx.commit} yok")

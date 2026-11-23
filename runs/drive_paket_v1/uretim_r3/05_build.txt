@@ -1,0 +1,5 @@
+build tamam: commit 98832b878f2472682ecd6e1ba46f9dfc12f0f34e
+  ieee14_egitim_dogrulama.zip  415d795859a6574ddc8ca01033fd9dd08ba171fb7f408c4c2787910e28b9769d  358097708 bayt  girdi=647 (G=630)
+  ieee14_kalibrasyon.zip  3701f3ce91acb95b93f202496d846f9fe2d866220de5714e587a9909e5abc770  47723533 bayt  girdi=101 (G=84)
+  ieee39_egitim_dogrulama.zip  a5d043f3b8420829a45da92bec293b5a541ecbdd5e3963af0df27c65e79d7dc5  876032287 bayt  girdi=647 (G=630)
+  ieee39_kalibrasyon.zip  6b9eeb3e4887375236ccec552e2027209d9d7428cd6957e1827aa3138a50f481  117115774 bayt  girdi=101 (G=84)
