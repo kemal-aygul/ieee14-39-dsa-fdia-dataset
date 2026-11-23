@@ -1,0 +1,2089 @@
+{
+ "kart": "plan_taslak/DRIVE_PAKETI_KARTI.md v0.3.1",
+ "commit": "5179f41dd5ba2b413bd9b2e530767d9addc0e103",
+ "sentetik": {
+  "testler": [
+   {
+    "test": "plan: sinif toplamlari",
+    "ok": true,
+    "ayrinti": "{'ieee14': {'release_toplam': 91, 'release_sinif': {'G': 84, 'X': 7}, 'git_adi_gecen': {'K2': 6, 'K2b': 2, 'K4': 9}}, 'ieee39': {'release_toplam': 107, 'release_sinif': {'G': 84, 'K2': 6, 'K2b': 2, 'K4': 7, 'X': 8}, 'git_adi_gecen': {'K4': 2}}}"
+   },
+   {
+    "test": "plan: ciktida test isaretci degeri yok",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "test": "plan: tum siniflar var",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "test": "belirlenimcilik: iki uretimde arsiv SHA'lari ayni",
+    "ok": true,
+    "ayrinti": "{'ieee14_egitim_dogrulama.zip': 'c779a966feeb713ae36cbd20b47be604f6a0d88c6b622f097352edaeee335a5b', 'ieee14_kalibrasyon.zip': 'd792dff139f0ae43601ec1fc64c7980f643184e1e505ad8a4bcc575f309b9396', 'ieee39_egitim_dogrulama.zip': '5e064fe8684fa4cb2f96e36f699e529aaf85f81aeb0fed1147d5e607b933b0ad', 'ieee39_kalibrasyon.zip': 'eef651f7f0e28023ffdccc346090a215ed72db2caee60e98c695930b8c812165'}"
+   },
+   {
+    "test": "belirlenimcilik: manifest.json bayt esit",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "test": "bagimsiz kontroller",
+    "ok": true,
+    "ayrinti": "82 kontrol, 0 basarisiz"
+   },
+   {
+    "test": "altkume kipi: bagimsiz kontroller",
+    "ok": true,
+    "ayrinti": "82 kontrol; secim={'ieee14': [0, 3], 'ieee39': [0, 3]}"
+   },
+   {
+    "test": "altkume kipi: kalibrasyon K2 turevleri bos",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "test": "altkume kipi: val grubu reddedilir",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "test": "altkume kipi: cal grubu reddedilir",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "test": "altkume kipi: test grubu reddedilir",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "test": "var olan cikti ezilmez",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "test": "SHA256SUMS dort arsivi listeler ve dosya SHA'siyla tutar",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "test": "negatif: tabloda olmayan release dosyasi",
+    "ok": true,
+    "ayrinti": "ieee14: tabloda olmayan release dosyasi: runs/static_a_0411896d/extra.bin"
+   },
+   {
+    "test": "negatif: yanlis SHA (G dosyasi)",
+    "ok": true,
+    "ayrinti": "release SHA uyusmuyor: runs/static_a_0411896d/records_g0.npz"
+   },
+   {
+    "test": "negatif: eksik dosya",
+    "ok": true,
+    "ayrinti": "release dosyasi diskte yok: runs/static_a_0411896d/records_g1.npz"
+   },
+   {
+    "test": "negatif: points.json ust duzeyinde ek alan",
+    "ok": true,
+    "ayrinti": "runs/ieee39_full_v1/points.json: ust duzey alanlar yalniz 'points' degil (X'e alinmali, kart yeniden gate)"
+   },
+   {
+    "test": "negatif: K4 dosyasinda test grubu belirteci",
+    "ok": true,
+    "ayrinti": "K4 yapisal denetim FAIL runs/ieee39_graph_v1_88d748d4/channel_map.json: yasakli grup belirteci g10_ (konum 7)"
+   },
+   {
+    "test": "negatif: K4 constants'ta izin listesi disi grup anahtarli harita",
+    "ok": true,
+    "ayrinti": "K4 yapisal denetim FAIL runs/ieee39_static_a_88d748d4/constants.json: izin listesi disi grup anahtarli sozluk: /EKSTRA_H"
+   },
+   {
+    "test": "negatif: K2 satirinda group_id tutarsiz",
+    "ok": true,
+    "ayrinti": "runs/ieee39_full_v1/labels.json: oge 0 (grup 0) group_id/split tutarsiz"
+   },
+   {
+    "test": "negatif: bolme haritasi SHA'si uyusmuyor",
+    "ok": true,
+    "ayrinti": "bolme haritasi SHA uyusmuyor: on_kayit/split_assignment_ieee39.json"
+   }
+  ],
+  "bagimsiz_kontroller": [
+   {
+    "kontrol": "ieee14/ed: yollar goreli, benzersiz, kok onekli",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "kontrol": "ieee14/ed: G dosya adlarinda test grubu yok",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "kontrol": "ieee14/ed: G dosya adlarinda kalibrasyon grubu yok",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "kontrol": "ieee14/ed: X dosyalari yok",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "kontrol": "ieee14/ed: turev adlari kilitli yolla cakismiyor",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "kontrol": "ieee14/cal: yollar goreli, benzersiz, kok onekli",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "kontrol": "ieee14/cal: G dosya adlarinda test grubu yok",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "kontrol": "ieee14/cal: G dosyalari yalniz kalibrasyon",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "kontrol": "ieee14/cal: X dosyalari yok",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "kontrol": "ieee14/cal: turev adlari kilitli yolla cakismiyor",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "kontrol": "ieee14/ed: G ve K4 kopyalari bayt esit",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "kontrol": "ieee14/cal: G ve K4 kopyalari bayt esit",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "kontrol": "runs/full_v1/labels.json: ed (anahtar,deger,sira) esit",
+    "ok": true,
+    "ayrinti": "12 satir"
+   },
+   {
+    "kontrol": "runs/full_v1/labels.json: cal (anahtar,deger,sira) esit",
+    "ok": true,
+    "ayrinti": "3 satir"
+   },
+   {
+    "kontrol": "runs/full_v1/points.json: ed oge esit",
+    "ok": true,
+    "ayrinti": "12 satir"
+   },
+   {
+    "kontrol": "runs/full_v1/points.json: cal oge esit",
+    "ok": true,
+    "ayrinti": "3 satir"
+   },
+   {
+    "kontrol": "runs/full_v1/s4_cct.jsonl: ed ham satir bayti esit",
+    "ok": true,
+    "ayrinti": "12 satir"
+   },
+   {
+    "kontrol": "runs/full_v1/s4_cct.jsonl: cal ham satir bayti esit",
+    "ok": true,
+    "ayrinti": "3 satir"
+   },
+   {
+    "kontrol": "runs/full_v1/split_assignment.json: K2b ed karartma birebir",
+    "ok": true,
+    "ayrinti": "6 oge"
+   },
+   {
+    "kontrol": "runs/full_v1/split_assignment.json: K2b cal karartma birebir",
+    "ok": true,
+    "ayrinti": "6 oge"
+   },
+   {
+    "kontrol": "runs/full_v1_ext_1342feda/labels.json: ed (anahtar,deger,sira) esit",
+    "ok": true,
+    "ayrinti": "12 satir"
+   },
+   {
+    "kontrol": "runs/full_v1_ext_1342feda/labels.json: cal (anahtar,deger,sira) esit",
+    "ok": true,
+    "ayrinti": "3 satir"
+   },
+   {
+    "kontrol": "runs/full_v1_ext_1342feda/points.json: ed oge esit",
+    "ok": true,
+    "ayrinti": "12 satir"
+   },
+   {
+    "kontrol": "runs/full_v1_ext_1342feda/points.json: cal oge esit",
+    "ok": true,
+    "ayrinti": "3 satir"
+   },
+   {
+    "kontrol": "runs/full_v1_ext_1342feda/s4_cct.jsonl: ed ham satir bayti esit",
+    "ok": true,
+    "ayrinti": "12 satir"
+   },
+   {
+    "kontrol": "runs/full_v1_ext_1342feda/s4_cct.jsonl: cal ham satir bayti esit",
+    "ok": true,
+    "ayrinti": "3 satir"
+   },
+   {
+    "kontrol": "runs/full_v1_ext_1342feda/split_assignment.json: K2b ed karartma birebir",
+    "ok": true,
+    "ayrinti": "6 oge"
+   },
+   {
+    "kontrol": "runs/full_v1_ext_1342feda/split_assignment.json: K2b cal karartma birebir",
+    "ok": true,
+    "ayrinti": "6 oge"
+   },
+   {
+    "kontrol": "ieee14_egitim_dogrulama/runs/full_v1/labels.egitim_dogrulama.json: grup belirteclerinin tamami beklenen bolmede",
+    "ok": true,
+    "ayrinti": "12 belirtec"
+   },
+   {
+    "kontrol": "ieee14_egitim_dogrulama/runs/full_v1/points.egitim_dogrulama.json: grup belirteclerinin tamami beklenen bolmede",
+    "ok": true,
+    "ayrinti": "20 belirtec"
+   },
+   {
+    "kontrol": "ieee14_egitim_dogrulama/runs/full_v1/s4_cct.egitim_dogrulama.jsonl: grup belirteclerinin tamami beklenen bolmede",
+    "ok": true,
+    "ayrinti": "12 belirtec"
+   },
+   {
+    "kontrol": "ieee14_egitim_dogrulama/runs/full_v1_ext_1342feda/labels.egitim_dogrulama.json: grup belirteclerinin tamami beklenen bolmede",
+    "ok": true,
+    "ayrinti": "12 belirtec"
+   },
+   {
+    "kontrol": "ieee14_egitim_dogrulama/runs/full_v1_ext_1342feda/points.egitim_dogrulama.json: grup belirteclerinin tamami beklenen bolmede",
+    "ok": true,
+    "ayrinti": "20 belirtec"
+   },
+   {
+    "kontrol": "ieee14_egitim_dogrulama/runs/full_v1_ext_1342feda/s4_cct.egitim_dogrulama.jsonl: grup belirteclerinin tamami beklenen bolmede",
+    "ok": true,
+    "ayrinti": "12 belirtec"
+   },
+   {
+    "kontrol": "ieee14_kalibrasyon/runs/full_v1/labels.kalibrasyon.json: grup belirteclerinin tamami beklenen bolmede",
+    "ok": true,
+    "ayrinti": "3 belirtec"
+   },
+   {
+    "kontrol": "ieee14_kalibrasyon/runs/full_v1/points.kalibrasyon.json: grup belirteclerinin tamami beklenen bolmede",
+    "ok": true,
+    "ayrinti": "5 belirtec"
+   },
+   {
+    "kontrol": "ieee14_kalibrasyon/runs/full_v1/s4_cct.kalibrasyon.jsonl: grup belirteclerinin tamami beklenen bolmede",
+    "ok": true,
+    "ayrinti": "3 belirtec"
+   },
+   {
+    "kontrol": "ieee14_kalibrasyon/runs/full_v1_ext_1342feda/labels.kalibrasyon.json: grup belirteclerinin tamami beklenen bolmede",
+    "ok": true,
+    "ayrinti": "3 belirtec"
+   },
+   {
+    "kontrol": "ieee14_kalibrasyon/runs/full_v1_ext_1342feda/points.kalibrasyon.json: grup belirteclerinin tamami beklenen bolmede",
+    "ok": true,
+    "ayrinti": "5 belirtec"
+   },
+   {
+    "kontrol": "ieee14_kalibrasyon/runs/full_v1_ext_1342feda/s4_cct.kalibrasyon.jsonl: grup belirteclerinin tamami beklenen bolmede",
+    "ok": true,
+    "ayrinti": "3 belirtec"
+   },
+   {
+    "kontrol": "ieee14: test isaretci degeri arsivlerde yok",
+    "ok": true,
+    "ayrinti": "0 dosyada"
+   },
+   {
+    "kontrol": "ieee39/ed: yollar goreli, benzersiz, kok onekli",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "kontrol": "ieee39/ed: G dosya adlarinda test grubu yok",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "kontrol": "ieee39/ed: G dosya adlarinda kalibrasyon grubu yok",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "kontrol": "ieee39/ed: X dosyalari yok",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "kontrol": "ieee39/ed: turev adlari kilitli yolla cakismiyor",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "kontrol": "ieee39/cal: yollar goreli, benzersiz, kok onekli",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "kontrol": "ieee39/cal: G dosya adlarinda test grubu yok",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "kontrol": "ieee39/cal: G dosyalari yalniz kalibrasyon",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "kontrol": "ieee39/cal: X dosyalari yok",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "kontrol": "ieee39/cal: turev adlari kilitli yolla cakismiyor",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "kontrol": "ieee39/ed: G ve K4 kopyalari bayt esit",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "kontrol": "ieee39/cal: G ve K4 kopyalari bayt esit",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "kontrol": "runs/ieee39_full_v1/labels.json: ed (anahtar,deger,sira) esit",
+    "ok": true,
+    "ayrinti": "12 satir"
+   },
+   {
+    "kontrol": "runs/ieee39_full_v1/labels.json: cal (anahtar,deger,sira) esit",
+    "ok": true,
+    "ayrinti": "3 satir"
+   },
+   {
+    "kontrol": "runs/ieee39_full_v1/points.json: ed oge esit",
+    "ok": true,
+    "ayrinti": "12 satir"
+   },
+   {
+    "kontrol": "runs/ieee39_full_v1/points.json: cal oge esit",
+    "ok": true,
+    "ayrinti": "3 satir"
+   },
+   {
+    "kontrol": "runs/ieee39_full_v1/s4_cct.jsonl: ed ham satir bayti esit",
+    "ok": true,
+    "ayrinti": "12 satir"
+   },
+   {
+    "kontrol": "runs/ieee39_full_v1/s4_cct.jsonl: cal ham satir bayti esit",
+    "ok": true,
+    "ayrinti": "3 satir"
+   },
+   {
+    "kontrol": "runs/ieee39_full_v1/split_assignment.json: K2b ed karartma birebir",
+    "ok": true,
+    "ayrinti": "6 oge"
+   },
+   {
+    "kontrol": "runs/ieee39_full_v1/split_assignment.json: K2b cal karartma birebir",
+    "ok": true,
+    "ayrinti": "6 oge"
+   },
+   {
+    "kontrol": "runs/ieee39_full_v1_ext_297bb456/labels.json: ed (anahtar,deger,sira) esit",
+    "ok": true,
+    "ayrinti": "12 satir"
+   },
+   {
+    "kontrol": "runs/ieee39_full_v1_ext_297bb456/labels.json: cal (anahtar,deger,sira) esit",
+    "ok": true,
+    "ayrinti": "3 satir"
+   },
+   {
+    "kontrol": "runs/ieee39_full_v1_ext_297bb456/points.json: ed oge esit",
+    "ok": true,
+    "ayrinti": "12 satir"
+   },
+   {
+    "kontrol": "runs/ieee39_full_v1_ext_297bb456/points.json: cal oge esit",
+    "ok": true,
+    "ayrinti": "3 satir"
+   },
+   {
+    "kontrol": "runs/ieee39_full_v1_ext_297bb456/s4_cct.jsonl: ed ham satir bayti esit",
+    "ok": true,
+    "ayrinti": "12 satir"
+   },
+   {
+    "kontrol": "runs/ieee39_full_v1_ext_297bb456/s4_cct.jsonl: cal ham satir bayti esit",
+    "ok": true,
+    "ayrinti": "3 satir"
+   },
+   {
+    "kontrol": "runs/ieee39_full_v1_ext_297bb456/split_assignment.json: K2b ed karartma birebir",
+    "ok": true,
+    "ayrinti": "6 oge"
+   },
+   {
+    "kontrol": "runs/ieee39_full_v1_ext_297bb456/split_assignment.json: K2b cal karartma birebir",
+    "ok": true,
+    "ayrinti": "6 oge"
+   },
+   {
+    "kontrol": "ieee39_egitim_dogrulama/runs/ieee39_full_v1/labels.egitim_dogrulama.json: grup belirteclerinin tamami beklenen bolmede",
+    "ok": true,
+    "ayrinti": "12 belirtec"
+   },
+   {
+    "kontrol": "ieee39_egitim_dogrulama/runs/ieee39_full_v1/points.egitim_dogrulama.json: grup belirteclerinin tamami beklenen bolmede",
+    "ok": true,
+    "ayrinti": "20 belirtec"
+   },
+   {
+    "kontrol": "ieee39_egitim_dogrulama/runs/ieee39_full_v1/s4_cct.egitim_dogrulama.jsonl: grup belirteclerinin tamami beklenen bolmede",
+    "ok": true,
+    "ayrinti": "12 belirtec"
+   },
+   {
+    "kontrol": "ieee39_egitim_dogrulama/runs/ieee39_full_v1_ext_297bb456/labels.egitim_dogrulama.json: grup belirteclerinin tamami beklenen bolmede",
+    "ok": true,
+    "ayrinti": "12 belirtec"
+   },
+   {
+    "kontrol": "ieee39_egitim_dogrulama/runs/ieee39_full_v1_ext_297bb456/points.egitim_dogrulama.json: grup belirteclerinin tamami beklenen bolmede",
+    "ok": true,
+    "ayrinti": "20 belirtec"
+   },
+   {
+    "kontrol": "ieee39_egitim_dogrulama/runs/ieee39_full_v1_ext_297bb456/s4_cct.egitim_dogrulama.jsonl: grup belirteclerinin tamami beklenen bolmede",
+    "ok": true,
+    "ayrinti": "12 belirtec"
+   },
+   {
+    "kontrol": "ieee39_kalibrasyon/runs/ieee39_full_v1/labels.kalibrasyon.json: grup belirteclerinin tamami beklenen bolmede",
+    "ok": true,
+    "ayrinti": "3 belirtec"
+   },
+   {
+    "kontrol": "ieee39_kalibrasyon/runs/ieee39_full_v1/points.kalibrasyon.json: grup belirteclerinin tamami beklenen bolmede",
+    "ok": true,
+    "ayrinti": "5 belirtec"
+   },
+   {
+    "kontrol": "ieee39_kalibrasyon/runs/ieee39_full_v1/s4_cct.kalibrasyon.jsonl: grup belirteclerinin tamami beklenen bolmede",
+    "ok": true,
+    "ayrinti": "3 belirtec"
+   },
+   {
+    "kontrol": "ieee39_kalibrasyon/runs/ieee39_full_v1_ext_297bb456/labels.kalibrasyon.json: grup belirteclerinin tamami beklenen bolmede",
+    "ok": true,
+    "ayrinti": "3 belirtec"
+   },
+   {
+    "kontrol": "ieee39_kalibrasyon/runs/ieee39_full_v1_ext_297bb456/points.kalibrasyon.json: grup belirteclerinin tamami beklenen bolmede",
+    "ok": true,
+    "ayrinti": "5 belirtec"
+   },
+   {
+    "kontrol": "ieee39_kalibrasyon/runs/ieee39_full_v1_ext_297bb456/s4_cct.kalibrasyon.jsonl: grup belirteclerinin tamami beklenen bolmede",
+    "ok": true,
+    "ayrinti": "3 belirtec"
+   },
+   {
+    "kontrol": "ieee39: test isaretci degeri arsivlerde yok",
+    "ok": true,
+    "ayrinti": "0 dosyada"
+   }
+  ],
+  "altkume_bagimsiz_kontroller": [
+   {
+    "kontrol": "ieee14/ed: yollar goreli, benzersiz, kok onekli",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "kontrol": "ieee14/ed: G dosya adlarinda test grubu yok",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "kontrol": "ieee14/ed: G dosya adlarinda kalibrasyon grubu yok",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "kontrol": "ieee14/ed: X dosyalari yok",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "kontrol": "ieee14/ed: turev adlari kilitli yolla cakismiyor",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "kontrol": "ieee14/cal: yollar goreli, benzersiz, kok onekli",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "kontrol": "ieee14/cal: G dosya adlarinda test grubu yok",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "kontrol": "ieee14/cal: G dosyalari yalniz kalibrasyon",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "kontrol": "ieee14/cal: X dosyalari yok",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "kontrol": "ieee14/cal: turev adlari kilitli yolla cakismiyor",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "kontrol": "ieee14/ed: G ve K4 kopyalari bayt esit",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "kontrol": "ieee14/cal: G ve K4 kopyalari bayt esit",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "kontrol": "runs/full_v1/labels.json: ed (anahtar,deger,sira) esit",
+    "ok": true,
+    "ayrinti": "3 satir"
+   },
+   {
+    "kontrol": "runs/full_v1/labels.json: cal (anahtar,deger,sira) esit",
+    "ok": true,
+    "ayrinti": "0 satir"
+   },
+   {
+    "kontrol": "runs/full_v1/points.json: ed oge esit",
+    "ok": true,
+    "ayrinti": "3 satir"
+   },
+   {
+    "kontrol": "runs/full_v1/points.json: cal oge esit",
+    "ok": true,
+    "ayrinti": "0 satir"
+   },
+   {
+    "kontrol": "runs/full_v1/s4_cct.jsonl: ed ham satir bayti esit",
+    "ok": true,
+    "ayrinti": "3 satir"
+   },
+   {
+    "kontrol": "runs/full_v1/s4_cct.jsonl: cal ham satir bayti esit",
+    "ok": true,
+    "ayrinti": "0 satir"
+   },
+   {
+    "kontrol": "runs/full_v1/split_assignment.json: K2b ed karartma birebir",
+    "ok": true,
+    "ayrinti": "6 oge"
+   },
+   {
+    "kontrol": "runs/full_v1/split_assignment.json: K2b cal karartma birebir",
+    "ok": true,
+    "ayrinti": "6 oge"
+   },
+   {
+    "kontrol": "runs/full_v1_ext_1342feda/labels.json: ed (anahtar,deger,sira) esit",
+    "ok": true,
+    "ayrinti": "3 satir"
+   },
+   {
+    "kontrol": "runs/full_v1_ext_1342feda/labels.json: cal (anahtar,deger,sira) esit",
+    "ok": true,
+    "ayrinti": "0 satir"
+   },
+   {
+    "kontrol": "runs/full_v1_ext_1342feda/points.json: ed oge esit",
+    "ok": true,
+    "ayrinti": "3 satir"
+   },
+   {
+    "kontrol": "runs/full_v1_ext_1342feda/points.json: cal oge esit",
+    "ok": true,
+    "ayrinti": "0 satir"
+   },
+   {
+    "kontrol": "runs/full_v1_ext_1342feda/s4_cct.jsonl: ed ham satir bayti esit",
+    "ok": true,
+    "ayrinti": "3 satir"
+   },
+   {
+    "kontrol": "runs/full_v1_ext_1342feda/s4_cct.jsonl: cal ham satir bayti esit",
+    "ok": true,
+    "ayrinti": "0 satir"
+   },
+   {
+    "kontrol": "runs/full_v1_ext_1342feda/split_assignment.json: K2b ed karartma birebir",
+    "ok": true,
+    "ayrinti": "6 oge"
+   },
+   {
+    "kontrol": "runs/full_v1_ext_1342feda/split_assignment.json: K2b cal karartma birebir",
+    "ok": true,
+    "ayrinti": "6 oge"
+   },
+   {
+    "kontrol": "ieee14_egitim_dogrulama/runs/full_v1/labels.egitim_dogrulama.json: grup belirteclerinin tamami beklenen bolmede",
+    "ok": true,
+    "ayrinti": "3 belirtec"
+   },
+   {
+    "kontrol": "ieee14_egitim_dogrulama/runs/full_v1/points.egitim_dogrulama.json: grup belirteclerinin tamami beklenen bolmede",
+    "ok": true,
+    "ayrinti": "5 belirtec"
+   },
+   {
+    "kontrol": "ieee14_egitim_dogrulama/runs/full_v1/s4_cct.egitim_dogrulama.jsonl: grup belirteclerinin tamami beklenen bolmede",
+    "ok": true,
+    "ayrinti": "3 belirtec"
+   },
+   {
+    "kontrol": "ieee14_egitim_dogrulama/runs/full_v1_ext_1342feda/labels.egitim_dogrulama.json: grup belirteclerinin tamami beklenen bolmede",
+    "ok": true,
+    "ayrinti": "3 belirtec"
+   },
+   {
+    "kontrol": "ieee14_egitim_dogrulama/runs/full_v1_ext_1342feda/points.egitim_dogrulama.json: grup belirteclerinin tamami beklenen bolmede",
+    "ok": true,
+    "ayrinti": "5 belirtec"
+   },
+   {
+    "kontrol": "ieee14_egitim_dogrulama/runs/full_v1_ext_1342feda/s4_cct.egitim_dogrulama.jsonl: grup belirteclerinin tamami beklenen bolmede",
+    "ok": true,
+    "ayrinti": "3 belirtec"
+   },
+   {
+    "kontrol": "ieee14_kalibrasyon/runs/full_v1/labels.kalibrasyon.json: grup belirteclerinin tamami beklenen bolmede",
+    "ok": true,
+    "ayrinti": "0 belirtec"
+   },
+   {
+    "kontrol": "ieee14_kalibrasyon/runs/full_v1/points.kalibrasyon.json: grup belirteclerinin tamami beklenen bolmede",
+    "ok": true,
+    "ayrinti": "0 belirtec"
+   },
+   {
+    "kontrol": "ieee14_kalibrasyon/runs/full_v1/s4_cct.kalibrasyon.jsonl: grup belirteclerinin tamami beklenen bolmede",
+    "ok": true,
+    "ayrinti": "0 belirtec"
+   },
+   {
+    "kontrol": "ieee14_kalibrasyon/runs/full_v1_ext_1342feda/labels.kalibrasyon.json: grup belirteclerinin tamami beklenen bolmede",
+    "ok": true,
+    "ayrinti": "0 belirtec"
+   },
+   {
+    "kontrol": "ieee14_kalibrasyon/runs/full_v1_ext_1342feda/points.kalibrasyon.json: grup belirteclerinin tamami beklenen bolmede",
+    "ok": true,
+    "ayrinti": "0 belirtec"
+   },
+   {
+    "kontrol": "ieee14_kalibrasyon/runs/full_v1_ext_1342feda/s4_cct.kalibrasyon.jsonl: grup belirteclerinin tamami beklenen bolmede",
+    "ok": true,
+    "ayrinti": "0 belirtec"
+   },
+   {
+    "kontrol": "ieee14: test isaretci degeri arsivlerde yok",
+    "ok": true,
+    "ayrinti": "0 dosyada"
+   },
+   {
+    "kontrol": "ieee39/ed: yollar goreli, benzersiz, kok onekli",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "kontrol": "ieee39/ed: G dosya adlarinda test grubu yok",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "kontrol": "ieee39/ed: G dosya adlarinda kalibrasyon grubu yok",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "kontrol": "ieee39/ed: X dosyalari yok",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "kontrol": "ieee39/ed: turev adlari kilitli yolla cakismiyor",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "kontrol": "ieee39/cal: yollar goreli, benzersiz, kok onekli",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "kontrol": "ieee39/cal: G dosya adlarinda test grubu yok",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "kontrol": "ieee39/cal: G dosyalari yalniz kalibrasyon",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "kontrol": "ieee39/cal: X dosyalari yok",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "kontrol": "ieee39/cal: turev adlari kilitli yolla cakismiyor",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "kontrol": "ieee39/ed: G ve K4 kopyalari bayt esit",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "kontrol": "ieee39/cal: G ve K4 kopyalari bayt esit",
+    "ok": true,
+    "ayrinti": ""
+   },
+   {
+    "kontrol": "runs/ieee39_full_v1/labels.json: ed (anahtar,deger,sira) esit",
+    "ok": true,
+    "ayrinti": "3 satir"
+   },
+   {
+    "kontrol": "runs/ieee39_full_v1/labels.json: cal (anahtar,deger,sira) esit",
+    "ok": true,
+    "ayrinti": "0 satir"
+   },
+   {
+    "kontrol": "runs/ieee39_full_v1/points.json: ed oge esit",
+    "ok": true,
+    "ayrinti": "3 satir"
+   },
+   {
+    "kontrol": "runs/ieee39_full_v1/points.json: cal oge esit",
+    "ok": true,
+    "ayrinti": "0 satir"
+   },
+   {
+    "kontrol": "runs/ieee39_full_v1/s4_cct.jsonl: ed ham satir bayti esit",
+    "ok": true,
+    "ayrinti": "3 satir"
+   },
+   {
+    "kontrol": "runs/ieee39_full_v1/s4_cct.jsonl: cal ham satir bayti esit",
+    "ok": true,
+    "ayrinti": "0 satir"
+   },
+   {
+    "kontrol": "runs/ieee39_full_v1/split_assignment.json: K2b ed karartma birebir",
+    "ok": true,
+    "ayrinti": "6 oge"
+   },
+   {
+    "kontrol": "runs/ieee39_full_v1/split_assignment.json: K2b cal karartma birebir",
+    "ok": true,
+    "ayrinti": "6 oge"
+   },
+   {
+    "kontrol": "runs/ieee39_full_v1_ext_297bb456/labels.json: ed (anahtar,deger,sira) esit",
+    "ok": true,
+    "ayrinti": "3 satir"
+   },
+   {
+    "kontrol": "runs/ieee39_full_v1_ext_297bb456/labels.json: cal (anahtar,deger,sira) esit",
+    "ok": true,
+    "ayrinti": "0 satir"
+   },
+   {
+    "kontrol": "runs/ieee39_full_v1_ext_297bb456/points.json: ed oge esit",
+    "ok": true,
+    "ayrinti": "3 satir"
+   },
+   {
+    "kontrol": "runs/ieee39_full_v1_ext_297bb456/points.json: cal oge esit",
+    "ok": true,
+    "ayrinti": "0 satir"
+   },
+   {
+    "kontrol": "runs/ieee39_full_v1_ext_297bb456/s4_cct.jsonl: ed ham satir bayti esit",
+    "ok": true,
+    "ayrinti": "3 satir"
+   },
+   {
+    "kontrol": "runs/ieee39_full_v1_ext_297bb456/s4_cct.jsonl: cal ham satir bayti esit",
+    "ok": true,
+    "ayrinti": "0 satir"
+   },
+   {
+    "kontrol": "runs/ieee39_full_v1_ext_297bb456/split_assignment.json: K2b ed karartma birebir",
+    "ok": true,
+    "ayrinti": "6 oge"
+   },
+   {
+    "kontrol": "runs/ieee39_full_v1_ext_297bb456/split_assignment.json: K2b cal karartma birebir",
+    "ok": true,
+    "ayrinti": "6 oge"
+   },
+   {
+    "kontrol": "ieee39_egitim_dogrulama/runs/ieee39_full_v1/labels.egitim_dogrulama.json: grup belirteclerinin tamami beklenen bolmede",
+    "ok": true,
+    "ayrinti": "3 belirtec"
+   },
+   {
+    "kontrol": "ieee39_egitim_dogrulama/runs/ieee39_full_v1/points.egitim_dogrulama.json: grup belirteclerinin tamami beklenen bolmede",
+    "ok": true,
+    "ayrinti": "5 belirtec"
+   },
+   {
+    "kontrol": "ieee39_egitim_dogrulama/runs/ieee39_full_v1/s4_cct.egitim_dogrulama.jsonl: grup belirteclerinin tamami beklenen bolmede",
+    "ok": true,
+    "ayrinti": "3 belirtec"
+   },
+   {
+    "kontrol": "ieee39_egitim_dogrulama/runs/ieee39_full_v1_ext_297bb456/labels.egitim_dogrulama.json: grup belirteclerinin tamami beklenen bolmede",
+    "ok": true,
+    "ayrinti": "3 belirtec"
+   },
+   {
+    "kontrol": "ieee39_egitim_dogrulama/runs/ieee39_full_v1_ext_297bb456/points.egitim_dogrulama.json: grup belirteclerinin tamami beklenen bolmede",
+    "ok": true,
+    "ayrinti": "5 belirtec"
+   },
+   {
+    "kontrol": "ieee39_egitim_dogrulama/runs/ieee39_full_v1_ext_297bb456/s4_cct.egitim_dogrulama.jsonl: grup belirteclerinin tamami beklenen bolmede",
+    "ok": true,
+    "ayrinti": "3 belirtec"
+   },
+   {
+    "kontrol": "ieee39_kalibrasyon/runs/ieee39_full_v1/labels.kalibrasyon.json: grup belirteclerinin tamami beklenen bolmede",
+    "ok": true,
+    "ayrinti": "0 belirtec"
+   },
+   {
+    "kontrol": "ieee39_kalibrasyon/runs/ieee39_full_v1/points.kalibrasyon.json: grup belirteclerinin tamami beklenen bolmede",
+    "ok": true,
+    "ayrinti": "0 belirtec"
+   },
+   {
+    "kontrol": "ieee39_kalibrasyon/runs/ieee39_full_v1/s4_cct.kalibrasyon.jsonl: grup belirteclerinin tamami beklenen bolmede",
+    "ok": true,
+    "ayrinti": "0 belirtec"
+   },
+   {
+    "kontrol": "ieee39_kalibrasyon/runs/ieee39_full_v1_ext_297bb456/labels.kalibrasyon.json: grup belirteclerinin tamami beklenen bolmede",
+    "ok": true,
+    "ayrinti": "0 belirtec"
+   },
+   {
+    "kontrol": "ieee39_kalibrasyon/runs/ieee39_full_v1_ext_297bb456/points.kalibrasyon.json: grup belirteclerinin tamami beklenen bolmede",
+    "ok": true,
+    "ayrinti": "0 belirtec"
+   },
+   {
+    "kontrol": "ieee39_kalibrasyon/runs/ieee39_full_v1_ext_297bb456/s4_cct.kalibrasyon.jsonl: grup belirteclerinin tamami beklenen bolmede",
+    "ok": true,
+    "ayrinti": "0 belirtec"
+   },
+   {
+    "kontrol": "ieee39: test isaretci degeri arsivlerde yok",
+    "ok": true,
+    "ayrinti": "0 dosyada"
+   }
+  ],
+  "gecti": true
+ },
+ "gercek": {
+  "groups": {
+   "ieee14": [
+    2,
+    62
+   ],
+   "ieee39": [
+    0,
+    61
+   ]
+  },
+  "grup_secimi": "her sistemde ana kosudan (ilk harita dosyasi) ve ek kosudan birer egitim (train) grubu; bolme haritasi commit C'den",
+  "k2_kapsami": "K2 satirlari yalniz secilen gruplara daraltildi; K2b turevleri tum gruplari tasir",
+  "kalibrasyon_k2_turevleri": "BOS: kod sinamasinda kalibrasyon satirlari hicbir arsive yazilmadi; kalibrasyon zip'lerinde K2 turevleri bos (labels {}, points {points: []}, s4_cct 0 bayt); K4 ve K2b disinda icerik yok",
+  "belirlenimcilik": {
+   "arsiv_sha_ayni": true,
+   "manifest_bayt_esit": true,
+   "sha256_uretim1": {
+    "ieee14_egitim_dogrulama.zip": "4b4df98cb70f1fbdc31157ec556347b870f800203d07ad58878ef20623ad9d63",
+    "ieee14_kalibrasyon.zip": "960e47701e6d3e3d1eb32ca174cd33f430dc728f53f5c928c946da7694b86b78",
+    "ieee39_egitim_dogrulama.zip": "3b145e5a44d92c7668bd39dc0df955f4c8242a506e3d901398aacc8947963bf7",
+    "ieee39_kalibrasyon.zip": "2b7e132b50ddc24c7a6ed01a76cb3b0fcee1ad6dbc9ea61a2c092fb1d1b9cfcc"
+   },
+   "sha256_uretim2": {
+    "ieee14_egitim_dogrulama.zip": "4b4df98cb70f1fbdc31157ec556347b870f800203d07ad58878ef20623ad9d63",
+    "ieee14_kalibrasyon.zip": "960e47701e6d3e3d1eb32ca174cd33f430dc728f53f5c928c946da7694b86b78",
+    "ieee39_egitim_dogrulama.zip": "3b145e5a44d92c7668bd39dc0df955f4c8242a506e3d901398aacc8947963bf7",
+    "ieee39_kalibrasyon.zip": "2b7e132b50ddc24c7a6ed01a76cb3b0fcee1ad6dbc9ea61a2c092fb1d1b9cfcc"
+   }
+  },
+  "d4_karsilastirma": [
+   {
+    "kontrol": "ieee14/runs/full_v1: n1_subset kimlik sayilari bolme basina = n1_split",
+    "beklenen": {
+     "train": 30,
+     "val": 8,
+     "cal": 5,
+     "test": 7
+    },
+    "gercek": {
+     "train": 30,
+     "val": 8,
+     "cal": 5,
+     "test": 7
+    },
+    "ok": true
+   },
+   {
+    "kontrol": "ieee14/runs/full_v1: kosudaki grup sayilari (bilgi)",
+    "beklenen": null,
+    "gercek": {
+     "train": 36,
+     "val": 9,
+     "cal": 6,
+     "test": 9
+    },
+    "ok": true
+   },
+   {
+    "kontrol": "ieee14/runs/full_v1: points ebeveyn train = 30 x grup",
+    "beklenen": 1080,
+    "gercek": 1080,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee14/runs/full_v1: points ebeveyn val = 30 x grup",
+    "beklenen": 270,
+    "gercek": 270,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee14/runs/full_v1: points ebeveyn cal = 30 x grup",
+    "beklenen": 180,
+    "gercek": 180,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee14/runs/full_v1: points test atlanan = 30 x grup",
+    "beklenen": 270,
+    "gercek": 270,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee14/runs/full_v1: points toplam",
+    "beklenen": 1800,
+    "gercek": 1800,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee14/runs/full_v1: labels toplam",
+    "beklenen": 1550,
+    "gercek": 1550,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee14/runs/full_v1: labels test atlanan = 25 x grup + n1_split[test]",
+    "beklenen": 232,
+    "gercek": 232,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee14/runs/full_v1: s4_cct ed op_id kumesi = labels anahtar kumesi",
+    "beklenen": [
+     "g2_d0",
+     "g2_d0_drift0",
+     "g2_d0_loadstep1",
+     "g2_d0_loadstep2",
+     "g2_d0_loadstep3",
+     "g2_d1",
+     "g2_d1_drift0",
+     "g2_d1_loadstep1",
+     "g2_d1_loadstep2",
+     "g2_d1_loadstep3",
+     "g2_d2",
+     "g2_d2_drift0",
+     "g2_d2_loadstep1",
+     "g2_d2_loadstep2",
+     "g2_d2_loadstep3",
+     "g2_d3",
+     "g2_d3_drift0",
+     "g2_d3_loadstep1",
+     "g2_d3_loadstep2",
+     "g2_d3_loadstep3",
+     "g2_d4",
+     "g2_d4_drift0",
+     "g2_d4_loadstep1",
+     "g2_d4_loadstep2",
+     "g2_d4_loadstep3"
+    ],
+    "gercek": [
+     "g2_d0",
+     "g2_d0_drift0",
+     "g2_d0_loadstep1",
+     "g2_d0_loadstep2",
+     "g2_d0_loadstep3",
+     "g2_d1",
+     "g2_d1_drift0",
+     "g2_d1_loadstep1",
+     "g2_d1_loadstep2",
+     "g2_d1_loadstep3",
+     "g2_d2",
+     "g2_d2_drift0",
+     "g2_d2_loadstep1",
+     "g2_d2_loadstep2",
+     "g2_d2_loadstep3",
+     "g2_d3",
+     "g2_d3_drift0",
+     "g2_d3_loadstep1",
+     "g2_d3_loadstep2",
+     "g2_d3_loadstep3",
+     "g2_d4",
+     "g2_d4_drift0",
+     "g2_d4_loadstep1",
+     "g2_d4_loadstep2",
+     "g2_d4_loadstep3"
+    ],
+    "ok": true
+   },
+   {
+    "kontrol": "ieee14/runs/full_v1: s4_cct cal op_id kumesi = labels anahtar kumesi",
+    "beklenen": [],
+    "gercek": [],
+    "ok": true
+   },
+   {
+    "kontrol": "ieee14/runs/full_v1: s4_cct toplam",
+    "beklenen": 1550,
+    "gercek": 1550,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee14/runs/full_v1: s4_cct satir sayisi = labels satir sayisi (ebeveyn, bolme basina)",
+    "beklenen": {
+     "train": 930,
+     "val": 233,
+     "cal": 155,
+     "test_atlanan": 232
+    },
+    "gercek": {
+     "train": 930,
+     "val": 233,
+     "cal": 155,
+     "test_atlanan": 232
+    },
+    "ok": true
+   },
+   {
+    "kontrol": "ieee14/runs/full_v1: K2b oge sayisi (kosu grup sayisi)",
+    "beklenen": 60,
+    "gercek": 60,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee14/runs/full_v1: [altkume] secilen gruplar bu kosuda ve egitim",
+    "beklenen": true,
+    "gercek": true,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee14/runs/full_v1: [altkume] points ed yazilan = 30 x secilen grup",
+    "beklenen": 30,
+    "gercek": 30,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee14/runs/full_v1: [altkume] labels ed G=1 kismi = 25 x secilen grup",
+    "beklenen": 25,
+    "gercek": 25,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee14/runs/full_v1: [altkume] labels ed N-1 kismi = n1_subset (secilen gruplar)",
+    "beklenen": 0,
+    "gercek": 0,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee14/runs/full_v1: [altkume] s4_cct ed satir = labels ed satir",
+    "beklenen": 25,
+    "gercek": 25,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee14/runs/full_v1: [altkume] points.json kalibrasyon turevi bos (yazilan satir)",
+    "beklenen": 0,
+    "gercek": 0,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee14/runs/full_v1: [altkume] labels.json kalibrasyon turevi bos (yazilan satir)",
+    "beklenen": 0,
+    "gercek": 0,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee14/runs/full_v1: [altkume] s4_cct.jsonl kalibrasyon turevi bos (yazilan satir)",
+    "beklenen": 0,
+    "gercek": 0,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee14/runs/full_v1_ext_1342feda: n1_subset kimlik sayilari bolme basina = n1_split",
+    "beklenen": {
+     "train": 30,
+     "val": 8,
+     "cal": 5,
+     "test": 7
+    },
+    "gercek": {
+     "train": 30,
+     "val": 8,
+     "cal": 5,
+     "test": 7
+    },
+    "ok": true
+   },
+   {
+    "kontrol": "ieee14/runs/full_v1_ext_1342feda: kosudaki grup sayilari (bilgi)",
+    "beklenen": null,
+    "gercek": {
+     "train": 36,
+     "val": 9,
+     "cal": 6,
+     "test": 9
+    },
+    "ok": true
+   },
+   {
+    "kontrol": "ieee14/runs/full_v1_ext_1342feda: points ebeveyn train = 30 x grup",
+    "beklenen": 1080,
+    "gercek": 1080,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee14/runs/full_v1_ext_1342feda: points ebeveyn val = 30 x grup",
+    "beklenen": 270,
+    "gercek": 270,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee14/runs/full_v1_ext_1342feda: points ebeveyn cal = 30 x grup",
+    "beklenen": 180,
+    "gercek": 180,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee14/runs/full_v1_ext_1342feda: points test atlanan = 30 x grup",
+    "beklenen": 270,
+    "gercek": 270,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee14/runs/full_v1_ext_1342feda: points toplam",
+    "beklenen": 1800,
+    "gercek": 1800,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee14/runs/full_v1_ext_1342feda: labels toplam",
+    "beklenen": 1550,
+    "gercek": 1550,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee14/runs/full_v1_ext_1342feda: labels test atlanan = 25 x grup + n1_split[test]",
+    "beklenen": 232,
+    "gercek": 232,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee14/runs/full_v1_ext_1342feda: s4_cct ed op_id kumesi = labels anahtar kumesi",
+    "beklenen": [
+     "g62_d0",
+     "g62_d0_drift0",
+     "g62_d0_loadstep1",
+     "g62_d0_loadstep2",
+     "g62_d0_loadstep3",
+     "g62_d0_n14",
+     "g62_d1",
+     "g62_d1_drift0",
+     "g62_d1_loadstep1",
+     "g62_d1_loadstep2",
+     "g62_d1_loadstep3",
+     "g62_d2",
+     "g62_d2_drift0",
+     "g62_d2_loadstep1",
+     "g62_d2_loadstep2",
+     "g62_d2_loadstep3",
+     "g62_d3",
+     "g62_d3_drift0",
+     "g62_d3_loadstep1",
+     "g62_d3_loadstep2",
+     "g62_d3_loadstep3",
+     "g62_d4",
+     "g62_d4_drift0",
+     "g62_d4_loadstep1",
+     "g62_d4_loadstep2",
+     "g62_d4_loadstep3"
+    ],
+    "gercek": [
+     "g62_d0",
+     "g62_d0_drift0",
+     "g62_d0_loadstep1",
+     "g62_d0_loadstep2",
+     "g62_d0_loadstep3",
+     "g62_d0_n14",
+     "g62_d1",
+     "g62_d1_drift0",
+     "g62_d1_loadstep1",
+     "g62_d1_loadstep2",
+     "g62_d1_loadstep3",
+     "g62_d2",
+     "g62_d2_drift0",
+     "g62_d2_loadstep1",
+     "g62_d2_loadstep2",
+     "g62_d2_loadstep3",
+     "g62_d3",
+     "g62_d3_drift0",
+     "g62_d3_loadstep1",
+     "g62_d3_loadstep2",
+     "g62_d3_loadstep3",
+     "g62_d4",
+     "g62_d4_drift0",
+     "g62_d4_loadstep1",
+     "g62_d4_loadstep2",
+     "g62_d4_loadstep3"
+    ],
+    "ok": true
+   },
+   {
+    "kontrol": "ieee14/runs/full_v1_ext_1342feda: s4_cct cal op_id kumesi = labels anahtar kumesi",
+    "beklenen": [],
+    "gercek": [],
+    "ok": true
+   },
+   {
+    "kontrol": "ieee14/runs/full_v1_ext_1342feda: s4_cct toplam",
+    "beklenen": 1550,
+    "gercek": 1550,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee14/runs/full_v1_ext_1342feda: s4_cct satir sayisi = labels satir sayisi (ebeveyn, bolme basina)",
+    "beklenen": {
+     "train": 930,
+     "val": 233,
+     "cal": 155,
+     "test_atlanan": 232
+    },
+    "gercek": {
+     "train": 930,
+     "val": 233,
+     "cal": 155,
+     "test_atlanan": 232
+    },
+    "ok": true
+   },
+   {
+    "kontrol": "ieee14/runs/full_v1_ext_1342feda: K2b oge sayisi (kosu grup sayisi)",
+    "beklenen": 60,
+    "gercek": 60,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee14/runs/full_v1_ext_1342feda: [altkume] secilen gruplar bu kosuda ve egitim",
+    "beklenen": true,
+    "gercek": true,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee14/runs/full_v1_ext_1342feda: [altkume] points ed yazilan = 30 x secilen grup",
+    "beklenen": 30,
+    "gercek": 30,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee14/runs/full_v1_ext_1342feda: [altkume] labels ed G=1 kismi = 25 x secilen grup",
+    "beklenen": 25,
+    "gercek": 25,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee14/runs/full_v1_ext_1342feda: [altkume] labels ed N-1 kismi = n1_subset (secilen gruplar)",
+    "beklenen": 1,
+    "gercek": 1,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee14/runs/full_v1_ext_1342feda: [altkume] s4_cct ed satir = labels ed satir",
+    "beklenen": 26,
+    "gercek": 26,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee14/runs/full_v1_ext_1342feda: [altkume] points.json kalibrasyon turevi bos (yazilan satir)",
+    "beklenen": 0,
+    "gercek": 0,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee14/runs/full_v1_ext_1342feda: [altkume] labels.json kalibrasyon turevi bos (yazilan satir)",
+    "beklenen": 0,
+    "gercek": 0,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee14/runs/full_v1_ext_1342feda: [altkume] s4_cct.jsonl kalibrasyon turevi bos (yazilan satir)",
+    "beklenen": 0,
+    "gercek": 0,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee14: toplam nokta (veri karti)",
+    "beklenen": 3600,
+    "gercek": 3600,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee14: toplam DSA anahtari (veri karti)",
+    "beklenen": 3100,
+    "gercek": 3100,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee14/ed: G dosya sayisi (kod sinamasi altkumesi)",
+    "beklenen": 14,
+    "gercek": 14,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee14/ed: tam paket G dosya sayisi (kart D4; altkume sinamasinda bilgi)",
+    "beklenen": 630,
+    "gercek": 630,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee14/cal: G dosya sayisi (kod sinamasi altkumesi)",
+    "beklenen": 0,
+    "gercek": 0,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee14/cal: tam paket G dosya sayisi (kart D4; altkume sinamasinda bilgi)",
+    "beklenen": 84,
+    "gercek": 84,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee39/runs/ieee39_full_v1: n1_subset kimlik sayilari bolme basina = n1_split",
+    "beklenen": {
+     "train": 30,
+     "val": 8,
+     "cal": 5,
+     "test": 7
+    },
+    "gercek": {
+     "train": 30,
+     "val": 8,
+     "cal": 5,
+     "test": 7
+    },
+    "ok": true
+   },
+   {
+    "kontrol": "ieee39/runs/ieee39_full_v1: kosudaki grup sayilari (bilgi)",
+    "beklenen": null,
+    "gercek": {
+     "train": 36,
+     "val": 9,
+     "cal": 6,
+     "test": 9
+    },
+    "ok": true
+   },
+   {
+    "kontrol": "ieee39/runs/ieee39_full_v1: points ebeveyn train = 30 x grup",
+    "beklenen": 1080,
+    "gercek": 1080,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee39/runs/ieee39_full_v1: points ebeveyn val = 30 x grup",
+    "beklenen": 270,
+    "gercek": 270,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee39/runs/ieee39_full_v1: points ebeveyn cal = 30 x grup",
+    "beklenen": 180,
+    "gercek": 180,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee39/runs/ieee39_full_v1: points test atlanan = 30 x grup",
+    "beklenen": 270,
+    "gercek": 270,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee39/runs/ieee39_full_v1: points toplam",
+    "beklenen": 1800,
+    "gercek": 1800,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee39/runs/ieee39_full_v1: labels toplam",
+    "beklenen": 1550,
+    "gercek": 1550,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee39/runs/ieee39_full_v1: labels test atlanan = 25 x grup + n1_split[test]",
+    "beklenen": 232,
+    "gercek": 232,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee39/runs/ieee39_full_v1: s4_cct ed op_id kumesi = labels anahtar kumesi",
+    "beklenen": [
+     "g0_d0",
+     "g0_d0_drift0",
+     "g0_d0_loadstep1",
+     "g0_d0_loadstep2",
+     "g0_d0_loadstep3",
+     "g0_d1",
+     "g0_d1_drift0",
+     "g0_d1_loadstep1",
+     "g0_d1_loadstep2",
+     "g0_d1_loadstep3",
+     "g0_d2",
+     "g0_d2_drift0",
+     "g0_d2_loadstep1",
+     "g0_d2_loadstep2",
+     "g0_d2_loadstep3",
+     "g0_d2_n14",
+     "g0_d3",
+     "g0_d3_drift0",
+     "g0_d3_loadstep1",
+     "g0_d3_loadstep2",
+     "g0_d3_loadstep3",
+     "g0_d4",
+     "g0_d4_drift0",
+     "g0_d4_loadstep1",
+     "g0_d4_loadstep2",
+     "g0_d4_loadstep3"
+    ],
+    "gercek": [
+     "g0_d0",
+     "g0_d0_drift0",
+     "g0_d0_loadstep1",
+     "g0_d0_loadstep2",
+     "g0_d0_loadstep3",
+     "g0_d1",
+     "g0_d1_drift0",
+     "g0_d1_loadstep1",
+     "g0_d1_loadstep2",
+     "g0_d1_loadstep3",
+     "g0_d2",
+     "g0_d2_drift0",
+     "g0_d2_loadstep1",
+     "g0_d2_loadstep2",
+     "g0_d2_loadstep3",
+     "g0_d2_n14",
+     "g0_d3",
+     "g0_d3_drift0",
+     "g0_d3_loadstep1",
+     "g0_d3_loadstep2",
+     "g0_d3_loadstep3",
+     "g0_d4",
+     "g0_d4_drift0",
+     "g0_d4_loadstep1",
+     "g0_d4_loadstep2",
+     "g0_d4_loadstep3"
+    ],
+    "ok": true
+   },
+   {
+    "kontrol": "ieee39/runs/ieee39_full_v1: s4_cct cal op_id kumesi = labels anahtar kumesi",
+    "beklenen": [],
+    "gercek": [],
+    "ok": true
+   },
+   {
+    "kontrol": "ieee39/runs/ieee39_full_v1: s4_cct toplam",
+    "beklenen": 4641,
+    "gercek": 4641,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee39/runs/ieee39_full_v1: K2b oge sayisi (kosu grup sayisi)",
+    "beklenen": 60,
+    "gercek": 60,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee39/runs/ieee39_full_v1: [altkume] secilen gruplar bu kosuda ve egitim",
+    "beklenen": true,
+    "gercek": true,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee39/runs/ieee39_full_v1: [altkume] points ed yazilan = 30 x secilen grup",
+    "beklenen": 30,
+    "gercek": 30,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee39/runs/ieee39_full_v1: [altkume] labels ed G=1 kismi = 25 x secilen grup",
+    "beklenen": 25,
+    "gercek": 25,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee39/runs/ieee39_full_v1: [altkume] labels ed N-1 kismi = n1_subset (secilen gruplar)",
+    "beklenen": 1,
+    "gercek": 1,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee39/runs/ieee39_full_v1: [altkume] s4_cct ed satir <= 3 x labels ed satir ve op_id kumeleri esit",
+    "beklenen": true,
+    "gercek": true,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee39/runs/ieee39_full_v1: [altkume] points.json kalibrasyon turevi bos (yazilan satir)",
+    "beklenen": 0,
+    "gercek": 0,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee39/runs/ieee39_full_v1: [altkume] labels.json kalibrasyon turevi bos (yazilan satir)",
+    "beklenen": 0,
+    "gercek": 0,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee39/runs/ieee39_full_v1: [altkume] s4_cct.jsonl kalibrasyon turevi bos (yazilan satir)",
+    "beklenen": 0,
+    "gercek": 0,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee39/runs/ieee39_full_v1_ext_297bb456: n1_subset kimlik sayilari bolme basina = n1_split",
+    "beklenen": {
+     "train": 30,
+     "val": 8,
+     "cal": 5,
+     "test": 7
+    },
+    "gercek": {
+     "train": 30,
+     "val": 8,
+     "cal": 5,
+     "test": 7
+    },
+    "ok": true
+   },
+   {
+    "kontrol": "ieee39/runs/ieee39_full_v1_ext_297bb456: kosudaki grup sayilari (bilgi)",
+    "beklenen": null,
+    "gercek": {
+     "train": 36,
+     "val": 9,
+     "cal": 6,
+     "test": 9
+    },
+    "ok": true
+   },
+   {
+    "kontrol": "ieee39/runs/ieee39_full_v1_ext_297bb456: points ebeveyn train = 30 x grup",
+    "beklenen": 1080,
+    "gercek": 1080,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee39/runs/ieee39_full_v1_ext_297bb456: points ebeveyn val = 30 x grup",
+    "beklenen": 270,
+    "gercek": 270,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee39/runs/ieee39_full_v1_ext_297bb456: points ebeveyn cal = 30 x grup",
+    "beklenen": 180,
+    "gercek": 180,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee39/runs/ieee39_full_v1_ext_297bb456: points test atlanan = 30 x grup",
+    "beklenen": 270,
+    "gercek": 270,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee39/runs/ieee39_full_v1_ext_297bb456: points toplam",
+    "beklenen": 1800,
+    "gercek": 1800,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee39/runs/ieee39_full_v1_ext_297bb456: labels toplam",
+    "beklenen": 1550,
+    "gercek": 1550,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee39/runs/ieee39_full_v1_ext_297bb456: labels test atlanan = 25 x grup + n1_split[test]",
+    "beklenen": 232,
+    "gercek": 232,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee39/runs/ieee39_full_v1_ext_297bb456: s4_cct ed op_id kumesi = labels anahtar kumesi",
+    "beklenen": [
+     "g61_d0",
+     "g61_d0_drift0",
+     "g61_d0_loadstep1",
+     "g61_d0_loadstep2",
+     "g61_d0_loadstep3",
+     "g61_d0_n14",
+     "g61_d1",
+     "g61_d1_drift0",
+     "g61_d1_loadstep1",
+     "g61_d1_loadstep2",
+     "g61_d1_loadstep3",
+     "g61_d2",
+     "g61_d2_drift0",
+     "g61_d2_loadstep1",
+     "g61_d2_loadstep2",
+     "g61_d2_loadstep3",
+     "g61_d3",
+     "g61_d3_drift0",
+     "g61_d3_loadstep1",
+     "g61_d3_loadstep2",
+     "g61_d3_loadstep3",
+     "g61_d4",
+     "g61_d4_drift0",
+     "g61_d4_loadstep1",
+     "g61_d4_loadstep2",
+     "g61_d4_loadstep3"
+    ],
+    "gercek": [
+     "g61_d0",
+     "g61_d0_drift0",
+     "g61_d0_loadstep1",
+     "g61_d0_loadstep2",
+     "g61_d0_loadstep3",
+     "g61_d0_n14",
+     "g61_d1",
+     "g61_d1_drift0",
+     "g61_d1_loadstep1",
+     "g61_d1_loadstep2",
+     "g61_d1_loadstep3",
+     "g61_d2",
+     "g61_d2_drift0",
+     "g61_d2_loadstep1",
+     "g61_d2_loadstep2",
+     "g61_d2_loadstep3",
+     "g61_d3",
+     "g61_d3_drift0",
+     "g61_d3_loadstep1",
+     "g61_d3_loadstep2",
+     "g61_d3_loadstep3",
+     "g61_d4",
+     "g61_d4_drift0",
+     "g61_d4_loadstep1",
+     "g61_d4_loadstep2",
+     "g61_d4_loadstep3"
+    ],
+    "ok": true
+   },
+   {
+    "kontrol": "ieee39/runs/ieee39_full_v1_ext_297bb456: s4_cct cal op_id kumesi = labels anahtar kumesi",
+    "beklenen": [],
+    "gercek": [],
+    "ok": true
+   },
+   {
+    "kontrol": "ieee39/runs/ieee39_full_v1_ext_297bb456: s4_cct toplam",
+    "beklenen": 4637,
+    "gercek": 4637,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee39/runs/ieee39_full_v1_ext_297bb456: K2b oge sayisi (kosu grup sayisi)",
+    "beklenen": 60,
+    "gercek": 60,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee39/runs/ieee39_full_v1_ext_297bb456: [altkume] secilen gruplar bu kosuda ve egitim",
+    "beklenen": true,
+    "gercek": true,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee39/runs/ieee39_full_v1_ext_297bb456: [altkume] points ed yazilan = 30 x secilen grup",
+    "beklenen": 30,
+    "gercek": 30,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee39/runs/ieee39_full_v1_ext_297bb456: [altkume] labels ed G=1 kismi = 25 x secilen grup",
+    "beklenen": 25,
+    "gercek": 25,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee39/runs/ieee39_full_v1_ext_297bb456: [altkume] labels ed N-1 kismi = n1_subset (secilen gruplar)",
+    "beklenen": 1,
+    "gercek": 1,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee39/runs/ieee39_full_v1_ext_297bb456: [altkume] s4_cct ed satir <= 3 x labels ed satir ve op_id kumeleri esit",
+    "beklenen": true,
+    "gercek": true,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee39/runs/ieee39_full_v1_ext_297bb456: [altkume] points.json kalibrasyon turevi bos (yazilan satir)",
+    "beklenen": 0,
+    "gercek": 0,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee39/runs/ieee39_full_v1_ext_297bb456: [altkume] labels.json kalibrasyon turevi bos (yazilan satir)",
+    "beklenen": 0,
+    "gercek": 0,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee39/runs/ieee39_full_v1_ext_297bb456: [altkume] s4_cct.jsonl kalibrasyon turevi bos (yazilan satir)",
+    "beklenen": 0,
+    "gercek": 0,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee39: toplam nokta (veri karti)",
+    "beklenen": 3600,
+    "gercek": 3600,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee39: toplam DSA anahtari (veri karti)",
+    "beklenen": 3100,
+    "gercek": 3100,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee39/ed: G dosya sayisi (kod sinamasi altkumesi)",
+    "beklenen": 14,
+    "gercek": 14,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee39/ed: tam paket G dosya sayisi (kart D4; altkume sinamasinda bilgi)",
+    "beklenen": 630,
+    "gercek": 630,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee39/cal: G dosya sayisi (kod sinamasi altkumesi)",
+    "beklenen": 0,
+    "gercek": 0,
+    "ok": true
+   },
+   {
+    "kontrol": "ieee39/cal: tam paket G dosya sayisi (kart D4; altkume sinamasinda bilgi)",
+    "beklenen": 84,
+    "gercek": 84,
+    "ok": true
+   }
+  ],
+  "bagimsiz_kontroller": {
+   "toplam": 80,
+   "basarisiz": [],
+   "ok": true
+  },
+  "turev_satir_sayilari": {
+   "ieee14": {
+    "runs/full_v1/labels.json": {
+     "parent": 1550,
+     "train": 930,
+     "val": 233,
+     "cal": 155,
+     "test_atlanan": 232,
+     "altkume_disi": 1138,
+     "cal_yazilmayan": 155,
+     "kept_ed": 25,
+     "kept_cal": 0
+    },
+    "runs/full_v1/points.json": {
+     "parent": 1800,
+     "train": 1080,
+     "val": 270,
+     "cal": 180,
+     "test_atlanan": 270,
+     "altkume_disi": 1320,
+     "cal_yazilmayan": 180,
+     "kept_ed": 30,
+     "kept_cal": 0
+    },
+    "runs/full_v1/s4_cct.jsonl": {
+     "parent": 1550,
+     "train": 930,
+     "val": 233,
+     "cal": 155,
+     "test_atlanan": 232,
+     "altkume_disi": 1138,
+     "cal_yazilmayan": 155,
+     "kept_ed": 25,
+     "kept_cal": 0
+    },
+    "runs/full_v1/split_assignment.json": {
+     "parent": 60,
+     "train": 36,
+     "val": 9,
+     "cal": 6,
+     "test_atlanan": 9,
+     "test_karartilan": 9
+    },
+    "runs/full_v1_ext_1342feda/labels.json": {
+     "parent": 1550,
+     "train": 930,
+     "val": 233,
+     "cal": 155,
+     "test_atlanan": 232,
+     "altkume_disi": 1137,
+     "cal_yazilmayan": 155,
+     "kept_ed": 26,
+     "kept_cal": 0
+    },
+    "runs/full_v1_ext_1342feda/points.json": {
+     "parent": 1800,
+     "train": 1080,
+     "val": 270,
+     "cal": 180,
+     "test_atlanan": 270,
+     "altkume_disi": 1320,
+     "cal_yazilmayan": 180,
+     "kept_ed": 30,
+     "kept_cal": 0
+    },
+    "runs/full_v1_ext_1342feda/s4_cct.jsonl": {
+     "parent": 1550,
+     "train": 930,
+     "val": 233,
+     "cal": 155,
+     "test_atlanan": 232,
+     "altkume_disi": 1137,
+     "cal_yazilmayan": 155,
+     "kept_ed": 26,
+     "kept_cal": 0
+    },
+    "runs/full_v1_ext_1342feda/split_assignment.json": {
+     "parent": 60,
+     "train": 36,
+     "val": 9,
+     "cal": 6,
+     "test_atlanan": 9,
+     "test_karartilan": 9
+    }
+   },
+   "ieee39": {
+    "runs/ieee39_full_v1/labels.json": {
+     "parent": 1550,
+     "train": 930,
+     "val": 233,
+     "cal": 155,
+     "test_atlanan": 232,
+     "altkume_disi": 1137,
+     "cal_yazilmayan": 155,
+     "kept_ed": 26,
+     "kept_cal": 0
+    },
+    "runs/ieee39_full_v1/points.json": {
+     "parent": 1800,
+     "train": 1080,
+     "val": 270,
+     "cal": 180,
+     "test_atlanan": 270,
+     "altkume_disi": 1320,
+     "cal_yazilmayan": 180,
+     "kept_ed": 30,
+     "kept_cal": 0
+    },
+    "runs/ieee39_full_v1/s4_cct.jsonl": {
+     "parent": 4641,
+     "train": 2784,
+     "val": 698,
+     "cal": 464,
+     "test_atlanan": 695,
+     "altkume_disi": 3404,
+     "cal_yazilmayan": 464,
+     "kept_ed": 78,
+     "kept_cal": 0
+    },
+    "runs/ieee39_full_v1/split_assignment.json": {
+     "parent": 60,
+     "train": 36,
+     "val": 9,
+     "cal": 6,
+     "test_atlanan": 9,
+     "test_karartilan": 9
+    },
+    "runs/ieee39_full_v1_ext_297bb456/labels.json": {
+     "parent": 1550,
+     "train": 930,
+     "val": 233,
+     "cal": 155,
+     "test_atlanan": 232,
+     "altkume_disi": 1137,
+     "cal_yazilmayan": 155,
+     "kept_ed": 26,
+     "kept_cal": 0
+    },
+    "runs/ieee39_full_v1_ext_297bb456/points.json": {
+     "parent": 1800,
+     "train": 1080,
+     "val": 270,
+     "cal": 180,
+     "test_atlanan": 270,
+     "altkume_disi": 1320,
+     "cal_yazilmayan": 180,
+     "kept_ed": 30,
+     "kept_cal": 0
+    },
+    "runs/ieee39_full_v1_ext_297bb456/s4_cct.jsonl": {
+     "parent": 4637,
+     "train": 2784,
+     "val": 694,
+     "cal": 464,
+     "test_atlanan": 695,
+     "altkume_disi": 3400,
+     "cal_yazilmayan": 464,
+     "kept_ed": 78,
+     "kept_cal": 0
+    },
+    "runs/ieee39_full_v1_ext_297bb456/split_assignment.json": {
+     "parent": 60,
+     "train": 36,
+     "val": 9,
+     "cal": 6,
+     "test_atlanan": 9,
+     "test_karartilan": 9
+    }
+   }
+  },
+  "arsiv_girdi_ozeti": {
+   "ieee14_egitim_dogrulama.zip": {
+    "sha256": "4b4df98cb70f1fbdc31157ec556347b870f800203d07ad58878ef20623ad9d63",
+    "boyut": 7956725,
+    "girdi": 31,
+    "g_dosya": 14
+   },
+   "ieee14_kalibrasyon.zip": {
+    "sha256": "960e47701e6d3e3d1eb32ca174cd33f430dc728f53f5c928c946da7694b86b78",
+    "boyut": 25704,
+    "girdi": 17,
+    "g_dosya": 0
+   },
+   "ieee39_egitim_dogrulama.zip": {
+    "sha256": "3b145e5a44d92c7668bd39dc0df955f4c8242a506e3d901398aacc8947963bf7",
+    "boyut": 19512897,
+    "girdi": 31,
+    "g_dosya": 14
+   },
+   "ieee39_kalibrasyon.zip": {
+    "sha256": "2b7e132b50ddc24c7a6ed01a76cb3b0fcee1ad6dbc9ea61a2c092fb1d1b9cfcc",
+    "boyut": 36320,
+    "girdi": 17,
+    "g_dosya": 0
+   }
+  },
+  "constants_anahtar_sayilari": {
+   "runs/static_a_0411896d/constants.json": 50,
+   "runs/static_b_0411896d/constants.json": 50,
+   "runs/ieee39_static_a_88d748d4/constants.json": 56,
+   "runs/ieee39_static_b_88d748d4/constants.json": 56
+  },
+  "gecti": true,
+  "plan_ozeti": {
+   "ieee14": {
+    "release_toplam": 847,
+    "release_sinif": {
+     "G": 840,
+     "X": 7
+    },
+    "git_adi_gecen": {
+     "K2": 6,
+     "K2b": 2,
+     "K4": 9
+    }
+   },
+   "ieee39": {
+    "release_toplam": 1092,
+    "release_sinif": {
+     "G": 840,
+     "K2": 6,
+     "K2b": 2,
+     "K4": 7,
+     "X": 237
+    },
+    "git_adi_gecen": {
+     "K4": 2
+    }
+   }
+  }
+ },
+ "genel_gecti": true
+}

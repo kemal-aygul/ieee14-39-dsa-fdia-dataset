@@ -1,0 +1,4788 @@
+{
+ "denetci": {
+  "ad": "audit_drive_paket.py",
+  "surum": "1.0",
+  "sha256": "96ab967ab68fc72d7ca5bff39fcceb8823f5859f67de3217754d220221614e14",
+  "selftest_sha256": "b76804c25aa88445fa6f9eb8d9f76d665bf1e806575d398af6eff96942d676d1",
+  "python": "3.12.10"
+ },
+ "girdi": {
+  "pkg": "runs\\drive_paket_v1\\codetest\\gercek_cikti_2",
+  "commit_arg": "5179f41dd5ba2b413bd9b2e530767d9addc0e103",
+  "commit": "5179f41dd5ba2b413bd9b2e530767d9addc0e103",
+  "repo": "E:\\1001 projesi 2026\\ieee14-39-dsa-fdia-dataset",
+  "kip": "KISMI",
+  "kismi_grup_kapsami": {
+   "ieee14": [
+    2,
+    3
+   ],
+   "ieee39": [
+    0,
+    1
+   ]
+  },
+  "kismi_kip_notu": "D1, D4 ve D5(b) beklenen-grup kapsami listeye daraltildi; K2 turevleri listedeki gruplarin satirlariyla, K2b turevleri butun gruplarla beklenir; D5(a)/(c) yasakli (test/kal) kumeleri daraltilmaz.",
+  "profil": "varsayilan (kart degerleri)"
+ },
+ "karar": "FAIL",
+ "kontroller": {
+  "D0": {
+   "title": "Girdi butunlugu",
+   "status": "PASS",
+   "reason": "5/5 alt kontrol gecti",
+   "subchecks": [
+    {
+     "id": "bolme_dosyalari_SHA",
+     "status": "PASS",
+     "reason": "dort bolme dosyasi: disk = git(C) = kilit = FROZEN = kartin onekleri; kosu kopyalari bayt esit",
+     "counts": {
+      "dosyalar": 4
+     },
+     "examples": [
+      {
+       "path": "runs/full_v1/split_assignment.json",
+       "system": "ieee14",
+       "disk": "d7838a87589fd137fbaa03b21bb8256cc6b9410949343ffd7432d154f474399f",
+       "git_C": "d7838a87589fd137fbaa03b21bb8256cc6b9410949343ffd7432d154f474399f",
+       "kilit": "d7838a87589fd137fbaa03b21bb8256cc6b9410949343ffd7432d154f474399f",
+       "verify_locks_FROZEN": null,
+       "karti_oneki": "d7838a87",
+       "ok": true
+      },
+      {
+       "path": "on_kayit/split_assignment_ext.json",
+       "system": "ieee14",
+       "disk": "a3b6fd0d8ef3be812b24acef1f52929bdc61119159332073042572d763976dd5",
+       "git_C": "a3b6fd0d8ef3be812b24acef1f52929bdc61119159332073042572d763976dd5",
+       "kilit": "a3b6fd0d8ef3be812b24acef1f52929bdc61119159332073042572d763976dd5",
+       "verify_locks_FROZEN": null,
+       "karti_oneki": "a3b6fd0d",
+       "ok": true
+      },
+      {
+       "path": "on_kayit/split_assignment_ieee39.json",
+       "system": "ieee39",
+       "disk": "6c414cea1adae8c41b2e0360e9ed943441c25f4184d7c3b17808f1c2e9910c17",
+       "git_C": "6c414cea1adae8c41b2e0360e9ed943441c25f4184d7c3b17808f1c2e9910c17",
+       "kilit": "6c414cea1adae8c41b2e0360e9ed943441c25f4184d7c3b17808f1c2e9910c17",
+       "verify_locks_FROZEN": null,
+       "karti_oneki": "6c414cea",
+       "ok": true
+      },
+      {
+       "path": "on_kayit/split_assignment_ieee39_ext.json",
+       "system": "ieee39",
+       "disk": "0b7340f830fb90285a99600fdbe821df99481bad66acf9624da4fcb0a2505f04",
+       "git_C": "0b7340f830fb90285a99600fdbe821df99481bad66acf9624da4fcb0a2505f04",
+       "kilit": "0b7340f830fb90285a99600fdbe821df99481bad66acf9624da4fcb0a2505f04",
+       "verify_locks_FROZEN": null,
+       "karti_oneki": "0b7340f8",
+       "ok": true
+      }
+     ]
+    },
+    {
+     "id": "release_SHA_ieee14",
+     "status": "PASS",
+     "reason": "847/847 eslesti",
+     "counts": {
+      "liste": 847,
+      "eslesen": 847,
+      "eksik": 0,
+      "sha_farkli": 0
+     }
+    },
+    {
+     "id": "release_SHA_ieee39",
+     "status": "PASS",
+     "reason": "1092/1092 eslesti",
+     "counts": {
+      "liste": 1092,
+      "eslesen": 1092,
+      "eksik": 0,
+      "sha_farkli": 0
+     }
+    },
+    {
+     "id": "git_temiz_agac",
+     "status": "PASS",
+     "reason": "paket kapsamindaki 24 yolda agac temiz; C=5179f41dd5ba2b413bd9b2e530767d9addc0e103; HEAD=C",
+     "counts": {
+      "kapsam_yol": 24,
+      "kirli": 0,
+      "commit": "5179f41dd5ba2b413bd9b2e530767d9addc0e103",
+      "head": "5179f41dd5ba2b413bd9b2e530767d9addc0e103"
+     }
+    },
+    {
+     "id": "git_dosya_SHA",
+     "status": "PASS",
+     "reason": "24 dosyanin SHA'si git show icerigiyle hesaplandi; disk ile ayni",
+     "counts": {
+      "dosya": 24
+     }
+    }
+   ],
+   "counts": {}
+  },
+  "D1": {
+   "title": "Kapsam",
+   "status": "PASS",
+   "reason": "6/6 alt kontrol gecti",
+   "subchecks": [
+    {
+     "id": "tablo_ieee14",
+     "status": "PASS",
+     "reason": "toplam 847; siniflar {'G': 840, 'X': 7}",
+     "counts": {
+      "toplam": 847,
+      "siniflar": {
+       "G": 840,
+       "X": 7
+      }
+     }
+    },
+    {
+     "id": "tablo_ieee39",
+     "status": "PASS",
+     "reason": "toplam 1092; siniflar {'X': 237, 'K2': 6, 'K2b': 2, 'K4': 7, 'G': 840}",
+     "counts": {
+      "toplam": 1092,
+      "siniflar": {
+       "X": 237,
+       "K2": 6,
+       "K2b": 2,
+       "K4": 7,
+       "G": 840
+      }
+     }
+    },
+    {
+     "id": "arsivler_mevcut",
+     "status": "PASS",
+     "reason": "dort ekip arsivi acildi",
+     "counts": {
+      "arsiv": 4
+     }
+    },
+    {
+     "id": "dosya_yerinde",
+     "status": "PASS",
+     "reason": "beklenen her dosya arsivinde",
+     "counts": {
+      "ieee14_egitim_dogrulama": {
+       "beklenen": 31,
+       "bulunan": 31,
+       "eksik": 0,
+       "fazla": 0
+      },
+      "ieee14_kalibrasyon": {
+       "beklenen": 17,
+       "bulunan": 17,
+       "eksik": 0,
+       "fazla": 0
+      },
+      "ieee39_egitim_dogrulama": {
+       "beklenen": 31,
+       "bulunan": 31,
+       "eksik": 0,
+       "fazla": 0
+      },
+      "ieee39_kalibrasyon": {
+       "beklenen": 17,
+       "bulunan": 17,
+       "eksik": 0,
+       "fazla": 0
+      }
+     }
+    },
+    {
+     "id": "tablodan_turemeyen_dosya_yok",
+     "status": "PASS",
+     "reason": "fazla dosya yok",
+     "counts": {
+      "fazla": 0
+     }
+    },
+    {
+     "id": "X_ekip_arsivinde_yok",
+     "status": "PASS",
+     "reason": "X sinifi (yol, ad ve icerik SHA) hicbir ekip arsivinde yok",
+     "counts": {
+      "X_dosya": 244,
+      "isabet": 0
+     }
+    }
+   ],
+   "counts": {}
+  },
+  "D2": {
+   "title": "Bayt esitligi (G ve K4 kopyalari)",
+   "status": "PASS",
+   "reason": "4/4 alt kontrol gecti",
+   "subchecks": [
+    {
+     "id": "ieee14_egitim_dogrulama",
+     "status": "PASS",
+     "reason": "23 G/K4 kopyasi kaynakla bayt esit (SHA-256)",
+     "counts": {
+      "kopya": 23,
+      "farkli": 0
+     }
+    },
+    {
+     "id": "ieee14_kalibrasyon",
+     "status": "PASS",
+     "reason": "9 G/K4 kopyasi kaynakla bayt esit (SHA-256)",
+     "counts": {
+      "kopya": 9,
+      "farkli": 0
+     }
+    },
+    {
+     "id": "ieee39_egitim_dogrulama",
+     "status": "PASS",
+     "reason": "23 G/K4 kopyasi kaynakla bayt esit (SHA-256)",
+     "counts": {
+      "kopya": 23,
+      "farkli": 0
+     }
+    },
+    {
+     "id": "ieee39_kalibrasyon",
+     "status": "PASS",
+     "reason": "9 G/K4 kopyasi kaynakla bayt esit (SHA-256)",
+     "counts": {
+      "kopya": 9,
+      "farkli": 0
+     }
+    }
+   ],
+   "counts": {}
+  },
+  "D3": {
+   "title": "Suzme dogrulugu",
+   "status": "FAIL",
+   "reason": "turev_ieee14_egitim_dogrulama_runs/full_v1/labels.json: satir kumesi/sirasi/degeri farkli: {'beklenen': 50, 'bulunan': 1163, 'esit': False, 'eksik': 0, 'fazla': 1113, 'yinelenen': 0, 'degeri_degisen': 0, 'sira_degisti': False}; turev_ieee14_egitim_dogrulama_runs/full_v1/points.json: satir kumesi/sirasi/degeri farkli: {'beklenen': 60, 'bulunan': 1350, 'esit': False, 'eksik': 0, 'fazla': 1290, 'yinelenen': 0, 'degeri_degisen': 0, 'sira_degisti': False}; turev_ieee14_egitim_dogrulama_runs/full_v1/s4_cct.jsonl: satir kumesi/sirasi/degeri farkli: {'beklenen': 50, 'bulunan': 1163, 'esit': False, 'eksik': 0, 'fazla': 1113, 'yinelenen': 0, 'degeri_degisen': 0, 'sira_degisti': False}; turev_ieee14_egitim_dogrulama_runs/full_v1_ext_1342feda/labels.json: satir kumesi/sirasi/degeri farkli: {'beklenen': 0, 'bulunan': 1163, 'esit': False, 'eksik': 0, 'fazla': 1163, 'yinelenen': 0, 'degeri_degisen': 0, 'sira_degisti': False}; turev_ieee14_egitim_dogrulama_runs/full_v1_ext_1342feda/points.json: satir kumesi/sirasi/degeri farkli: {'beklenen': 0, 'bulunan': 1350, 'esit': False, 'eksik': 0, 'fazla': 1350, 'yinelenen': 0, 'degeri_degisen': 0, 'sira_degisti': False}; turev_ieee14_egitim_dogrulama_runs/full_v1_ext_1342feda/s4_cct.jsonl: satir kumesi/sirasi/degeri farkli: {'beklenen': 0, 'bulunan': 1163, 'esit': False, 'eksik': 0, 'fazla': 1163, 'yinelenen': 0, 'degeri_degisen': 0, 'sira_degisti': False}; turev_ieee14_kalibrasyon_runs/full_v1/labels.json: satir kumesi/sirasi/degeri farkli: {'beklen",
+   "subchecks": [
+    {
+     "id": "ebeveyn_yapi_runs/full_v1/labels.json",
+     "status": "PASS",
+     "reason": "1550 satir ayristirildi",
+     "counts": {
+      "satir": 1550
+     }
+    },
+    {
+     "id": "ebeveyn_yapi_runs/full_v1/points.json",
+     "status": "PASS",
+     "reason": "1800 satir ayristirildi",
+     "counts": {
+      "satir": 1800
+     }
+    },
+    {
+     "id": "ebeveyn_yapi_runs/full_v1/s4_cct.jsonl",
+     "status": "PASS",
+     "reason": "1550 satir ayristirildi",
+     "counts": {
+      "satir": 1550
+     }
+    },
+    {
+     "id": "ebeveyn_yapi_runs/full_v1_ext_1342feda/labels.json",
+     "status": "PASS",
+     "reason": "1550 satir ayristirildi",
+     "counts": {
+      "satir": 1550
+     }
+    },
+    {
+     "id": "ebeveyn_yapi_runs/full_v1_ext_1342feda/points.json",
+     "status": "PASS",
+     "reason": "1800 satir ayristirildi",
+     "counts": {
+      "satir": 1800
+     }
+    },
+    {
+     "id": "ebeveyn_yapi_runs/full_v1_ext_1342feda/s4_cct.jsonl",
+     "status": "PASS",
+     "reason": "1550 satir ayristirildi",
+     "counts": {
+      "satir": 1550
+     }
+    },
+    {
+     "id": "ebeveyn_yapi_runs/ieee39_full_v1/labels.json",
+     "status": "PASS",
+     "reason": "1550 satir ayristirildi",
+     "counts": {
+      "satir": 1550
+     }
+    },
+    {
+     "id": "ebeveyn_yapi_runs/ieee39_full_v1/points.json",
+     "status": "PASS",
+     "reason": "1800 satir ayristirildi",
+     "counts": {
+      "satir": 1800
+     }
+    },
+    {
+     "id": "ebeveyn_yapi_runs/ieee39_full_v1/s4_cct.jsonl",
+     "status": "PASS",
+     "reason": "4641 satir ayristirildi",
+     "counts": {
+      "satir": 4641
+     }
+    },
+    {
+     "id": "ebeveyn_yapi_runs/ieee39_full_v1_ext_297bb456/labels.json",
+     "status": "PASS",
+     "reason": "1550 satir ayristirildi",
+     "counts": {
+      "satir": 1550
+     }
+    },
+    {
+     "id": "ebeveyn_yapi_runs/ieee39_full_v1_ext_297bb456/points.json",
+     "status": "PASS",
+     "reason": "1800 satir ayristirildi",
+     "counts": {
+      "satir": 1800
+     }
+    },
+    {
+     "id": "ebeveyn_yapi_runs/ieee39_full_v1_ext_297bb456/s4_cct.jsonl",
+     "status": "PASS",
+     "reason": "4637 satir ayristirildi",
+     "counts": {
+      "satir": 4637
+     }
+    },
+    {
+     "id": "turev_ieee14_egitim_dogrulama_runs/full_v1/labels.json",
+     "status": "FAIL",
+     "reason": "satir kumesi/sirasi/degeri farkli: {'beklenen': 50, 'bulunan': 1163, 'esit': False, 'eksik': 0, 'fazla': 1113, 'yinelenen': 0, 'degeri_degisen': 0, 'sira_degisti': False}",
+     "counts": {
+      "beklenen_satir": 50,
+      "turev_satir": 1163,
+      "ebeveyn_kapsam_satir": 50,
+      "test_satiri": 0,
+      "diger_bolme_satiri": 0
+     },
+     "examples": [
+      {
+       "kimlik": "g4_d2",
+       "konum": 10,
+       "sorun": "fazla (bolme=train)"
+      },
+      {
+       "kimlik": "g4_d1",
+       "konum": 11,
+       "sorun": "fazla (bolme=train)"
+      },
+      {
+       "kimlik": "g4_d0",
+       "konum": 12,
+       "sorun": "fazla (bolme=train)"
+      },
+      {
+       "kimlik": "g4_d3",
+       "konum": 13,
+       "sorun": "fazla (bolme=train)"
+      },
+      {
+       "kimlik": "g4_d4",
+       "konum": 14,
+       "sorun": "fazla (bolme=train)"
+      }
+     ]
+    },
+    {
+     "id": "turev_ieee14_egitim_dogrulama_runs/full_v1/points.json",
+     "status": "FAIL",
+     "reason": "satir kumesi/sirasi/degeri farkli: {'beklenen': 60, 'bulunan': 1350, 'esit': False, 'eksik': 0, 'fazla': 1290, 'yinelenen': 0, 'degeri_degisen': 0, 'sira_degisti': False}",
+     "counts": {
+      "beklenen_satir": 60,
+      "turev_satir": 1350,
+      "ebeveyn_kapsam_satir": 60,
+      "test_satiri": 0,
+      "diger_bolme_satiri": 0
+     },
+     "examples": [
+      {
+       "kimlik": "g4_d0",
+       "konum": 10,
+       "sorun": "fazla (bolme=train)"
+      },
+      {
+       "kimlik": "g4_d1",
+       "konum": 11,
+       "sorun": "fazla (bolme=train)"
+      },
+      {
+       "kimlik": "g4_d2",
+       "konum": 12,
+       "sorun": "fazla (bolme=train)"
+      },
+      {
+       "kimlik": "g4_d3",
+       "konum": 13,
+       "sorun": "fazla (bolme=train)"
+      },
+      {
+       "kimlik": "g4_d4",
+       "konum": 14,
+       "sorun": "fazla (bolme=train)"
+      }
+     ]
+    },
+    {
+     "id": "turev_ieee14_egitim_dogrulama_runs/full_v1/s4_cct.jsonl",
+     "status": "FAIL",
+     "reason": "satir kumesi/sirasi/degeri farkli: {'beklenen': 50, 'bulunan': 1163, 'esit': False, 'eksik': 0, 'fazla': 1113, 'yinelenen': 0, 'degeri_degisen': 0, 'sira_degisti': False}",
+     "counts": {
+      "beklenen_satir": 50,
+      "turev_satir": 1163,
+      "ebeveyn_kapsam_satir": 50,
+      "test_satiri": 0,
+      "diger_bolme_satiri": 0
+     },
+     "examples": [
+      {
+       "kimlik": "g4_d2",
+       "konum": 10,
+       "sorun": "fazla (bolme=train)"
+      },
+      {
+       "kimlik": "g4_d1",
+       "konum": 11,
+       "sorun": "fazla (bolme=train)"
+      },
+      {
+       "kimlik": "g4_d0",
+       "konum": 12,
+       "sorun": "fazla (bolme=train)"
+      },
+      {
+       "kimlik": "g4_d3",
+       "konum": 13,
+       "sorun": "fazla (bolme=train)"
+      },
+      {
+       "kimlik": "g4_d4",
+       "konum": 14,
+       "sorun": "fazla (bolme=train)"
+      }
+     ]
+    },
+    {
+     "id": "turev_ieee14_egitim_dogrulama_runs/full_v1/split_assignment.json",
+     "status": "PASS",
+     "reason": "60 oge: train/val aynen, digerleri yalniz group_id/band/split",
+     "counts": {
+      "oge": 60,
+      "beklenen": 60,
+      "karartma_ihlali_grup": 0
+     }
+    },
+    {
+     "id": "turev_ieee14_egitim_dogrulama_runs/full_v1_ext_1342feda/labels.json",
+     "status": "FAIL",
+     "reason": "satir kumesi/sirasi/degeri farkli: {'beklenen': 0, 'bulunan': 1163, 'esit': False, 'eksik': 0, 'fazla': 1163, 'yinelenen': 0, 'degeri_degisen': 0, 'sira_degisti': False}",
+     "counts": {
+      "beklenen_satir": 0,
+      "turev_satir": 1163,
+      "ebeveyn_kapsam_satir": 0,
+      "test_satiri": 0,
+      "diger_bolme_satiri": 0
+     },
+     "examples": [
+      {
+       "kimlik": "g61_d0",
+       "konum": 0,
+       "sorun": "fazla (bolme=val)"
+      },
+      {
+       "kimlik": "g61_d4",
+       "konum": 1,
+       "sorun": "fazla (bolme=val)"
+      },
+      {
+       "kimlik": "g61_d2",
+       "konum": 2,
+       "sorun": "fazla (bolme=val)"
+      },
+      {
+       "kimlik": "g61_d3",
+       "konum": 3,
+       "sorun": "fazla (bolme=val)"
+      },
+      {
+       "kimlik": "g61_d1",
+       "konum": 4,
+       "sorun": "fazla (bolme=val)"
+      }
+     ]
+    },
+    {
+     "id": "turev_ieee14_egitim_dogrulama_runs/full_v1_ext_1342feda/points.json",
+     "status": "FAIL",
+     "reason": "satir kumesi/sirasi/degeri farkli: {'beklenen': 0, 'bulunan': 1350, 'esit': False, 'eksik': 0, 'fazla': 1350, 'yinelenen': 0, 'degeri_degisen': 0, 'sira_degisti': False}",
+     "counts": {
+      "beklenen_satir": 0,
+      "turev_satir": 1350,
+      "ebeveyn_kapsam_satir": 0,
+      "test_satiri": 0,
+      "diger_bolme_satiri": 0
+     },
+     "examples": [
+      {
+       "kimlik": "g61_d0",
+       "konum": 0,
+       "sorun": "fazla (bolme=val)"
+      },
+      {
+       "kimlik": "g61_d1",
+       "konum": 1,
+       "sorun": "fazla (bolme=val)"
+      },
+      {
+       "kimlik": "g61_d2",
+       "konum": 2,
+       "sorun": "fazla (bolme=val)"
+      },
+      {
+       "kimlik": "g61_d3",
+       "konum": 3,
+       "sorun": "fazla (bolme=val)"
+      },
+      {
+       "kimlik": "g61_d4",
+       "konum": 4,
+       "sorun": "fazla (bolme=val)"
+      }
+     ]
+    },
+    {
+     "id": "turev_ieee14_egitim_dogrulama_runs/full_v1_ext_1342feda/s4_cct.jsonl",
+     "status": "FAIL",
+     "reason": "satir kumesi/sirasi/degeri farkli: {'beklenen': 0, 'bulunan': 1163, 'esit': False, 'eksik': 0, 'fazla': 1163, 'yinelenen': 0, 'degeri_degisen': 0, 'sira_degisti': False}",
+     "counts": {
+      "beklenen_satir": 0,
+      "turev_satir": 1163,
+      "ebeveyn_kapsam_satir": 0,
+      "test_satiri": 0,
+      "diger_bolme_satiri": 0
+     },
+     "examples": [
+      {
+       "kimlik": "g61_d0",
+       "konum": 0,
+       "sorun": "fazla (bolme=val)"
+      },
+      {
+       "kimlik": "g61_d4",
+       "konum": 1,
+       "sorun": "fazla (bolme=val)"
+      },
+      {
+       "kimlik": "g61_d2",
+       "konum": 2,
+       "sorun": "fazla (bolme=val)"
+      },
+      {
+       "kimlik": "g61_d3",
+       "konum": 3,
+       "sorun": "fazla (bolme=val)"
+      },
+      {
+       "kimlik": "g61_d1",
+       "konum": 4,
+       "sorun": "fazla (bolme=val)"
+      }
+     ]
+    },
+    {
+     "id": "turev_ieee14_egitim_dogrulama_runs/full_v1_ext_1342feda/split_assignment.json",
+     "status": "PASS",
+     "reason": "60 oge: train/val aynen, digerleri yalniz group_id/band/split",
+     "counts": {
+      "oge": 60,
+      "beklenen": 60,
+      "karartma_ihlali_grup": 0
+     }
+    },
+    {
+     "id": "turev_ieee14_kalibrasyon_runs/full_v1/labels.json",
+     "status": "FAIL",
+     "reason": "satir kumesi/sirasi/degeri farkli: {'beklenen': 0, 'bulunan': 155, 'esit': False, 'eksik': 0, 'fazla': 155, 'yinelenen': 0, 'degeri_degisen': 0, 'sira_degisti': False}",
+     "counts": {
+      "beklenen_satir": 0,
+      "turev_satir": 155,
+      "ebeveyn_kapsam_satir": 50,
+      "test_satiri": 0,
+      "diger_bolme_satiri": 50
+     },
+     "examples": [
+      {
+       "kimlik": "g0_d0",
+       "konum": 0,
+       "sorun": "fazla (bolme=cal)"
+      },
+      {
+       "kimlik": "g0_d1",
+       "konum": 1,
+       "sorun": "fazla (bolme=cal)"
+      },
+      {
+       "kimlik": "g0_d2",
+       "konum": 2,
+       "sorun": "fazla (bolme=cal)"
+      },
+      {
+       "kimlik": "g0_d4",
+       "konum": 3,
+       "sorun": "fazla (bolme=cal)"
+      },
+      {
+       "kimlik": "g0_d3",
+       "konum": 4,
+       "sorun": "fazla (bolme=cal)"
+      }
+     ]
+    },
+    {
+     "id": "turev_ieee14_kalibrasyon_runs/full_v1/points.json",
+     "status": "FAIL",
+     "reason": "satir kumesi/sirasi/degeri farkli: {'beklenen': 0, 'bulunan': 180, 'esit': False, 'eksik': 0, 'fazla': 180, 'yinelenen': 0, 'degeri_degisen': 0, 'sira_degisti': False}",
+     "counts": {
+      "beklenen_satir": 0,
+      "turev_satir": 180,
+      "ebeveyn_kapsam_satir": 60,
+      "test_satiri": 0,
+      "diger_bolme_satiri": 60
+     },
+     "examples": [
+      {
+       "kimlik": "g0_d0",
+       "konum": 0,
+       "sorun": "fazla (bolme=cal)"
+      },
+      {
+       "kimlik": "g0_d1",
+       "konum": 1,
+       "sorun": "fazla (bolme=cal)"
+      },
+      {
+       "kimlik": "g0_d2",
+       "konum": 2,
+       "sorun": "fazla (bolme=cal)"
+      },
+      {
+       "kimlik": "g0_d3",
+       "konum": 3,
+       "sorun": "fazla (bolme=cal)"
+      },
+      {
+       "kimlik": "g0_d4",
+       "konum": 4,
+       "sorun": "fazla (bolme=cal)"
+      }
+     ]
+    },
+    {
+     "id": "turev_ieee14_kalibrasyon_runs/full_v1/s4_cct.jsonl",
+     "status": "FAIL",
+     "reason": "satir kumesi/sirasi/degeri farkli: {'beklenen': 0, 'bulunan': 155, 'esit': False, 'eksik': 0, 'fazla': 155, 'yinelenen': 0, 'degeri_degisen': 0, 'sira_degisti': False}",
+     "counts": {
+      "beklenen_satir": 0,
+      "turev_satir": 155,
+      "ebeveyn_kapsam_satir": 50,
+      "test_satiri": 0,
+      "diger_bolme_satiri": 50
+     },
+     "examples": [
+      {
+       "kimlik": "g0_d0",
+       "konum": 0,
+       "sorun": "fazla (bolme=cal)"
+      },
+      {
+       "kimlik": "g0_d1",
+       "konum": 1,
+       "sorun": "fazla (bolme=cal)"
+      },
+      {
+       "kimlik": "g0_d2",
+       "konum": 2,
+       "sorun": "fazla (bolme=cal)"
+      },
+      {
+       "kimlik": "g0_d4",
+       "konum": 3,
+       "sorun": "fazla (bolme=cal)"
+      },
+      {
+       "kimlik": "g0_d3",
+       "konum": 4,
+       "sorun": "fazla (bolme=cal)"
+      }
+     ]
+    },
+    {
+     "id": "turev_ieee14_kalibrasyon_runs/full_v1/split_assignment.json",
+     "status": "PASS",
+     "reason": "60 oge: train/val/cal aynen, digerleri yalniz group_id/band/split",
+     "counts": {
+      "oge": 60,
+      "beklenen": 60,
+      "karartma_ihlali_grup": 0
+     }
+    },
+    {
+     "id": "turev_ieee14_kalibrasyon_runs/full_v1_ext_1342feda/labels.json",
+     "status": "FAIL",
+     "reason": "satir kumesi/sirasi/degeri farkli: {'beklenen': 0, 'bulunan': 155, 'esit': False, 'eksik': 0, 'fazla': 155, 'yinelenen': 0, 'degeri_degisen': 0, 'sira_degisti': False}",
+     "counts": {
+      "beklenen_satir": 0,
+      "turev_satir": 155,
+      "ebeveyn_kapsam_satir": 0,
+      "test_satiri": 0,
+      "diger_bolme_satiri": 0
+     },
+     "examples": [
+      {
+       "kimlik": "g60_d2",
+       "konum": 0,
+       "sorun": "fazla (bolme=cal)"
+      },
+      {
+       "kimlik": "g60_d1",
+       "konum": 1,
+       "sorun": "fazla (bolme=cal)"
+      },
+      {
+       "kimlik": "g60_d4",
+       "konum": 2,
+       "sorun": "fazla (bolme=cal)"
+      },
+      {
+       "kimlik": "g60_d0",
+       "konum": 3,
+       "sorun": "fazla (bolme=cal)"
+      },
+      {
+       "kimlik": "g60_d3",
+       "konum": 4,
+       "sorun": "fazla (bolme=cal)"
+      }
+     ]
+    },
+    {
+     "id": "turev_ieee14_kalibrasyon_runs/full_v1_ext_1342feda/points.json",
+     "status": "FAIL",
+     "reason": "satir kumesi/sirasi/degeri farkli: {'beklenen': 0, 'bulunan': 180, 'esit': False, 'eksik': 0, 'fazla': 180, 'yinelenen': 0, 'degeri_degisen': 0, 'sira_degisti': False}",
+     "counts": {
+      "beklenen_satir": 0,
+      "turev_satir": 180,
+      "ebeveyn_kapsam_satir": 0,
+      "test_satiri": 0,
+      "diger_bolme_satiri": 0
+     },
+     "examples": [
+      {
+       "kimlik": "g60_d0",
+       "konum": 0,
+       "sorun": "fazla (bolme=cal)"
+      },
+      {
+       "kimlik": "g60_d1",
+       "konum": 1,
+       "sorun": "fazla (bolme=cal)"
+      },
+      {
+       "kimlik": "g60_d2",
+       "konum": 2,
+       "sorun": "fazla (bolme=cal)"
+      },
+      {
+       "kimlik": "g60_d3",
+       "konum": 3,
+       "sorun": "fazla (bolme=cal)"
+      },
+      {
+       "kimlik": "g60_d4",
+       "konum": 4,
+       "sorun": "fazla (bolme=cal)"
+      }
+     ]
+    },
+    {
+     "id": "turev_ieee14_kalibrasyon_runs/full_v1_ext_1342feda/s4_cct.jsonl",
+     "status": "FAIL",
+     "reason": "satir kumesi/sirasi/degeri farkli: {'beklenen': 0, 'bulunan': 155, 'esit': False, 'eksik': 0, 'fazla': 155, 'yinelenen': 0, 'degeri_degisen': 0, 'sira_degisti': False}",
+     "counts": {
+      "beklenen_satir": 0,
+      "turev_satir": 155,
+      "ebeveyn_kapsam_satir": 0,
+      "test_satiri": 0,
+      "diger_bolme_satiri": 0
+     },
+     "examples": [
+      {
+       "kimlik": "g60_d2",
+       "konum": 0,
+       "sorun": "fazla (bolme=cal)"
+      },
+      {
+       "kimlik": "g60_d1",
+       "konum": 1,
+       "sorun": "fazla (bolme=cal)"
+      },
+      {
+       "kimlik": "g60_d4",
+       "konum": 2,
+       "sorun": "fazla (bolme=cal)"
+      },
+      {
+       "kimlik": "g60_d0",
+       "konum": 3,
+       "sorun": "fazla (bolme=cal)"
+      },
+      {
+       "kimlik": "g60_d3",
+       "konum": 4,
+       "sorun": "fazla (bolme=cal)"
+      }
+     ]
+    },
+    {
+     "id": "turev_ieee14_kalibrasyon_runs/full_v1_ext_1342feda/split_assignment.json",
+     "status": "PASS",
+     "reason": "60 oge: train/val/cal aynen, digerleri yalniz group_id/band/split",
+     "counts": {
+      "oge": 60,
+      "beklenen": 60,
+      "karartma_ihlali_grup": 0
+     }
+    },
+    {
+     "id": "turev_ieee39_egitim_dogrulama_runs/ieee39_full_v1/labels.json",
+     "status": "FAIL",
+     "reason": "satir kumesi/sirasi/degeri farkli: {'beklenen': 52, 'bulunan': 1163, 'esit': False, 'eksik': 0, 'fazla': 1111, 'yinelenen': 0, 'degeri_degisen': 0, 'sira_degisti': False}",
+     "counts": {
+      "beklenen_satir": 52,
+      "turev_satir": 1163,
+      "ebeveyn_kapsam_satir": 52,
+      "test_satiri": 0,
+      "diger_bolme_satiri": 0
+     },
+     "examples": [
+      {
+       "kimlik": "g2_d0",
+       "konum": 10,
+       "sorun": "fazla (bolme=val)"
+      },
+      {
+       "kimlik": "g2_d1",
+       "konum": 11,
+       "sorun": "fazla (bolme=val)"
+      },
+      {
+       "kimlik": "g2_d2",
+       "konum": 12,
+       "sorun": "fazla (bolme=val)"
+      },
+      {
+       "kimlik": "g2_d3",
+       "konum": 13,
+       "sorun": "fazla (bolme=val)"
+      },
+      {
+       "kimlik": "g2_d4",
+       "konum": 14,
+       "sorun": "fazla (bolme=val)"
+      }
+     ]
+    },
+    {
+     "id": "turev_ieee39_egitim_dogrulama_runs/ieee39_full_v1/points.json",
+     "status": "FAIL",
+     "reason": "satir kumesi/sirasi/degeri farkli: {'beklenen': 60, 'bulunan': 1350, 'esit': False, 'eksik': 0, 'fazla': 1290, 'yinelenen': 0, 'degeri_degisen': 0, 'sira_degisti': False}",
+     "counts": {
+      "beklenen_satir": 60,
+      "turev_satir": 1350,
+      "ebeveyn_kapsam_satir": 60,
+      "test_satiri": 0,
+      "diger_bolme_satiri": 0
+     },
+     "examples": [
+      {
+       "kimlik": "g2_d0",
+       "konum": 10,
+       "sorun": "fazla (bolme=val)"
+      },
+      {
+       "kimlik": "g2_d1",
+       "konum": 11,
+       "sorun": "fazla (bolme=val)"
+      },
+      {
+       "kimlik": "g2_d2",
+       "konum": 12,
+       "sorun": "fazla (bolme=val)"
+      },
+      {
+       "kimlik": "g2_d3",
+       "konum": 13,
+       "sorun": "fazla (bolme=val)"
+      },
+      {
+       "kimlik": "g2_d4",
+       "konum": 14,
+       "sorun": "fazla (bolme=val)"
+      }
+     ]
+    },
+    {
+     "id": "turev_ieee39_egitim_dogrulama_runs/ieee39_full_v1/s4_cct.jsonl",
+     "status": "FAIL",
+     "reason": "satir kumesi/sirasi/degeri farkli: {'beklenen': 155, 'bulunan': 3482, 'esit': False, 'eksik': 0, 'fazla': 3327, 'yinelenen': 0, 'degeri_degisen': 0, 'sira_degisti': False}",
+     "counts": {
+      "beklenen_satir": 155,
+      "turev_satir": 3482,
+      "ebeveyn_kapsam_satir": 155,
+      "test_satiri": 0,
+      "diger_bolme_satiri": 0
+     },
+     "examples": [
+      {
+       "kimlik": "g2_d0|Line_4@2",
+       "konum": 30,
+       "sorun": "fazla (bolme=val)"
+      },
+      {
+       "kimlik": "g2_d0|Line_11@6",
+       "konum": 31,
+       "sorun": "fazla (bolme=val)"
+      },
+      {
+       "kimlik": "g2_d0|Line_17@10",
+       "konum": 32,
+       "sorun": "fazla (bolme=val)"
+      },
+      {
+       "kimlik": "g2_d1|Line_11@6",
+       "konum": 33,
+       "sorun": "fazla (bolme=val)"
+      },
+      {
+       "kimlik": "g2_d1|Line_17@10",
+       "konum": 34,
+       "sorun": "fazla (bolme=val)"
+      }
+     ]
+    },
+    {
+     "id": "turev_ieee39_egitim_dogrulama_runs/ieee39_full_v1/split_assignment.json",
+     "status": "PASS",
+     "reason": "60 oge: train/val aynen, digerleri yalniz group_id/band/split",
+     "counts": {
+      "oge": 60,
+      "beklenen": 60,
+      "karartma_ihlali_grup": 0
+     }
+    },
+    {
+     "id": "turev_ieee39_egitim_dogrulama_runs/ieee39_full_v1_ext_297bb456/labels.json",
+     "status": "FAIL",
+     "reason": "satir kumesi/sirasi/degeri farkli: {'beklenen': 0, 'bulunan': 1163, 'esit': False, 'eksik': 0, 'fazla': 1163, 'yinelenen': 0, 'degeri_degisen': 0, 'sira_degisti': False}",
+     "counts": {
+      "beklenen_satir": 0,
+      "turev_satir": 1163,
+      "ebeveyn_kapsam_satir": 0,
+      "test_satiri": 0,
+      "diger_bolme_satiri": 0
+     },
+     "examples": [
+      {
+       "kimlik": "g61_d0",
+       "konum": 0,
+       "sorun": "fazla (bolme=train)"
+      },
+      {
+       "kimlik": "g61_d1",
+       "konum": 1,
+       "sorun": "fazla (bolme=train)"
+      },
+      {
+       "kimlik": "g61_d2",
+       "konum": 2,
+       "sorun": "fazla (bolme=train)"
+      },
+      {
+       "kimlik": "g61_d3",
+       "konum": 3,
+       "sorun": "fazla (bolme=train)"
+      },
+      {
+       "kimlik": "g61_d4",
+       "konum": 4,
+       "sorun": "fazla (bolme=train)"
+      }
+     ]
+    },
+    {
+     "id": "turev_ieee39_egitim_dogrulama_runs/ieee39_full_v1_ext_297bb456/points.json",
+     "status": "FAIL",
+     "reason": "satir kumesi/sirasi/degeri farkli: {'beklenen': 0, 'bulunan': 1350, 'esit': False, 'eksik': 0, 'fazla': 1350, 'yinelenen': 0, 'degeri_degisen': 0, 'sira_degisti': False}",
+     "counts": {
+      "beklenen_satir": 0,
+      "turev_satir": 1350,
+      "ebeveyn_kapsam_satir": 0,
+      "test_satiri": 0,
+      "diger_bolme_satiri": 0
+     },
+     "examples": [
+      {
+       "kimlik": "g61_d0",
+       "konum": 0,
+       "sorun": "fazla (bolme=train)"
+      },
+      {
+       "kimlik": "g61_d1",
+       "konum": 1,
+       "sorun": "fazla (bolme=train)"
+      },
+      {
+       "kimlik": "g61_d2",
+       "konum": 2,
+       "sorun": "fazla (bolme=train)"
+      },
+      {
+       "kimlik": "g61_d3",
+       "konum": 3,
+       "sorun": "fazla (bolme=train)"
+      },
+      {
+       "kimlik": "g61_d4",
+       "konum": 4,
+       "sorun": "fazla (bolme=train)"
+      }
+     ]
+    },
+    {
+     "id": "turev_ieee39_egitim_dogrulama_runs/ieee39_full_v1_ext_297bb456/s4_cct.jsonl",
+     "status": "FAIL",
+     "reason": "satir kumesi/sirasi/degeri farkli: {'beklenen': 0, 'bulunan': 3478, 'esit': False, 'eksik': 0, 'fazla': 3478, 'yinelenen': 0, 'degeri_degisen': 0, 'sira_degisti': False}",
+     "counts": {
+      "beklenen_satir": 0,
+      "turev_satir": 3478,
+      "ebeveyn_kapsam_satir": 0,
+      "test_satiri": 0,
+      "diger_bolme_satiri": 0
+     },
+     "examples": [
+      {
+       "kimlik": "g61_d0|Line_4@2",
+       "konum": 0,
+       "sorun": "fazla (bolme=train)"
+      },
+      {
+       "kimlik": "g61_d0|Line_17@10",
+       "konum": 1,
+       "sorun": "fazla (bolme=train)"
+      },
+      {
+       "kimlik": "g61_d1|Line_4@2",
+       "konum": 2,
+       "sorun": "fazla (bolme=train)"
+      },
+      {
+       "kimlik": "g61_d0|Line_11@6",
+       "konum": 3,
+       "sorun": "fazla (bolme=train)"
+      },
+      {
+       "kimlik": "g61_d1|Line_11@6",
+       "konum": 4,
+       "sorun": "fazla (bolme=train)"
+      }
+     ]
+    },
+    {
+     "id": "turev_ieee39_egitim_dogrulama_runs/ieee39_full_v1_ext_297bb456/split_assignment.json",
+     "status": "PASS",
+     "reason": "60 oge: train/val aynen, digerleri yalniz group_id/band/split",
+     "counts": {
+      "oge": 60,
+      "beklenen": 60,
+      "karartma_ihlali_grup": 0
+     }
+    },
+    {
+     "id": "turev_ieee39_kalibrasyon_runs/ieee39_full_v1/labels.json",
+     "status": "FAIL",
+     "reason": "satir kumesi/sirasi/degeri farkli: {'beklenen': 0, 'bulunan': 155, 'esit': False, 'eksik': 0, 'fazla': 155, 'yinelenen': 0, 'degeri_degisen': 0, 'sira_degisti': False}",
+     "counts": {
+      "beklenen_satir": 0,
+      "turev_satir": 155,
+      "ebeveyn_kapsam_satir": 52,
+      "test_satiri": 0,
+      "diger_bolme_satiri": 52
+     },
+     "examples": [
+      {
+       "kimlik": "g11_d0",
+       "konum": 0,
+       "sorun": "fazla (bolme=cal)"
+      },
+      {
+       "kimlik": "g11_d1",
+       "konum": 1,
+       "sorun": "fazla (bolme=cal)"
+      },
+      {
+       "kimlik": "g11_d2",
+       "konum": 2,
+       "sorun": "fazla (bolme=cal)"
+      },
+      {
+       "kimlik": "g11_d3",
+       "konum": 3,
+       "sorun": "fazla (bolme=cal)"
+      },
+      {
+       "kimlik": "g11_d4",
+       "konum": 4,
+       "sorun": "fazla (bolme=cal)"
+      }
+     ]
+    },
+    {
+     "id": "turev_ieee39_kalibrasyon_runs/ieee39_full_v1/points.json",
+     "status": "FAIL",
+     "reason": "satir kumesi/sirasi/degeri farkli: {'beklenen': 0, 'bulunan': 180, 'esit': False, 'eksik': 0, 'fazla': 180, 'yinelenen': 0, 'degeri_degisen': 0, 'sira_degisti': False}",
+     "counts": {
+      "beklenen_satir": 0,
+      "turev_satir": 180,
+      "ebeveyn_kapsam_satir": 60,
+      "test_satiri": 0,
+      "diger_bolme_satiri": 60
+     },
+     "examples": [
+      {
+       "kimlik": "g11_d0",
+       "konum": 0,
+       "sorun": "fazla (bolme=cal)"
+      },
+      {
+       "kimlik": "g11_d1",
+       "konum": 1,
+       "sorun": "fazla (bolme=cal)"
+      },
+      {
+       "kimlik": "g11_d2",
+       "konum": 2,
+       "sorun": "fazla (bolme=cal)"
+      },
+      {
+       "kimlik": "g11_d3",
+       "konum": 3,
+       "sorun": "fazla (bolme=cal)"
+      },
+      {
+       "kimlik": "g11_d4",
+       "konum": 4,
+       "sorun": "fazla (bolme=cal)"
+      }
+     ]
+    },
+    {
+     "id": "turev_ieee39_kalibrasyon_runs/ieee39_full_v1/s4_cct.jsonl",
+     "status": "FAIL",
+     "reason": "satir kumesi/sirasi/degeri farkli: {'beklenen': 0, 'bulunan': 464, 'esit': False, 'eksik': 0, 'fazla': 464, 'yinelenen': 0, 'degeri_degisen': 0, 'sira_degisti': False}",
+     "counts": {
+      "beklenen_satir": 0,
+      "turev_satir": 464,
+      "ebeveyn_kapsam_satir": 155,
+      "test_satiri": 0,
+      "diger_bolme_satiri": 155
+     },
+     "examples": [
+      {
+       "kimlik": "g11_d0|Line_4@2",
+       "konum": 0,
+       "sorun": "fazla (bolme=cal)"
+      },
+      {
+       "kimlik": "g11_d0|Line_17@10",
+       "konum": 1,
+       "sorun": "fazla (bolme=cal)"
+      },
+      {
+       "kimlik": "g11_d1|Line_4@2",
+       "konum": 2,
+       "sorun": "fazla (bolme=cal)"
+      },
+      {
+       "kimlik": "g11_d0|Line_11@6",
+       "konum": 3,
+       "sorun": "fazla (bolme=cal)"
+      },
+      {
+       "kimlik": "g11_d1|Line_11@6",
+       "konum": 4,
+       "sorun": "fazla (bolme=cal)"
+      }
+     ]
+    },
+    {
+     "id": "turev_ieee39_kalibrasyon_runs/ieee39_full_v1/split_assignment.json",
+     "status": "PASS",
+     "reason": "60 oge: train/val/cal aynen, digerleri yalniz group_id/band/split",
+     "counts": {
+      "oge": 60,
+      "beklenen": 60,
+      "karartma_ihlali_grup": 0
+     }
+    },
+    {
+     "id": "turev_ieee39_kalibrasyon_runs/ieee39_full_v1_ext_297bb456/labels.json",
+     "status": "FAIL",
+     "reason": "satir kumesi/sirasi/degeri farkli: {'beklenen': 0, 'bulunan': 155, 'esit': False, 'eksik': 0, 'fazla': 155, 'yinelenen': 0, 'degeri_degisen': 0, 'sira_degisti': False}",
+     "counts": {
+      "beklenen_satir": 0,
+      "turev_satir": 155,
+      "ebeveyn_kapsam_satir": 0,
+      "test_satiri": 0,
+      "diger_bolme_satiri": 0
+     },
+     "examples": [
+      {
+       "kimlik": "g67_d0",
+       "konum": 0,
+       "sorun": "fazla (bolme=cal)"
+      },
+      {
+       "kimlik": "g67_d1",
+       "konum": 1,
+       "sorun": "fazla (bolme=cal)"
+      },
+      {
+       "kimlik": "g67_d2",
+       "konum": 2,
+       "sorun": "fazla (bolme=cal)"
+      },
+      {
+       "kimlik": "g67_d3",
+       "konum": 3,
+       "sorun": "fazla (bolme=cal)"
+      },
+      {
+       "kimlik": "g67_d4",
+       "konum": 4,
+       "sorun": "fazla (bolme=cal)"
+      }
+     ]
+    },
+    {
+     "id": "turev_ieee39_kalibrasyon_runs/ieee39_full_v1_ext_297bb456/points.json",
+     "status": "FAIL",
+     "reason": "satir kumesi/sirasi/degeri farkli: {'beklenen': 0, 'bulunan': 180, 'esit': False, 'eksik': 0, 'fazla': 180, 'yinelenen': 0, 'degeri_degisen': 0, 'sira_degisti': False}",
+     "counts": {
+      "beklenen_satir": 0,
+      "turev_satir": 180,
+      "ebeveyn_kapsam_satir": 0,
+      "test_satiri": 0,
+      "diger_bolme_satiri": 0
+     },
+     "examples": [
+      {
+       "kimlik": "g67_d0",
+       "konum": 0,
+       "sorun": "fazla (bolme=cal)"
+      },
+      {
+       "kimlik": "g67_d1",
+       "konum": 1,
+       "sorun": "fazla (bolme=cal)"
+      },
+      {
+       "kimlik": "g67_d2",
+       "konum": 2,
+       "sorun": "fazla (bolme=cal)"
+      },
+      {
+       "kimlik": "g67_d3",
+       "konum": 3,
+       "sorun": "fazla (bolme=cal)"
+      },
+      {
+       "kimlik": "g67_d4",
+       "konum": 4,
+       "sorun": "fazla (bolme=cal)"
+      }
+     ]
+    },
+    {
+     "id": "turev_ieee39_kalibrasyon_runs/ieee39_full_v1_ext_297bb456/s4_cct.jsonl",
+     "status": "FAIL",
+     "reason": "satir kumesi/sirasi/degeri farkli: {'beklenen': 0, 'bulunan': 464, 'esit': False, 'eksik': 0, 'fazla': 464, 'yinelenen': 0, 'degeri_degisen': 0, 'sira_degisti': False}",
+     "counts": {
+      "beklenen_satir": 0,
+      "turev_satir": 464,
+      "ebeveyn_kapsam_satir": 0,
+      "test_satiri": 0,
+      "diger_bolme_satiri": 0
+     },
+     "examples": [
+      {
+       "kimlik": "g67_d0|Line_4@2",
+       "konum": 0,
+       "sorun": "fazla (bolme=cal)"
+      },
+      {
+       "kimlik": "g67_d0|Line_11@6",
+       "konum": 1,
+       "sorun": "fazla (bolme=cal)"
+      },
+      {
+       "kimlik": "g67_d0|Line_17@10",
+       "konum": 2,
+       "sorun": "fazla (bolme=cal)"
+      },
+      {
+       "kimlik": "g67_d1|Line_4@2",
+       "konum": 3,
+       "sorun": "fazla (bolme=cal)"
+      },
+      {
+       "kimlik": "g67_d1|Line_11@6",
+       "konum": 4,
+       "sorun": "fazla (bolme=cal)"
+      }
+     ]
+    },
+    {
+     "id": "turev_ieee39_kalibrasyon_runs/ieee39_full_v1_ext_297bb456/split_assignment.json",
+     "status": "PASS",
+     "reason": "60 oge: train/val/cal aynen, digerleri yalniz group_id/band/split",
+     "counts": {
+      "oge": 60,
+      "beklenen": 60,
+      "karartma_ihlali_grup": 0
+     }
+    },
+    {
+     "id": "test_sayisi_runs/full_v1/labels.json",
+     "status": "FAIL",
+     "reason": "ebeveyn(kapsam) 50 - turevler 1163 - 155 = -1268 != test 0",
+     "counts": {
+      "ebeveyn_kapsam": 50,
+      "tv_turev": 1163,
+      "cal_turev": 155,
+      "test_satiri": 0
+     }
+    },
+    {
+     "id": "test_sayisi_runs/full_v1/points.json",
+     "status": "FAIL",
+     "reason": "ebeveyn(kapsam) 60 - turevler 1350 - 180 = -1470 != test 0",
+     "counts": {
+      "ebeveyn_kapsam": 60,
+      "tv_turev": 1350,
+      "cal_turev": 180,
+      "test_satiri": 0
+     }
+    },
+    {
+     "id": "test_sayisi_runs/full_v1/s4_cct.jsonl",
+     "status": "FAIL",
+     "reason": "ebeveyn(kapsam) 50 - turevler 1163 - 155 = -1268 != test 0",
+     "counts": {
+      "ebeveyn_kapsam": 50,
+      "tv_turev": 1163,
+      "cal_turev": 155,
+      "test_satiri": 0
+     }
+    },
+    {
+     "id": "test_sayisi_runs/full_v1_ext_1342feda/labels.json",
+     "status": "FAIL",
+     "reason": "ebeveyn(kapsam) 0 - turevler 1163 - 155 = -1318 != test 0",
+     "counts": {
+      "ebeveyn_kapsam": 0,
+      "tv_turev": 1163,
+      "cal_turev": 155,
+      "test_satiri": 0
+     }
+    },
+    {
+     "id": "test_sayisi_runs/full_v1_ext_1342feda/points.json",
+     "status": "FAIL",
+     "reason": "ebeveyn(kapsam) 0 - turevler 1350 - 180 = -1530 != test 0",
+     "counts": {
+      "ebeveyn_kapsam": 0,
+      "tv_turev": 1350,
+      "cal_turev": 180,
+      "test_satiri": 0
+     }
+    },
+    {
+     "id": "test_sayisi_runs/full_v1_ext_1342feda/s4_cct.jsonl",
+     "status": "FAIL",
+     "reason": "ebeveyn(kapsam) 0 - turevler 1163 - 155 = -1318 != test 0",
+     "counts": {
+      "ebeveyn_kapsam": 0,
+      "tv_turev": 1163,
+      "cal_turev": 155,
+      "test_satiri": 0
+     }
+    },
+    {
+     "id": "test_sayisi_runs/ieee39_full_v1/labels.json",
+     "status": "FAIL",
+     "reason": "ebeveyn(kapsam) 52 - turevler 1163 - 155 = -1266 != test 0",
+     "counts": {
+      "ebeveyn_kapsam": 52,
+      "tv_turev": 1163,
+      "cal_turev": 155,
+      "test_satiri": 0
+     }
+    },
+    {
+     "id": "test_sayisi_runs/ieee39_full_v1/points.json",
+     "status": "FAIL",
+     "reason": "ebeveyn(kapsam) 60 - turevler 1350 - 180 = -1470 != test 0",
+     "counts": {
+      "ebeveyn_kapsam": 60,
+      "tv_turev": 1350,
+      "cal_turev": 180,
+      "test_satiri": 0
+     }
+    },
+    {
+     "id": "test_sayisi_runs/ieee39_full_v1/s4_cct.jsonl",
+     "status": "FAIL",
+     "reason": "ebeveyn(kapsam) 155 - turevler 3482 - 464 = -3791 != test 0",
+     "counts": {
+      "ebeveyn_kapsam": 155,
+      "tv_turev": 3482,
+      "cal_turev": 464,
+      "test_satiri": 0
+     }
+    },
+    {
+     "id": "test_sayisi_runs/ieee39_full_v1_ext_297bb456/labels.json",
+     "status": "FAIL",
+     "reason": "ebeveyn(kapsam) 0 - turevler 1163 - 155 = -1318 != test 0",
+     "counts": {
+      "ebeveyn_kapsam": 0,
+      "tv_turev": 1163,
+      "cal_turev": 155,
+      "test_satiri": 0
+     }
+    },
+    {
+     "id": "test_sayisi_runs/ieee39_full_v1_ext_297bb456/points.json",
+     "status": "FAIL",
+     "reason": "ebeveyn(kapsam) 0 - turevler 1350 - 180 = -1530 != test 0",
+     "counts": {
+      "ebeveyn_kapsam": 0,
+      "tv_turev": 1350,
+      "cal_turev": 180,
+      "test_satiri": 0
+     }
+    },
+    {
+     "id": "test_sayisi_runs/ieee39_full_v1_ext_297bb456/s4_cct.jsonl",
+     "status": "FAIL",
+     "reason": "ebeveyn(kapsam) 0 - turevler 3478 - 464 = -3942 != test 0",
+     "counts": {
+      "ebeveyn_kapsam": 0,
+      "tv_turev": 3478,
+      "cal_turev": 464,
+      "test_satiri": 0
+     }
+    }
+   ],
+   "counts": {}
+  },
+  "D4": {
+   "title": "Sayim tutarliligi",
+   "status": "FAIL",
+   "reason": "turev_sayim_ieee14_egitim_dogrulama_runs/full_v1/labels.json: 1163 != 50 (25 x 2 + N-1 0); turev_sayim_ieee14_egitim_dogrulama_runs/full_v1/points.json: 1350 != 60 (30 x 2); turev_sayim_ieee14_egitim_dogrulama_runs/full_v1_ext_1342feda/labels.json: 1163 != 0 (25 x 0 + N-1 0); turev_sayim_ieee14_egitim_dogrulama_runs/full_v1_ext_1342feda/points.json: 1350 != 0 (30 x 0); turev_sayim_ieee14_kalibrasyon_runs/full_v1/labels.json: 155 != 0 (25 x 0 + N-1 0); turev_sayim_ieee14_kalibrasyon_runs/full_v1/points.json: 180 != 0 (30 x 0); turev_sayim_ieee14_kalibrasyon_runs/full_v1_ext_1342feda/labels.json: 155 != 0 (25 x 0 + N-1 0); turev_sayim_ieee14_kalibrasyon_runs/full_v1_ext_1342feda/points.json: 180 != 0 (30 x 0); turev_sayim_ieee39_egitim_dogrulama_runs/ieee39_full_v1/labels.json: 1163 != 52 (25 x 2 + N-1 2); turev_sayim_ieee39_egitim_dogrulama_runs/ieee39_full_v1/points.json: 1350 != 60 (30 x 2); turev_sayim_ieee39_egitim_dogrulama_runs/ieee39_full_v1/s4_cct.jsonl: 3482 != 155 (ebeveyn bolme sayimi); turev_sayim_ieee39_egitim_dogrulama_runs/ieee39_full_v1_ext_297bb456/labels.json: 1163 != 0 (25 x 0 + N-1 0); turev_sayim_ieee39_egitim_dogrulama_runs/ieee39_full_v1_ext_297bb456/points.json: 1350 != 0 (30 x 0); turev_sayim_ieee39_egitim_dogrulama_runs/ieee39_full_v1_ext_297bb456/s4_cct.jsonl: 3478 != 0 (ebeveyn bolme sayimi); turev_sayim_ieee39_kalibrasyon_runs/ieee39_full_v1/labels.json: 155 != 0 (25 x 0 + N-1 0); turev_sayim_ieee39_kalibrasyon_runs/ieee39_full_v1/points.json: 180 ",
+   "subchecks": [
+    {
+     "id": "ebeveyn_sayim_runs/full_v1",
+     "status": "PASS",
+     "reason": "points/labels/s4_cct sayilari kartla tutuyor",
+     "counts": {
+      "points": 1800,
+      "labels": 1550,
+      "labels_G1": 1500,
+      "labels_N1": 50,
+      "s4_cct": 1550
+     }
+    },
+    {
+     "id": "ebeveyn_sayim_runs/full_v1_ext_1342feda",
+     "status": "PASS",
+     "reason": "points/labels/s4_cct sayilari kartla tutuyor",
+     "counts": {
+      "points": 1800,
+      "labels": 1550,
+      "labels_G1": 1500,
+      "labels_N1": 50,
+      "s4_cct": 1550
+     }
+    },
+    {
+     "id": "sistem_toplam_ieee14",
+     "status": "PASS",
+     "reason": "nokta 3600, DSA anahtari 3100",
+     "counts": {
+      "points": 3600,
+      "labels": 3100
+     }
+    },
+    {
+     "id": "bolme_sayilari_ieee14",
+     "status": "PASS",
+     "reason": "{'cal': 12, 'test': 18, 'train': 72, 'val': 18}",
+     "counts": {
+      "cal": 12,
+      "test": 18,
+      "train": 72,
+      "val": 18
+     }
+    },
+    {
+     "id": "ebeveyn_sayim_runs/ieee39_full_v1",
+     "status": "PASS",
+     "reason": "points/labels/s4_cct sayilari kartla tutuyor",
+     "counts": {
+      "points": 1800,
+      "labels": 1550,
+      "labels_G1": 1500,
+      "labels_N1": 50,
+      "s4_cct": 4641
+     }
+    },
+    {
+     "id": "ebeveyn_sayim_runs/ieee39_full_v1_ext_297bb456",
+     "status": "PASS",
+     "reason": "points/labels/s4_cct sayilari kartla tutuyor",
+     "counts": {
+      "points": 1800,
+      "labels": 1550,
+      "labels_G1": 1500,
+      "labels_N1": 50,
+      "s4_cct": 4637
+     }
+    },
+    {
+     "id": "sistem_toplam_ieee39",
+     "status": "PASS",
+     "reason": "nokta 3600, DSA anahtari 3100",
+     "counts": {
+      "points": 3600,
+      "labels": 3100
+     }
+    },
+    {
+     "id": "bolme_sayilari_ieee39",
+     "status": "PASS",
+     "reason": "{'train': 72, 'val': 18, 'cal': 12, 'test': 18}",
+     "counts": {
+      "train": 72,
+      "val": 18,
+      "cal": 12,
+      "test": 18
+     }
+    },
+    {
+     "id": "turev_sayim_ieee14_egitim_dogrulama_runs/full_v1/labels.json",
+     "status": "FAIL",
+     "reason": "1163 != 50 (25 x 2 + N-1 0)",
+     "counts": {
+      "bulunan": 1163,
+      "beklenen": 50
+     }
+    },
+    {
+     "id": "turev_sayim_ieee14_egitim_dogrulama_runs/full_v1/points.json",
+     "status": "FAIL",
+     "reason": "1350 != 60 (30 x 2)",
+     "counts": {
+      "bulunan": 1350,
+      "beklenen": 60
+     }
+    },
+    {
+     "id": "turev_sayim_ieee14_egitim_dogrulama_runs/full_v1/split_assignment.json",
+     "status": "PASS",
+     "reason": "60 == 60",
+     "counts": {
+      "bulunan": 60,
+      "beklenen": 60
+     }
+    },
+    {
+     "id": "turev_sayim_ieee14_egitim_dogrulama_runs/full_v1_ext_1342feda/labels.json",
+     "status": "FAIL",
+     "reason": "1163 != 0 (25 x 0 + N-1 0)",
+     "counts": {
+      "bulunan": 1163,
+      "beklenen": 0
+     }
+    },
+    {
+     "id": "turev_sayim_ieee14_egitim_dogrulama_runs/full_v1_ext_1342feda/points.json",
+     "status": "FAIL",
+     "reason": "1350 != 0 (30 x 0)",
+     "counts": {
+      "bulunan": 1350,
+      "beklenen": 0
+     }
+    },
+    {
+     "id": "turev_sayim_ieee14_egitim_dogrulama_runs/full_v1_ext_1342feda/split_assignment.json",
+     "status": "PASS",
+     "reason": "60 == 60",
+     "counts": {
+      "bulunan": 60,
+      "beklenen": 60
+     }
+    },
+    {
+     "id": "turev_sayim_ieee14_kalibrasyon_runs/full_v1/labels.json",
+     "status": "FAIL",
+     "reason": "155 != 0 (25 x 0 + N-1 0)",
+     "counts": {
+      "bulunan": 155,
+      "beklenen": 0
+     }
+    },
+    {
+     "id": "turev_sayim_ieee14_kalibrasyon_runs/full_v1/points.json",
+     "status": "FAIL",
+     "reason": "180 != 0 (30 x 0)",
+     "counts": {
+      "bulunan": 180,
+      "beklenen": 0
+     }
+    },
+    {
+     "id": "turev_sayim_ieee14_kalibrasyon_runs/full_v1/split_assignment.json",
+     "status": "PASS",
+     "reason": "60 == 60",
+     "counts": {
+      "bulunan": 60,
+      "beklenen": 60
+     }
+    },
+    {
+     "id": "turev_sayim_ieee14_kalibrasyon_runs/full_v1_ext_1342feda/labels.json",
+     "status": "FAIL",
+     "reason": "155 != 0 (25 x 0 + N-1 0)",
+     "counts": {
+      "bulunan": 155,
+      "beklenen": 0
+     }
+    },
+    {
+     "id": "turev_sayim_ieee14_kalibrasyon_runs/full_v1_ext_1342feda/points.json",
+     "status": "FAIL",
+     "reason": "180 != 0 (30 x 0)",
+     "counts": {
+      "bulunan": 180,
+      "beklenen": 0
+     }
+    },
+    {
+     "id": "turev_sayim_ieee14_kalibrasyon_runs/full_v1_ext_1342feda/split_assignment.json",
+     "status": "PASS",
+     "reason": "60 == 60",
+     "counts": {
+      "bulunan": 60,
+      "beklenen": 60
+     }
+    },
+    {
+     "id": "turev_sayim_ieee39_egitim_dogrulama_runs/ieee39_full_v1/labels.json",
+     "status": "FAIL",
+     "reason": "1163 != 52 (25 x 2 + N-1 2)",
+     "counts": {
+      "bulunan": 1163,
+      "beklenen": 52
+     }
+    },
+    {
+     "id": "turev_sayim_ieee39_egitim_dogrulama_runs/ieee39_full_v1/points.json",
+     "status": "FAIL",
+     "reason": "1350 != 60 (30 x 2)",
+     "counts": {
+      "bulunan": 1350,
+      "beklenen": 60
+     }
+    },
+    {
+     "id": "turev_sayim_ieee39_egitim_dogrulama_runs/ieee39_full_v1/s4_cct.jsonl",
+     "status": "FAIL",
+     "reason": "3482 != 155 (ebeveyn bolme sayimi)",
+     "counts": {
+      "bulunan": 3482,
+      "beklenen": 155
+     }
+    },
+    {
+     "id": "turev_sayim_ieee39_egitim_dogrulama_runs/ieee39_full_v1/split_assignment.json",
+     "status": "PASS",
+     "reason": "60 == 60",
+     "counts": {
+      "bulunan": 60,
+      "beklenen": 60
+     }
+    },
+    {
+     "id": "turev_sayim_ieee39_egitim_dogrulama_runs/ieee39_full_v1_ext_297bb456/labels.json",
+     "status": "FAIL",
+     "reason": "1163 != 0 (25 x 0 + N-1 0)",
+     "counts": {
+      "bulunan": 1163,
+      "beklenen": 0
+     }
+    },
+    {
+     "id": "turev_sayim_ieee39_egitim_dogrulama_runs/ieee39_full_v1_ext_297bb456/points.json",
+     "status": "FAIL",
+     "reason": "1350 != 0 (30 x 0)",
+     "counts": {
+      "bulunan": 1350,
+      "beklenen": 0
+     }
+    },
+    {
+     "id": "turev_sayim_ieee39_egitim_dogrulama_runs/ieee39_full_v1_ext_297bb456/s4_cct.jsonl",
+     "status": "FAIL",
+     "reason": "3478 != 0 (ebeveyn bolme sayimi)",
+     "counts": {
+      "bulunan": 3478,
+      "beklenen": 0
+     }
+    },
+    {
+     "id": "turev_sayim_ieee39_egitim_dogrulama_runs/ieee39_full_v1_ext_297bb456/split_assignment.json",
+     "status": "PASS",
+     "reason": "60 == 60",
+     "counts": {
+      "bulunan": 60,
+      "beklenen": 60
+     }
+    },
+    {
+     "id": "turev_sayim_ieee39_kalibrasyon_runs/ieee39_full_v1/labels.json",
+     "status": "FAIL",
+     "reason": "155 != 0 (25 x 0 + N-1 0)",
+     "counts": {
+      "bulunan": 155,
+      "beklenen": 0
+     }
+    },
+    {
+     "id": "turev_sayim_ieee39_kalibrasyon_runs/ieee39_full_v1/points.json",
+     "status": "FAIL",
+     "reason": "180 != 0 (30 x 0)",
+     "counts": {
+      "bulunan": 180,
+      "beklenen": 0
+     }
+    },
+    {
+     "id": "turev_sayim_ieee39_kalibrasyon_runs/ieee39_full_v1/s4_cct.jsonl",
+     "status": "FAIL",
+     "reason": "464 != 0 (ebeveyn bolme sayimi)",
+     "counts": {
+      "bulunan": 464,
+      "beklenen": 0
+     }
+    },
+    {
+     "id": "turev_sayim_ieee39_kalibrasyon_runs/ieee39_full_v1/split_assignment.json",
+     "status": "PASS",
+     "reason": "60 == 60",
+     "counts": {
+      "bulunan": 60,
+      "beklenen": 60
+     }
+    },
+    {
+     "id": "turev_sayim_ieee39_kalibrasyon_runs/ieee39_full_v1_ext_297bb456/labels.json",
+     "status": "FAIL",
+     "reason": "155 != 0 (25 x 0 + N-1 0)",
+     "counts": {
+      "bulunan": 155,
+      "beklenen": 0
+     }
+    },
+    {
+     "id": "turev_sayim_ieee39_kalibrasyon_runs/ieee39_full_v1_ext_297bb456/points.json",
+     "status": "FAIL",
+     "reason": "180 != 0 (30 x 0)",
+     "counts": {
+      "bulunan": 180,
+      "beklenen": 0
+     }
+    },
+    {
+     "id": "turev_sayim_ieee39_kalibrasyon_runs/ieee39_full_v1_ext_297bb456/s4_cct.jsonl",
+     "status": "FAIL",
+     "reason": "464 != 0 (ebeveyn bolme sayimi)",
+     "counts": {
+      "bulunan": 464,
+      "beklenen": 0
+     }
+    },
+    {
+     "id": "turev_sayim_ieee39_kalibrasyon_runs/ieee39_full_v1_ext_297bb456/split_assignment.json",
+     "status": "PASS",
+     "reason": "60 == 60",
+     "counts": {
+      "bulunan": 60,
+      "beklenen": 60
+     }
+    },
+    {
+     "id": "s4_labels_anahtar_ieee14_egitim_dogrulama_runs/full_v1",
+     "status": "PASS",
+     "reason": "IEEE14 s4_cct anahtar kumesi labels ile ayni (1163/1163)",
+     "counts": {
+      "s4": 1163,
+      "labels": 1163
+     }
+    },
+    {
+     "id": "s4_labels_anahtar_ieee14_kalibrasyon_runs/full_v1",
+     "status": "PASS",
+     "reason": "IEEE14 s4_cct anahtar kumesi labels ile ayni (155/155)",
+     "counts": {
+      "s4": 155,
+      "labels": 155
+     }
+    },
+    {
+     "id": "s4_labels_anahtar_ieee14_egitim_dogrulama_runs/full_v1_ext_1342feda",
+     "status": "PASS",
+     "reason": "IEEE14 s4_cct anahtar kumesi labels ile ayni (1163/1163)",
+     "counts": {
+      "s4": 1163,
+      "labels": 1163
+     }
+    },
+    {
+     "id": "s4_labels_anahtar_ieee14_kalibrasyon_runs/full_v1_ext_1342feda",
+     "status": "PASS",
+     "reason": "IEEE14 s4_cct anahtar kumesi labels ile ayni (155/155)",
+     "counts": {
+      "s4": 155,
+      "labels": 155
+     }
+    },
+    {
+     "id": "s4_labels_op_id_ieee39_egitim_dogrulama_runs/ieee39_full_v1",
+     "status": "PASS",
+     "reason": "IEEE39 s4_cct op_id kumesi labels anahtar kumesine esit (1163/1163)",
+     "counts": {
+      "s4_op_id": 1163,
+      "labels": 1163
+     }
+    },
+    {
+     "id": "s4_labels_op_id_ieee39_kalibrasyon_runs/ieee39_full_v1",
+     "status": "PASS",
+     "reason": "IEEE39 s4_cct op_id kumesi labels anahtar kumesine esit (155/155)",
+     "counts": {
+      "s4_op_id": 155,
+      "labels": 155
+     }
+    },
+    {
+     "id": "s4_labels_op_id_ieee39_egitim_dogrulama_runs/ieee39_full_v1_ext_297bb456",
+     "status": "PASS",
+     "reason": "IEEE39 s4_cct op_id kumesi labels anahtar kumesine esit (1163/1163)",
+     "counts": {
+      "s4_op_id": 1163,
+      "labels": 1163
+     }
+    },
+    {
+     "id": "s4_labels_op_id_ieee39_kalibrasyon_runs/ieee39_full_v1_ext_297bb456",
+     "status": "PASS",
+     "reason": "IEEE39 s4_cct op_id kumesi labels anahtar kumesine esit (155/155)",
+     "counts": {
+      "s4_op_id": 155,
+      "labels": 155
+     }
+    },
+    {
+     "id": "G_ieee14_egitim_dogrulama",
+     "status": "PASS",
+     "reason": "G dosyasi 14 == 2 grup x 7 desen = 14",
+     "counts": {
+      "bulunan": 14,
+      "beklenen": 14,
+      "grup": 2
+     }
+    },
+    {
+     "id": "toplam_ieee14_egitim_dogrulama",
+     "status": "PASS",
+     "reason": "arsiv dosya sayisi 31 == 31",
+     "counts": {
+      "bulunan": 31,
+      "beklenen": 31
+     }
+    },
+    {
+     "id": "G_ieee14_kalibrasyon",
+     "status": "PASS",
+     "reason": "G dosyasi 0 == 0 grup x 7 desen = 0",
+     "counts": {
+      "bulunan": 0,
+      "beklenen": 0,
+      "grup": 0
+     }
+    },
+    {
+     "id": "toplam_ieee14_kalibrasyon",
+     "status": "PASS",
+     "reason": "arsiv dosya sayisi 17 == 17",
+     "counts": {
+      "bulunan": 17,
+      "beklenen": 17
+     }
+    },
+    {
+     "id": "G_ieee39_egitim_dogrulama",
+     "status": "PASS",
+     "reason": "G dosyasi 14 == 2 grup x 7 desen = 14",
+     "counts": {
+      "bulunan": 14,
+      "beklenen": 14,
+      "grup": 2
+     }
+    },
+    {
+     "id": "toplam_ieee39_egitim_dogrulama",
+     "status": "PASS",
+     "reason": "arsiv dosya sayisi 31 == 31",
+     "counts": {
+      "bulunan": 31,
+      "beklenen": 31
+     }
+    },
+    {
+     "id": "G_ieee39_kalibrasyon",
+     "status": "PASS",
+     "reason": "G dosyasi 0 == 0 grup x 7 desen = 0",
+     "counts": {
+      "bulunan": 0,
+      "beklenen": 0,
+      "grup": 0
+     }
+    },
+    {
+     "id": "toplam_ieee39_kalibrasyon",
+     "status": "PASS",
+     "reason": "arsiv dosya sayisi 17 == 17",
+     "counts": {
+      "bulunan": 17,
+      "beklenen": 17
+     }
+    }
+   ],
+   "counts": {}
+  },
+  "D5": {
+   "title": "Sizinti yok",
+   "status": "FAIL",
+   "reason": "b_kimlik_ieee14_egitim_dogrulama_runs/full_v1/labels.json: ihlal: {'beklenmeyen_grup_train': 880, 'beklenmeyen_grup_val': 233}; b_kimlik_ieee14_egitim_dogrulama_runs/full_v1/points.json: ihlal: {'beklenmeyen_grup_train': 1020, 'beklenmeyen_grup_val': 270}; b_kimlik_ieee14_egitim_dogrulama_runs/full_v1/s4_cct.jsonl: ihlal: {'beklenmeyen_grup_train': 880, 'beklenmeyen_grup_val': 233}; b_kimlik_ieee14_egitim_dogrulama_runs/full_v1_ext_1342feda/labels.json: ihlal: {'beklenmeyen_grup_val': 233, 'beklenmeyen_grup_train': 930}; b_kimlik_ieee14_egitim_dogrulama_runs/full_v1_ext_1342feda/points.json: ihlal: {'beklenmeyen_grup_val': 270, 'beklenmeyen_grup_train': 1080}; b_kimlik_ieee14_egitim_dogrulama_runs/full_v1_ext_1342feda/s4_cct.jsonl: ihlal: {'beklenmeyen_grup_val': 233, 'beklenmeyen_grup_train': 930}; b_kimlik_ieee14_kalibrasyon_runs/full_v1/labels.json: ihlal: {'beklenmeyen_grup_cal': 155}; b_kimlik_ieee14_kalibrasyon_runs/full_v1/points.json: ihlal: {'beklenmeyen_grup_cal': 180}; b_kimlik_ieee14_kalibrasyon_runs/full_v1/s4_cct.jsonl: ihlal: {'beklenmeyen_grup_cal': 155}; b_kimlik_ieee14_kalibrasyon_runs/full_v1_ext_1342feda/labels.json: ihlal: {'beklenmeyen_grup_cal': 155}; b_kimlik_ieee14_kalibrasyon_runs/full_v1_ext_1342feda/points.json: ihlal: {'beklenmeyen_grup_cal': 180}; b_kimlik_ieee14_kalibrasyon_runs/full_v1_ext_1342feda/s4_cct.jsonl: ihlal: {'beklenmeyen_grup_cal': 155}; b_kimlik_ieee39_egitim_dogrulama_runs/ieee39_full_v1/labels.json: ihlal: {'beklenmeyen_grup_val'",
+   "subchecks": [
+    {
+     "id": "b_kimlik_ieee14_egitim_dogrulama_runs/full_v1/labels.json",
+     "status": "FAIL",
+     "reason": "ihlal: {'beklenmeyen_grup_train': 880, 'beklenmeyen_grup_val': 233}",
+     "counts": {
+      "satir": 1163
+     },
+     "examples": [
+      {
+       "dosya": "runs/full_v1/labels.json",
+       "konum": 10,
+       "kimlik": "g4_d2",
+       "grup": 4,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/labels.json",
+       "konum": 11,
+       "kimlik": "g4_d1",
+       "grup": 4,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/labels.json",
+       "konum": 12,
+       "kimlik": "g4_d0",
+       "grup": 4,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/labels.json",
+       "konum": 13,
+       "kimlik": "g4_d3",
+       "grup": 4,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/labels.json",
+       "konum": 14,
+       "kimlik": "g4_d4",
+       "grup": 4,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/labels.json",
+       "konum": 15,
+       "kimlik": "g5_d2",
+       "grup": 5,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/labels.json",
+       "konum": 16,
+       "kimlik": "g5_d1",
+       "grup": 5,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/labels.json",
+       "konum": 17,
+       "kimlik": "g5_d3",
+       "grup": 5,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/labels.json",
+       "konum": 18,
+       "kimlik": "g5_d0",
+       "grup": 5,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/labels.json",
+       "konum": 19,
+       "kimlik": "g5_d4",
+       "grup": 5,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      }
+     ]
+    },
+    {
+     "id": "b_kimlik_ieee14_egitim_dogrulama_runs/full_v1/points.json",
+     "status": "FAIL",
+     "reason": "ihlal: {'beklenmeyen_grup_train': 1020, 'beklenmeyen_grup_val': 270}",
+     "counts": {
+      "satir": 1350
+     },
+     "examples": [
+      {
+       "dosya": "runs/full_v1/points.json",
+       "konum": 10,
+       "kimlik": "g4_d0",
+       "grup": 4,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/points.json",
+       "konum": 11,
+       "kimlik": "g4_d1",
+       "grup": 4,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/points.json",
+       "konum": 12,
+       "kimlik": "g4_d2",
+       "grup": 4,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/points.json",
+       "konum": 13,
+       "kimlik": "g4_d3",
+       "grup": 4,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/points.json",
+       "konum": 14,
+       "kimlik": "g4_d4",
+       "grup": 4,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/points.json",
+       "konum": 15,
+       "kimlik": "g5_d0",
+       "grup": 5,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/points.json",
+       "konum": 16,
+       "kimlik": "g5_d1",
+       "grup": 5,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/points.json",
+       "konum": 17,
+       "kimlik": "g5_d2",
+       "grup": 5,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/points.json",
+       "konum": 18,
+       "kimlik": "g5_d3",
+       "grup": 5,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/points.json",
+       "konum": 19,
+       "kimlik": "g5_d4",
+       "grup": 5,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      }
+     ]
+    },
+    {
+     "id": "b_kimlik_ieee14_egitim_dogrulama_runs/full_v1/s4_cct.jsonl",
+     "status": "FAIL",
+     "reason": "ihlal: {'beklenmeyen_grup_train': 880, 'beklenmeyen_grup_val': 233}",
+     "counts": {
+      "satir": 1163
+     },
+     "examples": [
+      {
+       "dosya": "runs/full_v1/s4_cct.jsonl",
+       "konum": 10,
+       "kimlik": "g4_d2",
+       "grup": 4,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/s4_cct.jsonl",
+       "konum": 11,
+       "kimlik": "g4_d1",
+       "grup": 4,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/s4_cct.jsonl",
+       "konum": 12,
+       "kimlik": "g4_d0",
+       "grup": 4,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/s4_cct.jsonl",
+       "konum": 13,
+       "kimlik": "g4_d3",
+       "grup": 4,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/s4_cct.jsonl",
+       "konum": 14,
+       "kimlik": "g4_d4",
+       "grup": 4,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/s4_cct.jsonl",
+       "konum": 15,
+       "kimlik": "g5_d2",
+       "grup": 5,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/s4_cct.jsonl",
+       "konum": 16,
+       "kimlik": "g5_d1",
+       "grup": 5,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/s4_cct.jsonl",
+       "konum": 17,
+       "kimlik": "g5_d3",
+       "grup": 5,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/s4_cct.jsonl",
+       "konum": 18,
+       "kimlik": "g5_d0",
+       "grup": 5,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/s4_cct.jsonl",
+       "konum": 19,
+       "kimlik": "g5_d4",
+       "grup": 5,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      }
+     ]
+    },
+    {
+     "id": "b_kimlik_ieee14_egitim_dogrulama_runs/full_v1_ext_1342feda/labels.json",
+     "status": "FAIL",
+     "reason": "ihlal: {'beklenmeyen_grup_val': 233, 'beklenmeyen_grup_train': 930}",
+     "counts": {
+      "satir": 1163
+     },
+     "examples": [
+      {
+       "dosya": "runs/full_v1_ext_1342feda/labels.json",
+       "konum": 0,
+       "kimlik": "g61_d0",
+       "grup": 61,
+       "bolme": "val",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/labels.json",
+       "konum": 1,
+       "kimlik": "g61_d4",
+       "grup": 61,
+       "bolme": "val",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/labels.json",
+       "konum": 2,
+       "kimlik": "g61_d2",
+       "grup": 61,
+       "bolme": "val",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/labels.json",
+       "konum": 3,
+       "kimlik": "g61_d3",
+       "grup": 61,
+       "bolme": "val",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/labels.json",
+       "konum": 4,
+       "kimlik": "g61_d1",
+       "grup": 61,
+       "bolme": "val",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/labels.json",
+       "konum": 5,
+       "kimlik": "g62_d0",
+       "grup": 62,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/labels.json",
+       "konum": 6,
+       "kimlik": "g62_d1",
+       "grup": 62,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/labels.json",
+       "konum": 7,
+       "kimlik": "g62_d2",
+       "grup": 62,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/labels.json",
+       "konum": 8,
+       "kimlik": "g63_d0",
+       "grup": 63,
+       "bolme": "val",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/labels.json",
+       "konum": 9,
+       "kimlik": "g62_d4",
+       "grup": 62,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      }
+     ]
+    },
+    {
+     "id": "b_kimlik_ieee14_egitim_dogrulama_runs/full_v1_ext_1342feda/points.json",
+     "status": "FAIL",
+     "reason": "ihlal: {'beklenmeyen_grup_val': 270, 'beklenmeyen_grup_train': 1080}",
+     "counts": {
+      "satir": 1350
+     },
+     "examples": [
+      {
+       "dosya": "runs/full_v1_ext_1342feda/points.json",
+       "konum": 0,
+       "kimlik": "g61_d0",
+       "grup": 61,
+       "bolme": "val",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/points.json",
+       "konum": 1,
+       "kimlik": "g61_d1",
+       "grup": 61,
+       "bolme": "val",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/points.json",
+       "konum": 2,
+       "kimlik": "g61_d2",
+       "grup": 61,
+       "bolme": "val",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/points.json",
+       "konum": 3,
+       "kimlik": "g61_d3",
+       "grup": 61,
+       "bolme": "val",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/points.json",
+       "konum": 4,
+       "kimlik": "g61_d4",
+       "grup": 61,
+       "bolme": "val",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/points.json",
+       "konum": 5,
+       "kimlik": "g62_d0",
+       "grup": 62,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/points.json",
+       "konum": 6,
+       "kimlik": "g62_d1",
+       "grup": 62,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/points.json",
+       "konum": 7,
+       "kimlik": "g62_d2",
+       "grup": 62,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/points.json",
+       "konum": 8,
+       "kimlik": "g62_d3",
+       "grup": 62,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/points.json",
+       "konum": 9,
+       "kimlik": "g62_d4",
+       "grup": 62,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      }
+     ]
+    },
+    {
+     "id": "b_kimlik_ieee14_egitim_dogrulama_runs/full_v1_ext_1342feda/s4_cct.jsonl",
+     "status": "FAIL",
+     "reason": "ihlal: {'beklenmeyen_grup_val': 233, 'beklenmeyen_grup_train': 930}",
+     "counts": {
+      "satir": 1163
+     },
+     "examples": [
+      {
+       "dosya": "runs/full_v1_ext_1342feda/s4_cct.jsonl",
+       "konum": 0,
+       "kimlik": "g61_d0",
+       "grup": 61,
+       "bolme": "val",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/s4_cct.jsonl",
+       "konum": 1,
+       "kimlik": "g61_d4",
+       "grup": 61,
+       "bolme": "val",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/s4_cct.jsonl",
+       "konum": 2,
+       "kimlik": "g61_d2",
+       "grup": 61,
+       "bolme": "val",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/s4_cct.jsonl",
+       "konum": 3,
+       "kimlik": "g61_d3",
+       "grup": 61,
+       "bolme": "val",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/s4_cct.jsonl",
+       "konum": 4,
+       "kimlik": "g61_d1",
+       "grup": 61,
+       "bolme": "val",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/s4_cct.jsonl",
+       "konum": 5,
+       "kimlik": "g62_d0",
+       "grup": 62,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/s4_cct.jsonl",
+       "konum": 6,
+       "kimlik": "g62_d1",
+       "grup": 62,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/s4_cct.jsonl",
+       "konum": 7,
+       "kimlik": "g62_d2",
+       "grup": 62,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/s4_cct.jsonl",
+       "konum": 8,
+       "kimlik": "g63_d0",
+       "grup": 63,
+       "bolme": "val",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/s4_cct.jsonl",
+       "konum": 9,
+       "kimlik": "g62_d4",
+       "grup": 62,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      }
+     ]
+    },
+    {
+     "id": "b_kimlik_ieee14_kalibrasyon_runs/full_v1/labels.json",
+     "status": "FAIL",
+     "reason": "ihlal: {'beklenmeyen_grup_cal': 155}",
+     "counts": {
+      "satir": 155
+     },
+     "examples": [
+      {
+       "dosya": "runs/full_v1/labels.json",
+       "konum": 0,
+       "kimlik": "g0_d0",
+       "grup": 0,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/labels.json",
+       "konum": 1,
+       "kimlik": "g0_d1",
+       "grup": 0,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/labels.json",
+       "konum": 2,
+       "kimlik": "g0_d2",
+       "grup": 0,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/labels.json",
+       "konum": 3,
+       "kimlik": "g0_d4",
+       "grup": 0,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/labels.json",
+       "konum": 4,
+       "kimlik": "g0_d3",
+       "grup": 0,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/labels.json",
+       "konum": 5,
+       "kimlik": "g6_d0",
+       "grup": 6,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/labels.json",
+       "konum": 6,
+       "kimlik": "g6_d3",
+       "grup": 6,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/labels.json",
+       "konum": 7,
+       "kimlik": "g6_d2",
+       "grup": 6,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/labels.json",
+       "konum": 8,
+       "kimlik": "g6_d4",
+       "grup": 6,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/labels.json",
+       "konum": 9,
+       "kimlik": "g6_d1",
+       "grup": 6,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      }
+     ]
+    },
+    {
+     "id": "b_kimlik_ieee14_kalibrasyon_runs/full_v1/points.json",
+     "status": "FAIL",
+     "reason": "ihlal: {'beklenmeyen_grup_cal': 180}",
+     "counts": {
+      "satir": 180
+     },
+     "examples": [
+      {
+       "dosya": "runs/full_v1/points.json",
+       "konum": 0,
+       "kimlik": "g0_d0",
+       "grup": 0,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/points.json",
+       "konum": 1,
+       "kimlik": "g0_d1",
+       "grup": 0,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/points.json",
+       "konum": 2,
+       "kimlik": "g0_d2",
+       "grup": 0,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/points.json",
+       "konum": 3,
+       "kimlik": "g0_d3",
+       "grup": 0,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/points.json",
+       "konum": 4,
+       "kimlik": "g0_d4",
+       "grup": 0,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/points.json",
+       "konum": 5,
+       "kimlik": "g6_d0",
+       "grup": 6,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/points.json",
+       "konum": 6,
+       "kimlik": "g6_d1",
+       "grup": 6,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/points.json",
+       "konum": 7,
+       "kimlik": "g6_d2",
+       "grup": 6,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/points.json",
+       "konum": 8,
+       "kimlik": "g6_d3",
+       "grup": 6,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/points.json",
+       "konum": 9,
+       "kimlik": "g6_d4",
+       "grup": 6,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      }
+     ]
+    },
+    {
+     "id": "b_kimlik_ieee14_kalibrasyon_runs/full_v1/s4_cct.jsonl",
+     "status": "FAIL",
+     "reason": "ihlal: {'beklenmeyen_grup_cal': 155}",
+     "counts": {
+      "satir": 155
+     },
+     "examples": [
+      {
+       "dosya": "runs/full_v1/s4_cct.jsonl",
+       "konum": 0,
+       "kimlik": "g0_d0",
+       "grup": 0,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/s4_cct.jsonl",
+       "konum": 1,
+       "kimlik": "g0_d1",
+       "grup": 0,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/s4_cct.jsonl",
+       "konum": 2,
+       "kimlik": "g0_d2",
+       "grup": 0,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/s4_cct.jsonl",
+       "konum": 3,
+       "kimlik": "g0_d4",
+       "grup": 0,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/s4_cct.jsonl",
+       "konum": 4,
+       "kimlik": "g0_d3",
+       "grup": 0,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/s4_cct.jsonl",
+       "konum": 5,
+       "kimlik": "g6_d0",
+       "grup": 6,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/s4_cct.jsonl",
+       "konum": 6,
+       "kimlik": "g6_d3",
+       "grup": 6,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/s4_cct.jsonl",
+       "konum": 7,
+       "kimlik": "g6_d2",
+       "grup": 6,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/s4_cct.jsonl",
+       "konum": 8,
+       "kimlik": "g6_d4",
+       "grup": 6,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1/s4_cct.jsonl",
+       "konum": 9,
+       "kimlik": "g6_d1",
+       "grup": 6,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      }
+     ]
+    },
+    {
+     "id": "b_kimlik_ieee14_kalibrasyon_runs/full_v1_ext_1342feda/labels.json",
+     "status": "FAIL",
+     "reason": "ihlal: {'beklenmeyen_grup_cal': 155}",
+     "counts": {
+      "satir": 155
+     },
+     "examples": [
+      {
+       "dosya": "runs/full_v1_ext_1342feda/labels.json",
+       "konum": 0,
+       "kimlik": "g60_d2",
+       "grup": 60,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/labels.json",
+       "konum": 1,
+       "kimlik": "g60_d1",
+       "grup": 60,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/labels.json",
+       "konum": 2,
+       "kimlik": "g60_d4",
+       "grup": 60,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/labels.json",
+       "konum": 3,
+       "kimlik": "g60_d0",
+       "grup": 60,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/labels.json",
+       "konum": 4,
+       "kimlik": "g60_d3",
+       "grup": 60,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/labels.json",
+       "konum": 5,
+       "kimlik": "g76_d0",
+       "grup": 76,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/labels.json",
+       "konum": 6,
+       "kimlik": "g76_d1",
+       "grup": 76,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/labels.json",
+       "konum": 7,
+       "kimlik": "g76_d3",
+       "grup": 76,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/labels.json",
+       "konum": 8,
+       "kimlik": "g76_d2",
+       "grup": 76,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/labels.json",
+       "konum": 9,
+       "kimlik": "g76_d4",
+       "grup": 76,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      }
+     ]
+    },
+    {
+     "id": "b_kimlik_ieee14_kalibrasyon_runs/full_v1_ext_1342feda/points.json",
+     "status": "FAIL",
+     "reason": "ihlal: {'beklenmeyen_grup_cal': 180}",
+     "counts": {
+      "satir": 180
+     },
+     "examples": [
+      {
+       "dosya": "runs/full_v1_ext_1342feda/points.json",
+       "konum": 0,
+       "kimlik": "g60_d0",
+       "grup": 60,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/points.json",
+       "konum": 1,
+       "kimlik": "g60_d1",
+       "grup": 60,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/points.json",
+       "konum": 2,
+       "kimlik": "g60_d2",
+       "grup": 60,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/points.json",
+       "konum": 3,
+       "kimlik": "g60_d3",
+       "grup": 60,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/points.json",
+       "konum": 4,
+       "kimlik": "g60_d4",
+       "grup": 60,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/points.json",
+       "konum": 5,
+       "kimlik": "g76_d0",
+       "grup": 76,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/points.json",
+       "konum": 6,
+       "kimlik": "g76_d1",
+       "grup": 76,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/points.json",
+       "konum": 7,
+       "kimlik": "g76_d2",
+       "grup": 76,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/points.json",
+       "konum": 8,
+       "kimlik": "g76_d3",
+       "grup": 76,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/points.json",
+       "konum": 9,
+       "kimlik": "g76_d4",
+       "grup": 76,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      }
+     ]
+    },
+    {
+     "id": "b_kimlik_ieee14_kalibrasyon_runs/full_v1_ext_1342feda/s4_cct.jsonl",
+     "status": "FAIL",
+     "reason": "ihlal: {'beklenmeyen_grup_cal': 155}",
+     "counts": {
+      "satir": 155
+     },
+     "examples": [
+      {
+       "dosya": "runs/full_v1_ext_1342feda/s4_cct.jsonl",
+       "konum": 0,
+       "kimlik": "g60_d2",
+       "grup": 60,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/s4_cct.jsonl",
+       "konum": 1,
+       "kimlik": "g60_d1",
+       "grup": 60,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/s4_cct.jsonl",
+       "konum": 2,
+       "kimlik": "g60_d4",
+       "grup": 60,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/s4_cct.jsonl",
+       "konum": 3,
+       "kimlik": "g60_d0",
+       "grup": 60,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/s4_cct.jsonl",
+       "konum": 4,
+       "kimlik": "g60_d3",
+       "grup": 60,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/s4_cct.jsonl",
+       "konum": 5,
+       "kimlik": "g76_d0",
+       "grup": 76,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/s4_cct.jsonl",
+       "konum": 6,
+       "kimlik": "g76_d1",
+       "grup": 76,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/s4_cct.jsonl",
+       "konum": 7,
+       "kimlik": "g76_d3",
+       "grup": 76,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/s4_cct.jsonl",
+       "konum": 8,
+       "kimlik": "g76_d2",
+       "grup": 76,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/full_v1_ext_1342feda/s4_cct.jsonl",
+       "konum": 9,
+       "kimlik": "g76_d4",
+       "grup": 76,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      }
+     ]
+    },
+    {
+     "id": "b_kimlik_ieee39_egitim_dogrulama_runs/ieee39_full_v1/labels.json",
+     "status": "FAIL",
+     "reason": "ihlal: {'beklenmeyen_grup_val': 233, 'beklenmeyen_grup_train': 878}",
+     "counts": {
+      "satir": 1163
+     },
+     "examples": [
+      {
+       "dosya": "runs/ieee39_full_v1/labels.json",
+       "konum": 10,
+       "kimlik": "g2_d0",
+       "grup": 2,
+       "bolme": "val",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/labels.json",
+       "konum": 11,
+       "kimlik": "g2_d1",
+       "grup": 2,
+       "bolme": "val",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/labels.json",
+       "konum": 12,
+       "kimlik": "g2_d2",
+       "grup": 2,
+       "bolme": "val",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/labels.json",
+       "konum": 13,
+       "kimlik": "g2_d3",
+       "grup": 2,
+       "bolme": "val",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/labels.json",
+       "konum": 14,
+       "kimlik": "g2_d4",
+       "grup": 2,
+       "bolme": "val",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/labels.json",
+       "konum": 15,
+       "kimlik": "g3_d0",
+       "grup": 3,
+       "bolme": "val",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/labels.json",
+       "konum": 16,
+       "kimlik": "g3_d1",
+       "grup": 3,
+       "bolme": "val",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/labels.json",
+       "konum": 17,
+       "kimlik": "g3_d2",
+       "grup": 3,
+       "bolme": "val",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/labels.json",
+       "konum": 18,
+       "kimlik": "g3_d3",
+       "grup": 3,
+       "bolme": "val",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/labels.json",
+       "konum": 19,
+       "kimlik": "g3_d4",
+       "grup": 3,
+       "bolme": "val",
+       "sorun": "yasakli/beklenmeyen grup"
+      }
+     ]
+    },
+    {
+     "id": "b_kimlik_ieee39_egitim_dogrulama_runs/ieee39_full_v1/points.json",
+     "status": "FAIL",
+     "reason": "ihlal: {'beklenmeyen_grup_val': 270, 'beklenmeyen_grup_train': 1020}",
+     "counts": {
+      "satir": 1350
+     },
+     "examples": [
+      {
+       "dosya": "runs/ieee39_full_v1/points.json",
+       "konum": 10,
+       "kimlik": "g2_d0",
+       "grup": 2,
+       "bolme": "val",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/points.json",
+       "konum": 11,
+       "kimlik": "g2_d1",
+       "grup": 2,
+       "bolme": "val",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/points.json",
+       "konum": 12,
+       "kimlik": "g2_d2",
+       "grup": 2,
+       "bolme": "val",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/points.json",
+       "konum": 13,
+       "kimlik": "g2_d3",
+       "grup": 2,
+       "bolme": "val",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/points.json",
+       "konum": 14,
+       "kimlik": "g2_d4",
+       "grup": 2,
+       "bolme": "val",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/points.json",
+       "konum": 15,
+       "kimlik": "g3_d0",
+       "grup": 3,
+       "bolme": "val",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/points.json",
+       "konum": 16,
+       "kimlik": "g3_d1",
+       "grup": 3,
+       "bolme": "val",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/points.json",
+       "konum": 17,
+       "kimlik": "g3_d2",
+       "grup": 3,
+       "bolme": "val",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/points.json",
+       "konum": 18,
+       "kimlik": "g3_d3",
+       "grup": 3,
+       "bolme": "val",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/points.json",
+       "konum": 19,
+       "kimlik": "g3_d4",
+       "grup": 3,
+       "bolme": "val",
+       "sorun": "yasakli/beklenmeyen grup"
+      }
+     ]
+    },
+    {
+     "id": "b_kimlik_ieee39_egitim_dogrulama_runs/ieee39_full_v1/s4_cct.jsonl",
+     "status": "FAIL",
+     "reason": "ihlal: {'beklenmeyen_grup_val': 698, 'beklenmeyen_grup_train': 2629}",
+     "counts": {
+      "satir": 3482
+     },
+     "examples": [
+      {
+       "dosya": "runs/ieee39_full_v1/s4_cct.jsonl",
+       "konum": 30,
+       "kimlik": "g2_d0|Line_4@2",
+       "grup": 2,
+       "bolme": "val",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/s4_cct.jsonl",
+       "konum": 31,
+       "kimlik": "g2_d0|Line_11@6",
+       "grup": 2,
+       "bolme": "val",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/s4_cct.jsonl",
+       "konum": 32,
+       "kimlik": "g2_d0|Line_17@10",
+       "grup": 2,
+       "bolme": "val",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/s4_cct.jsonl",
+       "konum": 33,
+       "kimlik": "g2_d1|Line_11@6",
+       "grup": 2,
+       "bolme": "val",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/s4_cct.jsonl",
+       "konum": 34,
+       "kimlik": "g2_d1|Line_17@10",
+       "grup": 2,
+       "bolme": "val",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/s4_cct.jsonl",
+       "konum": 35,
+       "kimlik": "g2_d1|Line_4@2",
+       "grup": 2,
+       "bolme": "val",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/s4_cct.jsonl",
+       "konum": 36,
+       "kimlik": "g2_d3|Line_4@2",
+       "grup": 2,
+       "bolme": "val",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/s4_cct.jsonl",
+       "konum": 37,
+       "kimlik": "g2_d2|Line_4@2",
+       "grup": 2,
+       "bolme": "val",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/s4_cct.jsonl",
+       "konum": 38,
+       "kimlik": "g2_d2|Line_11@6",
+       "grup": 2,
+       "bolme": "val",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/s4_cct.jsonl",
+       "konum": 39,
+       "kimlik": "g2_d2|Line_17@10",
+       "grup": 2,
+       "bolme": "val",
+       "sorun": "yasakli/beklenmeyen grup"
+      }
+     ]
+    },
+    {
+     "id": "b_kimlik_ieee39_egitim_dogrulama_runs/ieee39_full_v1_ext_297bb456/labels.json",
+     "status": "FAIL",
+     "reason": "ihlal: {'beklenmeyen_grup_train': 930, 'beklenmeyen_grup_val': 233}",
+     "counts": {
+      "satir": 1163
+     },
+     "examples": [
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/labels.json",
+       "konum": 0,
+       "kimlik": "g61_d0",
+       "grup": 61,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/labels.json",
+       "konum": 1,
+       "kimlik": "g61_d1",
+       "grup": 61,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/labels.json",
+       "konum": 2,
+       "kimlik": "g61_d2",
+       "grup": 61,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/labels.json",
+       "konum": 3,
+       "kimlik": "g61_d3",
+       "grup": 61,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/labels.json",
+       "konum": 4,
+       "kimlik": "g61_d4",
+       "grup": 61,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/labels.json",
+       "konum": 5,
+       "kimlik": "g63_d0",
+       "grup": 63,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/labels.json",
+       "konum": 6,
+       "kimlik": "g63_d1",
+       "grup": 63,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/labels.json",
+       "konum": 7,
+       "kimlik": "g63_d2",
+       "grup": 63,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/labels.json",
+       "konum": 8,
+       "kimlik": "g63_d3",
+       "grup": 63,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/labels.json",
+       "konum": 9,
+       "kimlik": "g63_d4",
+       "grup": 63,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      }
+     ]
+    },
+    {
+     "id": "b_kimlik_ieee39_egitim_dogrulama_runs/ieee39_full_v1_ext_297bb456/points.json",
+     "status": "FAIL",
+     "reason": "ihlal: {'beklenmeyen_grup_train': 1080, 'beklenmeyen_grup_val': 270}",
+     "counts": {
+      "satir": 1350
+     },
+     "examples": [
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/points.json",
+       "konum": 0,
+       "kimlik": "g61_d0",
+       "grup": 61,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/points.json",
+       "konum": 1,
+       "kimlik": "g61_d1",
+       "grup": 61,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/points.json",
+       "konum": 2,
+       "kimlik": "g61_d2",
+       "grup": 61,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/points.json",
+       "konum": 3,
+       "kimlik": "g61_d3",
+       "grup": 61,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/points.json",
+       "konum": 4,
+       "kimlik": "g61_d4",
+       "grup": 61,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/points.json",
+       "konum": 5,
+       "kimlik": "g63_d0",
+       "grup": 63,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/points.json",
+       "konum": 6,
+       "kimlik": "g63_d1",
+       "grup": 63,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/points.json",
+       "konum": 7,
+       "kimlik": "g63_d2",
+       "grup": 63,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/points.json",
+       "konum": 8,
+       "kimlik": "g63_d3",
+       "grup": 63,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/points.json",
+       "konum": 9,
+       "kimlik": "g63_d4",
+       "grup": 63,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      }
+     ]
+    },
+    {
+     "id": "b_kimlik_ieee39_egitim_dogrulama_runs/ieee39_full_v1_ext_297bb456/s4_cct.jsonl",
+     "status": "FAIL",
+     "reason": "ihlal: {'beklenmeyen_grup_train': 2784, 'beklenmeyen_grup_val': 694}",
+     "counts": {
+      "satir": 3478
+     },
+     "examples": [
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/s4_cct.jsonl",
+       "konum": 0,
+       "kimlik": "g61_d0|Line_4@2",
+       "grup": 61,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/s4_cct.jsonl",
+       "konum": 1,
+       "kimlik": "g61_d0|Line_17@10",
+       "grup": 61,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/s4_cct.jsonl",
+       "konum": 2,
+       "kimlik": "g61_d1|Line_4@2",
+       "grup": 61,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/s4_cct.jsonl",
+       "konum": 3,
+       "kimlik": "g61_d0|Line_11@6",
+       "grup": 61,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/s4_cct.jsonl",
+       "konum": 4,
+       "kimlik": "g61_d1|Line_11@6",
+       "grup": 61,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/s4_cct.jsonl",
+       "konum": 5,
+       "kimlik": "g61_d1|Line_17@10",
+       "grup": 61,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/s4_cct.jsonl",
+       "konum": 6,
+       "kimlik": "g61_d2|Line_4@2",
+       "grup": 61,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/s4_cct.jsonl",
+       "konum": 7,
+       "kimlik": "g61_d2|Line_11@6",
+       "grup": 61,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/s4_cct.jsonl",
+       "konum": 8,
+       "kimlik": "g61_d2|Line_17@10",
+       "grup": 61,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/s4_cct.jsonl",
+       "konum": 9,
+       "kimlik": "g61_d3|Line_11@6",
+       "grup": 61,
+       "bolme": "train",
+       "sorun": "yasakli/beklenmeyen grup"
+      }
+     ]
+    },
+    {
+     "id": "b_kimlik_ieee39_kalibrasyon_runs/ieee39_full_v1/labels.json",
+     "status": "FAIL",
+     "reason": "ihlal: {'beklenmeyen_grup_cal': 155}",
+     "counts": {
+      "satir": 155
+     },
+     "examples": [
+      {
+       "dosya": "runs/ieee39_full_v1/labels.json",
+       "konum": 0,
+       "kimlik": "g11_d0",
+       "grup": 11,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/labels.json",
+       "konum": 1,
+       "kimlik": "g11_d1",
+       "grup": 11,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/labels.json",
+       "konum": 2,
+       "kimlik": "g11_d2",
+       "grup": 11,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/labels.json",
+       "konum": 3,
+       "kimlik": "g11_d3",
+       "grup": 11,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/labels.json",
+       "konum": 4,
+       "kimlik": "g11_d4",
+       "grup": 11,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/labels.json",
+       "konum": 5,
+       "kimlik": "g12_d0",
+       "grup": 12,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/labels.json",
+       "konum": 6,
+       "kimlik": "g12_d1",
+       "grup": 12,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/labels.json",
+       "konum": 7,
+       "kimlik": "g12_d2",
+       "grup": 12,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/labels.json",
+       "konum": 8,
+       "kimlik": "g12_d3",
+       "grup": 12,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/labels.json",
+       "konum": 9,
+       "kimlik": "g12_d4",
+       "grup": 12,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      }
+     ]
+    },
+    {
+     "id": "b_kimlik_ieee39_kalibrasyon_runs/ieee39_full_v1/points.json",
+     "status": "FAIL",
+     "reason": "ihlal: {'beklenmeyen_grup_cal': 180}",
+     "counts": {
+      "satir": 180
+     },
+     "examples": [
+      {
+       "dosya": "runs/ieee39_full_v1/points.json",
+       "konum": 0,
+       "kimlik": "g11_d0",
+       "grup": 11,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/points.json",
+       "konum": 1,
+       "kimlik": "g11_d1",
+       "grup": 11,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/points.json",
+       "konum": 2,
+       "kimlik": "g11_d2",
+       "grup": 11,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/points.json",
+       "konum": 3,
+       "kimlik": "g11_d3",
+       "grup": 11,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/points.json",
+       "konum": 4,
+       "kimlik": "g11_d4",
+       "grup": 11,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/points.json",
+       "konum": 5,
+       "kimlik": "g12_d0",
+       "grup": 12,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/points.json",
+       "konum": 6,
+       "kimlik": "g12_d1",
+       "grup": 12,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/points.json",
+       "konum": 7,
+       "kimlik": "g12_d2",
+       "grup": 12,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/points.json",
+       "konum": 8,
+       "kimlik": "g12_d3",
+       "grup": 12,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/points.json",
+       "konum": 9,
+       "kimlik": "g12_d4",
+       "grup": 12,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      }
+     ]
+    },
+    {
+     "id": "b_kimlik_ieee39_kalibrasyon_runs/ieee39_full_v1/s4_cct.jsonl",
+     "status": "FAIL",
+     "reason": "ihlal: {'beklenmeyen_grup_cal': 464}",
+     "counts": {
+      "satir": 464
+     },
+     "examples": [
+      {
+       "dosya": "runs/ieee39_full_v1/s4_cct.jsonl",
+       "konum": 0,
+       "kimlik": "g11_d0|Line_4@2",
+       "grup": 11,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/s4_cct.jsonl",
+       "konum": 1,
+       "kimlik": "g11_d0|Line_17@10",
+       "grup": 11,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/s4_cct.jsonl",
+       "konum": 2,
+       "kimlik": "g11_d1|Line_4@2",
+       "grup": 11,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/s4_cct.jsonl",
+       "konum": 3,
+       "kimlik": "g11_d0|Line_11@6",
+       "grup": 11,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/s4_cct.jsonl",
+       "konum": 4,
+       "kimlik": "g11_d1|Line_11@6",
+       "grup": 11,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/s4_cct.jsonl",
+       "konum": 5,
+       "kimlik": "g11_d1|Line_17@10",
+       "grup": 11,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/s4_cct.jsonl",
+       "konum": 6,
+       "kimlik": "g11_d2|Line_4@2",
+       "grup": 11,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/s4_cct.jsonl",
+       "konum": 7,
+       "kimlik": "g11_d2|Line_11@6",
+       "grup": 11,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/s4_cct.jsonl",
+       "konum": 8,
+       "kimlik": "g11_d2|Line_17@10",
+       "grup": 11,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1/s4_cct.jsonl",
+       "konum": 9,
+       "kimlik": "g11_d3|Line_4@2",
+       "grup": 11,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      }
+     ]
+    },
+    {
+     "id": "b_kimlik_ieee39_kalibrasyon_runs/ieee39_full_v1_ext_297bb456/labels.json",
+     "status": "FAIL",
+     "reason": "ihlal: {'beklenmeyen_grup_cal': 155}",
+     "counts": {
+      "satir": 155
+     },
+     "examples": [
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/labels.json",
+       "konum": 0,
+       "kimlik": "g67_d0",
+       "grup": 67,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/labels.json",
+       "konum": 1,
+       "kimlik": "g67_d1",
+       "grup": 67,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/labels.json",
+       "konum": 2,
+       "kimlik": "g67_d2",
+       "grup": 67,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/labels.json",
+       "konum": 3,
+       "kimlik": "g67_d3",
+       "grup": 67,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/labels.json",
+       "konum": 4,
+       "kimlik": "g67_d4",
+       "grup": 67,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/labels.json",
+       "konum": 5,
+       "kimlik": "g71_d0",
+       "grup": 71,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/labels.json",
+       "konum": 6,
+       "kimlik": "g71_d1",
+       "grup": 71,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/labels.json",
+       "konum": 7,
+       "kimlik": "g71_d2",
+       "grup": 71,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/labels.json",
+       "konum": 8,
+       "kimlik": "g71_d3",
+       "grup": 71,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/labels.json",
+       "konum": 9,
+       "kimlik": "g71_d4",
+       "grup": 71,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      }
+     ]
+    },
+    {
+     "id": "b_kimlik_ieee39_kalibrasyon_runs/ieee39_full_v1_ext_297bb456/points.json",
+     "status": "FAIL",
+     "reason": "ihlal: {'beklenmeyen_grup_cal': 180}",
+     "counts": {
+      "satir": 180
+     },
+     "examples": [
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/points.json",
+       "konum": 0,
+       "kimlik": "g67_d0",
+       "grup": 67,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/points.json",
+       "konum": 1,
+       "kimlik": "g67_d1",
+       "grup": 67,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/points.json",
+       "konum": 2,
+       "kimlik": "g67_d2",
+       "grup": 67,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/points.json",
+       "konum": 3,
+       "kimlik": "g67_d3",
+       "grup": 67,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/points.json",
+       "konum": 4,
+       "kimlik": "g67_d4",
+       "grup": 67,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/points.json",
+       "konum": 5,
+       "kimlik": "g71_d0",
+       "grup": 71,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/points.json",
+       "konum": 6,
+       "kimlik": "g71_d1",
+       "grup": 71,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/points.json",
+       "konum": 7,
+       "kimlik": "g71_d2",
+       "grup": 71,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/points.json",
+       "konum": 8,
+       "kimlik": "g71_d3",
+       "grup": 71,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/points.json",
+       "konum": 9,
+       "kimlik": "g71_d4",
+       "grup": 71,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      }
+     ]
+    },
+    {
+     "id": "b_kimlik_ieee39_kalibrasyon_runs/ieee39_full_v1_ext_297bb456/s4_cct.jsonl",
+     "status": "FAIL",
+     "reason": "ihlal: {'beklenmeyen_grup_cal': 464}",
+     "counts": {
+      "satir": 464
+     },
+     "examples": [
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/s4_cct.jsonl",
+       "konum": 0,
+       "kimlik": "g67_d0|Line_4@2",
+       "grup": 67,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/s4_cct.jsonl",
+       "konum": 1,
+       "kimlik": "g67_d0|Line_11@6",
+       "grup": 67,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/s4_cct.jsonl",
+       "konum": 2,
+       "kimlik": "g67_d0|Line_17@10",
+       "grup": 67,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/s4_cct.jsonl",
+       "konum": 3,
+       "kimlik": "g67_d1|Line_4@2",
+       "grup": 67,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/s4_cct.jsonl",
+       "konum": 4,
+       "kimlik": "g67_d1|Line_11@6",
+       "grup": 67,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/s4_cct.jsonl",
+       "konum": 5,
+       "kimlik": "g67_d1|Line_17@10",
+       "grup": 67,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/s4_cct.jsonl",
+       "konum": 6,
+       "kimlik": "g67_d2|Line_4@2",
+       "grup": 67,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/s4_cct.jsonl",
+       "konum": 7,
+       "kimlik": "g67_d2|Line_11@6",
+       "grup": 67,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/s4_cct.jsonl",
+       "konum": 8,
+       "kimlik": "g67_d3|Line_4@2",
+       "grup": 67,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      },
+      {
+       "dosya": "runs/ieee39_full_v1_ext_297bb456/s4_cct.jsonl",
+       "konum": 9,
+       "kimlik": "g67_d2|Line_17@10",
+       "grup": 67,
+       "bolme": "cal",
+       "sorun": "yasakli/beklenmeyen grup"
+      }
+     ]
+    },
+    {
+     "id": "a_adlar_ieee14_egitim_dogrulama",
+     "status": "PASS",
+     "reason": "14 grup dosyasi adinin hepsi train/val grubunda",
+     "counts": {
+      "grup_dosyasi": 14,
+      "ihlal": 0
+     }
+    },
+    {
+     "id": "a_adlar_ieee14_kalibrasyon",
+     "status": "PASS",
+     "reason": "0 grup dosyasi adinin hepsi cal grubunda",
+     "counts": {
+      "grup_dosyasi": 0,
+      "ihlal": 0
+     }
+    },
+    {
+     "id": "a_adlar_ieee39_egitim_dogrulama",
+     "status": "PASS",
+     "reason": "14 grup dosyasi adinin hepsi train/val grubunda",
+     "counts": {
+      "grup_dosyasi": 14,
+      "ihlal": 0
+     }
+    },
+    {
+     "id": "a_adlar_ieee39_kalibrasyon",
+     "status": "PASS",
+     "reason": "0 grup dosyasi adinin hepsi cal grubunda",
+     "counts": {
+      "grup_dosyasi": 0,
+      "ihlal": 0
+     }
+    },
+    {
+     "id": "c_belirtec_ieee14_egitim_dogrulama",
+     "status": "PASS",
+     "reason": "31 dosyada (metin + npz dizgi dizileri) test+cal belirteci yok",
+     "counts": {
+      "dosya": 31,
+      "isabet": 0,
+      "taranamayan": 0
+     }
+    },
+    {
+     "id": "c_belirtec_ieee14_kalibrasyon",
+     "status": "PASS",
+     "reason": "17 dosyada (metin + npz dizgi dizileri) test belirteci yok",
+     "counts": {
+      "dosya": 17,
+      "isabet": 0,
+      "taranamayan": 0
+     }
+    },
+    {
+     "id": "c_belirtec_ieee39_egitim_dogrulama",
+     "status": "PASS",
+     "reason": "31 dosyada (metin + npz dizgi dizileri) test+cal belirteci yok",
+     "counts": {
+      "dosya": 31,
+      "isabet": 0,
+      "taranamayan": 0
+     }
+    },
+    {
+     "id": "c_belirtec_ieee39_kalibrasyon",
+     "status": "PASS",
+     "reason": "17 dosyada (metin + npz dizgi dizileri) test belirteci yok",
+     "counts": {
+      "dosya": 17,
+      "isabet": 0,
+      "taranamayan": 0
+     }
+    },
+    {
+     "id": "d_X_ve_features_primary",
+     "status": "PASS",
+     "reason": "X dosyalari ve features_primary ekip arsivlerinde yok",
+     "counts": {
+      "isabet": 0
+     }
+    },
+    {
+     "id": "e_constants_kaynak_runs/static_a_0411896d/constants.json",
+     "status": "PASS",
+     "reason": "kaynakta ust duzey anahtar sayisi 50 (beklenen 50); liste rapora yazildi",
+     "counts": {
+      "anahtar": 50
+     }
+    },
+    {
+     "id": "e_constants_kaynak_runs/static_b_0411896d/constants.json",
+     "status": "PASS",
+     "reason": "kaynakta ust duzey anahtar sayisi 50 (beklenen 50); liste rapora yazildi",
+     "counts": {
+      "anahtar": 50
+     }
+    },
+    {
+     "id": "e_constants_kaynak_runs/ieee39_static_a_88d748d4/constants.json",
+     "status": "PASS",
+     "reason": "kaynakta ust duzey anahtar sayisi 56 (beklenen 56); liste rapora yazildi",
+     "counts": {
+      "anahtar": 56
+     }
+    },
+    {
+     "id": "e_constants_kaynak_runs/ieee39_static_b_88d748d4/constants.json",
+     "status": "PASS",
+     "reason": "kaynakta ust duzey anahtar sayisi 56 (beklenen 56); liste rapora yazildi",
+     "counts": {
+      "anahtar": 56
+     }
+    },
+    {
+     "id": "e_K4_ieee14_egitim_dogrulama",
+     "status": "PASS",
+     "reason": "9 K4 dosyasi izin listesine uyuyor",
+     "counts": {
+      "k4_dosya": 9,
+      "sorun": 0
+     }
+    },
+    {
+     "id": "e_K4_ieee14_kalibrasyon",
+     "status": "PASS",
+     "reason": "9 K4 dosyasi izin listesine uyuyor",
+     "counts": {
+      "k4_dosya": 9,
+      "sorun": 0
+     }
+    },
+    {
+     "id": "e_K4_ieee39_egitim_dogrulama",
+     "status": "PASS",
+     "reason": "9 K4 dosyasi izin listesine uyuyor",
+     "counts": {
+      "k4_dosya": 9,
+      "sorun": 0
+     }
+    },
+    {
+     "id": "e_K4_ieee39_kalibrasyon",
+     "status": "PASS",
+     "reason": "9 K4 dosyasi izin listesine uyuyor",
+     "counts": {
+      "k4_dosya": 9,
+      "sorun": 0
+     }
+    }
+   ],
+   "counts": {}
+  },
+  "D6": {
+   "title": "Arsiv bicimi",
+   "status": "PASS",
+   "reason": "10/11 alt kontrol gecti (1 atlandi)",
+   "subchecks": [
+    {
+     "id": "zip_yollar_ieee14_egitim_dogrulama",
+     "status": "PASS",
+     "reason": "31 yol goreli, benzersiz, ieee14_egitim_dogrulama/ onekli",
+     "counts": {
+      "dosya": 31
+     }
+    },
+    {
+     "id": "turev_adi_ieee14_egitim_dogrulama",
+     "status": "PASS",
+     "reason": "turev adlarinin hicbiri kilitli bir yolla ayni degil",
+     "counts": {
+      "cakisma": 0
+     }
+    },
+    {
+     "id": "zip_yollar_ieee14_kalibrasyon",
+     "status": "PASS",
+     "reason": "17 yol goreli, benzersiz, ieee14_kalibrasyon/ onekli",
+     "counts": {
+      "dosya": 17
+     }
+    },
+    {
+     "id": "turev_adi_ieee14_kalibrasyon",
+     "status": "PASS",
+     "reason": "turev adlarinin hicbiri kilitli bir yolla ayni degil",
+     "counts": {
+      "cakisma": 0
+     }
+    },
+    {
+     "id": "zip_yollar_ieee39_egitim_dogrulama",
+     "status": "PASS",
+     "reason": "31 yol goreli, benzersiz, ieee39_egitim_dogrulama/ onekli",
+     "counts": {
+      "dosya": 31
+     }
+    },
+    {
+     "id": "turev_adi_ieee39_egitim_dogrulama",
+     "status": "PASS",
+     "reason": "turev adlarinin hicbiri kilitli bir yolla ayni degil",
+     "counts": {
+      "cakisma": 0
+     }
+    },
+    {
+     "id": "zip_yollar_ieee39_kalibrasyon",
+     "status": "PASS",
+     "reason": "17 yol goreli, benzersiz, ieee39_kalibrasyon/ onekli",
+     "counts": {
+      "dosya": 17
+     }
+    },
+    {
+     "id": "turev_adi_ieee39_kalibrasyon",
+     "status": "PASS",
+     "reason": "turev adlarinin hicbiri kilitli bir yolla ayni degil",
+     "counts": {
+      "cakisma": 0
+     }
+    },
+    {
+     "id": "SHA256SUMS_veri",
+     "status": "PASS",
+     "reason": "dort ekip zip SHA-256 degeri diskle esit",
+     "counts": {
+      "zip": 4
+     }
+    },
+    {
+     "id": "KISITLI_SHA",
+     "status": "SKIP",
+     "reason": "KISITLI_tam_veri/ yok (kart: \"varsa\" karsilastirilir)"
+    },
+    {
+     "id": "manifest",
+     "status": "PASS",
+     "reason": "manifest: commit var; 4 zip ve 96 arsiv uyesi (yol, SHA) ile birebir kapsandi",
+     "counts": {
+      "uye": 96,
+      "kapsanmayan": 0,
+      "yol_ayni_sha_farkli": 0,
+      "manifest_dugum": 109
+     }
+    }
+   ],
+   "counts": {}
+  },
+  "D7": {
+   "title": "Oz sinama",
+   "status": "SKIP",
+   "reason": "oz sinama selftest_audit_drive_paket.py ile kosulur; cikti runs/drive_paket_v1/selftest.log",
+   "subchecks": [
+    {
+     "id": "ayri_dosya",
+     "status": "SKIP",
+     "reason": "oz sinama selftest_audit_drive_paket.py ile kosulur; cikti runs/drive_paket_v1/selftest.log"
+    }
+   ],
+   "counts": {}
+  }
+ },
+ "atlanan_kisimlar": [
+  "D6.KISITLI_SHA: KISITLI_tam_veri/ yok (kart: \"varsa\" karsilastirilir)"
+ ],
+ "sistem_bolme_ozeti": {
+  "ieee14": {
+   "cal": 12,
+   "test": 18,
+   "train": 72,
+   "val": 18
+  },
+  "ieee39": {
+   "train": 72,
+   "val": 18,
+   "cal": 12,
+   "test": 18
+  }
+ },
+ "constants_anahtar_listeleri": {
+  "runs/static_a_0411896d/constants.json": [
+   "ATTACKABLE",
+   "B7",
+   "BH",
+   "BHK",
+   "F",
+   "G1_CHANNELS",
+   "GEN_BUS",
+   "GEN_TEL",
+   "GHK",
+   "KAPPA_ID",
+   "KIND",
+   "LINE_IDX",
+   "MIXED",
+   "M_WLS",
+   "NB",
+   "NL",
+   "N_ST",
+   "P0",
+   "PHI",
+   "PQ_BUS",
+   "PQ_INDEX",
+   "PURE",
+   "PV_BUS",
+   "PV_HI",
+   "PV_INDEX",
+   "PV_LO",
+   "P_UP",
+   "Q0",
+   "QMAX",
+   "QMIN",
+   "Q_MARGIN",
+   "Q_RAT",
+   "REF",
+   "RTU",
+   "SENSOR",
+   "SH_B",
+   "SH_BUS",
+   "SH_G",
+   "SIG",
+   "T",
+   "TAP",
+   "VHI",
+   "VLO",
+   "ZI",
+   "flat_start",
+   "group_band",
+   "group_splits",
+   "n_groups",
+   "n_points",
+   "thr"
+  ],
+  "runs/static_b_0411896d/constants.json": [
+   "ATTACKABLE",
+   "B7",
+   "BH",
+   "BHK",
+   "F",
+   "G1_CHANNELS",
+   "GEN_BUS",
+   "GEN_TEL",
+   "GHK",
+   "KAPPA_ID",
+   "KIND",
+   "LINE_IDX",
+   "MIXED",
+   "M_WLS",
+   "NB",
+   "NL",
+   "N_ST",
+   "P0",
+   "PHI",
+   "PQ_BUS",
+   "PQ_INDEX",
+   "PURE",
+   "PV_BUS",
+   "PV_HI",
+   "PV_INDEX",
+   "PV_LO",
+   "P_UP",
+   "Q0",
+   "QMAX",
+   "QMIN",
+   "Q_MARGIN",
+   "Q_RAT",
+   "REF",
+   "RTU",
+   "SENSOR",
+   "SH_B",
+   "SH_BUS",
+   "SH_G",
+   "SIG",
+   "T",
+   "TAP",
+   "VHI",
+   "VLO",
+   "ZI",
+   "flat_start",
+   "group_band",
+   "group_splits",
+   "n_groups",
+   "n_points",
+   "thr"
+  ],
+  "runs/ieee39_static_a_88d748d4/constants.json": [
+   "ALPHA_MAX",
+   "ATTACKABLE",
+   "BH",
+   "BHK",
+   "BUS_LABEL",
+   "C2R_SIZES",
+   "D2_K",
+   "F",
+   "GEN_BUS",
+   "GEN_PURE",
+   "GEN_TEL",
+   "GHK",
+   "KIND",
+   "LINE_IDX",
+   "LJ",
+   "LOAD_PURE",
+   "MIXED",
+   "M_WLS",
+   "NB",
+   "NL",
+   "NTEL",
+   "N_ST",
+   "P0",
+   "PHI",
+   "PQ_BUS",
+   "PQ_INDEX",
+   "PV_BUS",
+   "PV_HI",
+   "PV_INDEX",
+   "PV_LO",
+   "P_UP",
+   "Q0",
+   "Q_MARGIN",
+   "Q_RAT",
+   "REF",
+   "RTU",
+   "SENSOR",
+   "SH_B",
+   "SH_BUS",
+   "SH_G",
+   "SIG",
+   "SLACK_HI",
+   "SLACK_LO",
+   "T",
+   "TAP",
+   "VHI",
+   "VLO",
+   "ZI",
+   "ZI_BUS_IDX",
+   "flat_start",
+   "group_band",
+   "group_splits",
+   "n_groups",
+   "n_points",
+   "points_per_group",
+   "thr"
+  ],
+  "runs/ieee39_static_b_88d748d4/constants.json": [
+   "ALPHA_MAX",
+   "ATTACKABLE",
+   "BH",
+   "BHK",
+   "BUS_LABEL",
+   "C2R_SIZES",
+   "D2_K",
+   "F",
+   "GEN_BUS",
+   "GEN_PURE",
+   "GEN_TEL",
+   "GHK",
+   "KIND",
+   "LINE_IDX",
+   "LJ",
+   "LOAD_PURE",
+   "MIXED",
+   "M_WLS",
+   "NB",
+   "NL",
+   "NTEL",
+   "N_ST",
+   "P0",
+   "PHI",
+   "PQ_BUS",
+   "PQ_INDEX",
+   "PV_BUS",
+   "PV_HI",
+   "PV_INDEX",
+   "PV_LO",
+   "P_UP",
+   "Q0",
+   "Q_MARGIN",
+   "Q_RAT",
+   "REF",
+   "RTU",
+   "SENSOR",
+   "SH_B",
+   "SH_BUS",
+   "SH_G",
+   "SIG",
+   "SLACK_HI",
+   "SLACK_LO",
+   "T",
+   "TAP",
+   "VHI",
+   "VLO",
+   "ZI",
+   "ZI_BUS_IDX",
+   "flat_start",
+   "group_band",
+   "group_splits",
+   "n_groups",
+   "n_points",
+   "points_per_group",
+   "thr"
+  ]
+ },
+ "git_dosya_sha": [
+  {
+   "path": "feature_schema.json",
+   "sha256": "e6ccf95ad519ed391b0904d755fadf46fb56617dbdf3e25b25a324785907842f"
+  },
+  {
+   "path": "feature_schema_1.3.0.json",
+   "sha256": "b6cc2516a744b70edee18aa467c814291b793a244690ecc3061c88b6af325c5e"
+  },
+  {
+   "path": "feature_schema_ieee39.json",
+   "sha256": "8d6c6ef51b99beb9a0abe5dee650c7fd29f97c06f42664479c4e54ecd3175051"
+  },
+  {
+   "path": "feature_schema_ieee39_1.3.0.json",
+   "sha256": "a0c2fe83c0293960b15a719a28ed51943cb94431e2095dd929ca4ff6c425c7fb"
+  },
+  {
+   "path": "on_kayit/split_assignment_ext.json",
+   "sha256": "a3b6fd0d8ef3be812b24acef1f52929bdc61119159332073042572d763976dd5"
+  },
+  {
+   "path": "on_kayit/split_assignment_ieee39.json",
+   "sha256": "6c414cea1adae8c41b2e0360e9ed943441c25f4184d7c3b17808f1c2e9910c17"
+  },
+  {
+   "path": "on_kayit/split_assignment_ieee39_ext.json",
+   "sha256": "0b7340f830fb90285a99600fdbe821df99481bad66acf9624da4fcb0a2505f04"
+  },
+  {
+   "path": "runs/full_v1/labels.json",
+   "sha256": "42709fbfc196994eb2f2d6f0e28a0c9beb5548d1baa54fa5ec4e8ef27f295c91"
+  },
+  {
+   "path": "runs/full_v1/points.json",
+   "sha256": "2bf708d3d62c6ee62a3aa4eec1a961344c7f524bf95e52e7017fb3f25b5e9bb5"
+  },
+  {
+   "path": "runs/full_v1/s4_cct.jsonl",
+   "sha256": "186317ae5c17310a833e74561ce810d8808762583775616aad2fec83a144efa0"
+  },
+  {
+   "path": "runs/full_v1/s4_plan.json",
+   "sha256": "fd2d427f11461b2cb3d64f0aa9f9212a04af1d79f6fc6ab8e636c20f95a3de71"
+  },
+  {
+   "path": "runs/full_v1/split_assignment.json",
+   "sha256": "d7838a87589fd137fbaa03b21bb8256cc6b9410949343ffd7432d154f474399f"
+  },
+  {
+   "path": "runs/full_v1_ext_1342feda/labels.json",
+   "sha256": "d27e156bc528865ada10ad7858378f2bf69318eb10e04db8714dcb894f137449"
+  },
+  {
+   "path": "runs/full_v1_ext_1342feda/points.json",
+   "sha256": "7cd72fcac19cf0d4cdd54dfd3cf58b3f4479f558add3bd278f681450a4d13cf7"
+  },
+  {
+   "path": "runs/full_v1_ext_1342feda/s4_cct.jsonl",
+   "sha256": "507c596db52f334a42264a492beeae6ad6a8439c9c5cdf4de8047c5b4e64bdf1"
+  },
+  {
+   "path": "runs/full_v1_ext_1342feda/s4_plan.json",
+   "sha256": "84dc963a03a5c8dc58edf226692f28f1e1d03dbca0913aab0de698615519003a"
+  },
+  {
+   "path": "runs/full_v1_ext_1342feda/split_assignment.json",
+   "sha256": "a3b6fd0d8ef3be812b24acef1f52929bdc61119159332073042572d763976dd5"
+  },
+  {
+   "path": "runs/ieee14_graph_v1/channel_map.json",
+   "sha256": "96f25ed49fbcf677e159b64d96107a63720bb90da2dba44e5c6cee1eb8aa8888"
+  },
+  {
+   "path": "runs/ieee14_graph_v1/graph_schema_1.0.json",
+   "sha256": "56c9ef7a94c962679ed63a6766837bff56ff2b4ce257ac5c0d8c905acec956b8"
+  },
+  {
+   "path": "runs/ieee14_graph_v1/graph_static.npz",
+   "sha256": "c1f8f1388ce838f2df215a95fed7677dc1aa475b782911b224ef60df5ca244ea"
+  },
+  {
+   "path": "runs/ieee14_graph_v1/norm_train.json",
+   "sha256": "0829f16d98649dd423d1c28bf60330589cda5123acefa0fe28fc910e379f7a6b"
+  },
+  {
+   "path": "runs/ieee14_localization_v1/schema.json",
+   "sha256": "4195d0408c9c496d23522710f5b2f1dd3704d4d1390e401073b17a68ef101281"
+  },
+  {
+   "path": "runs/static_a_0411896d/constants.json",
+   "sha256": "ccb363d758f74175b7df9cce1a7e9b3edd955725332a4ed0933d08e14ab5aac9"
+  },
+  {
+   "path": "runs/static_b_0411896d/constants.json",
+   "sha256": "ccb363d758f74175b7df9cce1a7e9b3edd955725332a4ed0933d08e14ab5aac9"
+  }
+ ],
+ "erisim_ozeti": {
+  "hash": 1947,
+  "structural-check": 16
+ },
+ "hijyen": "Test satirlari icin yalniz kimlik/konum/sayim yazildi; deger basilmadi. features_primary/join_table/strata_ids/birlesik attack_log acilmadi (yalniz SHA). KISITLI zip'ler acilmadi (yalniz SHA). K2 ebeveyn test satirlari yalniz ayristirildi ve sayildi.",
+ "notlar": [
+  "release yeniden hash suresi 27.4 s"
+ ],
+ "sure_s": 41.6
+}

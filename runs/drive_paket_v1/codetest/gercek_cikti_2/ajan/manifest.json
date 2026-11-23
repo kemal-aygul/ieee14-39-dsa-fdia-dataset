@@ -1,0 +1,2064 @@
+{
+ "kart": "plan_taslak/DRIVE_PAKETI_KARTI.md v0.3.1",
+ "commit": "5179f41dd5ba2b413bd9b2e530767d9addc0e103",
+ "uretici": {
+  "betik": "generator/drive_paket.py",
+  "betik_sha256": "e24fc58aa7848b0428966fbdad263972e2b6a0adf244820f79606570ddbbb6bc"
+ },
+ "git_kapsam_temiz": true,
+ "kod_sinamasi": {
+  "groups": {
+   "ieee14": [
+    2,
+    3
+   ],
+   "ieee39": [
+    0,
+    1
+   ]
+  }
+ },
+ "arsivler": {
+  "ieee14_egitim_dogrulama.zip": {
+   "kok": "ieee14_egitim_dogrulama/",
+   "sha256": "54ee4a159fe126f197825fd03a098f42a413862e95c0afd37d83e7b893d5aef3",
+   "boyut": 10932908,
+   "girdi_sayisi": 31,
+   "g_dosya_sayisi": 14,
+   "girdiler": [
+    {
+     "arsiv_ici_yol": "ieee14_egitim_dogrulama/feature_schema.json",
+     "kaynak_yolu": "feature_schema.json",
+     "kaynak_turu": "git",
+     "sinif": "K4",
+     "bolme_kumesi": [],
+     "sha256": "e6ccf95ad519ed391b0904d755fadf46fb56617dbdf3e25b25a324785907842f",
+     "boyut": 1452,
+     "yapisal_denetim": "gecti"
+    },
+    {
+     "arsiv_ici_yol": "ieee14_egitim_dogrulama/feature_schema_1.3.0.json",
+     "kaynak_yolu": "feature_schema_1.3.0.json",
+     "kaynak_turu": "git",
+     "sinif": "K4",
+     "bolme_kumesi": [],
+     "sha256": "b6cc2516a744b70edee18aa467c814291b793a244690ecc3061c88b6af325c5e",
+     "boyut": 2373,
+     "yapisal_denetim": "gecti"
+    },
+    {
+     "arsiv_ici_yol": "ieee14_egitim_dogrulama/runs/full_v1/labels.egitim_dogrulama.json",
+     "kaynak_yolu": "runs/full_v1/labels.json",
+     "kaynak_turu": "git",
+     "sinif": "K2",
+     "bolme_kumesi": [
+      "train",
+      "val"
+     ],
+     "sha256": "eef901800932528a03e251f132e45ec250fdb1261c05b4e7c9c43315d2d5fb9f",
+     "boyut": 631224,
+     "ebeveyn_yolu": "runs/full_v1/labels.json",
+     "ebeveyn_sha256": "42709fbfc196994eb2f2d6f0e28a0c9beb5548d1baa54fa5ec4e8ef27f295c91",
+     "kural": "K2: grubu train/val olan satirlar .egitim_dogrulama, cal olanlar .kalibrasyon turevine; test satirlari atlanir; sira korunur",
+     "satir_sayilari": {
+      "bu_turev": 1163,
+      "egitim_dogrulama": 1163,
+      "train": 930,
+      "val": 233,
+      "kalibrasyon": 155,
+      "ebeveyn_toplam": 1550,
+      "test_atlanan": 232
+     }
+    },
+    {
+     "arsiv_ici_yol": "ieee14_egitim_dogrulama/runs/full_v1/points.egitim_dogrulama.json",
+     "kaynak_yolu": "runs/full_v1/points.json",
+     "kaynak_turu": "git",
+     "sinif": "K2",
+     "bolme_kumesi": [
+      "train",
+      "val"
+     ],
+     "sha256": "67a8f757be7152694b4549d075f8a881d947b851a95d84c08079b322cc33fbc8",
+     "boyut": 5813361,
+     "ebeveyn_yolu": "runs/full_v1/points.json",
+     "ebeveyn_sha256": "2bf708d3d62c6ee62a3aa4eec1a961344c7f524bf95e52e7017fb3f25b5e9bb5",
+     "kural": "K2: grubu train/val olan satirlar .egitim_dogrulama, cal olanlar .kalibrasyon turevine; test satirlari atlanir; sira korunur",
+     "satir_sayilari": {
+      "bu_turev": 1350,
+      "egitim_dogrulama": 1350,
+      "train": 1080,
+      "val": 270,
+      "kalibrasyon": 180,
+      "ebeveyn_toplam": 1800,
+      "test_atlanan": 270
+     }
+    },
+    {
+     "arsiv_ici_yol": "ieee14_egitim_dogrulama/runs/full_v1/s4_cct.egitim_dogrulama.jsonl",
+     "kaynak_yolu": "runs/full_v1/s4_cct.jsonl",
+     "kaynak_turu": "git",
+     "sinif": "K2",
+     "bolme_kumesi": [
+      "train",
+      "val"
+     ],
+     "sha256": "3d6161fdb935215eed19079d09bc0ef82feef31c0c2bd0b2e76dbd1f5efcbc6c",
+     "boyut": 1931585,
+     "ebeveyn_yolu": "runs/full_v1/s4_cct.jsonl",
+     "ebeveyn_sha256": "186317ae5c17310a833e74561ce810d8808762583775616aad2fec83a144efa0",
+     "kural": "K2: grubu train/val olan satirlar .egitim_dogrulama, cal olanlar .kalibrasyon turevine; test satirlari atlanir; sira korunur",
+     "satir_sayilari": {
+      "bu_turev": 1163,
+      "egitim_dogrulama": 1163,
+      "train": 930,
+      "val": 233,
+      "kalibrasyon": 155,
+      "ebeveyn_toplam": 1550,
+      "test_atlanan": 232
+     }
+    },
+    {
+     "arsiv_ici_yol": "ieee14_egitim_dogrulama/runs/full_v1/split_assignment.egitim_dogrulama.json",
+     "kaynak_yolu": "runs/full_v1/split_assignment.json",
+     "kaynak_turu": "git",
+     "sinif": "K2b",
+     "bolme_kumesi": [
+      "train",
+      "val"
+     ],
+     "sha256": "73058be8b1b74a02b82347e030ba8d2d131aa78410275a66d9aab8bc20fd55cb",
+     "boyut": 11771,
+     "ebeveyn_yolu": "runs/full_v1/split_assignment.json",
+     "ebeveyn_sha256": "d7838a87589fd137fbaa03b21bb8256cc6b9410949343ffd7432d154f474399f",
+     "kural": "K2b: egitim+dogrulama ogeleri aynen; kalibrasyon ve test ogelerinde yalniz group_id/band/split (turev .egitim_dogrulama); kalibrasyon turevinde kalibrasyon da aynen",
+     "satir_sayilari": {
+      "bu_turev": 60,
+      "egitim_dogrulama": 45,
+      "train": 36,
+      "val": 9,
+      "kalibrasyon": 6,
+      "ebeveyn_toplam": 60,
+      "test_karartilan": 9
+     }
+    },
+    {
+     "arsiv_ici_yol": "ieee14_egitim_dogrulama/runs/full_v1_ext_1342feda/labels.egitim_dogrulama.json",
+     "kaynak_yolu": "runs/full_v1_ext_1342feda/labels.json",
+     "kaynak_turu": "git",
+     "sinif": "K2",
+     "bolme_kumesi": [
+      "train",
+      "val"
+     ],
+     "sha256": "9e8779c3eaac5eea925b3d50074b8101ead2a556da711bfdf129466830b1f634",
+     "boyut": 632380,
+     "ebeveyn_yolu": "runs/full_v1_ext_1342feda/labels.json",
+     "ebeveyn_sha256": "d27e156bc528865ada10ad7858378f2bf69318eb10e04db8714dcb894f137449",
+     "kural": "K2: grubu train/val olan satirlar .egitim_dogrulama, cal olanlar .kalibrasyon turevine; test satirlari atlanir; sira korunur",
+     "satir_sayilari": {
+      "bu_turev": 1163,
+      "egitim_dogrulama": 1163,
+      "train": 930,
+      "val": 233,
+      "kalibrasyon": 155,
+      "ebeveyn_toplam": 1550,
+      "test_atlanan": 232
+     }
+    },
+    {
+     "arsiv_ici_yol": "ieee14_egitim_dogrulama/runs/full_v1_ext_1342feda/points.egitim_dogrulama.json",
+     "kaynak_yolu": "runs/full_v1_ext_1342feda/points.json",
+     "kaynak_turu": "git",
+     "sinif": "K2",
+     "bolme_kumesi": [
+      "train",
+      "val"
+     ],
+     "sha256": "3dff00118558f55d6f501f24f458d792c46f583b6758c2a2e54e67c5db150a75",
+     "boyut": 5814706,
+     "ebeveyn_yolu": "runs/full_v1_ext_1342feda/points.json",
+     "ebeveyn_sha256": "7cd72fcac19cf0d4cdd54dfd3cf58b3f4479f558add3bd278f681450a4d13cf7",
+     "kural": "K2: grubu train/val olan satirlar .egitim_dogrulama, cal olanlar .kalibrasyon turevine; test satirlari atlanir; sira korunur",
+     "satir_sayilari": {
+      "bu_turev": 1350,
+      "egitim_dogrulama": 1350,
+      "train": 1080,
+      "val": 270,
+      "kalibrasyon": 180,
+      "ebeveyn_toplam": 1800,
+      "test_atlanan": 270
+     }
+    },
+    {
+     "arsiv_ici_yol": "ieee14_egitim_dogrulama/runs/full_v1_ext_1342feda/s4_cct.egitim_dogrulama.jsonl",
+     "kaynak_yolu": "runs/full_v1_ext_1342feda/s4_cct.jsonl",
+     "kaynak_turu": "git",
+     "sinif": "K2",
+     "bolme_kumesi": [
+      "train",
+      "val"
+     ],
+     "sha256": "39f99e87ee47a833c968cd8513afce640ed88bea4fccacc335037f023d7e5a14",
+     "boyut": 1948770,
+     "ebeveyn_yolu": "runs/full_v1_ext_1342feda/s4_cct.jsonl",
+     "ebeveyn_sha256": "507c596db52f334a42264a492beeae6ad6a8439c9c5cdf4de8047c5b4e64bdf1",
+     "kural": "K2: grubu train/val olan satirlar .egitim_dogrulama, cal olanlar .kalibrasyon turevine; test satirlari atlanir; sira korunur",
+     "satir_sayilari": {
+      "bu_turev": 1163,
+      "egitim_dogrulama": 1163,
+      "train": 930,
+      "val": 233,
+      "kalibrasyon": 155,
+      "ebeveyn_toplam": 1550,
+      "test_atlanan": 232
+     }
+    },
+    {
+     "arsiv_ici_yol": "ieee14_egitim_dogrulama/runs/full_v1_ext_1342feda/split_assignment.egitim_dogrulama.json",
+     "kaynak_yolu": "runs/full_v1_ext_1342feda/split_assignment.json",
+     "kaynak_turu": "git",
+     "sinif": "K2b",
+     "bolme_kumesi": [
+      "train",
+      "val"
+     ],
+     "sha256": "1c027ebf562c0342ef5025647fb58d8dc062ffbc1971ee841262f8fb137d8342",
+     "boyut": 11802,
+     "ebeveyn_yolu": "runs/full_v1_ext_1342feda/split_assignment.json",
+     "ebeveyn_sha256": "a3b6fd0d8ef3be812b24acef1f52929bdc61119159332073042572d763976dd5",
+     "kural": "K2b: egitim+dogrulama ogeleri aynen; kalibrasyon ve test ogelerinde yalniz group_id/band/split (turev .egitim_dogrulama); kalibrasyon turevinde kalibrasyon da aynen",
+     "satir_sayilari": {
+      "bu_turev": 60,
+      "egitim_dogrulama": 45,
+      "train": 36,
+      "val": 9,
+      "kalibrasyon": 6,
+      "ebeveyn_toplam": 60,
+      "test_karartilan": 9
+     }
+    },
+    {
+     "arsiv_ici_yol": "ieee14_egitim_dogrulama/runs/ieee14_graph_v1/channel_map.json",
+     "kaynak_yolu": "runs/ieee14_graph_v1/channel_map.json",
+     "kaynak_turu": "git",
+     "sinif": "K4",
+     "bolme_kumesi": [],
+     "sha256": "96f25ed49fbcf677e159b64d96107a63720bb90da2dba44e5c6cee1eb8aa8888",
+     "boyut": 20614,
+     "yapisal_denetim": "gecti"
+    },
+    {
+     "arsiv_ici_yol": "ieee14_egitim_dogrulama/runs/ieee14_graph_v1/graph_records_sa_g2.npz",
+     "kaynak_yolu": "runs/ieee14_graph_v1/graph_records_sa_g2.npz",
+     "kaynak_turu": "release",
+     "sinif": "G",
+     "bolme_kumesi": [
+      "train"
+     ],
+     "sha256": "fa1f03266f185faec832334435738d7338a7927e51126d3377d59996d4c8fdca",
+     "boyut": 199559
+    },
+    {
+     "arsiv_ici_yol": "ieee14_egitim_dogrulama/runs/ieee14_graph_v1/graph_records_sa_g3.npz",
+     "kaynak_yolu": "runs/ieee14_graph_v1/graph_records_sa_g3.npz",
+     "kaynak_turu": "release",
+     "sinif": "G",
+     "bolme_kumesi": [
+      "train"
+     ],
+     "sha256": "02f8a8fe0317c315e118c46f4cf7ab9607564cb5e6dac86d2c62b6284e23beb1",
+     "boyut": 199504
+    },
+    {
+     "arsiv_ici_yol": "ieee14_egitim_dogrulama/runs/ieee14_graph_v1/graph_records_sb_g2.npz",
+     "kaynak_yolu": "runs/ieee14_graph_v1/graph_records_sb_g2.npz",
+     "kaynak_turu": "release",
+     "sinif": "G",
+     "bolme_kumesi": [
+      "train"
+     ],
+     "sha256": "059c9feef9907f91bb9af65e5995b071089a5d4a89579f3cf32936fef44a84ae",
+     "boyut": 1163922
+    },
+    {
+     "arsiv_ici_yol": "ieee14_egitim_dogrulama/runs/ieee14_graph_v1/graph_records_sb_g3.npz",
+     "kaynak_yolu": "runs/ieee14_graph_v1/graph_records_sb_g3.npz",
+     "kaynak_turu": "release",
+     "sinif": "G",
+     "bolme_kumesi": [
+      "train"
+     ],
+     "sha256": "a0f258810aac91b02ced019601074e32ad2583967f9158d68134b17588fe715b",
+     "boyut": 1171516
+    },
+    {
+     "arsiv_ici_yol": "ieee14_egitim_dogrulama/runs/ieee14_graph_v1/graph_schema_1.0.json",
+     "kaynak_yolu": "runs/ieee14_graph_v1/graph_schema_1.0.json",
+     "kaynak_turu": "git",
+     "sinif": "K4",
+     "bolme_kumesi": [],
+     "sha256": "56c9ef7a94c962679ed63a6766837bff56ff2b4ce257ac5c0d8c905acec956b8",
+     "boyut": 16531,
+     "yapisal_denetim": "gecti"
+    },
+    {
+     "arsiv_ici_yol": "ieee14_egitim_dogrulama/runs/ieee14_graph_v1/graph_static.npz",
+     "kaynak_yolu": "runs/ieee14_graph_v1/graph_static.npz",
+     "kaynak_turu": "git",
+     "sinif": "K4",
+     "bolme_kumesi": [],
+     "sha256": "c1f8f1388ce838f2df215a95fed7677dc1aa475b782911b224ef60df5ca244ea",
+     "boyut": 2476,
+     "yapisal_denetim": "gecti",
+     "diziler": [
+      "edge_attr",
+      "edge_attr_names",
+      "edge_index",
+      "gen_bus",
+      "line_idx",
+      "node_attr",
+      "node_attr_names",
+      "ref_bus",
+      "zi_buses",
+      "zi_channels"
+     ]
+    },
+    {
+     "arsiv_ici_yol": "ieee14_egitim_dogrulama/runs/ieee14_graph_v1/norm_train.json",
+     "kaynak_yolu": "runs/ieee14_graph_v1/norm_train.json",
+     "kaynak_turu": "git",
+     "sinif": "K4",
+     "bolme_kumesi": [],
+     "sha256": "0829f16d98649dd423d1c28bf60330589cda5123acefa0fe28fc910e379f7a6b",
+     "boyut": 3004,
+     "yapisal_denetim": "gecti"
+    },
+    {
+     "arsiv_ici_yol": "ieee14_egitim_dogrulama/runs/ieee14_localization_v1/labels_loc_sa_g2.npz",
+     "kaynak_yolu": "runs/ieee14_localization_v1/labels_loc_sa_g2.npz",
+     "kaynak_turu": "release",
+     "sinif": "G",
+     "bolme_kumesi": [
+      "train"
+     ],
+     "sha256": "a12b2c0406c65765204744c20cda4391dd37d752b2137aad45c1ca22afca1446",
+     "boyut": 1485
+    },
+    {
+     "arsiv_ici_yol": "ieee14_egitim_dogrulama/runs/ieee14_localization_v1/labels_loc_sa_g3.npz",
+     "kaynak_yolu": "runs/ieee14_localization_v1/labels_loc_sa_g3.npz",
+     "kaynak_turu": "release",
+     "sinif": "G",
+     "bolme_kumesi": [
+      "train"
+     ],
+     "sha256": "b2932778d04c60590c854aa4ab1830e244929cde372b4513530712e850e81054",
+     "boyut": 1485
+    },
+    {
+     "arsiv_ici_yol": "ieee14_egitim_dogrulama/runs/ieee14_localization_v1/labels_loc_sb_g2.npz",
+     "kaynak_yolu": "runs/ieee14_localization_v1/labels_loc_sb_g2.npz",
+     "kaynak_turu": "release",
+     "sinif": "G",
+     "bolme_kumesi": [
+      "train"
+     ],
+     "sha256": "cd9fc143e656affb85559ac99ae010f87520eb0f98f1a0891a7d615be604601c",
+     "boyut": 14016
+    },
+    {
+     "arsiv_ici_yol": "ieee14_egitim_dogrulama/runs/ieee14_localization_v1/labels_loc_sb_g3.npz",
+     "kaynak_yolu": "runs/ieee14_localization_v1/labels_loc_sb_g3.npz",
+     "kaynak_turu": "release",
+     "sinif": "G",
+     "bolme_kumesi": [
+      "train"
+     ],
+     "sha256": "eda6cf8d03a53dd1fe21aa9ed33a03db87f14c4c124a7b6993dd8b578c6ce04c",
+     "boyut": 13501
+    },
+    {
+     "arsiv_ici_yol": "ieee14_egitim_dogrulama/runs/ieee14_localization_v1/schema.json",
+     "kaynak_yolu": "runs/ieee14_localization_v1/schema.json",
+     "kaynak_turu": "git",
+     "sinif": "K4",
+     "bolme_kumesi": [],
+     "sha256": "4195d0408c9c496d23522710f5b2f1dd3704d4d1390e401073b17a68ef101281",
+     "boyut": 5630,
+     "yapisal_denetim": "gecti"
+    },
+    {
+     "arsiv_ici_yol": "ieee14_egitim_dogrulama/runs/static_a_0411896d/constants.json",
+     "kaynak_yolu": "runs/static_a_0411896d/constants.json",
+     "kaynak_turu": "git",
+     "sinif": "K4",
+     "bolme_kumesi": [],
+     "sha256": "ccb363d758f74175b7df9cce1a7e9b3edd955725332a4ed0933d08e14ab5aac9",
+     "boyut": 12224,
+     "yapisal_denetim": "gecti",
+     "anahtarlar": [
+      "NB",
+      "NL",
+      "REF",
+      "B7",
+      "M_WLS",
+      "N_ST",
+      "ZI",
+      "SIG",
+      "KIND",
+      "ATTACKABLE",
+      "RTU",
+      "PV_BUS",
+      "PQ_BUS",
+      "P0",
+      "Q0",
+      "PV_LO",
+      "PV_HI",
+      "QMIN",
+      "QMAX",
+      "F",
+      "T",
+      "GHK",
+      "BHK",
+      "BH",
+      "TAP",
+      "PHI",
+      "SH_BUS",
+      "SH_G",
+      "SH_B",
+      "LINE_IDX",
+      "VLO",
+      "VHI",
+      "Q_MARGIN",
+      "P_UP",
+      "Q_RAT",
+      "GEN_BUS",
+      "GEN_TEL",
+      "PURE",
+      "MIXED",
+      "PQ_INDEX",
+      "PV_INDEX",
+      "SENSOR",
+      "KAPPA_ID",
+      "G1_CHANNELS",
+      "n_points",
+      "n_groups",
+      "group_splits",
+      "group_band",
+      "flat_start",
+      "thr"
+     ]
+    },
+    {
+     "arsiv_ici_yol": "ieee14_egitim_dogrulama/runs/static_a_0411896d/records_g2.npz",
+     "kaynak_yolu": "runs/static_a_0411896d/records_g2.npz",
+     "kaynak_turu": "release",
+     "sinif": "G",
+     "bolme_kumesi": [
+      "train"
+     ],
+     "sha256": "e721399091120fdd68748534c40f14c3895aadb519fc77404ff53b195327193c",
+     "boyut": 371363
+    },
+    {
+     "arsiv_ici_yol": "ieee14_egitim_dogrulama/runs/static_a_0411896d/records_g3.npz",
+     "kaynak_yolu": "runs/static_a_0411896d/records_g3.npz",
+     "kaynak_turu": "release",
+     "sinif": "G",
+     "bolme_kumesi": [
+      "train"
+     ],
+     "sha256": "d873e8fae5afe84c46f68d2d5d57bf10cf7c0df77e329b380c358f735fa5be90",
+     "boyut": 371509
+    },
+    {
+     "arsiv_ici_yol": "ieee14_egitim_dogrulama/runs/static_b_0411896d/attack_log_g2.jsonl",
+     "kaynak_yolu": "runs/static_b_0411896d/attack_log_g2.jsonl",
+     "kaynak_turu": "release",
+     "sinif": "G",
+     "bolme_kumesi": [
+      "train"
+     ],
+     "sha256": "5b24c65ff4e6e14b2323671b32617466dfb01f8ddbcfc28ca58c2ca42b715d47",
+     "boyut": 289333
+    },
+    {
+     "arsiv_ici_yol": "ieee14_egitim_dogrulama/runs/static_b_0411896d/attack_log_g3.jsonl",
+     "kaynak_yolu": "runs/static_b_0411896d/attack_log_g3.jsonl",
+     "kaynak_turu": "release",
+     "sinif": "G",
+     "bolme_kumesi": [
+      "train"
+     ],
+     "sha256": "93730fe100ec515fbcee953c50236a88f95bfdbb56b5302f078ec7ffb1dad45d",
+     "boyut": 288056
+    },
+    {
+     "arsiv_ici_yol": "ieee14_egitim_dogrulama/runs/static_b_0411896d/constants.json",
+     "kaynak_yolu": "runs/static_b_0411896d/constants.json",
+     "kaynak_turu": "git",
+     "sinif": "K4",
+     "bolme_kumesi": [],
+     "sha256": "ccb363d758f74175b7df9cce1a7e9b3edd955725332a4ed0933d08e14ab5aac9",
+     "boyut": 12224,
+     "yapisal_denetim": "gecti",
+     "anahtarlar": [
+      "NB",
+      "NL",
+      "REF",
+      "B7",
+      "M_WLS",
+      "N_ST",
+      "ZI",
+      "SIG",
+      "KIND",
+      "ATTACKABLE",
+      "RTU",
+      "PV_BUS",
+      "PQ_BUS",
+      "P0",
+      "Q0",
+      "PV_LO",
+      "PV_HI",
+      "QMIN",
+      "QMAX",
+      "F",
+      "T",
+      "GHK",
+      "BHK",
+      "BH",
+      "TAP",
+      "PHI",
+      "SH_BUS",
+      "SH_G",
+      "SH_B",
+      "LINE_IDX",
+      "VLO",
+      "VHI",
+      "Q_MARGIN",
+      "P_UP",
+      "Q_RAT",
+      "GEN_BUS",
+      "GEN_TEL",
+      "PURE",
+      "MIXED",
+      "PQ_INDEX",
+      "PV_INDEX",
+      "SENSOR",
+      "KAPPA_ID",
+      "G1_CHANNELS",
+      "n_points",
+      "n_groups",
+      "group_splits",
+      "group_band",
+      "flat_start",
+      "thr"
+     ]
+    },
+    {
+     "arsiv_ici_yol": "ieee14_egitim_dogrulama/runs/static_b_0411896d/records_g2.npz",
+     "kaynak_yolu": "runs/static_b_0411896d/records_g2.npz",
+     "kaynak_turu": "release",
+     "sinif": "G",
+     "bolme_kumesi": [
+      "train"
+     ],
+     "sha256": "78345b2639d800c3755e1cf94e0668a5cb955b6e5383758b56d463e9b042a194",
+     "boyut": 2192355
+    },
+    {
+     "arsiv_ici_yol": "ieee14_egitim_dogrulama/runs/static_b_0411896d/records_g3.npz",
+     "kaynak_yolu": "runs/static_b_0411896d/records_g3.npz",
+     "kaynak_turu": "release",
+     "sinif": "G",
+     "bolme_kumesi": [
+      "train"
+     ],
+     "sha256": "b2372ece3202f40187cec48a71099fbffc57d997586a6be0d4cd63abdfbd24d5",
+     "boyut": 2208396
+    }
+   ]
+  },
+  "ieee14_kalibrasyon.zip": {
+   "kok": "ieee14_kalibrasyon/",
+   "sha256": "16bbf07b7263046d4f271aba1a53769c7b3e7938d78363906bd0869c61a4a13b",
+   "boyut": 431377,
+   "girdi_sayisi": 17,
+   "g_dosya_sayisi": 0,
+   "girdiler": [
+    {
+     "arsiv_ici_yol": "ieee14_kalibrasyon/feature_schema.json",
+     "kaynak_yolu": "feature_schema.json",
+     "kaynak_turu": "git",
+     "sinif": "K4",
+     "bolme_kumesi": [],
+     "sha256": "e6ccf95ad519ed391b0904d755fadf46fb56617dbdf3e25b25a324785907842f",
+     "boyut": 1452,
+     "yapisal_denetim": "gecti"
+    },
+    {
+     "arsiv_ici_yol": "ieee14_kalibrasyon/feature_schema_1.3.0.json",
+     "kaynak_yolu": "feature_schema_1.3.0.json",
+     "kaynak_turu": "git",
+     "sinif": "K4",
+     "bolme_kumesi": [],
+     "sha256": "b6cc2516a744b70edee18aa467c814291b793a244690ecc3061c88b6af325c5e",
+     "boyut": 2373,
+     "yapisal_denetim": "gecti"
+    },
+    {
+     "arsiv_ici_yol": "ieee14_kalibrasyon/runs/full_v1/labels.kalibrasyon.json",
+     "kaynak_yolu": "runs/full_v1/labels.json",
+     "kaynak_turu": "git",
+     "sinif": "K2",
+     "bolme_kumesi": [
+      "cal"
+     ],
+     "sha256": "e67b41e5c1a313014fcdaa84e7d4b716425deee7f7a36df15d7306a82109c9e2",
+     "boyut": 83807,
+     "ebeveyn_yolu": "runs/full_v1/labels.json",
+     "ebeveyn_sha256": "42709fbfc196994eb2f2d6f0e28a0c9beb5548d1baa54fa5ec4e8ef27f295c91",
+     "kural": "K2: grubu train/val olan satirlar .egitim_dogrulama, cal olanlar .kalibrasyon turevine; test satirlari atlanir; sira korunur",
+     "satir_sayilari": {
+      "bu_turev": 155,
+      "egitim_dogrulama": 1163,
+      "train": 930,
+      "val": 233,
+      "kalibrasyon": 155,
+      "ebeveyn_toplam": 1550,
+      "test_atlanan": 232
+     }
+    },
+    {
+     "arsiv_ici_yol": "ieee14_kalibrasyon/runs/full_v1/points.kalibrasyon.json",
+     "kaynak_yolu": "runs/full_v1/points.json",
+     "kaynak_turu": "git",
+     "sinif": "K2",
+     "bolme_kumesi": [
+      "cal"
+     ],
+     "sha256": "1f6d9fc35f2e16bcaa4aa84eb1b3ab0064499d5d9b6c7a5abd24154d8266c73a",
+     "boyut": 774500,
+     "ebeveyn_yolu": "runs/full_v1/points.json",
+     "ebeveyn_sha256": "2bf708d3d62c6ee62a3aa4eec1a961344c7f524bf95e52e7017fb3f25b5e9bb5",
+     "kural": "K2: grubu train/val olan satirlar .egitim_dogrulama, cal olanlar .kalibrasyon turevine; test satirlari atlanir; sira korunur",
+     "satir_sayilari": {
+      "bu_turev": 180,
+      "egitim_dogrulama": 1350,
+      "train": 1080,
+      "val": 270,
+      "kalibrasyon": 180,
+      "ebeveyn_toplam": 1800,
+      "test_atlanan": 270
+     }
+    },
+    {
+     "arsiv_ici_yol": "ieee14_kalibrasyon/runs/full_v1/s4_cct.kalibrasyon.jsonl",
+     "kaynak_yolu": "runs/full_v1/s4_cct.jsonl",
+     "kaynak_turu": "git",
+     "sinif": "K2",
+     "bolme_kumesi": [
+      "cal"
+     ],
+     "sha256": "404181ba1e09ece81af2d2fb90dfe76cf6d87c626d8a002c3a5dd2eeeacfacec",
+     "boyut": 246303,
+     "ebeveyn_yolu": "runs/full_v1/s4_cct.jsonl",
+     "ebeveyn_sha256": "186317ae5c17310a833e74561ce810d8808762583775616aad2fec83a144efa0",
+     "kural": "K2: grubu train/val olan satirlar .egitim_dogrulama, cal olanlar .kalibrasyon turevine; test satirlari atlanir; sira korunur",
+     "satir_sayilari": {
+      "bu_turev": 155,
+      "egitim_dogrulama": 1163,
+      "train": 930,
+      "val": 233,
+      "kalibrasyon": 155,
+      "ebeveyn_toplam": 1550,
+      "test_atlanan": 232
+     }
+    },
+    {
+     "arsiv_ici_yol": "ieee14_kalibrasyon/runs/full_v1/split_assignment.kalibrasyon.json",
+     "kaynak_yolu": "runs/full_v1/split_assignment.json",
+     "kaynak_turu": "git",
+     "sinif": "K2b",
+     "bolme_kumesi": [
+      "train",
+      "val",
+      "cal"
+     ],
+     "sha256": "79b00ce5998910704baa557016025eb8ec78439c9d357478a2ec027e4a28dc5f",
+     "boyut": 12894,
+     "ebeveyn_yolu": "runs/full_v1/split_assignment.json",
+     "ebeveyn_sha256": "d7838a87589fd137fbaa03b21bb8256cc6b9410949343ffd7432d154f474399f",
+     "kural": "K2b: egitim+dogrulama ogeleri aynen; kalibrasyon ve test ogelerinde yalniz group_id/band/split (turev .egitim_dogrulama); kalibrasyon turevinde kalibrasyon da aynen",
+     "satir_sayilari": {
+      "bu_turev": 60,
+      "egitim_dogrulama": 45,
+      "train": 36,
+      "val": 9,
+      "kalibrasyon": 6,
+      "ebeveyn_toplam": 60,
+      "test_karartilan": 9
+     }
+    },
+    {
+     "arsiv_ici_yol": "ieee14_kalibrasyon/runs/full_v1_ext_1342feda/labels.kalibrasyon.json",
+     "kaynak_yolu": "runs/full_v1_ext_1342feda/labels.json",
+     "kaynak_turu": "git",
+     "sinif": "K2",
+     "bolme_kumesi": [
+      "cal"
+     ],
+     "sha256": "457ab70d2814df58cb705482d4b53516353722bf65591ab34f35d905bfc3883d",
+     "boyut": 84053,
+     "ebeveyn_yolu": "runs/full_v1_ext_1342feda/labels.json",
+     "ebeveyn_sha256": "d27e156bc528865ada10ad7858378f2bf69318eb10e04db8714dcb894f137449",
+     "kural": "K2: grubu train/val olan satirlar .egitim_dogrulama, cal olanlar .kalibrasyon turevine; test satirlari atlanir; sira korunur",
+     "satir_sayilari": {
+      "bu_turev": 155,
+      "egitim_dogrulama": 1163,
+      "train": 930,
+      "val": 233,
+      "kalibrasyon": 155,
+      "ebeveyn_toplam": 1550,
+      "test_atlanan": 232
+     }
+    },
+    {
+     "arsiv_ici_yol": "ieee14_kalibrasyon/runs/full_v1_ext_1342feda/points.kalibrasyon.json",
+     "kaynak_yolu": "runs/full_v1_ext_1342feda/points.json",
+     "kaynak_turu": "git",
+     "sinif": "K2",
+     "bolme_kumesi": [
+      "cal"
+     ],
+     "sha256": "e456382e1240667a50f0452d015fa5c4f66f6a5f771e7a6ac790783efac51c94",
+     "boyut": 775136,
+     "ebeveyn_yolu": "runs/full_v1_ext_1342feda/points.json",
+     "ebeveyn_sha256": "7cd72fcac19cf0d4cdd54dfd3cf58b3f4479f558add3bd278f681450a4d13cf7",
+     "kural": "K2: grubu train/val olan satirlar .egitim_dogrulama, cal olanlar .kalibrasyon turevine; test satirlari atlanir; sira korunur",
+     "satir_sayilari": {
+      "bu_turev": 180,
+      "egitim_dogrulama": 1350,
+      "train": 1080,
+      "val": 270,
+      "kalibrasyon": 180,
+      "ebeveyn_toplam": 1800,
+      "test_atlanan": 270
+     }
+    },
+    {
+     "arsiv_ici_yol": "ieee14_kalibrasyon/runs/full_v1_ext_1342feda/s4_cct.kalibrasyon.jsonl",
+     "kaynak_yolu": "runs/full_v1_ext_1342feda/s4_cct.jsonl",
+     "kaynak_turu": "git",
+     "sinif": "K2",
+     "bolme_kumesi": [
+      "cal"
+     ],
+     "sha256": "7553857af6004fcf02567fc092e0b467bc719a4c0221d422c9dc1e2f46ed5115",
+     "boyut": 256669,
+     "ebeveyn_yolu": "runs/full_v1_ext_1342feda/s4_cct.jsonl",
+     "ebeveyn_sha256": "507c596db52f334a42264a492beeae6ad6a8439c9c5cdf4de8047c5b4e64bdf1",
+     "kural": "K2: grubu train/val olan satirlar .egitim_dogrulama, cal olanlar .kalibrasyon turevine; test satirlari atlanir; sira korunur",
+     "satir_sayilari": {
+      "bu_turev": 155,
+      "egitim_dogrulama": 1163,
+      "train": 930,
+      "val": 233,
+      "kalibrasyon": 155,
+      "ebeveyn_toplam": 1550,
+      "test_atlanan": 232
+     }
+    },
+    {
+     "arsiv_ici_yol": "ieee14_kalibrasyon/runs/full_v1_ext_1342feda/split_assignment.kalibrasyon.json",
+     "kaynak_yolu": "runs/full_v1_ext_1342feda/split_assignment.json",
+     "kaynak_turu": "git",
+     "sinif": "K2b",
+     "bolme_kumesi": [
+      "train",
+      "val",
+      "cal"
+     ],
+     "sha256": "0456684ed1448c0e9c9010b1e11fb613d8e5adf825f6a994f6f905aac6d5624f",
+     "boyut": 12918,
+     "ebeveyn_yolu": "runs/full_v1_ext_1342feda/split_assignment.json",
+     "ebeveyn_sha256": "a3b6fd0d8ef3be812b24acef1f52929bdc61119159332073042572d763976dd5",
+     "kural": "K2b: egitim+dogrulama ogeleri aynen; kalibrasyon ve test ogelerinde yalniz group_id/band/split (turev .egitim_dogrulama); kalibrasyon turevinde kalibrasyon da aynen",
+     "satir_sayilari": {
+      "bu_turev": 60,
+      "egitim_dogrulama": 45,
+      "train": 36,
+      "val": 9,
+      "kalibrasyon": 6,
+      "ebeveyn_toplam": 60,
+      "test_karartilan": 9
+     }
+    },
+    {
+     "arsiv_ici_yol": "ieee14_kalibrasyon/runs/ieee14_graph_v1/channel_map.json",
+     "kaynak_yolu": "runs/ieee14_graph_v1/channel_map.json",
+     "kaynak_turu": "git",
+     "sinif": "K4",
+     "bolme_kumesi": [],
+     "sha256": "96f25ed49fbcf677e159b64d96107a63720bb90da2dba44e5c6cee1eb8aa8888",
+     "boyut": 20614,
+     "yapisal_denetim": "gecti"
+    },
+    {
+     "arsiv_ici_yol": "ieee14_kalibrasyon/runs/ieee14_graph_v1/graph_schema_1.0.json",
+     "kaynak_yolu": "runs/ieee14_graph_v1/graph_schema_1.0.json",
+     "kaynak_turu": "git",
+     "sinif": "K4",
+     "bolme_kumesi": [],
+     "sha256": "56c9ef7a94c962679ed63a6766837bff56ff2b4ce257ac5c0d8c905acec956b8",
+     "boyut": 16531,
+     "yapisal_denetim": "gecti"
+    },
+    {
+     "arsiv_ici_yol": "ieee14_kalibrasyon/runs/ieee14_graph_v1/graph_static.npz",
+     "kaynak_yolu": "runs/ieee14_graph_v1/graph_static.npz",
+     "kaynak_turu": "git",
+     "sinif": "K4",
+     "bolme_kumesi": [],
+     "sha256": "c1f8f1388ce838f2df215a95fed7677dc1aa475b782911b224ef60df5ca244ea",
+     "boyut": 2476,
+     "yapisal_denetim": "gecti",
+     "diziler": [
+      "edge_attr",
+      "edge_attr_names",
+      "edge_index",
+      "gen_bus",
+      "line_idx",
+      "node_attr",
+      "node_attr_names",
+      "ref_bus",
+      "zi_buses",
+      "zi_channels"
+     ]
+    },
+    {
+     "arsiv_ici_yol": "ieee14_kalibrasyon/runs/ieee14_graph_v1/norm_train.json",
+     "kaynak_yolu": "runs/ieee14_graph_v1/norm_train.json",
+     "kaynak_turu": "git",
+     "sinif": "K4",
+     "bolme_kumesi": [],
+     "sha256": "0829f16d98649dd423d1c28bf60330589cda5123acefa0fe28fc910e379f7a6b",
+     "boyut": 3004,
+     "yapisal_denetim": "gecti"
+    },
+    {
+     "arsiv_ici_yol": "ieee14_kalibrasyon/runs/ieee14_localization_v1/schema.json",
+     "kaynak_yolu": "runs/ieee14_localization_v1/schema.json",
+     "kaynak_turu": "git",
+     "sinif": "K4",
+     "bolme_kumesi": [],
+     "sha256": "4195d0408c9c496d23522710f5b2f1dd3704d4d1390e401073b17a68ef101281",
+     "boyut": 5630,
+     "yapisal_denetim": "gecti"
+    },
+    {
+     "arsiv_ici_yol": "ieee14_kalibrasyon/runs/static_a_0411896d/constants.json",
+     "kaynak_yolu": "runs/static_a_0411896d/constants.json",
+     "kaynak_turu": "git",
+     "sinif": "K4",
+     "bolme_kumesi": [],
+     "sha256": "ccb363d758f74175b7df9cce1a7e9b3edd955725332a4ed0933d08e14ab5aac9",
+     "boyut": 12224,
+     "yapisal_denetim": "gecti",
+     "anahtarlar": [
+      "NB",
+      "NL",
+      "REF",
+      "B7",
+      "M_WLS",
+      "N_ST",
+      "ZI",
+      "SIG",
+      "KIND",
+      "ATTACKABLE",
+      "RTU",
+      "PV_BUS",
+      "PQ_BUS",
+      "P0",
+      "Q0",
+      "PV_LO",
+      "PV_HI",
+      "QMIN",
+      "QMAX",
+      "F",
+      "T",
+      "GHK",
+      "BHK",
+      "BH",
+      "TAP",
+      "PHI",
+      "SH_BUS",
+      "SH_G",
+      "SH_B",
+      "LINE_IDX",
+      "VLO",
+      "VHI",
+      "Q_MARGIN",
+      "P_UP",
+      "Q_RAT",
+      "GEN_BUS",
+      "GEN_TEL",
+      "PURE",
+      "MIXED",
+      "PQ_INDEX",
+      "PV_INDEX",
+      "SENSOR",
+      "KAPPA_ID",
+      "G1_CHANNELS",
+      "n_points",
+      "n_groups",
+      "group_splits",
+      "group_band",
+      "flat_start",
+      "thr"
+     ]
+    },
+    {
+     "arsiv_ici_yol": "ieee14_kalibrasyon/runs/static_b_0411896d/constants.json",
+     "kaynak_yolu": "runs/static_b_0411896d/constants.json",
+     "kaynak_turu": "git",
+     "sinif": "K4",
+     "bolme_kumesi": [],
+     "sha256": "ccb363d758f74175b7df9cce1a7e9b3edd955725332a4ed0933d08e14ab5aac9",
+     "boyut": 12224,
+     "yapisal_denetim": "gecti",
+     "anahtarlar": [
+      "NB",
+      "NL",
+      "REF",
+      "B7",
+      "M_WLS",
+      "N_ST",
+      "ZI",
+      "SIG",
+      "KIND",
+      "ATTACKABLE",
+      "RTU",
+      "PV_BUS",
+      "PQ_BUS",
+      "P0",
+      "Q0",
+      "PV_LO",
+      "PV_HI",
+      "QMIN",
+      "QMAX",
+      "F",
+      "T",
+      "GHK",
+      "BHK",
+      "BH",
+      "TAP",
+      "PHI",
+      "SH_BUS",
+      "SH_G",
+      "SH_B",
+      "LINE_IDX",
+      "VLO",
+      "VHI",
+      "Q_MARGIN",
+      "P_UP",
+      "Q_RAT",
+      "GEN_BUS",
+      "GEN_TEL",
+      "PURE",
+      "MIXED",
+      "PQ_INDEX",
+      "PV_INDEX",
+      "SENSOR",
+      "KAPPA_ID",
+      "G1_CHANNELS",
+      "n_points",
+      "n_groups",
+      "group_splits",
+      "group_band",
+      "flat_start",
+      "thr"
+     ]
+    }
+   ]
+  },
+  "ieee39_egitim_dogrulama.zip": {
+   "kok": "ieee39_egitim_dogrulama/",
+   "sha256": "282f88f2efe01cb6779efd153777740b231cc9d58e353d83e55bcea0cfad24ce",
+   "boyut": 26542536,
+   "girdi_sayisi": 31,
+   "g_dosya_sayisi": 14,
+   "girdiler": [
+    {
+     "arsiv_ici_yol": "ieee39_egitim_dogrulama/feature_schema_ieee39.json",
+     "kaynak_yolu": "feature_schema_ieee39.json",
+     "kaynak_turu": "git",
+     "sinif": "K4",
+     "bolme_kumesi": [],
+     "sha256": "8d6c6ef51b99beb9a0abe5dee650c7fd29f97c06f42664479c4e54ecd3175051",
+     "boyut": 4180,
+     "yapisal_denetim": "gecti"
+    },
+    {
+     "arsiv_ici_yol": "ieee39_egitim_dogrulama/feature_schema_ieee39_1.3.0.json",
+     "kaynak_yolu": "feature_schema_ieee39_1.3.0.json",
+     "kaynak_turu": "git",
+     "sinif": "K4",
+     "bolme_kumesi": [],
+     "sha256": "a0c2fe83c0293960b15a719a28ed51943cb94431e2095dd929ca4ff6c425c7fb",
+     "boyut": 5278,
+     "yapisal_denetim": "gecti"
+    },
+    {
+     "arsiv_ici_yol": "ieee39_egitim_dogrulama/runs/ieee39_full_v1/labels.egitim_dogrulama.json",
+     "kaynak_yolu": "runs/ieee39_full_v1/labels.json",
+     "kaynak_turu": "release",
+     "sinif": "K2",
+     "bolme_kumesi": [
+      "train",
+      "val"
+     ],
+     "sha256": "da2a30b5a15a91364541abcc966da55c52cb91f9843c3ab6192aad4ecebfb02a",
+     "boyut": 1851227,
+     "ebeveyn_yolu": "runs/ieee39_full_v1/labels.json",
+     "ebeveyn_sha256": "778bab493ee262e97e4553b4f29b46329e3d88007a66ecc7437c7946ebc144c1",
+     "kural": "K2: grubu train/val olan satirlar .egitim_dogrulama, cal olanlar .kalibrasyon turevine; test satirlari atlanir; sira korunur",
+     "satir_sayilari": {
+      "bu_turev": 1163,
+      "egitim_dogrulama": 1163,
+      "train": 930,
+      "val": 233,
+      "kalibrasyon": 155,
+      "ebeveyn_toplam": 1550,
+      "test_atlanan": 232
+     }
+    },
+    {
+     "arsiv_ici_yol": "ieee39_egitim_dogrulama/runs/ieee39_full_v1/points.egitim_dogrulama.json",
+     "kaynak_yolu": "runs/ieee39_full_v1/points.json",
+     "kaynak_turu": "release",
+     "sinif": "K2",
+     "bolme_kumesi": [
+      "train",
+      "val"
+     ],
+     "sha256": "9cb4cffe061908887def7e8ffc6358f4089f713b8a9d32f57e92d6c414b55f6b",
+     "boyut": 12146159,
+     "ebeveyn_yolu": "runs/ieee39_full_v1/points.json",
+     "ebeveyn_sha256": "8c6b12e27de39e2ccb449eaec33c6b4f8be8d5c3e28bb82c80a3f11c8eeaf743",
+     "kural": "K2: grubu train/val olan satirlar .egitim_dogrulama, cal olanlar .kalibrasyon turevine; test satirlari atlanir; sira korunur",
+     "satir_sayilari": {
+      "bu_turev": 1350,
+      "egitim_dogrulama": 1350,
+      "train": 1080,
+      "val": 270,
+      "kalibrasyon": 180,
+      "ebeveyn_toplam": 1800,
+      "test_atlanan": 270
+     }
+    },
+    {
+     "arsiv_ici_yol": "ieee39_egitim_dogrulama/runs/ieee39_full_v1/s4_cct.egitim_dogrulama.jsonl",
+     "kaynak_yolu": "runs/ieee39_full_v1/s4_cct.jsonl",
+     "kaynak_turu": "release",
+     "sinif": "K2",
+     "bolme_kumesi": [
+      "train",
+      "val"
+     ],
+     "sha256": "65050591797ecda3b18c68563427b3c3dd4da8917fbf617579d1119fe31dd77f",
+     "boyut": 6946857,
+     "ebeveyn_yolu": "runs/ieee39_full_v1/s4_cct.jsonl",
+     "ebeveyn_sha256": "c101309d45347b4dc0d90cd94d6f8bc891f75d52cb2d97762dc27bb196224e93",
+     "kural": "K2: grubu train/val olan satirlar .egitim_dogrulama, cal olanlar .kalibrasyon turevine; test satirlari atlanir; sira korunur",
+     "satir_sayilari": {
+      "bu_turev": 3482,
+      "egitim_dogrulama": 3482,
+      "train": 2784,
+      "val": 698,
+      "kalibrasyon": 464,
+      "ebeveyn_toplam": 4641,
+      "test_atlanan": 695
+     }
+    },
+    {
+     "arsiv_ici_yol": "ieee39_egitim_dogrulama/runs/ieee39_full_v1/split_assignment.egitim_dogrulama.json",
+     "kaynak_yolu": "runs/ieee39_full_v1/split_assignment.json",
+     "kaynak_turu": "release",
+     "sinif": "K2b",
+     "bolme_kumesi": [
+      "train",
+      "val"
+     ],
+     "sha256": "d6bd5fdd78ac85b244e71cb887d6fadb5f5e41580c4a027a8d527229c4a065d6",
+     "boyut": 16410,
+     "ebeveyn_yolu": "runs/ieee39_full_v1/split_assignment.json",
+     "ebeveyn_sha256": "6c414cea1adae8c41b2e0360e9ed943441c25f4184d7c3b17808f1c2e9910c17",
+     "kural": "K2b: egitim+dogrulama ogeleri aynen; kalibrasyon ve test ogelerinde yalniz group_id/band/split (turev .egitim_dogrulama); kalibrasyon turevinde kalibrasyon da aynen",
+     "satir_sayilari": {
+      "bu_turev": 60,
+      "egitim_dogrulama": 45,
+      "train": 36,
+      "val": 9,
+      "kalibrasyon": 6,
+      "ebeveyn_toplam": 60,
+      "test_karartilan": 9
+     }
+    },
+    {
+     "arsiv_ici_yol": "ieee39_egitim_dogrulama/runs/ieee39_full_v1_ext_297bb456/labels.egitim_dogrulama.json",
+     "kaynak_yolu": "runs/ieee39_full_v1_ext_297bb456/labels.json",
+     "kaynak_turu": "release",
+     "sinif": "K2",
+     "bolme_kumesi": [
+      "train",
+      "val"
+     ],
+     "sha256": "e1161249ffcc03867154ef4e2787bcf439ae73eebdbafb143648586eb7c7fdcc",
+     "boyut": 1850671,
+     "ebeveyn_yolu": "runs/ieee39_full_v1_ext_297bb456/labels.json",
+     "ebeveyn_sha256": "91f599233c6cea6ac0999bfd6c3cee1b5f885028f0ffb80289a29d7eecf74d54",
+     "kural": "K2: grubu train/val olan satirlar .egitim_dogrulama, cal olanlar .kalibrasyon turevine; test satirlari atlanir; sira korunur",
+     "satir_sayilari": {
+      "bu_turev": 1163,
+      "egitim_dogrulama": 1163,
+      "train": 930,
+      "val": 233,
+      "kalibrasyon": 155,
+      "ebeveyn_toplam": 1550,
+      "test_atlanan": 232
+     }
+    },
+    {
+     "arsiv_ici_yol": "ieee39_egitim_dogrulama/runs/ieee39_full_v1_ext_297bb456/points.egitim_dogrulama.json",
+     "kaynak_yolu": "runs/ieee39_full_v1_ext_297bb456/points.json",
+     "kaynak_turu": "release",
+     "sinif": "K2",
+     "bolme_kumesi": [
+      "train",
+      "val"
+     ],
+     "sha256": "7ea5e632e4051ca531beeead29a32caa6084549e97a48b6bf87d57581235863f",
+     "boyut": 12149328,
+     "ebeveyn_yolu": "runs/ieee39_full_v1_ext_297bb456/points.json",
+     "ebeveyn_sha256": "df4fd6f03b471451ee5805b5b148e8ae69d392ded51e54894d9ae6975d015f5c",
+     "kural": "K2: grubu train/val olan satirlar .egitim_dogrulama, cal olanlar .kalibrasyon turevine; test satirlari atlanir; sira korunur",
+     "satir_sayilari": {
+      "bu_turev": 1350,
+      "egitim_dogrulama": 1350,
+      "train": 1080,
+      "val": 270,
+      "kalibrasyon": 180,
+      "ebeveyn_toplam": 1800,
+      "test_atlanan": 270
+     }
+    },
+    {
+     "arsiv_ici_yol": "ieee39_egitim_dogrulama/runs/ieee39_full_v1_ext_297bb456/s4_cct.egitim_dogrulama.jsonl",
+     "kaynak_yolu": "runs/ieee39_full_v1_ext_297bb456/s4_cct.jsonl",
+     "kaynak_turu": "release",
+     "sinif": "K2",
+     "bolme_kumesi": [
+      "train",
+      "val"
+     ],
+     "sha256": "5de8f7c103a11417bd034dd54ff917ec49b0a8289576d70be6d6b271f5434ea6",
+     "boyut": 7008611,
+     "ebeveyn_yolu": "runs/ieee39_full_v1_ext_297bb456/s4_cct.jsonl",
+     "ebeveyn_sha256": "b8f6527926c0430942bf277776a9eda07c4b5d5f5ba8d96f7862ab4ff014095f",
+     "kural": "K2: grubu train/val olan satirlar .egitim_dogrulama, cal olanlar .kalibrasyon turevine; test satirlari atlanir; sira korunur",
+     "satir_sayilari": {
+      "bu_turev": 3478,
+      "egitim_dogrulama": 3478,
+      "train": 2784,
+      "val": 694,
+      "kalibrasyon": 464,
+      "ebeveyn_toplam": 4637,
+      "test_atlanan": 695
+     }
+    },
+    {
+     "arsiv_ici_yol": "ieee39_egitim_dogrulama/runs/ieee39_full_v1_ext_297bb456/split_assignment.egitim_dogrulama.json",
+     "kaynak_yolu": "runs/ieee39_full_v1_ext_297bb456/split_assignment.json",
+     "kaynak_turu": "release",
+     "sinif": "K2b",
+     "bolme_kumesi": [
+      "train",
+      "val"
+     ],
+     "sha256": "b2df375ab90cf9ca32e686d386bd340785dd839c530ac5aca582eb8d35329215",
+     "boyut": 16427,
+     "ebeveyn_yolu": "runs/ieee39_full_v1_ext_297bb456/split_assignment.json",
+     "ebeveyn_sha256": "0b7340f830fb90285a99600fdbe821df99481bad66acf9624da4fcb0a2505f04",
+     "kural": "K2b: egitim+dogrulama ogeleri aynen; kalibrasyon ve test ogelerinde yalniz group_id/band/split (turev .egitim_dogrulama); kalibrasyon turevinde kalibrasyon da aynen",
+     "satir_sayilari": {
+      "bu_turev": 60,
+      "egitim_dogrulama": 45,
+      "train": 36,
+      "val": 9,
+      "kalibrasyon": 6,
+      "ebeveyn_toplam": 60,
+      "test_karartilan": 9
+     }
+    },
+    {
+     "arsiv_ici_yol": "ieee39_egitim_dogrulama/runs/ieee39_graph_v1_88d748d4/channel_map.json",
+     "kaynak_yolu": "runs/ieee39_graph_v1_88d748d4/channel_map.json",
+     "kaynak_turu": "release",
+     "sinif": "K4",
+     "bolme_kumesi": [],
+     "sha256": "47f965df8001f206c70a7b4063c917fa2606cc43e28ed667de45dfa7744221d4",
+     "boyut": 50598,
+     "yapisal_denetim": "gecti"
+    },
+    {
+     "arsiv_ici_yol": "ieee39_egitim_dogrulama/runs/ieee39_graph_v1_88d748d4/graph_records_sa_g0.npz",
+     "kaynak_yolu": "runs/ieee39_graph_v1_88d748d4/graph_records_sa_g0.npz",
+     "kaynak_turu": "release",
+     "sinif": "G",
+     "bolme_kumesi": [
+      "train"
+     ],
+     "sha256": "ca923a7021a972ff7baaa149d7c01bfaa9c183750ed997e7420a9fbec0d800c2",
+     "boyut": 469025
+    },
+    {
+     "arsiv_ici_yol": "ieee39_egitim_dogrulama/runs/ieee39_graph_v1_88d748d4/graph_records_sa_g1.npz",
+     "kaynak_yolu": "runs/ieee39_graph_v1_88d748d4/graph_records_sa_g1.npz",
+     "kaynak_turu": "release",
+     "sinif": "G",
+     "bolme_kumesi": [
+      "train"
+     ],
+     "sha256": "27241759fd65fe3bf83624287be55cbdfbcd1bba6f7372e6e9c64ed6664f98e2",
+     "boyut": 468612
+    },
+    {
+     "arsiv_ici_yol": "ieee39_egitim_dogrulama/runs/ieee39_graph_v1_88d748d4/graph_records_sb_g0.npz",
+     "kaynak_yolu": "runs/ieee39_graph_v1_88d748d4/graph_records_sb_g0.npz",
+     "kaynak_turu": "release",
+     "sinif": "G",
+     "bolme_kumesi": [
+      "train"
+     ],
+     "sha256": "606b3f9dd372c5a07b5839427375e8afae38ba44cf9ef26b08016f2b59c71de1",
+     "boyut": 2847279
+    },
+    {
+     "arsiv_ici_yol": "ieee39_egitim_dogrulama/runs/ieee39_graph_v1_88d748d4/graph_records_sb_g1.npz",
+     "kaynak_yolu": "runs/ieee39_graph_v1_88d748d4/graph_records_sb_g1.npz",
+     "kaynak_turu": "release",
+     "sinif": "G",
+     "bolme_kumesi": [
+      "train"
+     ],
+     "sha256": "412c889ad62c6f33144453b83453093d0cbe5e2fdc4bbe887d1d643a6cc60ece",
+     "boyut": 2831566
+    },
+    {
+     "arsiv_ici_yol": "ieee39_egitim_dogrulama/runs/ieee39_graph_v1_88d748d4/graph_schema_1.0.json",
+     "kaynak_yolu": "runs/ieee39_graph_v1_88d748d4/graph_schema_1.0.json",
+     "kaynak_turu": "release",
+     "sinif": "K4",
+     "bolme_kumesi": [],
+     "sha256": "cfdc00d41235fde40b72fe2731782c719b1f67c0621ff7b74a909752e9c8e7ab",
+     "boyut": 16539,
+     "yapisal_denetim": "gecti"
+    },
+    {
+     "arsiv_ici_yol": "ieee39_egitim_dogrulama/runs/ieee39_graph_v1_88d748d4/graph_static.npz",
+     "kaynak_yolu": "runs/ieee39_graph_v1_88d748d4/graph_static.npz",
+     "kaynak_turu": "release",
+     "sinif": "K4",
+     "bolme_kumesi": [],
+     "sha256": "2974f3d5df6a8b2b96a0fd47b9bdc1b1705620899d41064ea0389d72587b7aa0",
+     "boyut": 3377,
+     "yapisal_denetim": "gecti",
+     "diziler": [
+      "edge_attr",
+      "edge_attr_names",
+      "edge_index",
+      "gen_bus",
+      "line_idx",
+      "node_attr",
+      "node_attr_names",
+      "ref_bus",
+      "zi_buses",
+      "zi_channels"
+     ]
+    },
+    {
+     "arsiv_ici_yol": "ieee39_egitim_dogrulama/runs/ieee39_graph_v1_88d748d4/norm_train.json",
+     "kaynak_yolu": "runs/ieee39_graph_v1_88d748d4/norm_train.json",
+     "kaynak_turu": "release",
+     "sinif": "K4",
+     "bolme_kumesi": [],
+     "sha256": "5ac42f9aefc695554d63babb763c7c5875e11ee834bd71bde82adbcecdc343a5",
+     "boyut": 3200,
+     "yapisal_denetim": "gecti"
+    },
+    {
+     "arsiv_ici_yol": "ieee39_egitim_dogrulama/runs/ieee39_localization_v1/labels_loc_sa_g0.npz",
+     "kaynak_yolu": "runs/ieee39_localization_v1/labels_loc_sa_g0.npz",
+     "kaynak_turu": "release",
+     "sinif": "G",
+     "bolme_kumesi": [
+      "train"
+     ],
+     "sha256": "6ddab3370e3c0f20734808809f2c2021a08f6d27f81a0f2f0061399eb316e77f",
+     "boyut": 1537
+    },
+    {
+     "arsiv_ici_yol": "ieee39_egitim_dogrulama/runs/ieee39_localization_v1/labels_loc_sa_g1.npz",
+     "kaynak_yolu": "runs/ieee39_localization_v1/labels_loc_sa_g1.npz",
+     "kaynak_turu": "release",
+     "sinif": "G",
+     "bolme_kumesi": [
+      "train"
+     ],
+     "sha256": "13f6a99b3a49b8ee3a9643ec0051cca00772482a96f085f7609346a0a6d45d27",
+     "boyut": 1537
+    },
+    {
+     "arsiv_ici_yol": "ieee39_egitim_dogrulama/runs/ieee39_localization_v1/labels_loc_sb_g0.npz",
+     "kaynak_yolu": "runs/ieee39_localization_v1/labels_loc_sb_g0.npz",
+     "kaynak_turu": "release",
+     "sinif": "G",
+     "bolme_kumesi": [
+      "train"
+     ],
+     "sha256": "4cf3b80631b51ab4c2e327c72cde503affee51b3a0846b90930002e414bf1d6b",
+     "boyut": 20455
+    },
+    {
+     "arsiv_ici_yol": "ieee39_egitim_dogrulama/runs/ieee39_localization_v1/labels_loc_sb_g1.npz",
+     "kaynak_yolu": "runs/ieee39_localization_v1/labels_loc_sb_g1.npz",
+     "kaynak_turu": "release",
+     "sinif": "G",
+     "bolme_kumesi": [
+      "train"
+     ],
+     "sha256": "bf8e2d086221912a209d7b7f413d32a5c3887f6346643123a737f7ee8455b1ec",
+     "boyut": 20085
+    },
+    {
+     "arsiv_ici_yol": "ieee39_egitim_dogrulama/runs/ieee39_localization_v1/schema.json",
+     "kaynak_yolu": "runs/ieee39_localization_v1/schema.json",
+     "kaynak_turu": "release",
+     "sinif": "K4",
+     "bolme_kumesi": [],
+     "sha256": "d675b1befb3a10281f25c8e4af976c94e01853a0dcc52be47afa7a9eba7f853f",
+     "boyut": 5632,
+     "yapisal_denetim": "gecti"
+    },
+    {
+     "arsiv_ici_yol": "ieee39_egitim_dogrulama/runs/ieee39_static_a_88d748d4/constants.json",
+     "kaynak_yolu": "runs/ieee39_static_a_88d748d4/constants.json",
+     "kaynak_turu": "release",
+     "sinif": "K4",
+     "bolme_kumesi": [],
+     "sha256": "3f81da848b46c3285cb1880c6072f88aac2a298f3e2c035a153838d7fe59bb43",
+     "boyut": 24698,
+     "yapisal_denetim": "gecti",
+     "anahtarlar": [
+      "NB",
+      "NL",
+      "REF",
+      "M_WLS",
+      "N_ST",
+      "NTEL",
+      "ZI",
+      "SIG",
+      "KIND",
+      "ATTACKABLE",
+      "RTU",
+      "PV_BUS",
+      "PQ_BUS",
+      "P0",
+      "Q0",
+      "PV_LO",
+      "PV_HI",
+      "F",
+      "T",
+      "GHK",
+      "BHK",
+      "BH",
+      "TAP",
+      "PHI",
+      "SH_BUS",
+      "SH_G",
+      "SH_B",
+      "LINE_IDX",
+      "BUS_LABEL",
+      "ALPHA_MAX",
+      "LJ",
+      "SLACK_LO",
+      "SLACK_HI",
+      "VLO",
+      "VHI",
+      "Q_MARGIN",
+      "P_UP",
+      "Q_RAT",
+      "GEN_BUS",
+      "GEN_TEL",
+      "GEN_PURE",
+      "MIXED",
+      "LOAD_PURE",
+      "ZI_BUS_IDX",
+      "PQ_INDEX",
+      "PV_INDEX",
+      "SENSOR",
+      "C2R_SIZES",
+      "D2_K",
+      "n_points",
+      "n_groups",
+      "group_splits",
+      "group_band",
+      "points_per_group",
+      "flat_start",
+      "thr"
+     ]
+    },
+    {
+     "arsiv_ici_yol": "ieee39_egitim_dogrulama/runs/ieee39_static_a_88d748d4/records_g0.npz",
+     "kaynak_yolu": "runs/ieee39_static_a_88d748d4/records_g0.npz",
+     "kaynak_turu": "release",
+     "sinif": "G",
+     "bolme_kumesi": [
+      "train"
+     ],
+     "sha256": "6a5a826dc3b3fd255806ed1d2ca21d6f54b4ef85e0787480c5e93141db05c1d9",
+     "boyut": 877389
+    },
+    {
+     "arsiv_ici_yol": "ieee39_egitim_dogrulama/runs/ieee39_static_a_88d748d4/records_g1.npz",
+     "kaynak_yolu": "runs/ieee39_static_a_88d748d4/records_g1.npz",
+     "kaynak_turu": "release",
+     "sinif": "G",
+     "bolme_kumesi": [
+      "train"
+     ],
+     "sha256": "fb874a7fbbe8be023d1a582b882108c10ae4caaf4c34bfddb538cba5dfa70d7d",
+     "boyut": 879492
+    },
+    {
+     "arsiv_ici_yol": "ieee39_egitim_dogrulama/runs/ieee39_static_b_88d748d4/attack_log_g0.jsonl",
+     "kaynak_yolu": "runs/ieee39_static_b_88d748d4/attack_log_g0.jsonl",
+     "kaynak_turu": "release",
+     "sinif": "G",
+     "bolme_kumesi": [
+      "train"
+     ],
+     "sha256": "629027159dc0b698f390da913e3c040b2a84b49905f4bbdb88a87b06feee049c",
+     "boyut": 310669
+    },
+    {
+     "arsiv_ici_yol": "ieee39_egitim_dogrulama/runs/ieee39_static_b_88d748d4/attack_log_g1.jsonl",
+     "kaynak_yolu": "runs/ieee39_static_b_88d748d4/attack_log_g1.jsonl",
+     "kaynak_turu": "release",
+     "sinif": "G",
+     "bolme_kumesi": [
+      "train"
+     ],
+     "sha256": "2d325113ab4dc48f64b2489a9f2004806ffe0b515f144a8a4a2ce9d2f95625dc",
+     "boyut": 311371
+    },
+    {
+     "arsiv_ici_yol": "ieee39_egitim_dogrulama/runs/ieee39_static_b_88d748d4/constants.json",
+     "kaynak_yolu": "runs/ieee39_static_b_88d748d4/constants.json",
+     "kaynak_turu": "release",
+     "sinif": "K4",
+     "bolme_kumesi": [],
+     "sha256": "3f81da848b46c3285cb1880c6072f88aac2a298f3e2c035a153838d7fe59bb43",
+     "boyut": 24698,
+     "yapisal_denetim": "gecti",
+     "anahtarlar": [
+      "NB",
+      "NL",
+      "REF",
+      "M_WLS",
+      "N_ST",
+      "NTEL",
+      "ZI",
+      "SIG",
+      "KIND",
+      "ATTACKABLE",
+      "RTU",
+      "PV_BUS",
+      "PQ_BUS",
+      "P0",
+      "Q0",
+      "PV_LO",
+      "PV_HI",
+      "F",
+      "T",
+      "GHK",
+      "BHK",
+      "BH",
+      "TAP",
+      "PHI",
+      "SH_BUS",
+      "SH_G",
+      "SH_B",
+      "LINE_IDX",
+      "BUS_LABEL",
+      "ALPHA_MAX",
+      "LJ",
+      "SLACK_LO",
+      "SLACK_HI",
+      "VLO",
+      "VHI",
+      "Q_MARGIN",
+      "P_UP",
+      "Q_RAT",
+      "GEN_BUS",
+      "GEN_TEL",
+      "GEN_PURE",
+      "MIXED",
+      "LOAD_PURE",
+      "ZI_BUS_IDX",
+      "PQ_INDEX",
+      "PV_INDEX",
+      "SENSOR",
+      "C2R_SIZES",
+      "D2_K",
+      "n_points",
+      "n_groups",
+      "group_splits",
+      "group_band",
+      "points_per_group",
+      "flat_start",
+      "thr"
+     ]
+    },
+    {
+     "arsiv_ici_yol": "ieee39_egitim_dogrulama/runs/ieee39_static_b_88d748d4/records_g0.npz",
+     "kaynak_yolu": "runs/ieee39_static_b_88d748d4/records_g0.npz",
+     "kaynak_turu": "release",
+     "sinif": "G",
+     "bolme_kumesi": [
+      "train"
+     ],
+     "sha256": "dbecbd69f00066f80dfe3369426014c4a80072b785471adf51a59e1165ad403a",
+     "boyut": 5502224
+    },
+    {
+     "arsiv_ici_yol": "ieee39_egitim_dogrulama/runs/ieee39_static_b_88d748d4/records_g1.npz",
+     "kaynak_yolu": "runs/ieee39_static_b_88d748d4/records_g1.npz",
+     "kaynak_turu": "release",
+     "sinif": "G",
+     "bolme_kumesi": [
+      "train"
+     ],
+     "sha256": "548f29dd39adf698639d5021118ee9a4505342927d5e5b57cac9e4a770b28b37",
+     "boyut": 5489468
+    }
+   ]
+  },
+  "ieee39_kalibrasyon.zip": {
+   "kok": "ieee39_kalibrasyon/",
+   "sha256": "c1aa4f5c94d73aa3dd0a670c5bb75a0cfd11b8277ccce81e2cece744b4c742a2",
+   "boyut": 1002592,
+   "girdi_sayisi": 17,
+   "g_dosya_sayisi": 0,
+   "girdiler": [
+    {
+     "arsiv_ici_yol": "ieee39_kalibrasyon/feature_schema_ieee39.json",
+     "kaynak_yolu": "feature_schema_ieee39.json",
+     "kaynak_turu": "git",
+     "sinif": "K4",
+     "bolme_kumesi": [],
+     "sha256": "8d6c6ef51b99beb9a0abe5dee650c7fd29f97c06f42664479c4e54ecd3175051",
+     "boyut": 4180,
+     "yapisal_denetim": "gecti"
+    },
+    {
+     "arsiv_ici_yol": "ieee39_kalibrasyon/feature_schema_ieee39_1.3.0.json",
+     "kaynak_yolu": "feature_schema_ieee39_1.3.0.json",
+     "kaynak_turu": "git",
+     "sinif": "K4",
+     "bolme_kumesi": [],
+     "sha256": "a0c2fe83c0293960b15a719a28ed51943cb94431e2095dd929ca4ff6c425c7fb",
+     "boyut": 5278,
+     "yapisal_denetim": "gecti"
+    },
+    {
+     "arsiv_ici_yol": "ieee39_kalibrasyon/runs/ieee39_full_v1/labels.kalibrasyon.json",
+     "kaynak_yolu": "runs/ieee39_full_v1/labels.json",
+     "kaynak_turu": "release",
+     "sinif": "K2",
+     "bolme_kumesi": [
+      "cal"
+     ],
+     "sha256": "c230b3d02f4eda9c11c94787fd543e583e8687f518cd82e4960549f181476432",
+     "boyut": 246831,
+     "ebeveyn_yolu": "runs/ieee39_full_v1/labels.json",
+     "ebeveyn_sha256": "778bab493ee262e97e4553b4f29b46329e3d88007a66ecc7437c7946ebc144c1",
+     "kural": "K2: grubu train/val olan satirlar .egitim_dogrulama, cal olanlar .kalibrasyon turevine; test satirlari atlanir; sira korunur",
+     "satir_sayilari": {
+      "bu_turev": 155,
+      "egitim_dogrulama": 1163,
+      "train": 930,
+      "val": 233,
+      "kalibrasyon": 155,
+      "ebeveyn_toplam": 1550,
+      "test_atlanan": 232
+     }
+    },
+    {
+     "arsiv_ici_yol": "ieee39_kalibrasyon/runs/ieee39_full_v1/points.kalibrasyon.json",
+     "kaynak_yolu": "runs/ieee39_full_v1/points.json",
+     "kaynak_turu": "release",
+     "sinif": "K2",
+     "bolme_kumesi": [
+      "cal"
+     ],
+     "sha256": "f07d3b71631592a9f6530c5ed3cb89eb82127d85304b6f55a0024b9e6155ecfd",
+     "boyut": 1619789,
+     "ebeveyn_yolu": "runs/ieee39_full_v1/points.json",
+     "ebeveyn_sha256": "8c6b12e27de39e2ccb449eaec33c6b4f8be8d5c3e28bb82c80a3f11c8eeaf743",
+     "kural": "K2: grubu train/val olan satirlar .egitim_dogrulama, cal olanlar .kalibrasyon turevine; test satirlari atlanir; sira korunur",
+     "satir_sayilari": {
+      "bu_turev": 180,
+      "egitim_dogrulama": 1350,
+      "train": 1080,
+      "val": 270,
+      "kalibrasyon": 180,
+      "ebeveyn_toplam": 1800,
+      "test_atlanan": 270
+     }
+    },
+    {
+     "arsiv_ici_yol": "ieee39_kalibrasyon/runs/ieee39_full_v1/s4_cct.kalibrasyon.jsonl",
+     "kaynak_yolu": "runs/ieee39_full_v1/s4_cct.jsonl",
+     "kaynak_turu": "release",
+     "sinif": "K2",
+     "bolme_kumesi": [
+      "cal"
+     ],
+     "sha256": "151edbf37c92973eb96dec59ed5afbd1bf45c5e3ea87bc6ccc4162620929c1ef",
+     "boyut": 927194,
+     "ebeveyn_yolu": "runs/ieee39_full_v1/s4_cct.jsonl",
+     "ebeveyn_sha256": "c101309d45347b4dc0d90cd94d6f8bc891f75d52cb2d97762dc27bb196224e93",
+     "kural": "K2: grubu train/val olan satirlar .egitim_dogrulama, cal olanlar .kalibrasyon turevine; test satirlari atlanir; sira korunur",
+     "satir_sayilari": {
+      "bu_turev": 464,
+      "egitim_dogrulama": 3482,
+      "train": 2784,
+      "val": 698,
+      "kalibrasyon": 464,
+      "ebeveyn_toplam": 4641,
+      "test_atlanan": 695
+     }
+    },
+    {
+     "arsiv_ici_yol": "ieee39_kalibrasyon/runs/ieee39_full_v1/split_assignment.kalibrasyon.json",
+     "kaynak_yolu": "runs/ieee39_full_v1/split_assignment.json",
+     "kaynak_turu": "release",
+     "sinif": "K2b",
+     "bolme_kumesi": [
+      "train",
+      "val",
+      "cal"
+     ],
+     "sha256": "a38b6ed184d4d347e849c8d69ea80f03076e56b36169cd3d621660bb7a3625cd",
+     "boyut": 18148,
+     "ebeveyn_yolu": "runs/ieee39_full_v1/split_assignment.json",
+     "ebeveyn_sha256": "6c414cea1adae8c41b2e0360e9ed943441c25f4184d7c3b17808f1c2e9910c17",
+     "kural": "K2b: egitim+dogrulama ogeleri aynen; kalibrasyon ve test ogelerinde yalniz group_id/band/split (turev .egitim_dogrulama); kalibrasyon turevinde kalibrasyon da aynen",
+     "satir_sayilari": {
+      "bu_turev": 60,
+      "egitim_dogrulama": 45,
+      "train": 36,
+      "val": 9,
+      "kalibrasyon": 6,
+      "ebeveyn_toplam": 60,
+      "test_karartilan": 9
+     }
+    },
+    {
+     "arsiv_ici_yol": "ieee39_kalibrasyon/runs/ieee39_full_v1_ext_297bb456/labels.kalibrasyon.json",
+     "kaynak_yolu": "runs/ieee39_full_v1_ext_297bb456/labels.json",
+     "kaynak_turu": "release",
+     "sinif": "K2",
+     "bolme_kumesi": [
+      "cal"
+     ],
+     "sha256": "399f539ebadc17175b4a8c1f3fe98c8a3e5c226ce309b678bfdcb43164496d44",
+     "boyut": 246632,
+     "ebeveyn_yolu": "runs/ieee39_full_v1_ext_297bb456/labels.json",
+     "ebeveyn_sha256": "91f599233c6cea6ac0999bfd6c3cee1b5f885028f0ffb80289a29d7eecf74d54",
+     "kural": "K2: grubu train/val olan satirlar .egitim_dogrulama, cal olanlar .kalibrasyon turevine; test satirlari atlanir; sira korunur",
+     "satir_sayilari": {
+      "bu_turev": 155,
+      "egitim_dogrulama": 1163,
+      "train": 930,
+      "val": 233,
+      "kalibrasyon": 155,
+      "ebeveyn_toplam": 1550,
+      "test_atlanan": 232
+     }
+    },
+    {
+     "arsiv_ici_yol": "ieee39_kalibrasyon/runs/ieee39_full_v1_ext_297bb456/points.kalibrasyon.json",
+     "kaynak_yolu": "runs/ieee39_full_v1_ext_297bb456/points.json",
+     "kaynak_turu": "release",
+     "sinif": "K2",
+     "bolme_kumesi": [
+      "cal"
+     ],
+     "sha256": "30bf7da38396e6c559cfeceb075b520e690b5109e41405b600473c8cbea28c99",
+     "boyut": 1619838,
+     "ebeveyn_yolu": "runs/ieee39_full_v1_ext_297bb456/points.json",
+     "ebeveyn_sha256": "df4fd6f03b471451ee5805b5b148e8ae69d392ded51e54894d9ae6975d015f5c",
+     "kural": "K2: grubu train/val olan satirlar .egitim_dogrulama, cal olanlar .kalibrasyon turevine; test satirlari atlanir; sira korunur",
+     "satir_sayilari": {
+      "bu_turev": 180,
+      "egitim_dogrulama": 1350,
+      "train": 1080,
+      "val": 270,
+      "kalibrasyon": 180,
+      "ebeveyn_toplam": 1800,
+      "test_atlanan": 270
+     }
+    },
+    {
+     "arsiv_ici_yol": "ieee39_kalibrasyon/runs/ieee39_full_v1_ext_297bb456/s4_cct.kalibrasyon.jsonl",
+     "kaynak_yolu": "runs/ieee39_full_v1_ext_297bb456/s4_cct.jsonl",
+     "kaynak_turu": "release",
+     "sinif": "K2",
+     "bolme_kumesi": [
+      "cal"
+     ],
+     "sha256": "5d8051f14a1aaa0e62412e020d328fd65c903e69633c2652873893d079f4a147",
+     "boyut": 926687,
+     "ebeveyn_yolu": "runs/ieee39_full_v1_ext_297bb456/s4_cct.jsonl",
+     "ebeveyn_sha256": "b8f6527926c0430942bf277776a9eda07c4b5d5f5ba8d96f7862ab4ff014095f",
+     "kural": "K2: grubu train/val olan satirlar .egitim_dogrulama, cal olanlar .kalibrasyon turevine; test satirlari atlanir; sira korunur",
+     "satir_sayilari": {
+      "bu_turev": 464,
+      "egitim_dogrulama": 3478,
+      "train": 2784,
+      "val": 694,
+      "kalibrasyon": 464,
+      "ebeveyn_toplam": 4637,
+      "test_atlanan": 695
+     }
+    },
+    {
+     "arsiv_ici_yol": "ieee39_kalibrasyon/runs/ieee39_full_v1_ext_297bb456/split_assignment.kalibrasyon.json",
+     "kaynak_yolu": "runs/ieee39_full_v1_ext_297bb456/split_assignment.json",
+     "kaynak_turu": "release",
+     "sinif": "K2b",
+     "bolme_kumesi": [
+      "train",
+      "val",
+      "cal"
+     ],
+     "sha256": "df720a042056a7347fe3aa3bf8882becb3791a1cd00581d39e1f0bf4a5bd608a",
+     "boyut": 18163,
+     "ebeveyn_yolu": "runs/ieee39_full_v1_ext_297bb456/split_assignment.json",
+     "ebeveyn_sha256": "0b7340f830fb90285a99600fdbe821df99481bad66acf9624da4fcb0a2505f04",
+     "kural": "K2b: egitim+dogrulama ogeleri aynen; kalibrasyon ve test ogelerinde yalniz group_id/band/split (turev .egitim_dogrulama); kalibrasyon turevinde kalibrasyon da aynen",
+     "satir_sayilari": {
+      "bu_turev": 60,
+      "egitim_dogrulama": 45,
+      "train": 36,
+      "val": 9,
+      "kalibrasyon": 6,
+      "ebeveyn_toplam": 60,
+      "test_karartilan": 9
+     }
+    },
+    {
+     "arsiv_ici_yol": "ieee39_kalibrasyon/runs/ieee39_graph_v1_88d748d4/channel_map.json",
+     "kaynak_yolu": "runs/ieee39_graph_v1_88d748d4/channel_map.json",
+     "kaynak_turu": "release",
+     "sinif": "K4",
+     "bolme_kumesi": [],
+     "sha256": "47f965df8001f206c70a7b4063c917fa2606cc43e28ed667de45dfa7744221d4",
+     "boyut": 50598,
+     "yapisal_denetim": "gecti"
+    },
+    {
+     "arsiv_ici_yol": "ieee39_kalibrasyon/runs/ieee39_graph_v1_88d748d4/graph_schema_1.0.json",
+     "kaynak_yolu": "runs/ieee39_graph_v1_88d748d4/graph_schema_1.0.json",
+     "kaynak_turu": "release",
+     "sinif": "K4",
+     "bolme_kumesi": [],
+     "sha256": "cfdc00d41235fde40b72fe2731782c719b1f67c0621ff7b74a909752e9c8e7ab",
+     "boyut": 16539,
+     "yapisal_denetim": "gecti"
+    },
+    {
+     "arsiv_ici_yol": "ieee39_kalibrasyon/runs/ieee39_graph_v1_88d748d4/graph_static.npz",
+     "kaynak_yolu": "runs/ieee39_graph_v1_88d748d4/graph_static.npz",
+     "kaynak_turu": "release",
+     "sinif": "K4",
+     "bolme_kumesi": [],
+     "sha256": "2974f3d5df6a8b2b96a0fd47b9bdc1b1705620899d41064ea0389d72587b7aa0",
+     "boyut": 3377,
+     "yapisal_denetim": "gecti",
+     "diziler": [
+      "edge_attr",
+      "edge_attr_names",
+      "edge_index",
+      "gen_bus",
+      "line_idx",
+      "node_attr",
+      "node_attr_names",
+      "ref_bus",
+      "zi_buses",
+      "zi_channels"
+     ]
+    },
+    {
+     "arsiv_ici_yol": "ieee39_kalibrasyon/runs/ieee39_graph_v1_88d748d4/norm_train.json",
+     "kaynak_yolu": "runs/ieee39_graph_v1_88d748d4/norm_train.json",
+     "kaynak_turu": "release",
+     "sinif": "K4",
+     "bolme_kumesi": [],
+     "sha256": "5ac42f9aefc695554d63babb763c7c5875e11ee834bd71bde82adbcecdc343a5",
+     "boyut": 3200,
+     "yapisal_denetim": "gecti"
+    },
+    {
+     "arsiv_ici_yol": "ieee39_kalibrasyon/runs/ieee39_localization_v1/schema.json",
+     "kaynak_yolu": "runs/ieee39_localization_v1/schema.json",
+     "kaynak_turu": "release",
+     "sinif": "K4",
+     "bolme_kumesi": [],
+     "sha256": "d675b1befb3a10281f25c8e4af976c94e01853a0dcc52be47afa7a9eba7f853f",
+     "boyut": 5632,
+     "yapisal_denetim": "gecti"
+    },
+    {
+     "arsiv_ici_yol": "ieee39_kalibrasyon/runs/ieee39_static_a_88d748d4/constants.json",
+     "kaynak_yolu": "runs/ieee39_static_a_88d748d4/constants.json",
+     "kaynak_turu": "release",
+     "sinif": "K4",
+     "bolme_kumesi": [],
+     "sha256": "3f81da848b46c3285cb1880c6072f88aac2a298f3e2c035a153838d7fe59bb43",
+     "boyut": 24698,
+     "yapisal_denetim": "gecti",
+     "anahtarlar": [
+      "NB",
+      "NL",
+      "REF",
+      "M_WLS",
+      "N_ST",
+      "NTEL",
+      "ZI",
+      "SIG",
+      "KIND",
+      "ATTACKABLE",
+      "RTU",
+      "PV_BUS",
+      "PQ_BUS",
+      "P0",
+      "Q0",
+      "PV_LO",
+      "PV_HI",
+      "F",
+      "T",
+      "GHK",
+      "BHK",
+      "BH",
+      "TAP",
+      "PHI",
+      "SH_BUS",
+      "SH_G",
+      "SH_B",
+      "LINE_IDX",
+      "BUS_LABEL",
+      "ALPHA_MAX",
+      "LJ",
+      "SLACK_LO",
+      "SLACK_HI",
+      "VLO",
+      "VHI",
+      "Q_MARGIN",
+      "P_UP",
+      "Q_RAT",
+      "GEN_BUS",
+      "GEN_TEL",
+      "GEN_PURE",
+      "MIXED",
+      "LOAD_PURE",
+      "ZI_BUS_IDX",
+      "PQ_INDEX",
+      "PV_INDEX",
+      "SENSOR",
+      "C2R_SIZES",
+      "D2_K",
+      "n_points",
+      "n_groups",
+      "group_splits",
+      "group_band",
+      "points_per_group",
+      "flat_start",
+      "thr"
+     ]
+    },
+    {
+     "arsiv_ici_yol": "ieee39_kalibrasyon/runs/ieee39_static_b_88d748d4/constants.json",
+     "kaynak_yolu": "runs/ieee39_static_b_88d748d4/constants.json",
+     "kaynak_turu": "release",
+     "sinif": "K4",
+     "bolme_kumesi": [],
+     "sha256": "3f81da848b46c3285cb1880c6072f88aac2a298f3e2c035a153838d7fe59bb43",
+     "boyut": 24698,
+     "yapisal_denetim": "gecti",
+     "anahtarlar": [
+      "NB",
+      "NL",
+      "REF",
+      "M_WLS",
+      "N_ST",
+      "NTEL",
+      "ZI",
+      "SIG",
+      "KIND",
+      "ATTACKABLE",
+      "RTU",
+      "PV_BUS",
+      "PQ_BUS",
+      "P0",
+      "Q0",
+      "PV_LO",
+      "PV_HI",
+      "F",
+      "T",
+      "GHK",
+      "BHK",
+      "BH",
+      "TAP",
+      "PHI",
+      "SH_BUS",
+      "SH_G",
+      "SH_B",
+      "LINE_IDX",
+      "BUS_LABEL",
+      "ALPHA_MAX",
+      "LJ",
+      "SLACK_LO",
+      "SLACK_HI",
+      "VLO",
+      "VHI",
+      "Q_MARGIN",
+      "P_UP",
+      "Q_RAT",
+      "GEN_BUS",
+      "GEN_TEL",
+      "GEN_PURE",
+      "MIXED",
+      "LOAD_PURE",
+      "ZI_BUS_IDX",
+      "PQ_INDEX",
+      "PV_INDEX",
+      "SENSOR",
+      "C2R_SIZES",
+      "D2_K",
+      "n_points",
+      "n_groups",
+      "group_splits",
+      "group_band",
+      "points_per_group",
+      "flat_start",
+      "thr"
+     ]
+    }
+   ]
+  }
+ },
+ "sema": [
+  {
+   "ajan_yolu": "ajan/sema/feature_schema.json",
+   "kaynak_yolu": "feature_schema.json",
+   "kaynak_turu": "git",
+   "sinif": "K4",
+   "sha256": "e6ccf95ad519ed391b0904d755fadf46fb56617dbdf3e25b25a324785907842f",
+   "boyut": 1452
+  },
+  {
+   "ajan_yolu": "ajan/sema/feature_schema_1.3.0.json",
+   "kaynak_yolu": "feature_schema_1.3.0.json",
+   "kaynak_turu": "git",
+   "sinif": "K4",
+   "sha256": "b6cc2516a744b70edee18aa467c814291b793a244690ecc3061c88b6af325c5e",
+   "boyut": 2373
+  },
+  {
+   "ajan_yolu": "ajan/sema/feature_schema_ieee39.json",
+   "kaynak_yolu": "feature_schema_ieee39.json",
+   "kaynak_turu": "git",
+   "sinif": "K4",
+   "sha256": "8d6c6ef51b99beb9a0abe5dee650c7fd29f97c06f42664479c4e54ecd3175051",
+   "boyut": 4180
+  },
+  {
+   "ajan_yolu": "ajan/sema/feature_schema_ieee39_1.3.0.json",
+   "kaynak_yolu": "feature_schema_ieee39_1.3.0.json",
+   "kaynak_turu": "git",
+   "sinif": "K4",
+   "sha256": "a0c2fe83c0293960b15a719a28ed51943cb94431e2095dd929ca4ff6c425c7fb",
+   "boyut": 5278
+  },
+  {
+   "ajan_yolu": "ajan/sema/ieee14_graph_schema_1.0.json",
+   "kaynak_yolu": "runs/ieee14_graph_v1/graph_schema_1.0.json",
+   "kaynak_turu": "git",
+   "sinif": "K4",
+   "sha256": "56c9ef7a94c962679ed63a6766837bff56ff2b4ce257ac5c0d8c905acec956b8",
+   "boyut": 16531
+  },
+  {
+   "ajan_yolu": "ajan/sema/ieee14_localization_schema.json",
+   "kaynak_yolu": "runs/ieee14_localization_v1/schema.json",
+   "kaynak_turu": "git",
+   "sinif": "K4",
+   "sha256": "4195d0408c9c496d23522710f5b2f1dd3704d4d1390e401073b17a68ef101281",
+   "boyut": 5630
+  },
+  {
+   "ajan_yolu": "ajan/sema/ieee39_graph_schema_1.0.json",
+   "kaynak_yolu": "runs/ieee39_graph_v1_88d748d4/graph_schema_1.0.json",
+   "kaynak_turu": "release",
+   "sinif": "K4",
+   "sha256": "cfdc00d41235fde40b72fe2731782c719b1f67c0621ff7b74a909752e9c8e7ab",
+   "boyut": 16539
+  },
+  {
+   "ajan_yolu": "ajan/sema/ieee39_localization_schema.json",
+   "kaynak_yolu": "runs/ieee39_localization_v1/schema.json",
+   "kaynak_turu": "release",
+   "sinif": "K4",
+   "sha256": "d675b1befb3a10281f25c8e4af976c94e01853a0dcc52be47afa7a9eba7f853f",
+   "boyut": 5632
+  }
+ ],
+ "kaynak_toplamlari": {
+  "ieee14": {
+   "release_dosya": 847,
+   "siniflar": {
+    "G": 840,
+    "X": 7
+   },
+   "g_test_dokunulmayan_dosya": 126,
+   "g_altkume_disi_dosya": 700
+  },
+  "ieee39": {
+   "release_dosya": 1092,
+   "siniflar": {
+    "G": 840,
+    "K2": 6,
+    "K2b": 2,
+    "K4": 7,
+    "X": 237
+   },
+   "g_test_dokunulmayan_dosya": 126,
+   "g_altkume_disi_dosya": 700
+  }
+ }
+}

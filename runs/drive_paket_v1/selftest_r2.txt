@@ -1,0 +1,42 @@
+audit_drive_paket oz sinamasi (kart v0.3.1 D7); denetci sha256=9d6db47900f017f592358d44341dda228ad6e290087d872c36b6c63269f57ee1
+selftest sha256=454064252b045d2f70fc3ba933aaeb53c81d4fed9bb2c36e95d3264e57a7eece; python 3.12.10; calisma dizini gecici (sentetik veri)
+OK   TEMIZ temiz mini paket (tam kip): beklenen PASS; bulunan PASS [-] 
+OK   CLI  komut satiri yolu (cikis kodu 0, audit.json yazildi)
+OK   LOG  erisim gunlugu: 533 kayit, roller ['filter-parse', 'hash', 'read', 'structural-check']; test G hash=True, X hash=True, K2 filter-parse=True
+OK   UNIT diagnose: fazla satir + kesisimde sira degisimi yakalandi
+OK   TEMIZ-TR temiz mini paket, 'arsivler[]' bicimli manifest: beklenen PASS; bulunan PASS [-] 
+OK   KISMI temiz kismi paket (--allow-partial-groups): beklenen PASS_PARTIAL; bulunan PASS_PARTIAL [-] 
+OK   CLI2 kismi paket cikis kodu 2 (beklenen 2: PASS_PARTIAL)
+OK   KISMI-B kismi kip + test grubu dosyasi: beklenen FAIL (D1+D5 beklenen); bulunan FAIL [D1+D4+D5] 
+OK     01 eksik dosya: beklenen FAIL (D1+D4 beklenen); bulunan FAIL [D1+D4] 
+OK     02 tabloda olmayan dosya: beklenen FAIL (D1+D4 beklenen); bulunan FAIL [D1+D4] 
+OK     03 yanlis SHA (SHA256SUMS): beklenen FAIL (D6 beklenen); bulunan FAIL [D6] 
+OK    03b yanlis SHA (manifest uyesi): beklenen FAIL (D6 beklenen); bulunan FAIL [D6] 
+OK    03c yanlis SHA (release listesi): beklenen FAIL (D0+D2 beklenen); bulunan FAIL [D0+D2] 
+OK     04 test grubu dosyasi ekip arsivinde: beklenen FAIL (D1+D5 beklenen); bulunan FAIL [D1+D4+D5] 
+OK     05 kal grubu dosyasi egitim+dogrulama arsivinde: beklenen FAIL (D1+D5 beklenen); bulunan FAIL [D1+D4+D5] 
+OK     06 K2 turevinde test satiri: beklenen FAIL (D3+D5 beklenen); bulunan FAIL [D3+D4+D5] 
+OK    07a key alaninda test kimligi: beklenen FAIL (D3+D5 beklenen); bulunan FAIL [D3+D4+D5] 
+OK    07b ic ice alanda test kimligi (parent_id): beklenen FAIL (D3+D5 beklenen); bulunan FAIL [D3+D5] 
+OK    07c ic ice alanda test kimligi (labels ic sozluk): beklenen FAIL (D3+D5 beklenen); bulunan FAIL [D3+D5] 
+OK     08 K4 dosyasinda kimliksiz test grubu basina deger listesi: beklenen FAIL (D2+D5 beklenen); bulunan FAIL [D2+D5] 
+OK     09 IEEE14 haritasiyla IEEE39 paketi: beklenen FAIL (D1+D5 beklenen); bulunan FAIL [D1+D3+D4+D5] 
+OK     10 satir sirasi degisimi (JSON): beklenen FAIL (D3 beklenen); bulunan FAIL [D3] 
+OK    10b satir sirasi degisimi (JSONL): beklenen FAIL (D3 beklenen); bulunan FAIL [D3] 
+OK     11 yinelenen satir: beklenen FAIL (D3+D4 beklenen); bulunan FAIL [D3+D4] 
+OK     12 suzulmus parcada deger degisikligi (points): beklenen FAIL (D3 beklenen); bulunan FAIL [D3] 
+OK    12b suzulmus parcada deger degisikligi (kalibrasyon labels): beklenen FAIL (D3 beklenen); bulunan FAIL [D3] 
+OK     13 eksik satir: beklenen FAIL (D3+D4 beklenen); bulunan FAIL [D3+D4] 
+OK     14 K2b'de test grubunda alpha kalmasi: beklenen FAIL (D3 beklenen); bulunan FAIL [D3] 
+OK     15 turev adinin kilitli yolla cakismasi: beklenen FAIL (D1+D6 beklenen); bulunan FAIL [D1+D3+D4+D6] 
+OK   TR-B arsivler[] bicimli manifest, uye SHA yanlis: beklenen FAIL (D6 beklenen); bulunan FAIL [D6] 
+OK    B2a tam kipte KISITLI_tam_veri yok: beklenen FAIL (D6 beklenen); bulunan FAIL [D6] 
+OK    B2b ajan/sema kopyasi bozuk: beklenen FAIL (D2 beklenen); bulunan FAIL [D2] 
+OK    B2c ajan/sema tanimsiz dosya: beklenen FAIL (D2 beklenen); bulunan FAIL [D2] 
+OK     R1 manifestte arsive atifli hayalet kayit: beklenen FAIL (D6 beklenen); bulunan FAIL [D6] 
+OK     R2 uye arsivden silinmis ama manifestte listeli: beklenen FAIL (D1+D6 beklenen); bulunan FAIL [D1+D4+D6] 
+OK    11b JSON turevinde yinelenen anahtar: beklenen FAIL (D3 beklenen); bulunan FAIL [D3+D4] 
+OK   ROOT paket kokunda izinsiz dosya: beklenen FAIL (D6 beklenen); bulunan FAIL [D6] 
+OK    DOC MD belgede test grubu belirteci: beklenen FAIL (D5 beklenen); bulunan FAIL [D5] 
+toplam 34 durum (+CLI); basarili 34
+SELFTEST: PASS
