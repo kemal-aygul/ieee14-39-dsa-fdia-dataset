@@ -1,7 +1,7 @@
-# Drive paketi kartı v0.3.1 (kart gate'i tur 3 PASS)
+# Drive paketi kartı v0.4.1 (taslak; v0.3.1 kart gate'i tur 3 PASS)
 
 **Tarih:** 23 Kasım 2026. **Durum:** taslak.
-**Sürüm geçmişi:** v0.1 kart gate'i tur 1'de BLOCK aldı (B1–B7). v0.2 bulgulara ve kullanıcının aşağıdaki kararlarına göre yeniden yazıldı. Tur 2 BLOCK aldı (R2-1…R2-3); v0.3 bunları ve N1–N6 notlarını işler. Tur 3 PASS; v0.3.1 tur 3'ün engelleyici olmayan beş notunu işler (yeniden gate gerekmez, gate notu).
+**Sürüm geçmişi:** v0.1 kart gate'i tur 1'de BLOCK aldı (B1–B7). v0.2 bulgulara ve kullanıcının aşağıdaki kararlarına göre yeniden yazıldı. Tur 2 BLOCK aldı (R2-1…R2-3); v0.3 bunları ve N1–N6 notlarını işler. Tur 3 PASS; v0.3.1 tur 3'ün engelleyici olmayan beş notunu işler (yeniden gate gerekmez, gate notu). v0.4 (23 Kasım 2026): kullanıcı kararıyla kısıtlı klasör tamamlanır (§8). Kart gate'i tur 4 BLOCK (B1 XS dışlaması "her şey" isteğiyle çelişiyor → kullanıcı kararı A-D7; B2 kod gate'i sırası yok; B3 dört tutarsızlık); v0.4.1 bunları ve N1–N4 notlarını işler.
 
 **Kullanıcı isteği [K, 23 Kasım 2026]:** "şimdi bu veri kümelerinin bir de proje ekibi ile ortak kullandığımız drive klasörüne eklenebilecek bir versiyonunu istiyorum. Hem domain bağlamı hem de veri kümesinin detayları hem insan hem ajan okumasına uygun şekilde verilsin (insan için pdf ajan için md olabilir mesela)".
 
@@ -10,7 +10,9 @@
 - **Test kısmı [A-D1 kapandı]:** "Özgün release zip'leri kısıtlı klasörde". Yeni test dosyası üretilmez. Kısıtlı klasöre kanonik release arşivleri değiştirilmeden konur ve yalnız yürütücü açar.
 - **Kalibrasyon [A-D4 kapandı]:** "Ayrı kalibrasyon zip'i".
 - **Dinamik dosyalar [A-D2 kapandı]:** "Yalnız çekirdek". Pakete yalnız `labels.json`, `points.json` ve `s4_cct.jsonl` girer; ham ara kayıtlar kanonik kaynakta kalır.
-- **Pilot ve geçersiz klasör [A-D3, A-D5 kapandı]:** "İkisi de girmesin". `runs/ieee39_pilot_v1/` ve `runs/ieee39_static_a_1e2ab319/` pakete girmez.
+- **Pilot ve geçersiz klasör [A-D3, A-D5 kapandı]:** "İkisi de girmesin". `runs/ieee39_pilot_v1/` ve `runs/ieee39_static_a_1e2ab319/` ekip arşivlerine girmez.
+- **Kısıtlı klasörün tamamlanması [K, 23 Kasım 2026, v0.4]:** kullanıcı, IEEE14 dinamik dosyalarının Drive'da hiçbir yerde olmadığı bilgisinden sonra "önerilen ile devam et" ve "veri kümesinde elimizdeki her şey olsun" dedi. Kısıtlı klasöre commit `<C>`'nin tam depo arşivi ve yalnız yerelde duran ek dosyalar eklenir (§8). Ekip arşivleri değişmez.
+- **A-D7 ve kapsam [K, 23 Kasım 2026]:** "Hepsi girsin" (geçici sınama, smoke, codetest ve kuru koşu klasörleri de yerel eklere girer); "Yalnız bu depo" (depo dışındaki `../ip2_faz0_sse_fdia_dos/`, `../ieee39-h1/`, `../ieee39-mk1-bilgi/` ve `C:\ieee39\` girmez; kitap bölümü ayrı kapsamdır); "Evet, proje içi" (`kaynaklar/` altındaki üçüncü taraf belgeler depo arşivinde kalır; ekip Drive'ı proje içi kullanım sayılır, yeniden dağıtılmaz).
 
 **Kanıt etiketleri:** [K] karar, [Ö] öneri, [S] ölçülmüş (dosya yolu verilir), [A] açık karar.
 
@@ -20,7 +22,7 @@
   - insan için PDF belgeler;
   - ajan için MD belgeler ve makine okunur bir manifest;
   - ekip çalışma arşivleri: eğitim + doğrulama ve ayrı kalibrasyon;
-  - release'lerdeki kanonik veri için kısıtlı bir klasör.
+  - release zip'leri, commit `<C>` depo arşivi ve yerel ekleri taşıyan kısıtlı bir klasör.
 - **Yayın türü [K].** Ekip içi paylaşımdır; kamuya açık yayın, DOI ya da lisans ilanı değildir. Drive'a yüklemeyi kullanıcı yapar. Yüklemeden önce kullanıcı paket gate raporunu ve manifest özetini görür ve yüklemeyi [K] olarak teyit eder; teyit DURUM'a yazılır.
 - **Ayrımın niteliği.** Ayrım bir hijyen yardımcısıdır, erişim denetimi değildir. Depo yetkisi olan ekip üyeleri özel GitHub release'lerine erişebilir.
 - **Bu iş şunları yapmaz:**
@@ -59,6 +61,8 @@ drive_paketi_v1/
     ieee14_v2.zip                      GitHub release varlığı, değiştirilmeden
     ieee39_v1_core.zip                 GitHub release varlığı, değiştirilmeden
     ieee39_v1_static_b.zip             GitHub release varlığı, değiştirilmeden
+    depo_tam_<C8>.zip                  commit <C>'de git ile izlenen bütün dosyalar (§8)
+    yerel_ekler.zip                    ne git'te ne release'te olan, §8 tablosundaki yerel dosyalar
     SHA256SUMS.txt
 ```
 
@@ -69,7 +73,7 @@ drive_paketi_v1/
 
 **Kısıtlı klasörün içeriği [K, A-D1].**
 - Release zip'leri GitHub'dan indirilir ve SHA-256'ları veri kartı §7'deki değerlerle karşılaştırılır. IEEE14 değeri `15cbd959…` olarak kartta vardır; IEEE39 değerleri `VERI_KARTI_IEEE39.md` §7'den alınır.
-- IEEE14 dinamik verisi (`runs/full_v1/`, `runs/full_v1_ext_1342feda/`, `runs/combined_v1/`) için ayrı bir zip üretilmez; kanonik kaynağı commit `<C>`'dir ve `KISITLI_OKU_BENI.md` bunu söyler.
+- v0.4: IEEE14 dinamik verisi ve git'teki öteki bütün dosyalar `depo_tam_<C8>.zip` içinde, yalnız yerelde duran ek dosyalar `yerel_ekler.zip` içinde gelir (§8). v0.3.1'deki "ayrı bir zip üretilmez" kuralı kullanıcı kararıyla kalktı.
 - Bu klasörde hiçbir dosya açılıp ayrıştırılmaz.
 
 ## 3. Sınıflar
@@ -80,7 +84,7 @@ drive_paketi_v1/
 | **K2** | Satırları grup kimliğiyle ayrılabilen karışık dosya | Süzülmüş iki türev: eğitim + doğrulama satırları ve kalibrasyon satırları. Test satırları hiçbir türeve girmez |
 | **K2b** | Bölme dosyası kopyası | Karartılmış türev, ayrıntı §3b |
 | **K4** | İzin listesindeki sabit, şema ya da yalnız eğitim dosyası | İki ekip arşivine değiştirilmeden girer |
-| **X** | Ekip arşivlerine girmez | Release kaynaklı X dosyaları kısıtlı klasördeki release zip'lerinde; git kaynaklı X dosyaları commit `<C>`'de kalır |
+| **X** | Ekip arşivlerine girmez | Release kaynaklı X dosyaları kısıtlı klasördeki release zip'lerinde; git kaynaklı X dosyaları commit `<C>`'de ve kısıtlı klasördeki `depo_tam_<C8>.zip` içindedir |
 
 **Fail-closed kuralı [K].** Tabloda adı ya da deseni olmayan her kaynak dosya X'tir. Ekip arşivlerine yalnız tabloda G, K2, K2b ya da K4 olarak yazılmış dosyalar girer.
 
@@ -221,7 +225,7 @@ Denetçinin sınadıkları:
 - **D6 arşiv biçimi.**
   - Zip içindeki yollar göreli ve benzersizdir ve arşiv kökü önekiyle başlar.
   - Hiçbir türev kilitli bir yolla aynı adı taşımaz.
-  - `manifest.json`, SHA256SUMS ve arşiv içerikleri birebir eşleşir. İki `SHA256SUMS.txt` vardır: `veri/` altındaki dört ekip zip'ini ve `KISITLI_tam_veri/` altındaki üç release zip'ini listeler.
+  - `manifest.json`, SHA256SUMS ve arşiv içerikleri birebir eşleşir. İki `SHA256SUMS.txt` vardır: `veri/` altındaki dört ekip zip'ini ve `KISITLI_tam_veri/` altındaki beş zip'i listeler (§8.5 D8d).
   - Kısıtlı klasördeki release zip'lerinin SHA'ları veri kartı §7 ile eşittir.
 - **D7 öz sınama.** Sentetik mini pakette aşağıdaki bozulmaların her biri FAIL, temiz durum PASS vermelidir:
   1. eksik dosya;
@@ -245,7 +249,7 @@ Denetçinin sınadıkları:
 
 ## 5. Belgeler
 
-- **Kaynaklar:** veri kartları v1.2, `TEKNIK_RAPOR.md` (19 Kasım düzeltmeleriyle; `TEKNIK_RAPOR.pdf` bayat olduğu için pakete girmez), `README.md` ve `on_kayit/` tanımları.
+- **Kaynaklar:** veri kartları v1.2, `TEKNIK_RAPOR.md` (19 Kasım düzeltmeleriyle; `TEKNIK_RAPOR.pdf` bayat olduğu için ekip belgelerine girmez; depo arşivinde ham anlık görüntünün parçasıdır ve md ile eşleşmez [A]; `KISITLI_OKU_BENI.md` bunu söyler), `README.md` ve `on_kayit/` tanımları.
 - **İnsan belgeleri:** anlatı; kısa tablolar; kavramlar önce sezgisel olarak anlatılır, sonra tanımı verilir.
 - **Ajan belgeleri:** sabit başlıklar; alan adları kod biçiminde; yasak alan listesi; kurallar madde madde; her iddia kanıt etiketli ve kaynak yollu.
 - **Söylenmesi gerekenler:**
@@ -274,3 +278,76 @@ Denetçinin sınadıkları:
 
 - **[A-D6] kapandı (gate tur 2):** ekip arşivlerindeki hiçbir dosya test etiket sınıfı sayımı taşımaz.
 - Açık karar kalmadı.
+
+## 8. Ek v0.4: kısıtlı klasörün tamamlanması
+
+**Karar [K, 23 Kasım 2026].** Kısıtlı klasör, elimizdeki bütün veri ve kayıtları taşır. Ekip arşivleri (`veri/`) ve onların kuralları (§3–§4) değişmez.
+
+**8.1 Envanter [S].** Kök ajan, git'te izlenmeyen dosyaları release listeleriyle karşılaştırdı. Yalnız yol ve boyuta bakıldı, içerik okunmadı; betik `scratchpad/yerel.py`. Sonuç:
+- Release kapsamındaki git dışı dosya: 1.939.
+- Ne git'te ne release'te olan dosya: 1.903 dosya, yaklaşık 4,06 GB. Bunların çoğu `data_release/` altındaki zip kopyaları ve geçici sınama klasörleridir.
+- `git archive` ile commit `<C>`'nin boyutu yaklaşık 45 MB'tır.
+
+**8.2 Yeni arşivler (kısıtlı klasör).**
+
+| Arşiv | Kök | İçerik | Doğrulama |
+|---|---|---|---|
+| `depo_tam_<C8>.zip` (`<C8>` = commit'in ilk 8 hanesi) | `depo_tam/` | `git -c safe.directory=* archive --format=zip --prefix=depo_tam/ <C>` çıktısı, değiştirilmeden | D8a: girdi listesi `git ls-tree -r --name-only <C>` ile eşittir; her girdi `git show <C>:<yol>` ile bayt eşittir |
+| `yerel_ekler.zip` | `yerel_ekler/` | §8.3'teki **Y** sınıfı dosyaların bayt eşit kopyaları; depo göreli yollar korunur; ZIP_DEFLATED, sabit tarih, sıralı | D8b: girdi kümesi §8.3 Y desenlerinin diskteki eşleşmelerine eşittir; her girdi diskteki dosyayla bayt eşittir; SHA'lar manifestte |
+
+**8.3 Yalnız yerel dosyaların sınıflandırması (fail-closed).** Kapsam: commit `<C>`'de izlenmeyen ve release listelerinde olmayan, depo kökü altındaki her dosya. `git status --ignored --porcelain -uall` ile bulunur; `.git/` hariç. Tabloda olmayan bir dosya bulunursa üretici durur.
+
+| Desen | Sınıf | Gerekçe |
+|---|---|---|
+| `runs/*.log`, `runs/*_konsol.log` (yalnız `runs/` kökündeki günlükler) | Y | Koşu konsol ve adım günlükleri |
+| `runs/labelval39_dry_K*.json` | Y | L-val kuru koşu çıktıları |
+| `runs/ieee14_baseline_v1/oof_t*.npz` | Y | A6 taban çerçevesi, yalnız eğitim OOF skorları |
+| `runs/ieee39_baseline_v1/**` (git'te izlenmeyenler) | Y | A6 IEEE39 koşu klasörü (OOF skorları, günlükler, denemeler) |
+| `data_release/ieee14_v2.zip`, `data_release/ieee39_v1_core.zip`, `data_release/ieee39_v1_static_b.zip` | XR | Kısıtlı klasördeki release zip'lerinin yerel kopyaları. Üretici bunları indirme yerine kaynak olarak kullanabilir; SHA veri kartı §7 ile eşit olmalıdır (D8c) |
+| `data_release/ieee14_static_v1.zip`, `data_release/ieee14_static_v1.zip.sha256` | XS | Silinmiş eski release (537,9 MB). İçeriği `ieee14_v2.zip`'te aynı SHA'larla vardır (`VERI_KARTI_IEEE14.md` §7); pakete girmez |
+| `runs/*_smoke_*/**`, `runs/*codetest*/**`, `runs/m1b_dry_*/**`, `runs/m1b_codetest/**`, `runs/ieee39_graph_v1_88d748d4_g6/**`, `runs/gate_betikleri/**` | Y | [K, A-D7 "Hepsi girsin"] Geçici sınama, smoke, kuru koşu ve gate betiği çıktıları. Bir kısmına dondurulmuş belgeler ve kilitler SHA ile atıf yapar (ör. `runs/graph_codetest_ca53d953/report.json`, `VERI_KARTI_IEEE14.md` §3.2 G-T3 kanıtı) |
+| `runs/drive_paket_v1/**` | XS | Bu paketin üretim çıktıları; üretim sırasında değişir; izlenen kısmı commit `<C>`'de ve depo arşivindedir |
+
+- XR ve XS dosyaları `yerel_ekler.zip`'e girmez. Manifest bunları sayı ve gerekçeyle listeler (yol ve SHA; değer yok).
+- **Desen anlamı.** `*` bir yol parçası içinde eşleşir, `/` geçmez; `**` her derinlikte eşleşir. Sınıflar ayrıktır (aynı sınıf içindeki desenler örtüşebilir); bir dosya birden çok sınıfa uyarsa üretici durur. Liste `git -c safe.directory=* status --ignored --porcelain -z -uall` ile alınır (yalnız `!!` ve `??`, `.git/` hariç, dizinler hariç).
+- **Beklenen sayılar [S, kart gate'i tur 4, v0.4.1 sınıflamasıyla]:** yalnız yerel 1.903 dosya (≈ 4,06 GB): Y 1.784 (89 + 1.695 geçici sınama dosyası), XS 116 (`runs/drive_paket_v1/**` 114 + eski zip ve `.sha256` 2), XR 3; `runs/drive_paket_v1/**` sayısı üretim sırasında artar. Üretim anındaki gerçek sayılar ve fark rapora ve manifeste yazılır.
+- **Üretim sırasında Y desenine uyan dosya yaratılmaz.** Üretici ve denetçi günlükleri yalnız `runs/drive_paket_v1/` altına yazılır (XS); `runs/` kökünde `*.log` yazılmaz.
+- **A6 çıktıları** (`runs/ieee14_baseline_v1/oof_t*.npz`, `runs/ieee39_baseline_v1/**`) [E], yalnız eğitim OOF skorlarıdır (`docs/DURUM.md` B8/B9). 17 Kasım kararıyla release dışında bırakılmışlardı; v0.4 kararıyla yalnız kısıtlı klasöre girerler. `KISITLI_OKU_BENI.md` bunu yazar.
+- Kısıtlı klasör test ve kalibrasyon verisi taşır; bu nedenle Y sınıfında hijyen süzmesi yapılmaz. Dosyalar açılıp ayrıştırılmaz, yalnız kopyalanır ve hash'lenir.
+
+**8.4 Üretim.** Paket yeni bir dizine baştan üretilir: önce `--kisitli`, sonra `--build`, sonra belgeler, sonra tam kip denetimi.
+- Önceki paket dizini `E:\1001 projesi 2026\drive_paketi_v1_onceki\` adına taşınır. Silinmesi, kullanıcının yükleme teyidinden sonra yapılır; silmeden önce eski PDF'lerin SHA'ları rapora yazılır. Eski paket Drive'a yüklendiyse belgeler değiştirme talimatını verir.
+- Release zip'leri `data_release/` kopyalarından alınır (D8c). SHA uyuşmazsa GitHub'dan indirilir.
+- Ekip arşivleri (`veri/`) bayt eşit yeniden üretilmelidir. Belirlenimcilik kanıtıdır: SHA'lar `415d7958…`, `3701f3ce…`, `a5d043f3…`, `6b9eeb3e…` ile aynı olmalıdır. Farklıysa durulur.
+
+**8.5 Denetim eki.** Denetçiye şu maddeler eklenir:
+- **D8a:** §8.2'deki depo arşivi denetimi. Arşiv `git -c safe.directory=* -c core.autocrlf=false archive --format=zip --prefix=depo_tam/ <C>` ile üretilir. Karşılaştırmada dizin girdileri hariç tutulur, `depo_tam/` öneki çıkarılır. `<C>`'deki `.gitattributes` içeriğinin `* -text` olduğu denetlenir.
+- **D8b:** yerel ekler arşivi denetimi. Y kümesi denetçinin kendi §8.3 sınıflandırmasıyla kurulur ve üreticinin manifestindeki Y listesiyle karşılaştırılır.
+- **D8c:** XR kopyalarının SHA'ları veri kartı §7 ile eşittir.
+- **D8d:** kısıtlı klasör izin listesi: `KISITLI_OKU_BENI.md`, üç release zip'i, `depo_tam_<C8>.zip`, `yerel_ekler.zip`, `SHA256SUMS.txt`. `SHA256SUMS.txt` beş zip'i listeler.
+- **D8e:** manifest bu beş zip'in SHA'larını taşır.
+
+Öz sınamaya eklenecek durumlar:
+- depo arşivinde eksik girdi;
+- depo arşivinde bozuk girdi;
+- yerel eklerde fazla dosya;
+- yerel eklerde eksik dosya;
+- tabloda olmayan yerel dosya;
+- `*` işaretinin `/` geçtiği yanlış uygulama (`runs/drive_paket_v1/codetest/…` hem Y hem XS'e düşer);
+- kısıtlı klasörde fazla zip.
+
+**8.6 Belgeler.** `00_OKU_BENI`, `04_KULLANIM_VE_HIJYEN`, `ajan/AJAN_REHBERI.md` ve `KISITLI_OKU_BENI.md` iki yeni arşivi anlatır. "IEEE14 dinamik dosyaları burada yoktur" ifadesi kaldırılır. `KISITLI_OKU_BENI.md` ayrıca `kaynaklar/` üçüncü taraf belgelerinin yalnız proje içi kullanım için olduğunu ve yeniden dağıtılmadığını; release listeleri, `<C>` ağacı ve Y kümesinin yol kümelerinin ayrık olduğunu ve önekler çıkarılınca tek bir çalışma ağacında birleştirilebileceğini söyler. Yeni metin belge kontrolünden ve paket gate'inden geçer.
+
+**8.7 Sıra.**
+1. Kart gate'i.
+2. A-D7 ve kapsam kararlarının DURUM kaydı.
+3. Dört doğrulayıcı.
+4. Üretici değişikliği (Claude çalışanı) ile D8 denetçisi ve öz sınaması (ayrı Claude çalışanı; yalnız karttan, üretici kodunu okumadan).
+5. Kod sınaması: sentetik mini depo ve gerçek depo üzerinde `depo_tam` ile Y kümesi.
+6. Kod gate'i.
+7. §8.6 belgeleri ve belge kontrolü.
+8. §8.4 üretimi.
+9. Tam kip denetimi (D0–D6 ve D8a–D8e).
+10. Paket gate'i.
+11. DURUM, commit ve doğrulayıcılar.
+12. Kullanıcının [K] teyidi ve yükleme; ardından eski dizinin silinmesi.
