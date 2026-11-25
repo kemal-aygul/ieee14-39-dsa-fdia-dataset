@@ -1,0 +1,11 @@
+karar: FAIL (kip TAM)
+  D0 PASS: Girdi butunlugu - 5/5 alt kontrol gecti
+  D1 PASS: Kapsam - 6/6 alt kontrol gecti
+  D2 PASS: Bayt esitligi (G ve K4 kopyalari) - 5/5 alt kontrol gecti
+  D3 PASS: Suzme dogrulugu - 56/56 alt kontrol gecti
+  D4 PASS: Sayim tutarliligi - 52/52 alt kontrol gecti
+  D5 PASS: Sizinti yok - 42/42 alt kontrol gecti
+  D6 PASS: Arsiv bicimi - 13/13 alt kontrol gecti
+  D8 FAIL: Kisitli klasorun tamamlanmasi (D8a-D8e) - b_manifest_XR_XS: xs[]'te yerelde olmayan 7 yol
+  D7 SKIP: Oz sinama - oz sinama selftest_audit_drive_paket.py ile kosulur; cikti runs/drive_paket_v1/selftest_r<N>.txt
+cikis_kodu=1

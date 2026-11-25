@@ -30,7 +30,7 @@ lang: tr
 
 ## 2.2 Kalibrasyon
 
-- MUST NOT `*_kalibrasyon.zip` arşivlerini açmak, listelemek ya da ayrıştırmak. Tek istisna: kullanıcı, proje yürütücüsünün (TÜBİTAK projesinin yürütücüsü, Drive klasörünün sahibi) güven skoru kalibrasyonu aşaması için verdiği açık izni yazılı olarak iletir. M1 kapsamındaki hiçbir işte istisna yoktur. İzin belirsizse açma, sor. `veri/SHA256SUMS.txt` ile SHA-256 doğrulaması açma sayılmaz. [K; `AGENTS.md` kural 1; `VK14` §4.1]
+- MUST NOT `*_kalibrasyon.zip` arşivlerini açmak, listelemek ya da ayrıştırmak. Tek istisna: kullanıcı, proje yürütücüsünün (TÜBİTAK projesinin yürütücüsü) güven skoru kalibrasyonu aşaması için verdiği açık izni yazılı olarak iletir. M1 kapsamındaki hiçbir işte istisna yoktur. İzin belirsizse açma, sor. `veri/SHA256SUMS.txt` ile SHA-256 doğrulaması açma sayılmaz. [K; `AGENTS.md` kural 1; `VK14` §4.1]
 - İzin verildiğinde MUST kalibrasyon bölmesini yalnız güven skoru kalibrasyonu için ve modellemenin sonunda kullanmak. [K; `VK14` §4.1; `VK39` §4.1]
 - MUST NOT kalibrasyonu model seçimi, hiperparametre ya da taban çizgisi eşiği seçimi için kullanmak; bu işler eğitim ve doğrulamanındır. [K; `VK14` §4.1]
 

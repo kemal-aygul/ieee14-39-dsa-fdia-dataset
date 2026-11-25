@@ -53,6 +53,3 @@ drive_paketi_v1/
 
 Kanonik veri iki yerdedir: özel GitHub release'leri ve commit `98832b878f2472682ecd6e1ba46f9dfc12f0f34e`'te git ile izlenen dosyalar. Ekip arşivleri bu verinin süzülmüş bir alt kümesidir: test grupları ekip arşivlerine girmez, kalibrasyon ayrı arşivdedir ve X sınıfı bazı dosyalar (ör. `features_primary.npz`, raporlar, kilitler) hiçbir ekip arşivine girmez. Karışık dosyalar süzülmüş türev olarak gelir ve kanonik dosyalarla bayt eşit değildir. `KISITLI_tam_veri/` üç release arşivini değiştirilmeden, commit `98832b878f2472682ecd6e1ba46f9dfc12f0f34e`'teki git dosyalarının tamamını (IEEE14 dinamik dosyaları, `on_kayit/`, kod ve raporlar dahil) `depo_tam_98832b87.zip` içinde ve yalnız yerelde duran dosyaların Paket kartı §8.3 Y sınıfındakileri (1.784; paket üretim klasörü, eski zip ve release zip kopyaları hariç; kesin sayı manifestte) `yerel_ekler.zip` içinde taşır (Paket kartı §2, §8).
 
-# İletişim
-
-Sorular ve kalibrasyon ya da kısıtlı klasör istekleri için: Drive klasörünün sahibi.

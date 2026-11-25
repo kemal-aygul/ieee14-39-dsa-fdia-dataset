@@ -39,7 +39,7 @@ Arşivde kalibrasyon ya da test grubunun hiçbir dosyası yoktur. Dikkat: `recor
 - Kalibrasyon bölmesi **yalnız güven skoru kalibrasyonu** içindir ve modellemenin sonunda kullanılır.
 - **M1'de açılmaz** (depo `AGENTS.md`, kural 1). Arşivi açmak bölmeyi açmaktır; modelleme bu aşamaya gelmeden açmayın.
 - Kalibrasyon bölmesinde güven skoru kalibrasyonu dışında istatistik hesaplamayın; hiperparametre, model ya da taban çizgisi eşiği seçimi için kullanmayın; bu işler eğitim ve doğrulama bölmelerinindir.
-- Açmadan önce yürütücüye danışın (Drive klasörünün sahibi).
+- Açmadan önce proje yürütücüsüne danışın.
 
 # 4. Kısıtlı klasör
 
